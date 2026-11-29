@@ -702,6 +702,11 @@ un 400 o un 429 i l'Action atura la passada; la resta torna la setmana
 següent. Per jutjar el prompt sense escriure res:
 `node eines/sincronitza-programada.js --en-sec --amb-claude --pressupost=20 --fitxes`.
 
+La clau ha de ser d'espai de treball (`sk-ant-api…`); una `sk-ant-usr…` torna
+un 400 que demana `anthropic-workspace-id`. Risc obert: un butlletí d'uns deu
+actes pot topar amb `max_tokens` 8192 i no donar cap fila; Miquel manté els
+límits fins que les dades reals mostrin un problema (23/11/2026).
+
 **Cos de la petició a Claude** (mogut de `CLAUDE.md` §7, 25/11/2026):
 
 Capçaleres `x-api-key` (la clau; mai a l'URL, mai al registre),
