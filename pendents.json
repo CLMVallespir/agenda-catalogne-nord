@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-11-30-taller-de-catala",
+    "titol": "Taller de català",
+    "data_inici": "2026-11-30",
+    "data_fi": "2026-11-30",
+    "hora": "18:00",
+    "lloc": "Centre cultural de Catalunya nord",
+    "municipi": "Ribesaltes",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "el taller de català començarà excepcionalment a les 18 h!\nAquesta vegada dedicarem el nostre taller al\nScrabble en català!\nEns acompanyarà Pasqual Tirach, ex professor de català. \nNo cal tenir un gran domini de l'ortografia catalana per poder jugar! Podrem fer servir diccionaris i\naplicacions al telèfon per trobar les paraules correctes.\nDe fet, serà una manera molt divertida de jugar, aprendre paraules noves i, sobretot, millorar la nostra ortografia en català!\nUs hi esperem a tots!",
+    "descripcio_fr": "L'atelier de català commencera exceptionnellement à 18 h ! Cette fois, nous consacrerons notre atelier au Scrabble en català ! Nous serons accompagnés de Pasqual Tirach, ancien professeur de català. Il n'est pas nécessaire d'avoir une grande maîtrise de l'orthographe catalane pour pouvoir jouer ! Nous pourrons utiliser des dictionnaires et des applications sur téléphone pour trouver les mots corrects. En fait, ce sera une manière très amusante de jouer, d'apprendre de nouveaux mots et, surtout, d'améliorer notre orthographe en catalan ! Nous vous attendons tous !",
+    "associacio": "Angelets de la terra",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1795980539/IMG_5113_bnb238.webp",
+    "font_url": "",
+    "estat": "pendent",
+    "data_entrada": "2026-11-29T19:29:06.495Z",
+    "periodicitat": "",
+    "nota_curador": "Descripció francesa traduïda per un model a partir del català de l'associació. Comprova-la abans de publicar."
+  },
+  {
     "id": "2026-10-06-concours-de-truc",
     "titol": "Concours de TRUC du PUNTO G",
     "data_inici": "2026-10-06",
