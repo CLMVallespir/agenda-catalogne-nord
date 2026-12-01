@@ -3373,5 +3373,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.731Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-trail-du-denivele",
+    "titol": "Trail du dénivelé de Noël",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "",
+    "lloc": "",
+    "municipi": "Bulaternera",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Aquesta edició del Trail du dénivelé de Noël, a Bulaternera, serveix per finançar la replantació d'arbres a les nostres muntanyes. L'objectiu és recuperar les colines i transmetre aquest paisatge als infants. Hi ha un trail de 17 km amb 1.000 m de desnivell positiu, una cursa de 8 km amb 200 m de desnivell positiu, una caminada per gaudir del paisatge al propi ritme i una cursa infantil. Hi poden participar corredors experimentats, principiants, persones que caminen i famílies.",
+    "descripcio_fr": "Cette édition du Trail du dénivelé de Noël, à Bulaternera, sert à financer la replantation d'arbres dans les montagnes de la zone. L'objectif est de redonner vie aux collines et de transmettre ce paysage aux enfants. Il y a un trail de 17 km (1 000 m de dénivelé positif), une course de 8 km (200 m de dénivelé positif), une randonnée pour profiter du paysage à son allure et une course pour enfants. Peuvent y participer coureurs confirmés, débutants, marcheurs et familles.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140684/13-12-bis_cvpp3w.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.743Z",
+    "periodicitat": ""
   }
 ]
