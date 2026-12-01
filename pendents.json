@@ -3220,7 +3220,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRH5] Ve marcada «Jeux» i el títol sembla una activitat comercial: la categoria queda buida a posta. Decidiu-la a mà, o deixeu la fila fora. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-17-theatre-des-aspres",
+    "id": "2026-12-17-lets-twist-again",
     "titol": "Let's Twist Again",
     "data_inici": "2026-12-17",
     "data_fi": "2026-12-18",
@@ -3232,9 +3232,9 @@
     "descripcio_ca": "Els Black Blues Brothers tornen al Théâtre des Aspres amb Let's Twist Again, la seva segona creació, protagonitzada per cinc acrobates kenyans. Cinc homes amb gavardines a l'estil de Humphrey Bogart esperen a la sala d'una estació, on escolten twist en un juke-box vintage i intenten trucar les seves amoureuses, fins que perden el tren. Amb números acrobàtics, converteixen taules, cadires i un pas a nivell en un espai de joc acrobàtic. Originaris de Nairobi i sorgits del circ social Sarakasi, fundat per acompanyar situacions difícils a l'Àfrica de l'Est, el grup també transmet la seva alegria de viure a través de tallers.",
     "descripcio_fr": "Les Black Blues Brothers reviennent au Théâtre des Aspres avec Let's Twist Again, leur deuxième création, interprétée par cinq acrobates kenyans. Cinq hommes en trench-coats à la manière de Humphrey Bogart attendent dans la salle d'une gare, où ils écoutent du twist sur un juke-box vintage et tentent d'appeler leurs amoureuses, jusqu'à rater leur train. Avec des numéros acrobatiques, ils transforment tables, chaises et passage à niveau en terrain de jeu. Originaires de Nairobi et issus du cirque social Sarakasi, fondé pour accompagner des situations difficiles en Afrique de l'Est, le groupe transmet aussi sa joie de vivre à travers des ateliers.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-thuir-letstwitsagain.JPG?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140917/Aspres-thuir-letstwitsagain_mdenrj.webp",
     "font_url": "https://thuir.fr/le-theatre-des-aspres/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.719Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52YXWZ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
