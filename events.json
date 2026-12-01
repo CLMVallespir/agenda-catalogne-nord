@@ -3715,5 +3715,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.678Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-15-tallers-creatius-fauvistes",
+    "titol": "Tallers creatius fauvistes a l'oficina de turisme",
+    "data_inici": "2026-12-15",
+    "data_fi": "2026-12-15",
+    "hora": "10:30",
+    "lloc": "6, rue de la République",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "L'acte consisteix en un taller de creació d'ornaments per a l'arbre de Nadal, adreçat a adults. S'hi aposta pel color en una decoració nadalenca inspirada en l'obra d'Henri Matisse.",
+    "descripcio_fr": "L'atelier consiste en la création d'ornements pour sapin, destiné aux adultes. On y mise sur la couleur, dans une décoration de Noël inspirée de l'œuvre d'Henri Matisse.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140852/15.12-atelier-creatif_hsra2g.webp",
+    "font_url": "https://www.tourisme-collioure.com",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.821Z",
+    "periodicitat": ""
   }
 ]
