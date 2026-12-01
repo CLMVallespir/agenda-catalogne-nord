@@ -3449,5 +3449,43 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.773Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-celebracio-de-santa",
+    "titol": "Celebració de Santa Llúcia",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "17:00",
+    "lloc": "COEUR DE VILLE DE SAINT-CYPRIEN",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La celebració comença amb el Camí de llum a la plaça de la República. Després hi ha un moment de cançons en honor de Santa Llúcia al parvis de l'església, amb el cor, i un concert de música sacra a l'interior de l'església. La tarda es clou amb una xicolatada compartida a la plaça de la República.",
+    "descripcio_fr": "La célébration commence par le Chemin de lumière sur la place de la République. Suit un moment de chansons en l'honneur de Sainte-Lucie sur le parvis de l'église, avec la chorale, puis un concert de musique sacrée à l'intérieur de l'église. L'après-midi se clôt par une xicolatada partagée sur la place de la République.",
+    "associacio": "Contacter OFFICE DE TOURISME",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140723/event-FMALAR066V52ZOJK-1793789041242_sozknm.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.788Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-rifa-del-comite",
+    "titol": "Rifa del Comitè",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "15:00",
+    "lloc": "Avenue François Tané",
+    "municipi": "Palau del Vidre",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "El Comitè de Palau del Vidre organitza una rifa en què la sort, el bon humor i les emocions tenen un paper central. Es tiren els números i es juga tots junts, tant els habituals com els jugadors ocasionals. L'acte és una animació calorosa per a totes les generacions, amb rialles, ànims i l'esperança d'aconseguir una línia guanyadora.",
+    "descripcio_fr": "Le Comité de Palau del Vidre organise une rifle où la chance, la bonne humeur et les émotions sont au programme. On y tire les numéros et l'on joue tous ensemble, aussi bien les habitués que les joueurs occasionnels. L'animation chaleureuse s'adresse à toutes les générations, avec rires, encouragements et l'espoir de décrocher une ligne gagnante.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140724/rifle-86_vxntzo.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.792Z",
+    "periodicitat": ""
   }
 ]
