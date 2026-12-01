@@ -3221,5 +3221,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.830Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-mercat-de-nadal",
+    "titol": "Mercat de Nadal So Nadal: música i concert",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "",
+    "lloc": "Place de la République",
+    "municipi": "El Soler",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "El programa combina un joc d'escapada i un taller creatiu de portavelas a la mediateca amb una sessió de DJ. També s'hi representa l'espectacle Jumeaux, a l'Espace Culturel F.Calvet, al Le Soler Comedy Club. Hi ha també l'opció d'un repas.",
+    "descripcio_fr": "Le programme associe un jeu d'évasion et un atelier créatif de photophores à la médiathèque à une séance de DJ. Il comprend aussi le spectacle Jumeaux, à l'Espace Culturel F.Calvet, au Le Soler Comedy Club. Un repas est également proposé.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140565/Comedy-club-2_gfakve.webp",
+    "font_url": "http://www.lesoler.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.836Z",
+    "periodicitat": ""
   }
 ]
