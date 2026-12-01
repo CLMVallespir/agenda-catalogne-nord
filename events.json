@@ -3582,5 +3582,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.834Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-teatre-le-bazar",
+    "titol": "Teatre «Le Bazar de l'Étrange»",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "15:00",
+    "lloc": "Front de Mer",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "L'espectacle Le Bazar de l'Étrange és interpretat per la Bande d'Arrêt d'Urgence i per residents de residències per a gent gran de Banyuls-sur-Mer. Es tracta d'una trobada artística que posa en relleu la creativitat, l'expressió i el plaer de compartir l'escenari. L'acte permet conèixer el resultat d'un treball col·lectiu i afavoreix els intercanvis entre generacions.",
+    "descripcio_fr": "Le spectacle Le Bazar de l'Étrange est interprété par la Bande d'Arrêt d'Urgence et par des résidents d'établissements pour personnes âgées de Banyuls-sur-Mer. Il s'agit d'une rencontre artistique qui met en valeur la créativité, l'expression et le plaisir de partager la scène. L'acte permet de découvrir le fruit d'un travail collectif et favorise les échanges entre les générations.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140787/Spectacle--Pexels-Ann-H_n2qd4a.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.848Z",
+    "periodicitat": ""
   }
 ]
