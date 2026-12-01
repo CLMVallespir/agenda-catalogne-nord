@@ -2879,5 +2879,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-30T21:45:32.832Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-07-taller-de-catala",
+    "titol": "Taller de català",
+    "data_inici": "2026-12-07",
+    "data_fi": "2026-12-07",
+    "hora": "18:30",
+    "lloc": "Centre cultural de Catalunya Nord",
+    "municipi": "Ribesaltes",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "🟡🔴 TALLER DE CATALÀ – CENTRE CULTURAL CATALUNYA NORD\n\nVols practicar el català, aprendre coses noves i conèixer gent?\n\nCada dilluns a les 18 h 30, t’esperem a un taller obert a tots els nivells i totes les edats.\n\nCada setmana un tema diferent: cultura, història, tradicions, festes, gastronomia, música, jocs i molt més!\n\nNo són classes escolars, sinó un espai de trobada, conversa i intercanvi per practicar el català sense vergonya, compartir i crear amistats.\n\n📍 Centre Cultural Catalunya Nord\n8, avenue de l’Aéroport, 66600 Ribesaltes\n\n💶 Participació: 3 €\n\nEl català es viu, es parla i es comparteix! T’hi esperem!",
+    "descripcio_fr": "🟡🔴 ATELIER DE CATALAN – CENTRE CULTUREL CATALUNYA NORD Tu veux pratiquer le catalan, apprendre des choses nouvelles et rencontrer des gens ? Chaque lundi à 18 h 30, nous t'attendons à un atelier ouvert à tous les niveaux et à tous les âges. Chaque semaine, un thème différent : culture, histoire, traditions, fêtes, gastronomie, musique, jeux et bien plus encore ! Il ne s'agit pas de cours scolaires, mais d'un espace de rencontre, de conversation et d'échange pour pratiquer le catalan sans honte, partager et créer des amitiés. 📍 Centre Cultural Catalunya Nord, 8, avenue de l'Aéroport, 66600 Ribesaltes 💶 Participation : 3 € Le catalan se vit, se parle et se partage ! Nous t'y attendons !",
+    "associacio": "Els Angelets de la terra",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796073842/beec459b-dff0-4ec2-aece-e1824b88315b_ik5gvc.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-30T21:24:12.521Z",
+    "periodicitat": ""
   }
 ]
