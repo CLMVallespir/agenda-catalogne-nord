@@ -3544,5 +3544,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.801Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-mercat-de-segona",
+    "titol": "Mercat de segona mà",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "09:00",
+    "lloc": "",
+    "municipi": "Catllar",
+    "comarca": "Conflent",
+    "categoria": "Mercat",
+    "descripcio_ca": "L'associació Nin's de Catllar organitza el seu tradicional mercat de segona mà i de joguines. Hi haurà un servei de begudes al mateix lloc.",
+    "descripcio_fr": "L'association Nin's de Catllar organise son traditionnel vide-greniers et vide-jouets. Une buvette sera installée sur place.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140758/Q2U0GHjD_oip6hb.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.804Z",
+    "periodicitat": ""
   }
 ]
