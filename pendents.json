@@ -2060,7 +2060,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZR74] La categoria «Repas de quartier» no té equivalent entre les tretze: queda buida. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-marche-de-noel",
+    "id": "2026-12-12-mercat-de-nadal",
     "titol": "Mercat de Nadal So Nadal: música i concert",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -2072,9 +2072,9 @@
     "descripcio_ca": "El programa combina un joc d'escapada i un taller creatiu de portavelas a la mediateca amb una sessió de DJ. També s'hi representa l'espectacle Jumeaux, a l'Espace Culturel F.Calvet, al Le Soler Comedy Club. Hi ha també l'opció d'un repas.",
     "descripcio_fr": "Le programme associe un jeu d'évasion et un atelier créatif de photophores à la médiathèque à une séance de DJ. Il comprend aussi le spectacle Jumeaux, à l'Espace Culturel F.Calvet, au Le Soler Comedy Club. Un repas est également proposé.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Comedy-club-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140565/Comedy-club-2_gfakve.webp",
     "font_url": "http://www.lesoler.com/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.836Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRGK] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
