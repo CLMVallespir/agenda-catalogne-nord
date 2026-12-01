@@ -3430,5 +3430,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.770Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-casse-noisette-palais",
+    "titol": "Casse-Noisette - Palais des Congrès",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "16:00",
+    "lloc": "PALAIS DES CONGRÈS1 Place Armand Lanoux",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "L'espectacle Casse-Noisette segueix Clara durant una nit extraordinària en què les joguines cobren vida, les batalles es converteixen en aventures i s'obre davant seu un món de meravelles. Entre flocs de neu, reialmes màgics i personatges memorables, l'escenari es transforma en un univers de pura admiració. La representació combina una música fascinant, coreografies vibrants i una producció visualment rica, i es presenta com un clàssic del ballet adreçat tant als infants com als adults.",
+    "descripcio_fr": "Le spectacle Casse-Noisette suit Clara lors d'une nuit extraordinaire, où les jouets prennent vie, les batailles se transforment en aventures et un monde de merveilles s'ouvre devant elle. Entre flocons de neige, royaumes magiques et personnages inoubliables, la scène devient un univers d'émerveillement pur. La représentation associe une musique fascinante, des chorégraphies vibrantes et une production visuellement riche, et se présente comme un classique du ballet destiné aux enfants comme aux adultes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140714/casse-noisette_lcf8sv.webp",
+    "font_url": "https://www.congres-perpignan.com/events/casse-noisette-2/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.773Z",
+    "periodicitat": ""
   }
 ]
