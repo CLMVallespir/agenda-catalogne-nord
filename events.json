@@ -3240,5 +3240,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.836Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-village-enchante",
+    "titol": "Village enchanté",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "15:00",
+    "lloc": "",
+    "municipi": "Argelers",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "Hi ha animacions gratuïtes per a infants amb cavallets de pedals Sulkys, cotxes teledirigits i passejades en poni, a més de cabanes de llaminadures i un recorregut de jocs de fusta. Els gambistes Sucre d'orge fan una desfilada gastronòmica pel centre urbà. A la Bodega de Noël hi ha cabanes gastronòmiques amb aperitius per sopar i un concert acústic de Xavier Mateù. Hi ha també tallers creatius de Florever (centres de taula) i Les Curiosités de Sophie (univers gurmand), amb inscripció prèvia.",
+    "descripcio_fr": "Des animations gratuites pour les enfants avec des chevaux à pédales Sulkys, des voitures télécommandées et des balades à poney, ainsi que des chalets de gourmandises et un parcours de jeux en bois. Les échassiers Sucre d'orge proposent un défilé gastronomique dans le centre-ville. À la Bodega de Noël, il y a des chalets gastronomiques avec des apéritifs dînatoires et un concert acoustique de Xavier Mateù. Il y a aussi des ateliers créatifs de Florever (centres de table) et Les Curiosités de Sophie (univers gourmand), sur inscription préalable.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140579/A3-12.12-Xavier-Mateu-2_ldldij.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.847Z",
+    "periodicitat": ""
   }
 ]
