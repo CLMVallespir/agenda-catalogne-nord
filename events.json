@@ -3050,5 +3050,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.773Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-on-en-redemande",
+    "titol": "On en redemande! per la companyia BLScène",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "20:30",
+    "lloc": "17 Avenue Général Joseph Santraille",
+    "municipi": "El Voló",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "La companyia BLScène presenta On en redemande!, un espectacle de teatre d'humor que reprèn els sketches de culte més destacats de Muriel Robin, Raymond Devos, Chevallier et Laspalès i Les Inconnus. Aquests sketches, readaptats per a l'escena, busquen fer riure de manera continuada.",
+    "descripcio_fr": "La compagnie BLScène présente On en redemande !, un spectacle de théâtre d'humour qui reprend les sketches cultes les plus marquants de Muriel Robin, Raymond Devos, Chevallier et Laspalès et Les Inconnus. Ces sketches, réadaptés pour la scène, cherchent à faire rire sans interruption.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140479/ON-EN-REDEMANDE_z0ephr.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.774Z",
+    "periodicitat": ""
   }
 ]
