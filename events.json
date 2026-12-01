@@ -4190,5 +4190,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.728Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-concert-de-nadal",
+    "titol": "Concert de Nadal amb la cobla Mil·lenària",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "18:00",
+    "lloc": "CATHÉDRALE SAINT-JEAN-BAPTISTE1 Rue de l'Horloge",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'acte és un concert de Nadal a càrrec de la cobla Mil·lenària. La formació és la cobla oficial de la Fidelíssima Vila de Perpinyà.",
+    "descripcio_fr": "Il s'agit d'un concert de Noël assuré par la cobla Mil·lenària. Cet ensemble est la cobla officielle de la Fidelíssima Vila de Perpinyà.",
+    "associacio": "Contacter Madame, Monsieur SERVICE CULTURE CATALANE",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141056/Cobla-Mil-lenaria---Fidelissima-Vila-de-Perpinya---photo-1_n755ih.webp",
+    "font_url": "https://www.perpignantourisme.com",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.729Z",
+    "periodicitat": ""
   }
 ]
