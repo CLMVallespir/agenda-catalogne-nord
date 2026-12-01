@@ -3734,5 +3734,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.821Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-15-cine-aperitiu",
+    "titol": "Cine-aperitiu",
+    "data_inici": "2026-12-15",
+    "data_fi": "2026-12-15",
+    "hora": "18:15",
+    "lloc": "",
+    "municipi": "Sant Genís de Fontanes",
+    "comarca": "Rosselló",
+    "categoria": "Cinema",
+    "descripcio_ca": "L'acte combina la projecció de dues pel·lícules amb un aperitiu. S'hi projecta Le Mystère Lucy Lost, per a públic a partir de 8 anys i també per a adults, i després Quand la mer monte. Durant la vetllada s'ofereix un aperitiu amb un bol de sopa casolana, i es recomana fer reserva prèvia. La sessió es fa en col·laboració amb SOS Méditerranée.",
+    "descripcio_fr": "L'acte combine la projection de deux films avec un apéritif. Y sera projeté Le Mystère Lucy Lost, pour un public à partir de 8 ans et aussi pour les adultes, puis Quand la mer monte. Pendant la soirée, un apéritif est offert avec un bol de soupe maison, et une réservation préalable est conseillée. La séance se tient en partenariat avec SOS Méditerranée.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140859/cine-lambda_r5xcs4.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.821Z",
+    "periodicitat": ""
   }
 ]
