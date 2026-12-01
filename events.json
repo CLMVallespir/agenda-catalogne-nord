@@ -3297,5 +3297,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.860Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-mercat-de-nadal",
+    "titol": "Mercat de Nadal dels productors",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "09:30",
+    "lloc": "1905 Hammeau do Monastir",
+    "municipi": "Passà",
+    "comarca": "Rosselló",
+    "categoria": "Mercat",
+    "descripcio_ca": "El mercat de Nadal ofereix regals locals i de qualitat, així com bons productes d'aquí. L'edició té un fil temàtic de bruixes i druides.",
+    "descripcio_fr": "Le marché de Noël propose des cadeaux locaux et de qualité, ainsi que de bons produits d'ici. L'édition a un fil thématique de sorcières et de druides.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140621/Aspres-passa-marche26_ljvrll.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.600Z",
+    "periodicitat": ""
   }
 ]
