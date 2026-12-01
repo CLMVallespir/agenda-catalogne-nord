@@ -4532,5 +4532,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.851Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-tarda-de-ball",
+    "titol": "Tarda de ball",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "15:00",
+    "lloc": "196 Avenue de Perpignan",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Ball de tarda amenitzat per Jean Claude & Nathalie Trio, amb música de varietats. L'acte permet compartir un moment de convivència al voltant de la dansa i la música. Hi ha un servei de petita restauració de pagament.",
+    "descripcio_fr": "Un après-midi dansant animé par Jean Claude & Nathalie Trio, qui interprète de la musique de variétés. L'acte permet de partager un moment convivial autour de la danse et de la musique. Une petite restauration payante est disponible sur place.",
+    "associacio": "Contacter Monsieur CANERIE Cyril",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141202/JC---NAT---LOGO-2_xfi6tb.webp",
+    "font_url": "http://www.canet-tourisme.com",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.624Z",
+    "periodicitat": ""
   }
 ]
