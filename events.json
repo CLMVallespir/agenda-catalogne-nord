@@ -3810,5 +3810,43 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.755Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-harmonies-de-noel",
+    "titol": "Harmonies de Noël: concert de Nadal de l'escola municipal de música",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "18:00",
+    "lloc": "Salle Escaro Mairie de Saint-CyprienPlace François Desnoyer",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'alumnat de l'escola municipal de música de Sant Cebrià de Rosselló ofereix un concert de Nadal a la sala Escaro. És un espectacle càlid i convivial, que s'ofereix com a ocasió per compartir un moment de joia en família o entre amics.",
+    "descripcio_fr": "Les élèves de l'école municipale de musique de Sant Cebrià de Rosselló offrent un concert de Noël à la salle Escaro. Il s'agit d'un spectacle chaleureux et convivial, qui se propose comme une occasion de partager un moment de joie en famille ou entre amis.",
+    "associacio": "Contacter MARIE-CLAUDE RAMOND",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140892/event-FMALAR066V52ZPLO-1794242362122_rxoz8f.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.800Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-english-time",
+    "titol": "English time",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "10:00",
+    "lloc": "22 Avenue du Vallespir",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Taller",
+    "descripcio_ca": "Es tracta d'un espai cultural per a infants a partir de 7 anys. L'activitat està dedicada al descobriment i la iniciació a la llengua anglesa.",
+    "descripcio_fr": "Il s'agit d'un espace culturel destiné aux enfants à partir de 7 ans. L'activité est consacrée à la découverte et à l'initiation à la langue anglaise.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140893/Design-sans-titre--1--8_wkrcg1.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.818Z",
+    "periodicitat": ""
   }
 ]
