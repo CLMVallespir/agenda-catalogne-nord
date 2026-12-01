@@ -3487,5 +3487,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.792Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-balade-moto-du",
+    "titol": "Balade moto du Père Noël",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "09:00",
+    "lloc": "Mas de la Garrigue Nord",
+    "municipi": "Ribesaltes",
+    "comarca": "Rosselló",
+    "categoria": "Esports",
+    "descripcio_ca": "El cap de setmana, que té com a fil conductor la solidaritat, es fa a benefici de les Pupilles de la Nation (obres Pupilles Sapeurs-Pompiers, orphelins de la Police, Fondation de la Maison de la Gendarmerie i Odod). El dissabte, el circuit de Ribesaltes acull una venda de segona mà especialitzada en vehicles de dues rodes i recanvis de moto, amb expositors. El diumenge, després d'una trobada, surt la Balade moto du Père Noël, una comitiva escortada pels cossos de seguretat, la GMAE i els serveis de socors. Hi haurà restauració, una tómbola i activitats per a grans i petits.",
+    "descripcio_fr": "Ce week-end, placé sous le signe de la solidarité, est organisé au profit des Pupilles de la Nation (œuvres Pupilles Sapeurs-Pompiers, orphelins de la Police, Fondation de la Maison de la Gendarmerie et Odod). Le samedi, le circuit de Ribesaltes accueille une vente de seconde main spécialisée dans les deux-roues et les pièces moto, avec des exposants. Le dimanche, après un rassemblement, part la Balade moto du Père Noël, un cortège encadré par les forces de l'ordre, la GMAE et les services de secours. Il y aura une restauration, une tombola et des animations pour petits et grands.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140733/Visuel-Casque-du-Coeur-2_gwej46.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.793Z",
+    "periodicitat": ""
   }
 ]
