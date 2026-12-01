@@ -3278,5 +3278,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.851Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-la-magia-de",
+    "titol": "La màgia de Nadal a la mediateca",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "10:00",
+    "lloc": "Place Général de Gaulle",
+    "municipi": "Sant Llorenç de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La mediateca acull una activitat de màgia de Nadal adreçada als infants. Els infants hi podran conèixer el Pare Noel, fer-se una fotografia de la trobada i maquillar-se per transformar-se en personatges de conte. També hi participarà el tradicional Caga Tio, per compartir les tradicions catalanes.",
+    "descripcio_fr": "La médiathèque accueille une activité de magie de Noël destinée aux enfants. Les enfants pourront y rencontrer le Père Noël, se faire photographier lors de la rencontre et se maquiller pour se transformer en personnages de conte. Le traditionnel Caga Tio y participera également, afin de partager les traditions catalanes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140613/7-42_gexmil.webp",
+    "font_url": "https://www.saintlaurentdelasalanque.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.860Z",
+    "periodicitat": ""
   }
 ]
