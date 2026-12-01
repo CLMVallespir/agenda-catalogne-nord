@@ -4494,5 +4494,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.836Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-village-enchante",
+    "titol": "Village enchanté",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "15:00",
+    "lloc": "",
+    "municipi": "Argelers",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "El Village enchanté ofereix a Argelers activitats per als infants. Hi ha animacions gratuïtes amb cavalls a pedals Sulkys, cotxes teledirigits i passejos amb ponis, cabanes de llaminadures i un recorregut de jocs de fusta. La programació inclou una rua dels carnavalers d'Argelers pel centre de la població, i a la Bodega de Noël, cabanes gastronòmiques per a l'aperitiu i sopar, i un concert acústic del Duo Vermeil. A la Salle Salengro es fan tallers creatius amb inscripció prèvia, a càrrec de Florever, sobre el Nadal màgic per tot el món, i de Les Curiosités de Sophie, sobre la màgia de Nadal.",
+    "descripcio_fr": "Le Village enchanté propose à Argelers des activités pour les enfants. Des animations gratuites comprennent des chevaux à pédales Sulkys, des voitures télécommandées et des balades à poney, ainsi que des chalets de gourmandises et un parcours de jeux en bois. Le programme comprend un défilé des carnavaliers d'Argelers dans le centre-ville, et à la Bodega de Noël, des chalets gourmands pour l'apéritif et le dîner, ainsi qu'un concert acoustique du Duo Vermeil. À la Salle Salengro, des ateliers créatifs sur inscription préalable sont animés par Florever, autour du thème Noël magique à travers le monde, et par Les Curiosités de Sophie, autour de la magie de Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141186/A3-generique-fetes-inouies-2026-10_fuigge.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.850Z",
+    "periodicitat": ""
   }
 ]
