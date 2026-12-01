@@ -2898,5 +2898,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-30T21:24:12.521Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-04-telethon-2026",
+    "titol": "Téléthon 2026",
+    "data_inici": "2026-12-04",
+    "data_fi": "2026-12-04",
+    "hora": "",
+    "lloc": "84 Avenue Emmanuel Brousse",
+    "municipi": "Font-romeu",
+    "comarca": "Cerdanya",
+    "categoria": "",
+    "descripcio_ca": "Són tres dies de trobades en el marc del Téléthon. El repte consisteix a contribuir a la col·lecta en línia de 2026 fotografies amb l'etiqueta #2026, i també es pot participar, si es vol, en la gran col·lecta de donatius en línia. L'acte es presenta com un moment de convivència i diversió que alhora dona suport al Téléthon.",
+    "descripcio_fr": "Il s'agit de trois jours de rencontres dans le cadre du Téléthon. Le défi consiste à contribuer à la collecte en ligne de 2026 photos avec le hashtag #2026, et il est aussi possible de participer, si on le souhaite, à la grande collecte de dons en ligne. L'acte se présente comme un moment de convivialité et de divertissement qui soutient en même temps le Téléthon.",
+    "associacio": "",
+    "imatge_url": "",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.849Z",
+    "periodicitat": ""
   }
 ]
