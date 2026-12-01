@@ -4095,5 +4095,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.829Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-18-mercat-de-nadal",
+    "titol": "Mercat de Nadal So Nadal: taller i concert",
+    "data_inici": "2026-12-18",
+    "data_fi": "2026-12-18",
+    "hora": "19:30",
+    "lloc": "Place de la République",
+    "municipi": "El Soler",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Hi ha una iniciació a la bachata a càrrec de Julien Brugel i Coralie Romanzin, de l'associació Alors on Danse. A continuació hi haurà un concert de Panda Banditt.",
+    "descripcio_fr": "Une initiation à la bachata est animée par Julien Brugel et Coralie Romanzin, de l'association Alors on Danse. Un concert de Panda Banditt suit.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141006/pexels-brett-sayles-3355319_eqtzkb.webp",
+    "font_url": "http://www.lesoler.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.836Z",
+    "periodicitat": ""
   }
 ]
