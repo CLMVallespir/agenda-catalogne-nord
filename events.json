@@ -3620,5 +3620,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.857Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-14-taller-descriptura-petits",
+    "titol": "Taller d'escriptura: Petits objets, petits cadeaux, collections",
+    "data_inici": "2026-12-14",
+    "data_fi": "2026-12-14",
+    "hora": "14:00",
+    "lloc": "",
+    "municipi": "Eus",
+    "comarca": "Conflent",
+    "categoria": "Taller",
+    "descripcio_ca": "Taller d'escriptura creativa en petit grup, en una casa de poble amb terrassa i vista al Canigó. No hi ha judicis ni objectius a assolir: el grup es guia a través de mini-conferències, debats, textos llegits i compartits, imatges i una escolta respectuosa. Aquesta vegada es treballaran les nocions d'objecte i de col·lecció, i els criteris per constituir i ordenar una col·lecció d'objectes; el taller s'acostarà en alguns aspectes al teatre d'objectes. Es recomana portar material per escriure.",
+    "descripcio_fr": "Atelier d'écriture créative en petit groupe, dans une maison de village avec terrasse et vue sur le Canigó. Il n'y a ni jugement ni objectif à atteindre : le groupe est guidé à travers des mini-conférences, des discussions, des textes lus et partagés, des images et une écoute respectueuse. Cette fois, on abordera les notions d'objet et de collection, ainsi que les critères qui permettent de constituer et de trier une collection d'objets ; l'atelier se rapprochera de certains aspects du théâtre d'objets. Il est conseillé d'apporter de quoi écrire.",
+    "associacio": "Contacter Madame MARGOUX Blandine",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140802/Objets---Collections---Eus---Decembre-2026---A4_rrn2fl.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.619Z",
+    "periodicitat": ""
   }
 ]
