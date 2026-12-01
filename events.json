@@ -3848,5 +3848,43 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.818Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-espectacle-de-magia",
+    "titol": "Espectacle de màgia: L'école de Sorcelville",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "14:30",
+    "lloc": "Parking des marroniers",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Teatre",
+    "descripcio_ca": "L'école de Sorcelville és un espectacle de màgia ambientat en l'univers de la bruixeria. S'adreça a infants a partir de 4 anys.",
+    "descripcio_fr": "L'école de Sorcelville est un spectacle de magie dans l'univers de la sorcellerie. Il s'adresse aux enfants à partir de 4 ans.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140901/Ville-de-Ceret-107_ct0c54.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.822Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-espectacle-de-nadal",
+    "titol": "Espectacle de Nadal",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "15:00",
+    "lloc": "33 rue de l'Hospice",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Teatre",
+    "descripcio_ca": "La companyia Le tympan dans l'oeil presenta Contes d'Hiver(s), un espectacle de contes i cançons de temporada freda. És per a tot públic. Les places són limitades.",
+    "descripcio_fr": "La compagnie Le tympan dans l'oeil présente Contes d'Hiver(s), un spectacle de contes et de chansons de saison froide. Il est destiné à tout public. Les places sont limitées.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140903/Capture-260_wzxx3h.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.825Z",
+    "periodicitat": ""
   }
 ]
