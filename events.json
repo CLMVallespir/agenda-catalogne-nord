@@ -3259,5 +3259,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.847Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-concert",
+    "titol": "Concert",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "",
+    "lloc": "",
+    "municipi": "Illa",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'acte és un concert a l'església Saint-Étienne d'Illa, amb l'orgue de Jean Dekyndt i la trompeta de Bernard Soustrot. Els dos artistes, de talent excepcional, hi fan sonar l'orgue i la trompeta. S'hi proposa un moment musical pensat per a qui hi vulgui assistir en família o entre amics.",
+    "descripcio_fr": "Le concert a lieu à l'église Saint-Étienne d'Illa, avec l'orgue de Jean Dekyndt et la trompette de Bernard Soustrot. Les deux artistes, d'un talent exceptionnel, y font résonner l'orgue et la trompette. Il s'agit d'un moment musical destiné à qui souhaite y assister en famille ou entre amis.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140592/12-12-2026_alalma.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.851Z",
+    "periodicitat": ""
   }
 ]
