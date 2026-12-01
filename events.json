@@ -3658,5 +3658,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.808Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-14-sessio-del-cinetoiles",
+    "titol": "Sessió del Cinétoiles: Le gâteau du président, de Hasan Hadi",
+    "data_inici": "2026-12-14",
+    "data_fi": "2026-12-14",
+    "hora": "19:00",
+    "lloc": "Parking des marroniers",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Cinema",
+    "descripcio_ca": "La sessió del Cinétoiles projecta la pel·lícula Le gâteau du président, de Hasan Hadi. L'activitat està reservada als socis.",
+    "descripcio_fr": "La séance du Cinétoiles projette le film Le gâteau du président, de Hasan Hadi. L'activité est réservée aux adhérents.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140823/Ville-de-Ceret-107_ytapyc.webp",
+    "font_url": "https://www.cinetoiles66.net",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.822Z",
+    "periodicitat": ""
   }
 ]
