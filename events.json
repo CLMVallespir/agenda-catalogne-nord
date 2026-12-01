@@ -3031,5 +3031,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.737Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-panik-sur-la",
+    "titol": "Panik sur la hotline",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "20:30",
+    "lloc": "",
+    "municipi": "Sant Llorenç de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "És una comèdia popular i desenfrenada, amb un ritme basat en l'absurd i la irrisió, en què cada trucada pot ser l'última. Hi actuen Déborah Lévi i Jeram Rassch.",
+    "descripcio_fr": "Comédie populaire et débridée, au rythme de l'absurde et de la dérision, où chaque appel peut être le dernier. Les comédiens sont Déborah Lévi et Jeram Rassch.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140471/Panik-sur-la-hotline-3-copie_iqetx3.webp",
+    "font_url": "https://billetterie.festik.net/saint-laurentdelalsalanque/product/panik-sur-la-hotline/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.773Z",
+    "periodicitat": ""
   }
 ]
