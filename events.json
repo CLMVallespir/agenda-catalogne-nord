@@ -2917,5 +2917,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.849Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-05-concert-comedia-musical",
+    "titol": "Concert-comèdia musical de Nadal «Sur la terre du Petit Prince»",
+    "data_inici": "2026-12-05",
+    "data_fi": "2026-12-05",
+    "hora": "18:00",
+    "lloc": "RUE LEO LAGRANGE",
+    "municipi": "Sant Pau de Fenollet",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "La comèdia musical «Sur la terre du Petit Prince» segueix un home de negocis que pretén posseir totes les estrelles i que surt a buscar el Petit Prince, ja que des de la seva trobada li manca una estrella. A l'asteroide B612 troba una rosa molt xerraire i s'endinsa en una aventura poètica on aprèn que «l'essencial és invisible als ulls, només es veu bé amb el cor». L'obra es pregunta si recuperarà la seva estrella.",
+    "descripcio_fr": "La comédie musicale «Sur la terre du Petit Prince» suit un homme d'affaires qui prétend posséder toutes les étoiles et part à la recherche du Petit Prince, car depuis leur rencontre il lui manque une étoile. Sur l'astéroïde B612, il rencontre une rose très bavarde et se lance dans une aventure poétique où il apprend que « l'essentiel est invisible pour les yeux, on ne voit bien qu'avec le cœur ». La pièce se demande s'il retrouvera son étoile.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140340/LE-PETIT-PRINCE-AFFICHE--1-_vbma0x.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.621Z",
+    "periodicitat": ""
   }
 ]
