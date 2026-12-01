@@ -4320,7 +4320,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRXX] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-soiree-douverture-du",
+    "id": "2026-12-19-vetllada-dobertura-del",
     "titol": "Vetllada d'obertura del poble de Nadal",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -4332,9 +4332,9 @@
     "descripcio_ca": "Portvendres posa en marxa les festes de Nadal amb una vetllada d'obertura que inclou animacions per a tota la família. Hi haurà estructures inflables, jocs recreatius i un espai de videojocs amb FIFA a PS5 i Mario Kart a Nintendo Switch, a més d'una petita fira d'atraccions, trobades amb mascotes i un mercat nocturn. L'acte comptarà amb la inauguració oficial per part de l'alcalde, actuacions de la fanfara Aïoli Beach i del grup Box Song Band, i una sessió de DJ a càrrec de Laura Laffon. La inauguració dona pas a una programació amb espectacles infantils, la casa del Pare Noel, xalets de degustació, concerts, una rua, un espectacle pirotècnic i la celebració del Cap d'Any.",
     "descripcio_fr": "Portvendres lance les festivités de Noël avec une soirée d'ouverture comprenant des animations pour toute la famille. Il y aura des structures gonflables, des jeux d'arcade et un espace de jeux vidéo avec FIFA sur PS5 et Mario Kart sur Nintendo Switch, ainsi qu'une petite fête foraine, des rencontres avec les mascottes et un marché nocturne. L'acte comprendra l'inauguration officielle par le maire, des prestations de la fanfare Aïoli Beach et du groupe Box Song Band, ainsi qu'une séance de DJ assurée par Laura Laffon. L'inauguration ouvre sur une programmation comprenant des spectacles pour enfants, la maison du Père Noël, des chalets gourmands, des concerts, un défilé, un spectacle pyrotechnique et la célébration du Nouvel An.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Village-de-Noel--Ville-de-Port-Vendres.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141194/Village-de-Noel--Ville-de-Port-Vendres_d0y5sq.webp",
     "font_url": "https://www.noel-portvendres.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.851Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRYD] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
