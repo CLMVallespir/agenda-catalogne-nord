@@ -3772,5 +3772,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.654Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-trobada-en-familia",
+    "titol": "Trobada en família del País d'Art i d'Història: joc de pistes « Els secrets »",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "15:00",
+    "lloc": "Carrer de l'Ajuntament",
+    "municipi": "Eus",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "El joc de pistes proposa als infants i als adults seguir una sèrie d'indicis que els duen, pas a pas, pel poble d'Eus, situat sobre un turó rocós i classificat. Pels carrers costeruts, els passatges amb volta i les cases de pedra, la recerca permet descobrir el patrimoni i la història del lloc. L'activitat es planteja en família, entre el joc i la curiositat pel patrimoni local.",
+    "descripcio_fr": "Le jeu de piste propose aux enfants comme aux adultes de suivre une série d'indices qui les mènent, pas à pas, à travers le village d'Eus, perché sur un piton rocheux et classé. Parmi les ruelles escarpées, les passages voûtés et les maisons de pierre, la recherche permet de découvrir le patrimoine et l'histoire du lieu. L'activité se propose en famille, entre jeu et curiosité pour le patrimoine local.",
+    "associacio": "Contacter Madame BONNAL Gwenaëlle",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140877/14-Affiche-RDV-Automne-2026-Eus_mlqf00.webp",
+    "font_url": "https://www.tourisme-canigo.com/pays-dart-et-dhistoire-conflent-canigo/#rdv",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.707Z",
+    "periodicitat": ""
   }
 ]
