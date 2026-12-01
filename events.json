@@ -3088,5 +3088,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.779Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-nadal-de-les",
+    "titol": "Nadal de les associacions",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "09:00",
+    "lloc": "Place de l'Obélisque",
+    "municipi": "Portvendres",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'acte reuneix les associacions portvendrenques en una trobada festiva oberta a tothom, amb animacions preparades per a l'ocasió. Hi ha una pausa gastronòmica amb xocolata calenta, pensada per compartir en família o entre amics. Es vol reconèixer l'aportació dels voluntaris i crear un ambient alegre on predominen les trobades i el bon humor.",
+    "descripcio_fr": "L'événement réunit les associations portvendraises lors d'une rencontre festive ouverte à tous, avec des animations prévues pour l'occasion. Une pause gourmande est proposée, avec du chocolat chaud, pour partager un moment en famille ou entre amis. Il vise à reconnaître l'engagement des bénévoles dans une ambiance joyeuse, où les rencontres et la bonne humeur sont mises à l'honneur.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140503/snowflake-1823942-1280-2_g7gs2n.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.790Z",
+    "periodicitat": ""
   }
 ]
