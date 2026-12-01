@@ -4437,5 +4437,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.825Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-chez-maerlle-cap",
+    "titol": "Chez Maërlle: cap de setmana de portes obertes",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "10:00",
+    "lloc": "Village",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La botiga Chez Maërlle proposa diversos actes festius en el marc de l'Apéro Givré organitzat per l'ajuntament. Inclou un cap de setmana de portes obertes i unes obertures nocturnes. L'acte permet conèixer la botiga i aprofitar les animacions de les festes de final d'any.",
+    "descripcio_fr": "La boutique Chez Maërlle propose plusieurs rendez-vous festifs dans le cadre de l'Apéro Givré organisé par la mairie. Elle comprend un week-end portes ouvertes et des ouvertures nocturnes. L'événement permet de découvrir la boutique et de profiter des animations des fêtes de fin d'année.",
+    "associacio": "Contacter CHEZ MAERLLE",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141157/event-FMALAR066V52ZR7M-1794905653509_hysoxd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.831Z",
+    "periodicitat": ""
   }
 ]
