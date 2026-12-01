@@ -2200,7 +2200,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZS64] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Categoria per tema infantil; RechercheTYPE deia: Teatre Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-la-magie-de",
+    "id": "2026-12-12-la-magia-de",
     "titol": "La màgia de Nadal a la mediateca",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -2212,9 +2212,9 @@
     "descripcio_ca": "La mediateca acull una activitat de màgia de Nadal adreçada als infants. Els infants hi podran conèixer el Pare Noel, fer-se una fotografia de la trobada i maquillar-se per transformar-se en personatges de conte. També hi participarà el tradicional Caga Tio, per compartir les tradicions catalanes.",
     "descripcio_fr": "La médiathèque accueille une activité de magie de Noël destinée aux enfants. Les enfants pourront y rencontrer le Père Noël, se faire photographier lors de la rencontre et se maquiller pour se transformer en personnages de conte. Le traditionnel Caga Tio y participera également, afin de partager les traditions catalanes.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/7-42.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140613/7-42_gexmil.webp",
     "font_url": "https://www.saintlaurentdelasalanque.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.860Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS6X] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
