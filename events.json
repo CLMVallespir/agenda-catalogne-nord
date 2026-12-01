@@ -3886,5 +3886,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.825Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-marche-de-noel",
+    "titol": "Marché de Noël So Nadal: escape game, taller, flash mob",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "14:00",
+    "lloc": "6 rue de la libération",
+    "municipi": "El Soler",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Es programen tres activitats: un taller de cartes de Nadal, un escape game i un flash mob. El flash mob és a càrrec de la Compagnie Spirale Danse.",
+    "descripcio_fr": "Trois activités sont programmées : un atelier de cartes de Noël, un escape game et un flash mob. Le flash mob est assuré par la Compagnie Spirale Danse.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140910/pexels-andromeda99-35278923_l7kvfq.webp",
+    "font_url": "http://www.lesoler.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.836Z",
+    "periodicitat": ""
   }
 ]
