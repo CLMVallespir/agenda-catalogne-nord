@@ -4228,5 +4228,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.729Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-taller-de-ganxet",
+    "titol": "Taller de ganxet: realització d'una petita bossa - Chez Maerlle",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "15:00",
+    "lloc": "Chez Maerlle26 place de la république",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'acte té lloc en una casa de poble, on Delphine proposa Chez Maerlle, un moment per iniciar-se al ganxet i seguir-ne els passos un a un. Les persones participants se'n van amb la seva creació.",
+    "descripcio_fr": "L'événement a lieu dans une maison de village, où Delphine propose Chez Maerlle, un moment pour s'initier au crochet et suivre les étapes pas à pas. Les participants repartent avec leur création.",
+    "associacio": "Contacter LES CRÉAS DE DELPHINE",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141079/event-FMALAR066V52ZB7A-1790600810204_wynuv6.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.738Z",
+    "periodicitat": ""
   }
 ]
