@@ -4171,5 +4171,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.725Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-festa-del-tio",
+    "titol": "Festa del Tió de Nadal",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "14:30",
+    "lloc": "LOGE DE MERPlace de la Loge",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "Es tracta d'una tarda d'entreteniment i de gurmandia adreçada als infants. L'objectiu és sensibilitzar-los a la festa tradicional catalana de Nadal, de la qual són els protagonistes.",
+    "descripcio_fr": "Il s'agit d'un après-midi de divertissement et de gourmandise destiné aux enfants. L'objectif est de les sensibiliser à la fête traditionnelle catalane de Noël, dont ils sont les protagonistes.",
+    "associacio": "Contacter Madame, Monsieur SERVICE CULTURE CATALANE",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141049/17-Le-Noel-de-Caga-Tio-2_riterh.webp",
+    "font_url": "https://www.perpignantourisme.com",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.728Z",
+    "periodicitat": ""
   }
 ]
