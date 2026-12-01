@@ -4456,5 +4456,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.831Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-la-revelation-soutine",
+    "titol": "La révélation Soutine",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "",
+    "lloc": "8 Boulevard Maréchal Joffre",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Exposició",
+    "descripcio_ca": "La mostra La révélation Soutine es presenta al Musée d'art moderne de Ceret. Les obres procedeixen de la col·lecció del Musée de l'Orangerie.",
+    "descripcio_fr": "L'exposition La révélation Soutine est présentée au Musée d'art moderne de Ceret. Les œuvres proviennent de la collection du Musée de l'Orangerie.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141167/MAM-EXPO-SOUTINE_e5n4l6.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.833Z",
+    "periodicitat": ""
   }
 ]
