@@ -4114,5 +4114,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.836Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-18-donacio-de-sang",
+    "titol": "Donació de sang",
+    "data_inici": "2026-12-18",
+    "data_fi": "2026-12-18",
+    "hora": "14:00",
+    "lloc": "Rue du 14 Juillet",
+    "municipi": "Banyuls de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Es fa una col·lecta de sang a Banyuls de la Marenda, a la sala Novelty, amb o sense cita prèvia. Per donar-hi sang cal tenir entre 18 i 70 anys, pesar més de 50 quilos, no haver rebut mai una transfusió i portar un document d'identitat; abans de la donació convé haver menjat i begut. La donació en si dura deu minuts, i l'activitat completa, una hora; cada donació permetrà atendre tres pacients diferents en els dies següents.",
+    "descripcio_fr": "Une collecte de sang a lieu à Banyuls de la Marenda, à la salle Novelty, avec ou sans rendez-vous. Pour donner, il faut avoir entre 18 et 70 ans, peser plus de 50 kg, ne jamais avoir reçu de transfusion et présenter une pièce d'identité ; il est conseillé de manger et de s'hydrater avant le don. Le don lui-même dure dix minutes, et l'ensemble de l'activité une heure ; chaque don permettra de soigner trois patients différents dans les jours suivants.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141014/18-12-26-DON-DU-SANG_h8dkzy.webp",
+    "font_url": "https://dondesang.efs.sante.fr/don-de-sang",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.843Z",
+    "periodicitat": ""
   }
 ]
