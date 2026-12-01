@@ -3791,5 +3791,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.707Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-2-cie-la",
+    "titol": "2 / Cie La Locomotive",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "10:00",
+    "lloc": "Théâtre Aux Croisements31 rue des Romarins",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Amb una durada de 30 minuts i adreçada a públic infantil a partir de 3 anys, la proposta s'inspira en dos àlbums il·lustrats. Crea un univers poètic i visual sobre l'amor incondicional i la riquesa de la comunicació no verbal. La llengua de signes francesa converteix cada gest en paraula, sentiment i vincle. Les pàgines es passen al ritme de Vivaldi i es desplega un món dolç i immersiu, on la complicitat i la tendresa es teixeixen en una llengua que, amb o sense paraules, s'inventa entre dues persones.",
+    "descripcio_fr": "D'une durée de 30 minutes et destinée au jeune public à partir de 3 ans, la proposition s'inspire de deux albums illustrés. Elle crée un univers poétique et visuel autour de l'amour inconditionnel et de la richesse de la communication non verbale. La langue des signes française transforme chaque geste en parole, en sentiment et en lien. Les pages se tournent au rythme de Vivaldi et déploient un monde doux et immersif, où la complicité et la tendresse se tissent dans une langue qui, avec ou sans mots, s'invente à deux.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140885/2-3_rjpnjj.webp",
+    "font_url": "https://theatreauxcroisements.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.755Z",
+    "periodicitat": ""
   }
 ]
