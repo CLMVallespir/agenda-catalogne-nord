@@ -1880,7 +1880,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZOLC] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-vide-grenier-special",
+    "id": "2026-12-12-mercat-de-segona",
     "titol": "Mercat de segona mà especial de dues rodes",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -1892,9 +1892,9 @@
     "descripcio_ca": "L'acte és un mercat de segona mà i de peces de moto al circuit de Ribesaltes, dedicat especialment a les dues rodes. L'acte és en benefici dels Pupilles de la Nation, amb les œuvres des Pupilles Sapeurs-Pompiers, els orfes de la Policia, la Fondation de la Maison de la Gendarmerie i Odod. També es fa una ruta de motos del Pare Noel, un comboi acompanyat per les forces de l'ordre, la GMAE i els serveis de socors. Hi ha restauració, una rifa i animacions per a petits i grans.",
     "descripcio_fr": "L'acte est une brocante de deuxièmes mains et de pièces de moto sur le circuit de Ribesaltes, consacrée aux deux-roues. L'événement profite aux Pupilles de la Nation, avec les œuvres des Pupilles Sapeurs-Pompiers, les orphelins de la Police, la Fondation de la Maison de la Gendarmerie et Odod. Une balade moto du Père Noël est également organisée, un cortège accompagné par les forces de l'ordre, la GMAE et les services de secours. Il y a une restauration, une tombola et des animations pour petits et grands.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Visuel-Casque-du-Coeur-.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140512/Visuel-Casque-du-Coeur-_utztck.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.793Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZOWG] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
