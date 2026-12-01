@@ -2860,5 +2860,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-30T21:45:32.832Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-05-visita-guiada-a",
+    "titol": "Visita guiada a l'exposició Joan Miró; Mallorca, l'estudi dels somnis",
+    "data_inici": "2026-12-05",
+    "data_fi": "2026-12-05",
+    "hora": "12:00",
+    "lloc": "Museu d'Art Hyacinthe Rigaud",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "Visita guiada en català a l'exposició del Museu Rigaud dedicada a Joan Miró, pensada per a majors de 10 anys. Cal reservar-la prèviament a través del web del museu. La iniciativa busca fer viure la llengua catalana també als museus.",
+    "descripcio_fr": "Visite guidée en catalan de l'exposition du Musée Rigaud consacrée à Joan Miró, destinée aux personnes de plus de 10 ans. Il est nécessaire de réserver à l'avance sur le site du musée. L'initiative vise à faire vivre la langue catalane dans les musées également.",
+    "associacio": "Òmnium Catalunya Nord",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796075113/OMNIUM_MIRO_PERPINYA_novembre_2026_rkmdt6.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-30T21:45:32.832Z",
+    "periodicitat": ""
   }
 ]
