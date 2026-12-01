@@ -4076,5 +4076,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.795Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-18-mysterium-vetllada-de",
+    "titol": "Mysterium - vetllada de jocs d'enigmes i enquestes",
+    "data_inici": "2026-12-18",
+    "data_fi": "2026-12-18",
+    "hora": "",
+    "lloc": "5 Rue de l'Égalité",
+    "municipi": "Illa",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La vetllada reuneix jocs de deducció, enigmes i trames de misteri a Illa, i és oberta a tothom. Els participants hi posen en pràctica l'observació, el raonament i l'esperit d'equip. Cal inscriure's-hi prèviament.",
+    "descripcio_fr": "La soirée réunit des jeux de déduction, des énigmes et des intrigues mystérieuses à Illa, et est ouverte à tous. Les participants y mettent en pratique l'observation, le raisonnement et l'esprit d'équipe. Il faut s'inscrire au préalable.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140996/18-12_uyiu6f.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.829Z",
+    "periodicitat": ""
   }
 ]
