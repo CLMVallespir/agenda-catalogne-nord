@@ -4019,5 +4019,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.623Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-18-destination-noel",
+    "titol": "Destination Noël",
+    "data_inici": "2026-12-18",
+    "data_fi": "2026-12-18",
+    "hora": "18:00",
+    "lloc": "Village",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Destination Noël és un moment de compartir sota el signe de la gastronomia i la festa. Els comerços i cavistes conviden a tastar el tradicional moscatell de Nadal acompanyat de productes locals, en un ambient animat per un DJ. Petits i grans podran gaudir de la visita del Pare Noel i de les veus de la coral infantil, acompanyades per la Fanfartifice. La nit es clourà amb un espectacular feu d'artifici.",
+    "descripcio_fr": "Destination Noël est un moment de partage placé sous le signe de la gastronomie et de la fête. Les commerçants et cavistes proposent de déguster le traditionnel muscat de Noël accompagné de produits locaux, dans une ambiance animée par un DJ. Petits et grands pourront profiter de la visite du Père Noël et des voix de la chorale d'enfants, accompagnées par la Fanfartifice. La soirée se clôturera par un spectaculaire feu d'artifice.",
+    "associacio": "Contacter OFFICE DE TOURISME",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140964/event-FMALAR066V52YTXZ-1793783578378_lc8nyd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.712Z",
+    "periodicitat": ""
   }
 ]
