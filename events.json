@@ -3183,5 +3183,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.824Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-dinar-dels-grans",
+    "titol": "Dinar dels grans",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "",
+    "lloc": "",
+    "municipi": "Illa",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'acte és un dinar festiu a la sala de festes d'Illa, adreçat a les persones de 70 anys o més. Hi ha dos menús a triar, de carn o de peix, i després del dinar hi haurà un espectacle de ball a càrrec de Les Showbises – C-Cabaret Show. La inscripció prèvia als serveis del CCAS és obligatòria.",
+    "descripcio_fr": "L'acte est un repas festif à la salle des fêtes d'Illa, destiné aux personnes âgées de 70 ans et plus. Deux menus sont au choix, viande ou poisson, et le repas est suivi d'un spectacle dansant par Les Showbises – C-Cabaret Show. L'inscription préalable auprès du CCAS est obligatoire.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140547/12-12_pp3syn.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.830Z",
+    "periodicitat": ""
   }
 ]
