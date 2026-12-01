@@ -3012,5 +3012,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.845Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-pessebre-vivent",
+    "titol": "Pessebre vivent",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "17:30",
+    "lloc": "",
+    "municipi": "Sant Andreu de Sureda",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'acte és un pessebre vivent tradicional. Hi participa el Grup Cantarelles.",
+    "descripcio_fr": "Il s'agit d'une crèche vivante traditionnelle. Le Grup Cantarelles y participe.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140464/pessebre-cantarelles-03_ygmons.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.737Z",
+    "periodicitat": ""
   }
 ]
