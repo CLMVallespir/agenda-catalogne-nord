@@ -4361,5 +4361,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.767Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-trobada-musical-i",
+    "titol": "Trobada musical i literària",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "11:00",
+    "lloc": "1 RUE FRANCOIS ARAGO",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Es tracta d'una trobada musical i literària. Textos llegits acompanyaran les peces interpretades pels alumnes.",
+    "descripcio_fr": "Il s'agit d'une rencontre musicale et littéraire. Des textes lus accompagneront les pièces interprétées par les élèves.",
+    "associacio": "Contacter MEDIATHEQUE PROSPER MERIMEE",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141122/event-FMALAR066V52ZO11-1793694010978_zwimwf.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.782Z",
+    "periodicitat": ""
   }
 ]
