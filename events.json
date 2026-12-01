@@ -3962,5 +3962,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.810Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-17-mercat-de-nadal",
+    "titol": "Mercat de Nadal So Nadal: concert",
+    "data_inici": "2026-12-17",
+    "data_fi": "2026-12-17",
+    "hora": "19:30",
+    "lloc": "Place de la République",
+    "municipi": "El Soler",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'acte inclou una vetllada de trobada amb el món econòmic de la localitat. Hi actua el Duo Marvel en un concert.",
+    "descripcio_fr": "L'événement comprend une soirée de rencontre avec le monde économique local. Le Duo Marvel se produit en concert.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140941/pexels-brett-sayles-3355319_radj3g.webp",
+    "font_url": "http://www.lesoler.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.836Z",
+    "periodicitat": ""
   }
 ]
