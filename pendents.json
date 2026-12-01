@@ -3160,7 +3160,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQHS] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-16-spectacle-de-magie",
+    "id": "2026-12-16-espectacle-de-magia",
     "titol": "Espectacle de màgia: L'école de Sorcelville",
     "data_inici": "2026-12-16",
     "data_fi": "2026-12-16",
@@ -3172,15 +3172,15 @@
     "descripcio_ca": "L'école de Sorcelville és un espectacle de màgia ambientat en l'univers de la bruixeria. S'adreça a infants a partir de 4 anys.",
     "descripcio_fr": "L'école de Sorcelville est un spectacle de magie dans l'univers de la sorcellerie. Il s'adresse aux enfants à partir de 4 ans.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Ville-de-Ceret-107.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140901/Ville-de-Ceret-107_ct0c54.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.822Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQMV] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-16-spectacle-de-noel",
+    "id": "2026-12-16-espectacle-de-nadal",
     "titol": "Espectacle de Nadal",
     "data_inici": "2026-12-16",
     "data_fi": "2026-12-16",
@@ -3192,9 +3192,9 @@
     "descripcio_ca": "La companyia Le tympan dans l'oeil presenta Contes d'Hiver(s), un espectacle de contes i cançons de temporada freda. És per a tot públic. Les places són limitades.",
     "descripcio_fr": "La compagnie Le tympan dans l'oeil présente Contes d'Hiver(s), un spectacle de contes et de chansons de saison froide. Il est destiné à tout public. Les places sont limitées.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Capture-260.JPG?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140903/Capture-260_wzxx3h.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.825Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQU1] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
