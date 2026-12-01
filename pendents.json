@@ -4140,7 +4140,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZOZU] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-loto-aux-jambons",
+    "id": "2026-12-19-loto-de-pernils",
     "titol": "Loto de pernils de Nadal",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -4152,15 +4152,15 @@
     "descripcio_ca": "Es tracta d'una rifa de Nadal, oberta a tothom. S'hi jugaran 20 partides, amb 5 quines.",
     "descripcio_fr": "Il s'agit d'une tombola de Noël, ouverte à tous. Il y aura 20 parties, avec 5 quines.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/RIFLE-4.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141147/RIFLE-4_o6fh0c.webp",
     "font_url": "http://www.club3rivesaltes.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.813Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQA4] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-animations-de-noel",
+    "id": "2026-12-19-animacions-de-nadal",
     "titol": "Animacions de Nadal",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -4172,9 +4172,9 @@
     "descripcio_ca": "El programa de Nadal de Prada inclou espectacles, concerts i animacions per a tota la família durant les vacances. Hi ha activitats com la trobada amb Pare Noel, passejades en poni i en carruatge, una granja pedagògica, jocs de fusta, un trineu gegant, pintacares, una quermessa, un joc de làser i gimcanes del tresor. Les festivitats inclouen la inauguració amb il·luminacions, un mercat de Nadal, una rua amb carrossa, espectacles de màgia i de circ, concerts i el Run des Pères Noël. Una fira amb carrusel, trampolí i parada de llaminadures s'instal·la al centre de la vila, i l'Ajuntament organitza un concurs d'aparadors de comerciants i un concurs de decoracions exteriors de Nadal proposades pels veïns.",
     "descripcio_fr": "Le programme de Noël de Prada comprend des spectacles, des concerts et des animations pour toute la famille pendant les vacances. Il propose notamment la rencontre avec le Père Noël, des promenades à poney et en calèche, une ferme pédagogique, des jeux en bois, une luge géante, du maquillage, une kermesse, un jeu de laser et des chasses au trésor. Les festivités comprennent l'inauguration avec les illuminations, un marché de Noël, un défilé avec char, des spectacles de magie et de cirque, des concerts et le Run des Pères Noël. Une fête foraine avec manège, trampoline et stand de confiseries s'installe au centre-ville, et la Mairie organise un concours des vitrines des commerçants et un concours des plus belles décorations extérieures de Noël proposées par les habitants.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Noel-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141148/Noel-2_mhybhe.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.825Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQTF] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
