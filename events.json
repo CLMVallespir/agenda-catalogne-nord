@@ -3981,5 +3981,43 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.836Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-18-vetlla-de-nadal",
+    "titol": "Vetlla de Nadal",
+    "data_inici": "2026-12-18",
+    "data_fi": "2026-12-18",
+    "hora": "18:30",
+    "lloc": "Rue de l'église",
+    "municipi": "Caudiers de Fenolleda",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'associació Patrimoni-Caoudierenc, amb la seva coral occitana La Caoudierenc, la secció de teatre, el Cercle occitan du Fenouillèdes i voluntaris de la parròquia, organitza una vetlla de Nadal a l'església parroquial. Hi ha lectura de contes tradicionals i cants de Nadal, amb animacions en francès i en occità. L'activitat és oberta a tothom.",
+    "descripcio_fr": "L'association Patrimoni-Caoudierenc, avec sa chorale occitane La Caoudierenc, la section théâtre, le Cercle occitan du Fenouillèdes et des bénévoles de la paroisse, organise une veillée de Noël dans l'église paroissiale. On y propose la lecture de contes traditionnels et des chants de Noël, avec des animations en français et en occitan. L'activité est ouverte à tous.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140951/Veillee-de-noel---CAUDIES---18-12-2026_xpy3tq.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.619Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-18-poble-de-nadal",
+    "titol": "Poble de Nadal",
+    "data_inici": "2026-12-18",
+    "data_fi": "2026-12-18",
+    "hora": "11:00",
+    "lloc": "",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "El poble de Nadal de Cotlliure és un espai gastronòmic amb desfilades, concerts i altres animacions per a petits i grans. La programació inclou espectacles d'obertura, desfilades equestres, actuacions de bandes de música, concerts, orgues de barbaria i un pessebre a càrrec del Campanar Sardanista. També hi ha sessions de DJ, maquillatge per a infants, la cursa Corrida de Noël i l'arribada del Pare Noël.",
+    "descripcio_fr": "Le village de Noël de Cotlliure est un espace gourmand avec des parades, des concerts et d'autres animations pour petits et grands. La programmation comprend des spectacles d'ouverture, des parades équestres, des prestations de bandes de musique, des concerts, des orgues de Barbarie et une crèche par le Campanar Sardanista. Il y a aussi des sessions de DJ, du maquillage pour enfants, la course Corrida de Noël et l'arrivée du Père Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140955/Marche-de-noel-4-2_h1ww7s.webp",
+    "font_url": "https://www.tourisme-collioure.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.623Z",
+    "periodicitat": ""
   }
 ]
