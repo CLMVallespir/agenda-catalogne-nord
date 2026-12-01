@@ -2993,5 +2993,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.849Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-06-le-village-enchante",
+    "titol": "Le village enchanté",
+    "data_inici": "2026-12-06",
+    "data_fi": "2026-12-06",
+    "hora": "15:00",
+    "lloc": "",
+    "municipi": "Argelers",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'acte s'estén per diversos espais del poble d'Argelers i inclou activitats per a infants. A la Place Gambetta hi ha el Village des enfants, amb cavalls de pedals, cotxes teledirigits, passejades amb ponis i xalets de llaminadures, i al llarg de la jornada hi ha una desfilada de mascotes pel centre del poble. Es projecta la pel·lícula Il faut sauver Noël, i a l'Avenue de la Libération hi ha una borsa de joguines i un recorregut de jocs de fusta. A la Place Saint Côme et Saint Damien, la Bodega de Noël ofereix xalets gastronòmics d'aperitiu i sopar, un concert acústic del grup Oh Name i tallers creatius de Florever amb portavelas florits.",
+    "descripcio_fr": "L'acte s'étend sur plusieurs espaces de la commune d'Argelers et comprend des activités pour les enfants. Place Gambetta se tient le Village des enfants, avec chevaux à pédales, voitures télécommandées, balades à poneys et chalets de friandises, et au fil de la journée un défilé de mascottes traverse le centre du village. Le film Il faut sauver Noël est projeté, et sur l'Avenue de la Libération se tiennent une bourse aux jouets et un parcours de jeux en bois. Place Saint Côme et Saint Damien, la Bodega de Noël propose des chalets gastronomiques d'apéritif-dînatoire, un concert acoustique du groupe Oh Name et des ateliers créatifs de Florever avec photophores fleuris.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140441/A3-06.12-oh-name-2_en512x.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.845Z",
+    "periodicitat": ""
   }
 ]
