@@ -4285,5 +4285,43 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.743Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-gran-rifa",
+    "titol": "Gran rifa",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "15:00",
+    "lloc": "Centre culturel",
+    "municipi": "Portvendres",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L’associació Le Club de l’Amitié organitza una rifa per compartir una estona de bon humor. Hi haurà partides animades en un ambient càlid i intergeneracional, obertes tant als habituals com als qui hi juguen només un dia. Hi ha molts lots per guanyar, des de productes gastronòmics fins a objectes de la vida quotidiana, i també algunes sorpreses. L’acte és una ocasió per donar suport a l’entitat i reforçar els vincles entre els habitants, i s’hi pot anar sol, en família o amb amics.",
+    "descripcio_fr": "L’association Le Club de l’Amitié organise une rifle pour partager un moment de bonne humeur. Des parties animées se dérouleront dans une ambiance chaleureuse et intergénérationnelle, ouvertes aussi bien aux habitués qu’à ceux qui ne joueront qu’un jour. De nombreux lots sont à gagner, des produits gastronomiques aux objets du quotidien, ainsi que quelques surprises. L’événement est aussi l’occasion de soutenir l’association et de renforcer les liens entre les habitants, et l’on peut y venir seul, en famille ou entre amis.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141104/lottery-8093660-1280_yryhlv.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.746Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-concurs-de-decoracions",
+    "titol": "Concurs de decoracions i il·luminacions de Nadal",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "",
+    "lloc": "",
+    "municipi": "La Roca d'Albera",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "El concurs de decoracions i il·luminacions de Nadal de La Roca d'Albera arriba aquest any a la seva primera edició. Hi poden participar els habitants amb guirnaldes, il·luminacions i decoracions tradicionals o creacions originals, en tres categories: façanes de les cases, jardins i comerços. Un jurat format per infants, joves del Point Jeune i càrrecs electes valorarà les realitzacions. L'entrega de premis es fa al Théâtre de Verdure i és seguida d'un ball de Nadal.",
+    "descripcio_fr": "Le concours de décorations et d'illuminations de Noël de La Roca d'Albera en est à sa première édition cette année. Les habitants peuvent y participer avec des guirlandes, des illuminations, des décorations traditionnelles ou des créations originales, dans trois catégories : façades des maisons, jardins et commerces. Un jury composé d'enfants, de jeunes du Point Jeune et d'élus évaluera les réalisations. La remise des prix a lieu au Théâtre de Verdure et est suivie d'un bal de Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141105/Decoration-noel-Francis-Langlois-3168-1200px_fjbdgj.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.753Z",
+    "periodicitat": ""
   }
 ]
