@@ -3900,7 +3900,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZB7D] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-village-de-noel",
+    "id": "2026-12-19-poble-de-nadal",
     "titol": "Poble de Nadal",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -3912,9 +3912,9 @@
     "descripcio_ca": "El poble de Nadal de Portvendres és un espai de festa de final d'any amb cabanes de menjar gurmet, il·luminacions i una atmosfera nadalenca. Per als infants hi ha espectacles, jocs inflables, trobades amb les mascotes, un carrusel i la visita a la casa del Pare Noel. Els aficionats a la música i a la festa hi tindran concerts, una rua de Nadal i la revetlla de Cap d'Any, mentre que els jugadors compten amb un espai de videojocs i jocs d'arcade. Hi haurà també un espectacle pirotècnic que promet un moment espectacular, i l'entrada i les animacions són gratuïtes.",
     "descripcio_fr": "Le village de Noël de Portvendres est un espace de fête de fin d'année avec des chalets gourmands, des illuminations et une atmosphère de Noël. Pour les enfants, il y a des spectacles, des jeux gonflables, des rencontres avec les mascottes, un manège et la visite de la maison du Père Noël. Les amateurs de musique et de fête y trouveront des concerts, une parade de Noël et la soirée du Nouvel An, tandis que les joueurs disposent d'un espace de jeux vidéo et de jeux d'arcade. Un spectacle pyrotechnique promet aussi un moment spectaculaire, et l'entrée et les animations sont gratuites.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/noel-port-vendres2021-003.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141096/noel-port-vendres2021-003_njzgy9.webp",
     "font_url": "https://www.noel-portvendres.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.743Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZF2X] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
