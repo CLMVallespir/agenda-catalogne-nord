@@ -3506,5 +3506,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.793Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-jocs-inflables-trampoli",
+    "titol": "Jocs inflables - trampolí",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "11:00",
+    "lloc": "",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La jornada d'animacions festives de Cotlliure ofereix activitats per a petits i grans. Hi haurà jocs inflables i trampolí a la Place du 18 Juin, jocs de fusta i maquillatge al port, i un carrusel de cavalls de fusta a l'esplanada Bernadi. L'acte es presenta com una jornada lúdica per compartir en família.",
+    "descripcio_fr": "La journée d'animations festives de Cotlliure propose des activités pour les petits comme pour les grands. Il y a des jeux gonflables et un trampoline Place du 18 Juin, des jeux en bois et du maquillage sur le port, ainsi qu'un manège de chevaux en bois sur l'esplanade Bernadi. L'événement se présente comme une journée ludique à partager en famille.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140742/20211229-150535_up8pju.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.799Z",
+    "periodicitat": ""
   }
 ]
