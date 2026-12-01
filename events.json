@@ -3202,5 +3202,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.830Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-sainte-eulalie",
+    "titol": "Sainte Eulalie",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "09:30",
+    "lloc": "",
+    "municipi": "Fullà",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "La jornada inclou una missa a l'església. Hi ha també una trobada insòlita anomenada Résonances médiévales et celtiques. A més, es fa una ouillada seguida d'un dinar dansant amenitzat pel duo Cathy et Pascal.",
+    "descripcio_fr": "La journée comprend une messe à l'église. Il y a aussi une rencontre insolite intitulée Résonances médiévales et celtiques. Une ouillade est également proposée, suivie d'un repas dansant animé par le duo Cathy et Pascal.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140557/Sainte-Eulalie_yxcycj.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.830Z",
+    "periodicitat": ""
   }
 ]
