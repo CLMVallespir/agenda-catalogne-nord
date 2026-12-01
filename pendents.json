@@ -4240,7 +4240,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRC2] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-marche-de-noel",
+    "id": "2026-12-19-mercat-de-nadal",
     "titol": "Mercat de Nadal So Nadal: taller, jocs i concert",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -4252,9 +4252,9 @@
     "descripcio_ca": "El Mercat de Nadal So Nadal inclou un escape box i un joc d'escapada, una iniciació a la bachata a càrrec de Julien Brugel i Coralie Romanzin, de l'associació Alors on Danse, i un concert d'Ezra. La jornada es tanca amb una sessió de DJ.",
     "descripcio_fr": "Le Marché de Noël So Nadal comprend un escape box et un jeu d'évasion, une initiation à la bachata animée par Julien Brugel et Coralie Romanzin, de l'association Alors on Danse, ainsi qu'un concert d'Ezra. La journée se termine par une session de DJ.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/pexels-brett-sayles-3355319.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141176/pexels-brett-sayles-3355319_hgwv3b.webp",
     "font_url": "http://www.lesoler.com/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.836Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRHG] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
