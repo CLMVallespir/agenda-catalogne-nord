@@ -3320,7 +3320,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZKG0] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-17-concert-de-noel",
+    "id": "2026-12-17-concert-de-nadal",
     "titol": "Concert de Nadal",
     "data_inici": "2026-12-17",
     "data_fi": "2026-12-17",
@@ -3332,9 +3332,9 @@
     "descripcio_ca": "El Chœur d'Amélie organitza aquest concert, amb la interpretació de les cançons clàssiques i festives de Nadal més belles, com Noël blanc, Vivie le vent i Les Anges de nos campagnes. L'acte ofereix un moment musical convivial.",
     "descripcio_fr": "Le Chœur d'Amélie organise ce concert, avec l'interprétation des plus belles chansons classiques et festives de Noël, dont Noël blanc, Vivie le vent et Les Anges de nos campagnes. L'acte offre un moment musical convivial.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Mardi-2-decembre-16h00-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140933/Mardi-2-decembre-16h00-2_pje1kk.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.810Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQ8I] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
