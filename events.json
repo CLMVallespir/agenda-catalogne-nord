@@ -3753,5 +3753,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.821Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-taller-creatiu-infantil",
+    "titol": "Taller creatiu infantil: Mes petites créations de Noël",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "09:30",
+    "lloc": "HERBORISTERIE MODERNE YVES MOREAU6 Place de la République",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "El taller permet preparar el Nadal divertint-se. S'hi fan sabons de colors dels petits follets i una espelma perfumada dels elfs.",
+    "descripcio_fr": "L'atelier permet de préparer Noël en s'amusant. On y réalise des savons colorés des petits lutins et une bougie parfumée des elfes.",
+    "associacio": "Contacter Madame MOREAU Pauline",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140867/Ateliers-Creatifs-Enfants_zc4qus.webp",
+    "font_url": "https://www.herboristerie-moderne.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.654Z",
+    "periodicitat": ""
   }
 ]
