@@ -2360,7 +2360,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52Z6YE] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-13-marche-historique-de",
+    "id": "2026-12-13-mercat-historic-de",
     "titol": "Mercat històric de Nadal",
     "data_inici": "2026-12-13",
     "data_fi": "2026-12-13",
@@ -2372,9 +2372,9 @@
     "descripcio_ca": "El mercat històric torna amb una edició especial de Nadal a la part baixa del poble de Castelnou, classificat entre els més bonics de França. Hi participen artesans, productors i creadors catalans, i hi haurà músics per animar la jornada, begudes i degustació d'especialitats. El Pare Noel visitarà Castelnou amb la seva butaca vermella i es farà un moment de fotografia per als assistents. Es tracta d'una sortida convivial i familiar per celebrar el Nadal i el saber fer del departament dels Pyrénées-Orientales.",
     "descripcio_fr": "Le marché historique revient avec une édition spéciale de Noël, en bas du village de Castelnou, classé parmi les plus beaux de France. Y participent des artisans, producteurs et créateurs catalans, et des musiciens animeront la journée, avec boissons et dégustation de spécialités. Le Père Noël rendra visite à Castelnou avec son fauteuil rouge, pour un moment photo réservé aux visiteurs. Il s'agit d'une sortie conviviale et familiale pour célébrer Noël et le savoir-faire du département des Pyrénées-Orientales.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/aSPRES-CASTELNOU-SPECIALENOEL.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140672/aSPRES-CASTELNOU-SPECIALENOEL_ykr99u.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.731Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52Z79E] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
