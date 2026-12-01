@@ -4220,7 +4220,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZR7M] La categoria queda buida a posta: «Portes ouvertes» no s'autoclassifica i l'ha de decidir el curador. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-exposition-la-revelation",
+    "id": "2026-12-19-la-revelation-soutine",
     "titol": "La révélation Soutine",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -4232,9 +4232,9 @@
     "descripcio_ca": "La mostra La révélation Soutine es presenta al Musée d'art moderne de Ceret. Les obres procedeixen de la col·lecció del Musée de l'Orangerie.",
     "descripcio_fr": "L'exposition La révélation Soutine est présentée au Musée d'art moderne de Ceret. Les œuvres proviennent de la collection du Musée de l'Orangerie.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/MAM-EXPO-SOUTINE.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141167/MAM-EXPO-SOUTINE_e5n4l6.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.833Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRC2] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
