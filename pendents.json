@@ -2620,7 +2620,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZPI2] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-13-rifle-de-la",
+    "id": "2026-12-13-rifa-de-la",
     "titol": "Rifa de la petanca",
     "data_inici": "2026-12-13",
     "data_fi": "2026-12-13",
@@ -2632,9 +2632,9 @@
     "descripcio_ca": "Els aficionats a la petanca canvien les boles per cartons en dues trobades on l'atzar és l'únic protagonista del joc. Per participar-hi no cal apuntar ni tirar, perquè són els números els que fan l'espectacle. Entre la concentració, els petits moments de suspens i l'alegria en anunciar-los, l'animació és popular i accessible a tothom. L'acte també permet retrobar-se, compartir emocions i prolongar l'esperit convivial que caracteritza la petanca.",
     "descripcio_fr": "Les amateurs de pétanque échangent les boules contre des cartons lors de deux rendez-vous où le hasard est le seul maître du jeu. Pour participer, il n'est pas nécessaire de pointer ni de tirer, puisque ce sont les numéros qui font le spectacle. Entre concentration, petits moments de suspense et éclats de joie à leur annonce, l'animation est populaire et accessible à tous. L'acte permet aussi de se retrouver, de partager quelques émotions et de prolonger l'esprit convivial qui fait le charme de la pétanque.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/russkoe-loto-5875700-1280-3.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140750/russkoe-loto-5875700-1280-3_mewkfd.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.801Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZPQX] L'acte es fa 3 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
