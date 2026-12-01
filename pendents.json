@@ -1340,7 +1340,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRVJ] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-05-soiree-dinauguration-officielle",
+    "id": "2026-12-05-vetllada-dinauguracio-oficial",
     "titol": "Vetllada d'inauguració oficial del mercat d'hivern",
     "data_inici": "2026-12-05",
     "data_fi": "2026-12-05",
@@ -1352,9 +1352,9 @@
     "descripcio_ca": "L'acte inaugura oficialment el mercat d'hivern amb una vetllada que combina diverses activitats. Hi haurà rom cremat i xocolata amb animació gratuïta, un concert del grup Els Skatalans i un espectacle de focs artificials. Es destaquen les tradicions catalanes i un ambient festiu.",
     "descripcio_fr": "L'acte inaugure officiellement le marché d'hiver avec une soirée qui combine plusieurs activités. Il y aura du rhum chaud et du chocolat avec animation gratuite, un concert du groupe Els Skatalans et un feu d'artifice. Il met en valeur les traditions catalanes et une ambiance festive.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Prog-Hiver-2026---Insta--2-.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796140397/Prog-Hiver-2026---Insta--2-_hkdj4l.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.849Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRW6] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
