@@ -4209,5 +4209,24 @@
     "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.729Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-saturnalia-nadal-a",
+    "titol": "Saturnalia, Nadal a l'antiga Roma",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "16:30",
+    "lloc": "site archéologique de Ruscino Chemin de Château Roussillon",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Conferència",
+    "descripcio_ca": "La conferència, a càrrec de Mireille Sanchez, professora de llengües i cultures de l'antiguitat, presidenta de l'ARELAM i guia-conferenciant, tracta de les saturnals, la festa de la Roma antiga que equivalia al Nadal. Porta per subtítol «Celebrem les saturnals amb els romans».",
+    "descripcio_fr": "La conférence, animée par Mireille Sanchez, professeure de langues et cultures de l'Antiquité, présidente de l'ARELAM et guide-conférencière, porte sur les saturnales, la fête de la Rome antique qui correspondait à Noël. Elle a pour sous-titre « Fêtons les saturnales avec les romains ».",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796141067/RUSCINO-VG_x53qwq.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-11-21T22:27:42.729Z",
+    "periodicitat": ""
   }
 ]
