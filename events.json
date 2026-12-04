@@ -4021,22 +4021,22 @@
     "periodicitat": ""
   },
   {
-    "id": "2026-11-22-berenar-de-jocs",
-    "titol": "Berenar de jocs",
+    "id": "2026-11-22-rifle",
+    "titol": "Rifle",
     "data_inici": "2026-11-22",
     "data_fi": "2026-11-22",
-    "hora": "",
+    "hora": "15:00",
     "lloc": "",
-    "municipi": "Bula d'Amunt",
-    "comarca": "Rosselló",
-    "categoria": "",
-    "descripcio_ca": "L'associació Découvertes organitza un berenar de jocs a Bula d'Amunt, amb una part de descoberta i iniciació als jocs de cartes i de taula. Es demana als participants que portin els seus propis jocs. L'acte permet jugar i conèixer jocs nous en una tarda agradable.",
-    "descripcio_fr": "L'association Découvertes organise un goûter jeux à Bula d'Amunt, avec une part de découverte et d'initiation aux jeux de cartes et de société. Il est demandé aux participants d'apporter leurs propres jeux. L'acte permet de jouer et de découvrir de nouveaux jeux dans une après-midi agréable.",
+    "municipi": "Èguet",
+    "comarca": "Cerdanya",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "El comitè de festes organitza un rifle. Hi haurà un super bingo, una tómbola, crepes i barra al lloc.",
+    "descripcio_fr": "Le comité des fêtes organise un rifle. Il y aura un super bingo, une tombola, des crêpes et une buvette sur place.",
     "associacio": "",
-    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395146/22-11-_beaeez.webp",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395153/22-nov-EGAT_duns99.webp",
     "font_url": "",
     "estat": "publicat",
-    "data_entrada": "2026-11-21T22:27:42.842Z",
+    "data_entrada": "2026-11-21T22:27:42.853Z",
     "periodicitat": ""
   }
 ]
