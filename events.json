@@ -4021,22 +4021,22 @@
     "periodicitat": ""
   },
   {
-    "id": "2026-11-24-donacio-de-sang",
-    "titol": "Donació de sang – El Centre del Món – Maison de ma Région",
-    "data_inici": "2026-11-24",
-    "data_fi": "2026-11-24",
-    "hora": "10:00",
-    "lloc": "Maison de Ma Région - Centre del Mon35 Boulevard Saint-Assiscle",
-    "municipi": "Perpinyà",
+    "id": "2026-11-25-petit-mercat-del",
+    "titol": "Petit mercat del dimecres",
+    "data_inici": "2026-11-25",
+    "data_fi": "2026-11-25",
+    "hora": "05:30",
+    "lloc": "1 Place Léo Lagrange",
+    "municipi": "Sant Pau de Fenollet",
     "comarca": "Rosselló",
-    "categoria": "",
-    "descripcio_ca": "La donació de sang es pot fer amb o sense cita prèvia. Hi poden participar les persones d'entre 18 i 70 anys que pesin més de 50 kg i no hagin rebut mai una transfusió, i es demana estar en bona forma, haver menjat i begut abans de donar i portar un document d'identitat. La durada total és d'una hora, i la donació en si en dura uns deu minuts; segons el text, cada donació pot servir per tractar tres pacients diferents en els propers dies.",
-    "descripcio_fr": "Le don de sang peut se faire avec ou sans rendez-vous. Y peuvent participer les personnes âgées de 18 à 70 ans, pesant plus de 50 kg et n'ayant jamais reçu de transfusion ; il est demandé d'être en forme, d'avoir mangé et bu avant le don et de présenter une pièce d'identité. La durée totale est d'une heure, dont une dizaine de minutes pour le don lui-même, et chaque don peut permettre de soigner trois patients différents dans les jours suivants.",
+    "categoria": "Mercat",
+    "descripcio_ca": "El mercat es fa a la plaça del Foyer Rural de Sant Pau de Fenollet i hi haurà una parada de fruita i verdura. La celebració depèn de les condicions climàtiques favorables.",
+    "descripcio_fr": "Le marché se tient sur la place du Foyer Rural de Sant Pau de Fenollet et comprend un stand de primeurs. La tenue du marché est subordonnée à des conditions climatiques favorables.",
     "associacio": "",
-    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395166/1024x768px-Perpignan-Centre-del-Mon_gq65qe.webp",
-    "font_url": "https://dondesang.efs.sante.fr/trouver-une-collecte/172943/sang?ville=perpignan",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395178/marche-mercredi_l05a49.webp",
+    "font_url": "",
     "estat": "publicat",
-    "data_entrada": "2026-11-21T22:27:42.843Z",
-    "periodicitat": ""
+    "data_entrada": "2026-11-21T22:27:42.609Z",
+    "periodicitat": "cada setmana"
   }
 ]
