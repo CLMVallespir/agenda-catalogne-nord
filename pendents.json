@@ -320,7 +320,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRJW] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-11-21-marche-associatif-et",
+    "id": "2026-11-21-mercat-associatiu-i",
     "titol": "Mercat associatiu i de productors locals",
     "data_inici": "2026-11-21",
     "data_fi": "2026-11-21",
@@ -332,9 +332,9 @@
     "descripcio_ca": "L'associació En Commun 66 organitza un mercat associatiu i de productors locals a Millars, en el marc de la jornada La Têt En Commun. El mercat reuneix associacions i productors locals.",
     "descripcio_fr": "L'association En Commun 66 organise un marché associatif et de producteurs locaux à Millars, dans le cadre de la journée La Têt En Commun. Le marché réunit des associations et des producteurs locaux.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/21-11-IUI.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395133/21-11-IUI_uehtnf.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.842Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRQ0] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
