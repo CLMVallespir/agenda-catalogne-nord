@@ -360,7 +360,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V51ER88] L'acte es fa 28 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-11-22-marche-hebdomadaire",
+    "id": "2026-11-22-mercat-setmanal",
     "titol": "Mercat setmanal",
     "data_inici": "2026-11-22",
     "data_fi": "2026-11-22",
@@ -372,9 +372,9 @@
     "descripcio_ca": "El mercat de detall de Sant Llorenç de la Salanca anima el centre de la vila dos cops per setmana, en complementarietat amb el comerç local. Hi participen 130 comerciants a l'estiu i prop de 80 a l'hivern, en un mercat d'abastiment de tipus meridional. S'hi ofereix un ampli ventall de fruita i verdura de la terra, formatges, productes frescos (carns, embotits, peix...), espècies, nombrosos articles tèxtils, marroquineria i artesania. També es destaca la convivència que s'hi viu.",
     "descripcio_fr": "Le marché de détail de Sant Llorenç de la Salanca anime le centre de la ville deux fois par semaine, en complémentarité avec le commerce local. Il réunit 130 commerçants en été et près de 80 en hiver, dans un marché d'approvisionnement de type méridional. Il propose un large choix de fruits et légumes du terroir, de fromages, de produits frais (viandes, charcuteries, poissons...), d'épices, de nombreux articles textiles, de maroquinerie et d'artisanat. La convivialité qui y règne est également mise en avant.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/MARCHE-1.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395139/MARCHE-1_ne34ah.webp",
     "font_url": "https://www.saintlaurentdelasalanque.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-11-21T22:27:42.603Z",
     "periodicitat": "cada setmana",
     "nota_curador": "[ADT66 id: FMALAR066V528GNT] L'acte es fa 61 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
