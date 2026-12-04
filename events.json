@@ -4021,22 +4021,22 @@
     "periodicitat": ""
   },
   {
-    "id": "2026-11-25-petit-mercat-del",
-    "titol": "Petit mercat del dimecres",
+    "id": "2026-11-25-espectacle-a-plenes",
+    "titol": "Espectacle a plenes mans",
     "data_inici": "2026-11-25",
     "data_fi": "2026-11-25",
-    "hora": "05:30",
-    "lloc": "1 Place Léo Lagrange",
-    "municipi": "Sant Pau de Fenollet",
+    "hora": "10:00",
+    "lloc": "66 Avenue de l'Hôtel de Ville",
+    "municipi": "Pollestres",
     "comarca": "Rosselló",
-    "categoria": "Mercat",
-    "descripcio_ca": "El mercat es fa a la plaça del Foyer Rural de Sant Pau de Fenollet i hi haurà una parada de fruita i verdura. La celebració depèn de les condicions climàtiques favorables.",
-    "descripcio_fr": "Le marché se tient sur la place du Foyer Rural de Sant Pau de Fenollet et comprend un stand de primeurs. La tenue du marché est subordonnée à des conditions climatiques favorables.",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'acte està adreçat a infants de 0 a 5 anys. La inscripció es fa a la mediateca.",
+    "descripcio_fr": "Il s'adresse aux enfants de 0 à 5 ans. L'inscription se fait à la médiathèque.",
     "associacio": "",
-    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395178/marche-mercredi_l05a49.webp",
-    "font_url": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395187/A-PLEINES-MAINS_vg70zv.webp",
+    "font_url": "https://pollestres.com/loisirs/culture/mediatheque",
     "estat": "publicat",
-    "data_entrada": "2026-11-21T22:27:42.609Z",
-    "periodicitat": "cada setmana"
+    "data_entrada": "2026-11-21T22:27:42.732Z",
+    "periodicitat": ""
   }
 ]
