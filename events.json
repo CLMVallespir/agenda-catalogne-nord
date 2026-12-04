@@ -4021,22 +4021,22 @@
     "periodicitat": ""
   },
   {
-    "id": "2026-11-21-mercat-associatiu-i",
-    "titol": "Mercat associatiu i de productors locals",
-    "data_inici": "2026-11-21",
-    "data_fi": "2026-11-21",
-    "hora": "",
-    "lloc": "",
-    "municipi": "Millars",
+    "id": "2026-11-22-mercat-setmanal",
+    "titol": "Mercat setmanal",
+    "data_inici": "2026-11-22",
+    "data_fi": "2026-11-22",
+    "hora": "08:00",
+    "lloc": "Centre ville",
+    "municipi": "Sant Llorenç de la Salanca",
     "comarca": "Rosselló",
-    "categoria": "",
-    "descripcio_ca": "L'associació En Commun 66 organitza un mercat associatiu i de productors locals a Millars, en el marc de la jornada La Têt En Commun. El mercat reuneix associacions i productors locals.",
-    "descripcio_fr": "L'association En Commun 66 organise un marché associatif et de producteurs locaux à Millars, dans le cadre de la journée La Têt En Commun. Le marché réunit des associations et des producteurs locaux.",
+    "categoria": "Mercat",
+    "descripcio_ca": "El mercat de detall de Sant Llorenç de la Salanca anima el centre de la vila dos cops per setmana, en complementarietat amb el comerç local. Hi participen 130 comerciants a l'estiu i prop de 80 a l'hivern, en un mercat d'abastiment de tipus meridional. S'hi ofereix un ampli ventall de fruita i verdura de la terra, formatges, productes frescos (carns, embotits, peix...), espècies, nombrosos articles tèxtils, marroquineria i artesania. També es destaca la convivència que s'hi viu.",
+    "descripcio_fr": "Le marché de détail de Sant Llorenç de la Salanca anime le centre de la ville deux fois par semaine, en complémentarité avec le commerce local. Il réunit 130 commerçants en été et près de 80 en hiver, dans un marché d'approvisionnement de type méridional. Il propose un large choix de fruits et légumes du terroir, de fromages, de produits frais (viandes, charcuteries, poissons...), d'épices, de nombreux articles textiles, de maroquinerie et d'artisanat. La convivialité qui y règne est également mise en avant.",
     "associacio": "",
-    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395133/21-11-IUI_uehtnf.webp",
-    "font_url": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796395139/MARCHE-1_ne34ah.webp",
+    "font_url": "https://www.saintlaurentdelasalanque.fr/",
     "estat": "publicat",
-    "data_entrada": "2026-11-21T22:27:42.842Z",
-    "periodicitat": ""
+    "data_entrada": "2026-11-21T22:27:42.603Z",
+    "periodicitat": "cada setmana"
   }
 ]
