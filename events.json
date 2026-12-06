@@ -3905,5 +3905,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.650Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-11-vetllada-ps-jeunes",
+    "titol": "Vetllada PS Jeunes",
+    "data_inici": "2026-12-11",
+    "data_fi": "2026-12-11",
+    "hora": "19:00",
+    "lloc": "",
+    "municipi": "Sant Feliu d'Amunt",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Després de la primera vetllada PS Jeunes, la comunitat de comunes Roussillon Conflent organitza un nou esdeveniment a Sant Feliu d'Amunt. El programa inclou una sessió de ball amb el DJ Gauthier, jocs, pizzes i begudes de franc. L'activitat és per a joves a partir de 12 anys, i els menors han de portar una autorització parental. La vetllada es fa en col·laboració amb la Caf i la MSA.",
+    "descripcio_fr": "Après la première soirée PS Jeunes, la communauté de communes Roussillon Conflent organise un nouvel événement à Sant Feliu d'Amunt. Le programme comprend une soirée dansante avec le DJ Gauthier, des jeux, des pizzas et des boissons offertes. L'activité s'adresse aux jeunes à partir de 12 ans, et les mineurs doivent être munis d'une autorisation parentale. La soirée se déroule en partenariat avec la Caf et la MSA.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589288/st-feliu-2_wsipsb.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.653Z",
+    "periodicitat": ""
   }
 ]
