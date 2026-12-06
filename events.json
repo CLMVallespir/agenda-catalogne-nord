@@ -3620,5 +3620,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.649Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-09-exposicio-boum",
+    "titol": "Exposició Boum",
+    "data_inici": "2026-12-09",
+    "data_fi": "2026-12-09",
+    "hora": "10:00",
+    "lloc": "11 Avenue de PerpignanL'Auguste Galerie",
+    "municipi": "Torrelles de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "L'exposició presenta els univers artístics de Salomé Razquin, a través dels seus linogravats, i d'Anny Lordat, que mostra les seves fotografies. Les dues artistes proposen explorar aquests treballs des de tècniques diferents.",
+    "descripcio_fr": "L'exposition présente les univers artistiques de Salomé Razquin, à travers ses linogravures, et d'Anny Lordat, qui expose ses photographies. Les deux artistes proposent d'explorer ces travaux à partir de techniques différentes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589138/Affiche-SALOME_oec3h8.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.650Z",
+    "periodicitat": ""
   }
 ]
