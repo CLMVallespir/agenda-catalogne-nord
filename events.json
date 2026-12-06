@@ -4019,5 +4019,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.596Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-fira-de-joguines",
+    "titol": "Fira de joguines de segona mà",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "10:00",
+    "lloc": "",
+    "municipi": "Sant Genís de Fontanes",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'ajuntament de Sant Genís de Fontanes organitza una fira de joguines per fomentar la reutilització i donar una segona vida als objectes que ja no s'utilitzen. L'activitat permet fer net a les habitacions dels infants, alliberar espai als armaris i transmetre joguines que han acompanyat bons moments de la infància. Les places per exposar-hi són reservades als habitants del poble, i la iniciativa vol afavorir un consum més responsable i crear vincles entre les famílies.",
+    "descripcio_fr": "La mairie de Sant Genís de Fontanes organise une foire aux jouets pour encourager le réemploi et donner une seconde vie aux objets qui ne sont plus utilisés. L'activité permet de faire du tri dans les chambres des enfants, de libérer de la place dans les placards et de transmettre des jouets qui ont accompagné de beaux moments de l'enfance. Les emplacements sont réservés aux habitants du village, et l'initiative vise à favoriser une consommation plus responsable et à créer des liens entre les familles.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589363/Vide-Jouets-1-_cbmasa.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.635Z",
+    "periodicitat": ""
   }
 ]
