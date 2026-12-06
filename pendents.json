@@ -1280,7 +1280,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52UULN] Categoria per tema infantil; RechercheTYPE deia: Mercat Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-conference-alec-upc",
+    "id": "2026-12-12-conferencia-alec-upc",
     "titol": "Conferència ALEC / UPC: una història de la laïcitat",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -1292,9 +1292,9 @@
     "descripcio_ca": "Es tracta d'una conferència a càrrec de J. Sentenac. L'acte versa sobre la història de la laïcitat.",
     "descripcio_fr": "Il s'agit d'une conférence de J. Sentenac. L'intervention porte sur l'histoire de la laïcité.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/alec-UPC-2026-2027.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589344/alec-UPC-2026-2027_ykcmps.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.521Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52YVUJ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
