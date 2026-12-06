@@ -3867,5 +3867,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.643Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-11-exposicio-de-nicolas",
+    "titol": "Exposició de Nicolas Nabonne: Sur le fil",
+    "data_inici": "2026-12-11",
+    "data_fi": "2026-12-11",
+    "hora": "11:00",
+    "lloc": "Chapelle du Tiers-Ordre2 Place de la Révolution Française",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "L'exposició Sur le fil de Nicolas Nabonne proposa una reflexió artística sobre la nostra relació amb el viu i amb el medi ambient. Mitjançant dos conjunts d'obres, l'artista tracta la fragilitat del viu, la convivència de les espècies i les transformacions dels medis naturals lligades a l'activitat humana. Una sèrie de pintures rendeix homenatge als animals víctimes de col·lisions a la carretera o de la transformació del seu hàbitat, i un segon conjunt explora les nocions d'empremta i de memòria a través del cianotip, una antiga tècnica fotogràfica que fa servir la llum del sol i l'aigua. A partir de vegetals recollits, Nicolas Nabonne crea obres on la natura esdevé alhora subjecte, matèria i procediment de creació.",
+    "descripcio_fr": "L'exposition Sur le fil de Nicolas Nabonne propose une réflexion artistique sur notre rapport au vivant et à l'environnement. Par le biais de deux ensembles d'œuvres, l'artiste aborde la fragilité du vivant, la cohabitation des espèces et les transformations des milieux naturels liées à l'activité humaine. Une première série de peintures rend hommage aux animaux victimes de collisions routières ou de la transformation de leur habitat, et un second ensemble explore les notions d'empreinte et de mémoire à travers le cyanotype, une ancienne technique photographique qui utilise la lumière du soleil et l'eau. À partir de végétaux collectés, Nicolas Nabonne crée des œuvres où la nature devient à la fois sujet, matière et procédé de création.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589275/SUR-LE-FIL---Visuel_obq8eu.webp",
+    "font_url": "https://www.perpignantourisme.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.644Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-11-cinema-moulin",
+    "titol": "Cinema Moulin",
+    "data_inici": "2026-12-11",
+    "data_fi": "2026-12-11",
+    "hora": "18:15",
+    "lloc": "Cinéma \"Le Casteil\"",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Cinema",
+    "descripcio_ca": "Es projecta la pel·lícula Karma, un drama històric de László Nemes amb Gilles Lellouche. Ambientada el juny de 1943, mostra Jean Moulin, cap de la Resistència, detingut mentre intenta reunificar les forces de l'Armée Secrète. Interrogat per Klaus Barbie, Moulin es veu immers en una confrontació implacable. Comença el seu darrer combat contra la manipulació i la brutalitat, i del seu desenllaç depèn el destí de la França lliure.",
+    "descripcio_fr": "On projette le film Karma, un drame historique de László Nemes avec Gilles Lellouche. Se déroulant en juin 1943, il montre Jean Moulin, chef de la Résistance, arrêté alors qu'il tente de réunifier les forces de l'Armée Secrète. Interrogé par Klaus Barbie, Moulin est entraîné dans une confrontation implacable. Il livre son ultime combat face à la manipulation et à la brutalité, dont dépend le destin de la France libre.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589276/Moulin-2_ebhcjr.webp",
+    "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.650Z",
+    "periodicitat": ""
   }
 ]
