@@ -740,7 +740,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZSY3] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-09-contes-pour-tout",
+    "id": "2026-12-09-contes-per-als",
     "titol": "Contes per als més petits",
     "data_inici": "2026-12-09",
     "data_fi": "2026-12-09",
@@ -752,9 +752,9 @@
     "descripcio_ca": "Wilfried Delahaie porta contes cantats i cançons infantils, amb una veu greu i envolvent, per aprehendre el món amb delicadesa. L'acte s'adreça a infants de 6 mesos a 3 anys.",
     "descripcio_fr": "Wilfried Delahaie apporte des contes chantants et des comptines, de sa voix grave et enveloppante, pour appréhender le monde avec délicatesse. L'acte s'adresse aux enfants de 6 mois à 3 ans.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Conte-pour-tout-petits.png.webp?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589107/Conte-pour-tout-petits.png_n4ems6.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.639Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZSZW] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
