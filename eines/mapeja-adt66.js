@@ -47,7 +47,8 @@
 //                        El valor cru continua anant també a
 //                        metadadades.descartats.tema.
 //   DETAILDESCRIPTIF  -> `descripcio_fr`, net d'HTML i de l'etiqueta francesa.
-//   DETAILCONTACT     -> `associacio`, net d'HTML.
+//   DETAILCONTACT     -> `associacio`, per organitzadorDeContacte(): només
+//                        si nomena una entitat; una persona dona "".
 //   LISTINGPHOTO      -> `imatge_url`, l'`src` de l'`<img>`.
 //   DETAILSITEWEB     -> `font_url`, l'`href` de l'`<a>`.
 //
@@ -365,6 +366,40 @@ var PERIODICITAT_SETMANAL = 'cada setmana';
 // dos punts al mig és molt més llarga.
 var ETIQUETA_FRANCESA = /^[A-ZÀ-Ý][^:.!?]{0,60}\s*:\s*/;
 
+
+// --- Constants: l'organitzador a partir del contacte ------------------------
+
+// `DETAILCONTACT` no diu qui organitza l'acte: diu a qui s'ha de trucar
+// («Contacter Madame X», «Contacter BILLETTERIE», «Contacter ASSOCIATION
+// PÉTANQUE MARITIME»). Sovint és una persona particular, i el seu nom no pot
+// sortir mai al web com a organitzador. Per això `associacio` només se'n queda
+// el que porta una d'aquestes paraules d'entitat; tota la resta (una persona,
+// una taquilla, una botiga, una sigla) dona "". Si dubtes, buit: un
+// organitzador que falta no fa mal a ningú, un nom privat publicat sí.
+// Es comparen com a paraula sencera sobre el text normalitzat.
+var PARAULES_D_ENTITAT = [
+  'association', 'asso', 'assoc', 'club', 'comite', 'amicale', 'foyer',
+  'federation', 'compagnie', 'cie', 'mediatheque', 'bibliotheque', 'musee',
+  'collections', 'service', 'commune', 'mairie', 'ville', 'centre', 'theatre',
+  'ecole', 'college', 'lycee', 'cinema', 'orchestre', 'chorale', 'cobla',
+  'casal', 'amics', 'esbart', 'cercle', 'paroisse'
+];
+
+// Un tractament al davant del nom: «Madame BONNAL», «Monsieur SALVA», «M. X».
+// Quan és «Madame, Monsieur» sol és una fórmula de cortesia i el que ve
+// després és una entitat; quan és un de sol, és una persona.
+var TRACTAMENT_GENERIC = /^(madame|mme)\s*[,/]?\s*(monsieur|m\.)\s+/i;
+var TRACTAMENT_PERSONAL = /^(madame|monsieur|mademoiselle|mme|mlle|m\.|mr)(\s|$)/i;
+
+// On s'acaba el nom de l'entitat i comença el d'una persona: «ASSOCIATION
+// PROJ'AIDE 66 - CHANTAL DIDELOT», «… DE MON VILLAGE / KEVIN BALESTRIERI»,
+// «NATHALIE MOYA, DIRECTRICE DE LA CRÈCHE». Es queda el tros del davant.
+var TALL_DE_PERSONA = /\s+[-–\/]\s+|,\s*|\s+(madame|monsieur|mme|m\.)\s+/i;
+
+// Les paraules que, dins d'un nom passat de majúscules a minúscules, es
+// queden en minúscula si no són la primera.
+var PARAULES_MENUDES = ['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'au', 'aux', 'a', 'à', 'sur', 'sous', 'pour'];
+
 // El separador de valors de `RechercheTYPE`.
 var SEPARADOR_TIPUS = ',';
 
@@ -414,7 +449,8 @@ function mapejaOfertaADT66(ofertaWCF) {
     // exactament la regla del Typebot (§7 de CLAUDE.md).
     descripcio_ca: '',
     descripcio_fr: descripcio,
-    associacio: textDeCamp(oferta.DETAILCONTACT),
+    // Mai el contacte tal com ve: hi ha noms de persones particulars.
+    associacio: organitzadorDeContacte(oferta.DETAILCONTACT),
     imatge_url: adrecaSegura(adrecaDeImatge(oferta.LISTINGPHOTO), 'El cartell', avisos),
     font_url: adrecaSegura(adrecaDeEnllac(oferta.DETAILSITEWEB), 'L\'enllaç de l\'organitzador', avisos),
     // Els dos camps que omple el sistema i que la font no toca mai.
@@ -1244,6 +1280,85 @@ function adrecaSegura(adreca, quina, avisos) {
 }
 
 
+// --- Les peces: l'organitzador ---------------------------------------------
+
+// ------------------------------------------------------------
+// L'organitzador que es pot publicar a partir de `DETAILCONTACT`, o "". És
+// l'únic camp del flux que en diu alguna cosa (NOTES.md, «El flux de
+// l'ADT66»). Treu «Contacter» i la fórmula «Madame, Monsieur»; si el que queda
+// és una persona, o no porta cap paraula d'entitat, torna "". El nom en
+// majúscules passa a minúscules amb inicials.
+// ------------------------------------------------------------
+function organitzadorDeContacte(camp) {
+  var text = primeraLinia(textDeCamp(camp));
+  text = text.replace(/^contacter\s*:?\s*/i, '');
+  text = text.replace(TRACTAMENT_GENERIC, '');
+
+  if (TRACTAMENT_PERSONAL.test(text)) {
+    return '';
+  }
+
+  text = text.split(TALL_DE_PERSONA)[0].trim();
+  // «OT COLLECTIONS DE SAINT CYPRIEN»: l'oficina de turisme hi fa d'intermediària.
+  text = text.replace(/^ot\s+/i, '');
+
+  if (!portaParaulaDEntitat(text)) {
+    return '';
+  }
+  if (text === text.toUpperCase()) {
+    return nomAmbInicials(text);
+  }
+  return text;
+}
+
+// ------------------------------------------------------------
+// La primera línia no buida d'un text. Hi ha contactes que l'ADT66 repeteix
+// dues vegades seguides.
+// ------------------------------------------------------------
+function primeraLinia(text) {
+  var linies = text.split('\n');
+
+  for (var i = 0; i < linies.length; i++) {
+    if (linies[i].trim() !== '') {
+      return linies[i].replace(/\s+/g, ' ').trim();
+    }
+  }
+  return '';
+}
+
+// ------------------------------------------------------------
+// Si un nom porta alguna de les PARAULES_D_ENTITAT com a paraula sencera.
+// ------------------------------------------------------------
+function portaParaulaDEntitat(text) {
+  var paraules = normalitzaText(text).split(/[^a-z]+/);
+
+  for (var i = 0; i < paraules.length; i++) {
+    if (PARAULES_D_ENTITAT.indexOf(paraules[i]) !== -1) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// ------------------------------------------------------------
+// «ASSOCIATION SAINT-CYPRIEN RANDO» -> «Association Saint-Cyprien Rando».
+// Les PARAULES_MENUDES es queden en minúscula, tret de la primera.
+// ------------------------------------------------------------
+function nomAmbInicials(text) {
+  var paraules = text.toLowerCase().split(' ');
+
+  for (var i = 0; i < paraules.length; i++) {
+    if (i > 0 && PARAULES_MENUDES.indexOf(paraules[i]) !== -1) {
+      continue;
+    }
+    paraules[i] = paraules[i].replace(/(^|[-'’])(\S)/g, function (tot, abans, lletra) {
+      return abans + lletra.toUpperCase();
+    });
+  }
+  return paraules.join(' ');
+}
+
+
 // --- Les peces: neteja de valors --------------------------------------------
 
 // ------------------------------------------------------------
@@ -1415,12 +1530,14 @@ function nomDeLestructura(estructura) {
 
 
 // --- El que surt d'aquest fitxer --------------------------------------------
-// Només la funció: les peces de dins són seves i no les ha de cridar ningú.
+// Només la funció, i organitzadorDeContacte(), que és la regla que va netejar
+// també les files ja escrites (ENC-014); la resta de peces són seves.
 // L'exportació NO connecta res: aquest fitxer continua sense llegir ni
 // escriure enlloc; el crida eines/sincronitza-programada.js.
 
 module.exports = {
   mapejaOfertaADT66: mapejaOfertaADT66,
+  organitzadorDeContacte: organitzadorDeContacte,
   AVIS_TOT_EL_DIA: AVIS_TOT_EL_DIA
 };
 
@@ -2367,6 +2484,50 @@ function casosDeProva() {
           problemes.push('l\'estructura no s\'ha conservat a la metadada');
         }
       }
+    },
+    {
+      nom: 'Contacte amb una persona: el nom no arriba mai a associacio',
+      entrada: {
+        SyndicObjectID: 'FMALAR066CONTACTE1',
+        SyndicObjectName: 'LOTO',
+        TRI: '11/11/2026',
+        Commune: 'CERET',
+        DETAILCONTACT: '<br /><strong>Contacter</strong> Madame BONNAL Gwena&euml;lle'
+      },
+      espera: { associacio: '' }
+    },
+    {
+      nom: 'Contacte sense entitat (una taquilla): associacio buida',
+      entrada: {
+        SyndicObjectID: 'FMALAR066CONTACTE2',
+        SyndicObjectName: 'CONCERT',
+        TRI: '11/11/2026',
+        Commune: 'CERET',
+        DETAILCONTACT: '<br /><strong>Contacter</strong>  BILLETTERIE '
+      },
+      espera: { associacio: '' }
+    },
+    {
+      nom: 'Contacte «Madame, Monsieur» + entitat: es queda l\'entitat, amb inicials',
+      entrada: {
+        SyndicObjectID: 'FMALAR066CONTACTE3',
+        SyndicObjectName: 'SARDANES',
+        TRI: '11/11/2026',
+        Commune: 'CERET',
+        DETAILCONTACT: '<br /><strong>Contacter</strong> Madame, Monsieur SERVICE CULTURE CATALANE'
+      },
+      espera: { associacio: 'Service Culture Catalane' }
+    },
+    {
+      nom: 'Contacte entitat - persona: es talla abans de la persona',
+      entrada: {
+        SyndicObjectID: 'FMALAR066CONTACTE4',
+        SyndicObjectName: 'VIDE-GRENIER',
+        TRI: '11/11/2026',
+        Commune: 'CERET',
+        DETAILCONTACT: '<br /><strong>Contacter</strong> ASSOCIATION PROJ\'AIDE 66 - CHANTAL DIDELOT'
+      },
+      espera: { associacio: 'Association Proj\'Aide 66' }
     }
   ].concat(casosDePalaldaIBanys());
 }
