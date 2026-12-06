@@ -12,7 +12,8 @@
 //      `periodicitat`), que comencen entre avui i avui + 6, i amb cartell;
 //   2. nivell 1: l'associació conté un nom d'ORGANITZACIONS_PREFERIDES;
 //      nivell 2: la categoria és a CATEGORIES_PREFERIDES (per ordre de la
-//      llista); nivell 3: la resta;
+//      llista); la resta (nivell 3) no hi entra mai: una plaça que els dos
+//      nivells no omplen queda buida (decisió del propietari, 6 de desembre);
 //   3. a igualtat, el més proper en data (i després l'hora i el títol);
 //   4. es reparteix sense passar de MAX_PER_COMARCA per comarca, fins a
 //      MAX_SELECCIO; si en queden menys de MIN_SELECCIO, no es mostra res.
@@ -51,9 +52,29 @@ if (typeof module !== 'undefined' && module.exports) {
 // ------------------------------------------------------------- constants
 
 // Organitzacions que passen al davant (nivell 1). És codi, no estat: la
-// llista la dona el propietari. Es compara sense majúscules ni accents,
-// per «conté», sobre `associacio`. Buida fins que el propietari la doni.
-var ORGANITZACIONS_PREFERIDES = [];
+// llista la dona el propietari (6 de desembre de 2026). Es busca cada nom
+// dins d'`associacio` com a paraules senceres, sense accents, majúscules
+// ni signes de puntuació. Una sigla entre parèntesis és una segona forma
+// del mateix nom (formesDeNom); una forma tota en majúscules (CCCV, APLEC)
+// només es troba en majúscules, perquè «aplec» és també una paraula.
+var ORGANITZACIONS_PREFERIDES = [
+  'Angelets de la Terra',
+  'Òmnium Catalunya Nord',
+  'Cireres de Ceret',
+  'Casa Macià',
+  'Casal del Conflent',
+  'Airenou de Bao',
+  'Centre Cultural Català del Vallespir (CCCV)',
+  'Mariners Cebrianencs',
+  'Xarxa Cebrianenca',
+  'Cam Mainada',
+  'La Bressola',
+  'Amics de la Bressola',
+  'Centre Cultural de Catalunya Nord',
+  'Escola de Català de Ceret',
+  'Casal del Voló',
+  'APLEC'
+];
 
 // Categories que passen al davant (nivell 2), per aquest ordre. Han de ser
 // valors de CATEGORIES (app.js): la prova de seleccio ho comprova.
@@ -74,24 +95,57 @@ var MIN_SELECCIO = 3;      // amb menys, la selecció no es mostra
 
 // ------------------------------------------------------------------ tria
 
-// Treu accents i majúscules, per comparar noms d'organització.
+// Treu accents i signes: "L'Òmnium, Catalunya-Nord" → " L Omnium Catalunya Nord ".
+// Els espais dels extrems fan que una cerca ' x ' trobi només paraules senceres.
+function treuAccentsISignes(text) {
+  var senseAccents = String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return ' ' + senseAccents.replace(/[^A-Za-z0-9]+/g, ' ').trim() + ' ';
+}
+
+// Normalitza un nom per comparar-lo: sense accents, signes ni majúscules.
 function normalitzaNom(text) {
-  return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return treuAccentsISignes(text).toLowerCase();
+}
+
+// Les formes d'un nom de la llista: el nom sense el parèntesi i, si n'hi
+// ha, la sigla de dins. "Centre … Vallespir (CCCV)" → ["Centre … Vallespir", "CCCV"].
+function formesDeNom(preferida) {
+  var parentesi = /\(([^)]*)\)/.exec(preferida);
+  var formes = [preferida.replace(/\([^)]*\)/g, '').trim()];
+  if (parentesi !== null && parentesi[1].trim() !== '') {
+    formes.push(parentesi[1].trim());
+  }
+  return formes;
+}
+
+// Diu si una forma és una sigla: tota en majúscules (CCCV, APLEC).
+function esSigla(forma) {
+  return forma === forma.toUpperCase() && forma !== forma.toLowerCase();
+}
+
+// Diu si el text d'una associació conté una forma, com a paraules senceres.
+// Una sigla es busca en majúscules, tal qual; la resta, sense majúscules.
+function conteForma(associacio, forma) {
+  if (esSigla(forma)) {
+    return treuAccentsISignes(associacio).indexOf(treuAccentsISignes(forma)) !== -1;
+  }
+  return normalitzaNom(associacio).indexOf(normalitzaNom(forma)) !== -1;
 }
 
 // Diu si l'associació d'un acte conté algun nom d'ORGANITZACIONS_PREFERIDES.
 function esOrganitzacioPreferida(associacio) {
-  var nom = normalitzaNom(associacio);
-  if (nom === '') {
+  if (normalitzaNom(associacio).trim() === '') {
     return false;
   }
   return ORGANITZACIONS_PREFERIDES.some(function (preferida) {
-    var cerca = normalitzaNom(preferida);
-    return cerca !== '' && nom.indexOf(cerca) !== -1;
+    return formesDeNom(preferida).some(function (forma) {
+      return normalitzaNom(forma).trim() !== '' && conteForma(associacio, forma);
+    });
   });
 }
 
-// El nivell d'un acte: 1 organització preferida, 2 categoria preferida, 3 la resta.
+// El nivell d'un acte: 1 organització preferida, 2 categoria preferida,
+// 3 la resta (que no entra a la selecció).
 function nivellDe(e) {
   if (esOrganitzacioPreferida(e.associacio)) {
     return 1;
@@ -150,7 +204,7 @@ function comparaPerPreferencia(a, b) {
 // mitjanit). Torna [] si en surten menys de MIN_SELECCIO.
 function triaSeleccio(esdeveniments, avui) {
   var candidats = esdeveniments.filter(function (e) {
-    return esCandidat(e, avui);
+    return esCandidat(e, avui) && nivellDe(e) <= 2;
   });
   candidats.sort(comparaPerPreferencia);
 
@@ -301,7 +355,11 @@ if (typeof module !== 'undefined' && module.exports) {
     MAX_PER_COMARCA: MAX_PER_COMARCA,
     DIES_SELECCIO: DIES_SELECCIO,
     MIN_SELECCIO: MIN_SELECCIO,
+    treuAccentsISignes: treuAccentsISignes,
     normalitzaNom: normalitzaNom,
+    formesDeNom: formesDeNom,
+    esSigla: esSigla,
+    conteForma: conteForma,
     esOrganitzacioPreferida: esOrganitzacioPreferida,
     nivellDe: nivellDe,
     esCandidat: esCandidat,

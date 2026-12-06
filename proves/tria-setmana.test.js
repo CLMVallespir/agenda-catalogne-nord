@@ -31,7 +31,7 @@ function data(text) {
 function acte(canvis) {
   var fila = {
     id: '', titol: 'Acte', data_inici: '2026-06-03', data_fi: '2026-06-03', hora: '',
-    lloc: '', municipi: 'Ceret', comarca: 'Vallespir', categoria: 'Exposició',
+    lloc: '', municipi: 'Ceret', comarca: 'Vallespir', categoria: 'Música',
     descripcio_ca: 'Text.', descripcio_fr: 'Texte.', associacio: '',
     imatge_url: 'https://res.cloudinary.com/clm-agenda/image/upload/x.webp',
     font_url: '', estat: 'publicat', data_entrada: '', periodicitat: ''
@@ -63,7 +63,7 @@ test('constants: les de l’encàrrec', function () {
   assert.equal(seleccio.DIES_SELECCIO, 7);
   assert.deepEqual(seleccio.CATEGORIES_PREFERIDES,
     ['Patrimoni i tradicions', 'Vida associativa', 'Dansa i ball', 'Música', 'Teatre', 'Conferència']);
-  assert.deepEqual(seleccio.ORGANITZACIONS_PREFERIDES, [], 'buida fins que el propietari la doni');
+  assert.equal(seleccio.ORGANITZACIONS_PREFERIDES.length, 16, 'la llista del propietari, 6 de desembre');
 });
 
 test('constants: cada categoria preferida és a CATEGORIES d’app.js', function () {
@@ -102,15 +102,28 @@ test('candidats: d’avui a avui + 6, ni ahir ni d’aquí a set dies', function
 
 // --- Nivells -----------------------------------------------------------------
 
-test('nivell 2: categoria preferida per ordre de la llista, i la resta després', function () {
+test('nivell 2: categoria preferida per ordre de la llista; la resta no hi entra', function () {
   var llista = [
     acte({ titol: 'exposició', categoria: 'Exposició', data_inici: '2026-06-01', data_fi: '2026-06-01', comarca: 'Capcir' }),
     acte({ titol: 'música', categoria: 'Música', data_inici: '2026-06-02', data_fi: '2026-06-02', comarca: 'Vallespir' }),
     acte({ titol: 'patrimoni', categoria: 'Patrimoni i tradicions', data_inici: '2026-06-06', data_fi: '2026-06-06', comarca: 'Rosselló' }),
     acte({ titol: 'conferència', categoria: 'Conferència', data_inici: '2026-06-03', data_fi: '2026-06-03', comarca: 'Conflent' })
   ];
-  assert.deepEqual(titols(tria(llista)), ['patrimoni', 'música', 'conferència', 'exposició']);
+  assert.deepEqual(titols(tria(llista)), ['patrimoni', 'música', 'conferència']);
   assert.deepEqual(llista.map(seleccio.nivellDe), [3, 2, 2, 2]);
+});
+
+test('nivell 3 mai: una plaça que els nivells 1 i 2 no omplen queda buida', function () {
+  var llista = [
+    acte({ titol: 'música', categoria: 'Música', comarca: 'Vallespir' }),
+    acte({ titol: 'teatre', categoria: 'Teatre', comarca: 'Rosselló' }),
+    acte({ titol: 'ball', categoria: 'Dansa i ball', comarca: 'Conflent' }),
+    acte({ titol: 'taller', categoria: 'Taller', comarca: 'Capcir' }),
+    acte({ titol: 'sense categoria', categoria: '', comarca: 'Cerdanya' })
+  ];
+  assert.deepEqual(titols(tria(llista)).sort(), ['ball', 'música', 'teatre']);
+  // dos de nivell 2 i tres de nivell 3: menys de 3, res
+  assert.deepEqual(tria(llista.slice(1)), []);
 });
 
 test('a igualtat de nivell i categoria, el més proper en data (i després hora i títol)', function () {
@@ -122,21 +135,47 @@ test('a igualtat de nivell i categoria, el més proper en data (i després hora 
   assert.deepEqual(titols(tria(llista)), ['A', 'B', 'C']);
 });
 
-test('nivell 1: una organització preferida passa al davant (sense majúscules ni accents, per «conté»)', function () {
-  seleccio.ORGANITZACIONS_PREFERIDES.push('Cultures, Llengües i Memòries');
-  try {
-    var llista = [
-      acte({ titol: 'patrimoni', categoria: 'Patrimoni i tradicions', comarca: 'Rosselló', data_inici: '2026-06-02', data_fi: '2026-06-02' }),
-      acte({ titol: 'clm', categoria: 'Exposició', comarca: 'Vallespir', data_inici: '2026-06-06', data_fi: '2026-06-06',
-        associacio: 'Associació CULTURES, LLENGUES I MEMORIES del Vallespir' }),
-      acte({ titol: 'música', categoria: 'Música', comarca: 'Conflent' })
-    ];
-    assert.deepEqual(titols(tria(llista)), ['clm', 'patrimoni', 'música']);
-    assert.equal(seleccio.nivellDe(llista[1]), 1);
-    assert.equal(seleccio.esOrganitzacioPreferida(''), false);
-  } finally {
-    seleccio.ORGANITZACIONS_PREFERIDES.length = 0;
-  }
+test('nivell 1: una organització preferida passa al davant, de qualsevol categoria', function () {
+  var llista = [
+    acte({ titol: 'patrimoni', categoria: 'Patrimoni i tradicions', comarca: 'Rosselló', data_inici: '2026-06-02', data_fi: '2026-06-02' }),
+    acte({ titol: 'òmnium', categoria: 'Taller', comarca: 'Vallespir', data_inici: '2026-06-06', data_fi: '2026-06-06',
+      associacio: 'Òmnium Catalunya Nord' }),
+    acte({ titol: 'música', categoria: 'Música', comarca: 'Conflent' })
+  ];
+  assert.deepEqual(titols(tria(llista)), ['òmnium', 'patrimoni', 'música']);
+  assert.equal(seleccio.nivellDe(llista[1]), 1);
+});
+
+test('organitzacions: accents, majúscules, signes, articles i sigles', function () {
+  var si = [
+    'Els Angelets de la terra',
+    'OMNIUM CATALUNYA-NORD',
+    'Association Casa Macia',
+    'Centre Cultural Catala del Vallespir',
+    'CCCV',
+    'Concert organitzat pel CCCV i la Bressola',
+    'Amics de La Bressola',
+    'Casal del Volo',
+    'APLEC - Associació per a l’Ensenyament del Català',
+    'Escola de català de Ceret'
+  ];
+  var no = [
+    '',
+    'Contacter Madame X',
+    'Comitè de l’Aplec de Sant Martí',
+    'cccv',
+    'Òmnium Cultural',
+    'Les Cireres',
+    'Casal'
+  ];
+  si.forEach(function (nom) {
+    assert.equal(seleccio.esOrganitzacioPreferida(nom), true, nom);
+  });
+  no.forEach(function (nom) {
+    assert.equal(seleccio.esOrganitzacioPreferida(nom), false, nom);
+  });
+  assert.deepEqual(seleccio.formesDeNom('Centre Cultural Català del Vallespir (CCCV)'),
+    ['Centre Cultural Català del Vallespir', 'CCCV']);
 });
 
 
