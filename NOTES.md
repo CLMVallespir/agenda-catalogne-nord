@@ -781,6 +781,8 @@ els filtres pitjant botons, i compara el DOM pintat amb
 `agenda-logica.js`, que `proves/agenda-logica-modul.test.js` carrega amb
 `require`. La fotografia es regenera (`node proves/regenera-dom-web-public.js`)
 només quan un canvi del que es veu és a posta; mai en una refactorització.
+Des de l'ENC-009 la finestra falsa porta també `history.replaceState`: la
+prova llegeix l'adreça que la pàgina escriu (`adreces`, `cercaActual()`).
 
 **A Git Bash, `grep -c $'\r$'` menteix.** *6 d'octubre.* Amb
 `core.autocrlf=true`, la font fiable dels finals de línia és
@@ -923,7 +925,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-009.
+següent és l'ENC-010.
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -936,6 +938,7 @@ següent és l'ENC-009.
 | 006 | 2026-10-07 | El criteri editorial automàtic en un sol mòdul (ARQ-07) | `aplicaCriteriAutomatic()`, sense canvi de comportament |
 | 007 | 2026-10-07 | Les portes manuals: imatge, dates invertides, D-04 i D-05 | fet; el Worker, enganxat el 30 d'octubre |
 | 008 | 2026-12-06 | Xarxa del web públic i partició d'`app.js` | 27 proves; la lògica sense DOM a `agenda-logica.js`, cap canvi visible |
+| 009 | 2026-12-06 | L'estat dels filtres a l'adreça | `?comarca=…&categoria=…&des=…&fins=…`, amb `replaceState`; `estatFiltres` amb `''` per «sense filtre»; 38 proves |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

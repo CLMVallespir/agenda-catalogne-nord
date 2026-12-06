@@ -3,6 +3,10 @@
 // Carrega events.json, filtra per comarca, categoria i interval de dates,
 // i pinta la llista cronològica agrupada per dia. Vanilla JS, sense dependències.
 //
+// Els filtres viuen a l'adreça (ENC-009): ?comarca=Vallespir&categoria=Música
+// &des=2026-12-12&fins=2026-12-13. Es llegeixen un sol cop en carregar i
+// s'hi escriuen a cada canvi, perquè una vista filtrada es pugui compartir.
+//
 // La lògica que no toca el DOM (dates, durades, ordre, filtres, etiquetes de
 // dia) és a agenda-logica.js, que index.html carrega abans d'aquest fitxer.
 //
@@ -55,11 +59,10 @@ var CATEGORIA_ICONES = {
 };
 var ICONA_DEFECTE = '<svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h16M8.5 3v4M15.5 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
-// Estat dels filtres.
-var comarcaActiva = 'Totes';
-var categoriaActiva = 'Totes';
-var dataDesActiva = '';   // 'AAAA-MM-DD' o '' (sense límit inferior)
-var dataFinsActiva = '';  // 'AAAA-MM-DD' o '' (sense límit superior)
+// Estat dels filtres: '' vol dir «sense filtre». Les dates són 'AAAA-MM-DD'.
+// Es llegeix de l'adreça en carregar (llegeixFiltresDeLURL, agenda-logica.js)
+// i s'hi torna a escriure a cada canvi (desaFiltresALURL).
+var estatFiltres = { comarca: '', categoria: '', des: '', fins: '' };
 
 // Tots els esdeveniments carregats (ja ordenats).
 var esdeveniments = [];
@@ -97,30 +100,52 @@ function carregaEsdeveniments() {
 
 // ----------------------------------------------------------------- filtres
 
+// Omple estatFiltres amb els filtres de l'adreça (els dolents s'ignoren).
+function carregaFiltresDeLURL() {
+  var nomsCategories = CATEGORIES.map(function (cat) {
+    return cat.ca;
+  });
+  estatFiltres = llegeixFiltresDeLURL(window.location.search, COMARQUES, nomsCategories);
+}
+
+// Escriu els filtres a l'adreça sense afegir cap pas a l'historial del
+// navegador (replaceState, mai pushState: el botó enrere surt de la pàgina).
+function desaFiltresALURL() {
+  var cerca = escriuFiltresALURL(estatFiltres, window.location.search);
+  var adreca = window.location.pathname + cerca + window.location.hash;
+  window.history.replaceState(null, '', adreca);
+}
+
+// Un filtre ha canviat: el desa a l'adreça i torna a pintar.
+function aplicaCanviDeFiltre() {
+  desaFiltresALURL();
+  pintaTot();
+}
+
 // Construeix els botons de comarca i el selector de categoria.
 function construeixFiltres() {
   var grup = document.getElementById('filtre-comarques');
-  var noms = ['Totes'].concat(COMARQUES);
+  var noms = [''].concat(COMARQUES);
   noms.forEach(function (nom) {
     var boto = document.createElement('button');
     boto.type = 'button';
     boto.className = 'boto-comarca';
-    boto.textContent = nom === 'Totes' ? 'Totes · Toutes' : nom;
+    boto.textContent = nom === '' ? 'Totes · Toutes' : nom;
     boto.dataset.comarca = nom;
-    if (nom === comarcaActiva) {
+    if (nom === estatFiltres.comarca) {
       boto.classList.add('actiu');
     }
     boto.addEventListener('click', function () {
-      comarcaActiva = nom;
+      estatFiltres.comarca = nom;
       marcaBotoActiu();
-      pintaTot();
+      aplicaCanviDeFiltre();
     });
     grup.appendChild(boto);
   });
 
   var selector = document.getElementById('selector-categoria');
   var opcioTotes = document.createElement('option');
-  opcioTotes.value = 'Totes';
+  opcioTotes.value = '';
   opcioTotes.textContent = 'Totes les categories · Toutes les catégories';
   selector.appendChild(opcioTotes);
   CATEGORIES.forEach(function (cat) {
@@ -129,9 +154,10 @@ function construeixFiltres() {
     opcio.textContent = cat.ca + ' · ' + cat.fr;
     selector.appendChild(opcio);
   });
+  selector.value = estatFiltres.categoria;
   selector.addEventListener('change', function () {
-    categoriaActiva = selector.value;
-    pintaTot();
+    estatFiltres.categoria = selector.value;
+    aplicaCanviDeFiltre();
   });
 }
 
@@ -141,39 +167,43 @@ function construeixFiltreDates() {
   var campFins = document.getElementById('data-fins');
   var botoEsborra = document.getElementById('boto-esborra-dates');
 
+  campDes.value = estatFiltres.des;
+  campFins.value = estatFiltres.fins;
+  actualitzaBotoEsborraDates();
+
   campDes.addEventListener('change', function () {
-    dataDesActiva = campDes.value;
+    estatFiltres.des = campDes.value;
     actualitzaBotoEsborraDates();
-    pintaTot();
+    aplicaCanviDeFiltre();
   });
 
   campFins.addEventListener('change', function () {
-    dataFinsActiva = campFins.value;
+    estatFiltres.fins = campFins.value;
     actualitzaBotoEsborraDates();
-    pintaTot();
+    aplicaCanviDeFiltre();
   });
 
   botoEsborra.addEventListener('click', function () {
     campDes.value = '';
     campFins.value = '';
-    dataDesActiva = '';
-    dataFinsActiva = '';
+    estatFiltres.des = '';
+    estatFiltres.fins = '';
     actualitzaBotoEsborraDates();
-    pintaTot();
+    aplicaCanviDeFiltre();
   });
 }
 
 // Mostra el botó d'esborrar només quan hi ha alguna data triada.
 function actualitzaBotoEsborraDates() {
   var botoEsborra = document.getElementById('boto-esborra-dates');
-  botoEsborra.hidden = (dataDesActiva === '' && dataFinsActiva === '');
+  botoEsborra.hidden = (estatFiltres.des === '' && estatFiltres.fins === '');
 }
 
 // Marca visualment el botó de comarca actiu.
 function marcaBotoActiu() {
   var botons = document.querySelectorAll('.boto-comarca');
   botons.forEach(function (boto) {
-    boto.classList.toggle('actiu', boto.dataset.comarca === comarcaActiva);
+    boto.classList.toggle('actiu', boto.dataset.comarca === estatFiltres.comarca);
   });
 }
 
@@ -191,12 +221,7 @@ function pintaTot() {
     return;
   }
 
-  var filtrats = esdevenimentsFiltrats(esdeveniments, {
-    comarca: comarcaActiva,
-    categoria: categoriaActiva,
-    des: dataDesActiva,
-    fins: dataFinsActiva
-  });
+  var filtrats = esdevenimentsFiltrats(esdeveniments, estatFiltres);
   if (filtrats.length === 0) {
     mostraMissatge('Cap esdeveniment no coincideix amb els filtres. · Aucun événement ne correspond aux filtres.');
     return;
@@ -669,6 +694,7 @@ function configuraVisor() {
 
 configuraTema();
 configuraVisor();
+carregaFiltresDeLURL();
 construeixFiltres();
 construeixFiltreDates();
 carregaEsdeveniments();

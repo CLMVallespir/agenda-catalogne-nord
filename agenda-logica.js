@@ -1,10 +1,10 @@
 // =========================================================================
 // AGENDA-LOGICA — la lògica del web públic que no toca el DOM
 //
-// Dates, durades, ordre, filtres i etiquetes de dia: les peces d'app.js que
-// reben dades i en tornen de noves, sense document, sense xarxa i sense
-// llegir cap variable global de la pàgina. Moure-les aquí (ENC-008, desembre
-// de 2026) és el que les deixa provar a Node.
+// Dates, durades, ordre, filtres (i la seva adreça) i etiquetes de dia: les
+// peces d'app.js que reben dades i en tornen de noves, sense document, sense
+// xarxa i sense llegir cap variable global de la pàgina. Moure-les aquí
+// (ENC-008, desembre de 2026) és el que les deixa provar a Node.
 //
 // Els dos camins de càrrega són el mateix fitxer, sense còpies (el mateix
 // patró que curador-cua.js):
@@ -104,13 +104,13 @@ function esLlargaDurada(e) {
 // ----------------------------------------------------------------- filtres
 
 // Torna els esdeveniments de la llista que passen els filtres donats
-// ({ comarca, categoria, des, fins }; 'Totes' i '' volen dir «sense filtre»).
+// ({ comarca, categoria, des, fins }; '' vol dir «sense filtre»).
 function esdevenimentsFiltrats(llista, filtres) {
   return llista.filter(function (e) {
-    if (filtres.comarca !== 'Totes' && e.comarca !== filtres.comarca) {
+    if (filtres.comarca !== '' && e.comarca !== filtres.comarca) {
       return false;
     }
-    if (filtres.categoria !== 'Totes' && e.categoria !== filtres.categoria) {
+    if (filtres.categoria !== '' && e.categoria !== filtres.categoria) {
       return false;
     }
     if (!passaFiltreDates(e, filtres.des, filtres.fins)) {
@@ -147,6 +147,75 @@ function passaFiltreDates(e, des, fins) {
   }
 
   return true;
+}
+
+// ------------------------------------------------------ filtres a l'adreça
+
+// Els quatre paràmetres de filtre de l'adreça, en l'ordre en què s'escriuen.
+var PARAMETRES_FILTRE = ['comarca', 'categoria', 'des', 'fins'];
+
+// Diu si un text és una data real 'AAAA-MM-DD' (rebutja 2026-13-99, que
+// analitzaData() deixaria desbordar i que un camp de data no acceptaria).
+function esDataDeFiltre(text) {
+  var data = analitzaData(text);
+  if (data === null) {
+    return false;
+  }
+  var parts = text.split('-');
+  if (data.getFullYear() !== Number(parts[0])) {
+    return false;
+  }
+  if (data.getMonth() !== Number(parts[1]) - 1) {
+    return false;
+  }
+  return data.getDate() === Number(parts[2]);
+}
+
+// Llegeix els filtres de la cadena de cerca ('?comarca=Vallespir&…') i torna
+// { comarca, categoria, des, fins }. Un valor que no és a la llista permesa,
+// o una data que no és real, s'ignora i queda '': mai un error.
+// Les llistes arriben com a argument perquè viuen a app.js (verifica-enum.js).
+function llegeixFiltresDeLURL(cadena, comarques, categories) {
+  var params = new URLSearchParams(cadena);
+  var filtres = { comarca: '', categoria: '', des: '', fins: '' };
+
+  var comarca = params.get('comarca');
+  if (comarques.indexOf(comarca) !== -1) {
+    filtres.comarca = comarca;
+  }
+  var categoria = params.get('categoria');
+  if (categories.indexOf(categoria) !== -1) {
+    filtres.categoria = categoria;
+  }
+  var des = params.get('des');
+  if (esDataDeFiltre(des)) {
+    filtres.des = des;
+  }
+  var fins = params.get('fins');
+  if (esDataDeFiltre(fins)) {
+    filtres.fins = fins;
+  }
+  return filtres;
+}
+
+// Torna la cadena de cerca nova per a uns filtres: conserva els altres
+// paràmetres (prova=1) i hi afegeix, en ordre fix, només els filtres que
+// tenen valor. '' si no en queda cap.
+function escriuFiltresALURL(estat, cadenaActual) {
+  var params = new URLSearchParams(cadenaActual);
+  PARAMETRES_FILTRE.forEach(function (nom) {
+    params.delete(nom);
+  });
+  PARAMETRES_FILTRE.forEach(function (nom) {
+    if (estat[nom] !== '') {
+      params.append(nom, estat[nom]);
+    }
+  });
+  var text = params.toString();
+  if (text === '') {
+    return '';
+  }
+  return '?' + text;
 }
 
 // --------------------------------------------------------------- etiquetes
@@ -233,6 +302,10 @@ if (typeof module !== 'undefined' && module.exports) {
     esLlargaDurada: esLlargaDurada,
     esdevenimentsFiltrats: esdevenimentsFiltrats,
     passaFiltreDates: passaFiltreDates,
+    PARAMETRES_FILTRE: PARAMETRES_FILTRE,
+    esDataDeFiltre: esDataDeFiltre,
+    llegeixFiltresDeLURL: llegeixFiltresDeLURL,
+    escriuFiltresALURL: escriuFiltresALURL,
     etiquetaDiaCa: etiquetaDiaCa,
     etiquetaDiaFr: etiquetaDiaFr,
     finsAl: finsAl,

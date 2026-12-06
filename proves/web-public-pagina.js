@@ -370,12 +370,14 @@ async function esperaPromeses() {
 }
 
 // Carrega index.html a un context nou i espera la primera càrrega de dades.
-// Opcions: avui ('AAAA-MM-DD', obligatori), cerca ('?prova=1'), dades (llista),
+// Opcions: avui ('AAAA-MM-DD', obligatori), cerca ('?prova=1&comarca=…'), dades (llista),
 // fallaCarrega (cert per fer fallar la càrrega). Torna:
 //   ctx          el món de la pàgina (funcions i variables globals)
 //   element(id)  l'element fals d'aquell id
 //   document     el document fals
 //   peticions    els URL demanats al fetch
+//   adreces      les adreces escrites amb history.replaceState
+//   cercaActual() la cadena de cerca de l'adreça ara mateix
 //   errors       el que la pàgina ha escrit amb console.error
 async function carregaWebPublic(opcions) {
   var document = creaDocumentFals();
@@ -383,8 +385,20 @@ async function carregaWebPublic(opcions) {
   var errors = [];
   var desat = {};
 
+  var adreces = [];
   var window = {
-    location: { search: opcions.cerca || '' },
+    location: { pathname: '/', search: opcions.cerca || '', hash: '' },
+    history: {
+      replaceState: function (estat, titol, adreca) {
+        adreces.push(adreca);
+        var cerca = /\?[^#]*/.exec(adreca);
+        if (cerca) {
+          window.location.search = cerca[0];
+        } else {
+          window.location.search = '';
+        }
+      }
+    },
     matchMedia: function () {
       return { matches: false };
     }
@@ -428,6 +442,10 @@ async function carregaWebPublic(opcions) {
     document: document,
     element: document.getElementById,
     peticions: peticions,
+    adreces: adreces,
+    cercaActual: function () {
+      return window.location.search;
+    },
     errors: errors
   };
 }
@@ -435,7 +453,7 @@ async function carregaWebPublic(opcions) {
 
 // --- Accions de l'usuari ----------------------------------------------------
 
-// Pitja el botó de comarca que porta aquest nom ('Totes' inclòs).
+// Pitja el botó de comarca que porta aquest nom ('' per a «Totes»).
 function triaComarca(pagina, nom) {
   var botons = pagina.document.querySelectorAll('.boto-comarca');
   var boto = botons.filter(function (b) {
@@ -447,7 +465,7 @@ function triaComarca(pagina, nom) {
   boto.dispara('click');
 }
 
-// Tria una categoria al selector ('Totes' inclòs).
+// Tria una categoria al selector ('' per a «Totes les categories»).
 function triaCategoria(pagina, valor) {
   var selector = pagina.element('selector-categoria');
   selector.value = valor;
