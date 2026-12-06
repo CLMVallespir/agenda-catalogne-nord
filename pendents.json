@@ -1,6 +1,6 @@
 [
   {
-    "id": "2026-12-06-marche-de-noel",
+    "id": "2026-12-06-mercat-de-nadal",
     "titol": "Mercat de Nadal",
     "data_inici": "2026-12-06",
     "data_fi": "2026-12-06",
@@ -12,9 +12,9 @@
     "descripcio_ca": "Aquesta és la tercera edició del mercat de Nadal de Sant Joan la Cella, amb parades de creadors i expositors que ofereixen moltes idees de regal per a les festes. Hi haurà servei de restauració i un ambient festiu per a infants i adults. Els infants poden participar en un gran concurs de dibuixos de Nadal, i el Pare Noel hi serà acompanyat d'una fotògrafa professional; les fotografies amb ell són un servei de pagament.",
     "descripcio_fr": "Il s'agit de la troisième édition du marché de Noël de Sant Joan la Cella, avec des stands de créateurs et d'exposants qui proposent de nombreuses idées cadeaux pour les fêtes. Une restauration est assurée sur place et une ambiance festive est prévue pour les petits et les grands. Les enfants peuvent participer à un grand concours de dessins de Noël, et le Père Noël sera présent accompagné d'une photographe professionnelle ; les photos avec lui sont un service payant.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-sjl-marchedenoel26.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588629/Aspres-sjl-marchedenoel26_rnngor.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.442Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52OI3G] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
