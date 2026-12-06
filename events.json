@@ -3715,5 +3715,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.442Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-10-cinema-karma",
+    "titol": "Cinema «Karma»",
+    "data_inici": "2026-12-10",
+    "data_fi": "2026-12-10",
+    "hora": "18:15",
+    "lloc": "Cinéma \"Le Casteil\"",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Cinema",
+    "descripcio_ca": "S'hi projecta la pel·lícula Karma, un drama i thriller de Guillaume Canet, amb Marion Cotillard i Denis Ménochet en el repartiment. La durada de la pel·lícula és de dues hores i vint minuts.",
+    "descripcio_fr": "Le film Karma est projeté. Il s'agit d'un drame et thriller de Guillaume Canet, avec Marion Cotillard et Denis Ménochet. Sa durée est de deux heures et vingt minutes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589185/karma-affiche_r8hrx0.webp",
+    "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.649Z",
+    "periodicitat": ""
   }
 ]
