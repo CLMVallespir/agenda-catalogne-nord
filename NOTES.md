@@ -925,7 +925,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-010.
+següent és l'ENC-011.
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -939,6 +939,7 @@ següent és l'ENC-010.
 | 007 | 2026-10-07 | Les portes manuals: imatge, dates invertides, D-04 i D-05 | fet; el Worker, enganxat el 30 d'octubre |
 | 008 | 2026-12-06 | Xarxa del web públic i partició d'`app.js` | 27 proves; la lògica sense DOM a `agenda-logica.js`, cap canvi visible |
 | 009 | 2026-12-06 | L'estat dels filtres a l'adreça | `?comarca=…&categoria=…&des=…&fins=…`, amb `replaceState`; `estatFiltres` amb `''` per «sense filtre»; 38 proves |
+| 010 | 2026-12-06 | La llista: dies enganxats, «Avui»/«Demà», recompte | una `section#d-AAAA-MM-DD` per dia amb la capçalera `sticky` sota la barra (`--sticky-top`); recompte viu `aria-live`; 49 proves |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

@@ -348,6 +348,18 @@ body {
 
 main { padding-top: 1rem; padding-bottom: 2rem; min-height: 50vh; }
 
+/* Un salt a un dia (#d-AAAA-MM-DD) no queda tapat per la barra enganxada:
+   app.js en mesura l'alçada i l'escriu a --sticky-top (D-14). */
+html { scroll-padding-top: var(--sticky-top, 0px); }
+
+/* Recompte viu sobre la llista: «24 de 213 actes · 24 sur 213 événements». */
+.recompte { margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--tinta-suau); }
+.recompte .recompte-fr { font-family: var(--tipo-serif); font-style: italic; font-weight: normal; }
+
+/* «Esborra els filtres», sota el missatge de cap coincidència. */
+#boto-esborra-filtres { display: block; margin: -2rem auto 2rem; }
+#boto-esborra-filtres[hidden] { display: none; }
+
 /* --------------------------------------------------------------------
    Capçalera de dia: "21 Juny, Dimarts · 21 Juin, Mardi".
    Text en tinta; l'únic color és el punt d'accent (vermell en clar,
@@ -374,6 +386,18 @@ main { padding-top: 1rem; padding-bottom: 2rem; min-height: 50vh; }
   border-radius: 50%;
   background: var(--accent);
   align-self: center;
+}
+/* A la llista per dies, la capçalera del dia s'enganxa just sota la barra
+   de filtres mentre es miren els actes d'aquell dia (D-14). El marge de dalt
+   baixa el que puja el farciment, perquè res no es mogui en repòs. */
+.dia .titol-dia {
+  position: sticky;
+  top: var(--sticky-top, 0px);
+  z-index: 5;
+  background: var(--fons);
+  margin-top: 1.35rem;
+  padding-top: 0.5rem;
+  transition: background-color 0.2s ease;
 }
 .titol-dia .dia-fr {
   font-family: var(--tipo-serif);

@@ -65,7 +65,7 @@ test('el mòdul exporta exactament les funcions i constants que la pàgina veu c
       assert.equal(String(p.ctx[nom]), String(logica[nom]), nom);
     }
   });
-  assert.equal(Object.keys(logica).length, 20);
+  assert.equal(Object.keys(logica).length, 25);
 });
 
 
@@ -233,4 +233,39 @@ test('filtres a l’adreça: l’ordre dels paràmetres és sempre el mateix', f
     esperat);
   assert.equal(logica.escriuFiltresALURL(llegeix(esperat), ''), esperat);
   assert.deepEqual(logica.PARAMETRES_FILTRE, ['comarca', 'categoria', 'des', 'fins']);
+});
+
+
+// --- La llista: Avui/Demà, data completa, recompte (ENC-010) ------------------
+
+test('etiquetaRelativa: avui, demà, demà passat, ahir; canvi de mes i d’any', function () {
+  assert.deepEqual(logica.etiquetaRelativa(data('2026-12-05'), data('2026-12-05')), { ca: 'Avui', fr: 'Aujourd’hui' });
+  assert.deepEqual(logica.etiquetaRelativa(data('2026-12-06'), data('2026-12-05')), { ca: 'Demà', fr: 'Demain' });
+  assert.equal(logica.etiquetaRelativa(data('2026-12-07'), data('2026-12-05')), null);
+  assert.equal(logica.etiquetaRelativa(data('2026-12-04'), data('2026-12-05')), null);
+  assert.deepEqual(logica.etiquetaRelativa(data('2026-12-01'), data('2026-11-30')), { ca: 'Demà', fr: 'Demain' });
+  assert.deepEqual(logica.etiquetaRelativa(data('2027-01-01'), data('2026-12-31')), { ca: 'Demà', fr: 'Demain' });
+  assert.equal(logica.etiquetaRelativa(data('2027-01-01'), data('2026-12-30')), null);
+  // el canvi d'hora de primavera (29 de març de 2026) no fa de demà un altre dia
+  assert.deepEqual(logica.etiquetaRelativa(data('2026-03-29'), data('2026-03-28')), { ca: 'Demà', fr: 'Demain' });
+});
+
+test('dataCompleta: dia de la setmana, d’abril / de maig, 1er, any', function () {
+  assert.equal(logica.dataCompleta(data('2026-12-05')), 'Dissabte 5 de desembre de 2026 · Samedi 5 décembre 2026');
+  assert.equal(logica.dataCompleta(data('2027-04-01')), 'Dijous 1 d’abril de 2027 · Jeudi 1er avril 2027');
+});
+
+test('textRecompte: 0, 1, n i amb filtres', function () {
+  assert.deepEqual(logica.textRecompte(0, 0, false), { ca: '0 actes', fr: '0 événement' });
+  assert.deepEqual(logica.textRecompte(1, 1, false), { ca: '1 acte', fr: '1 événement' });
+  assert.deepEqual(logica.textRecompte(213, 213, false), { ca: '213 actes', fr: '213 événements' });
+  assert.deepEqual(logica.textRecompte(24, 213, true), { ca: '24 de 213 actes', fr: '24 sur 213 événements' });
+  assert.deepEqual(logica.textRecompte(0, 213, true), { ca: '0 de 213 actes', fr: '0 sur 213 événements' });
+  assert.deepEqual(logica.textRecompte(1, 1, true), { ca: '1 de 1 acte', fr: '1 sur 1 événement' });
+});
+
+test('hiHaFiltres: qualsevol dels quatre', function () {
+  assert.equal(logica.hiHaFiltres(SENSE_FILTRES), false);
+  assert.equal(logica.hiHaFiltres({ comarca: '', categoria: '', des: '', fins: '2026-06-01' }), true);
+  assert.equal(logica.hiHaFiltres({ comarca: 'Capcir', categoria: '', des: '', fins: '' }), true);
 });

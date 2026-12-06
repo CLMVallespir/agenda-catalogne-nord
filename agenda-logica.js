@@ -274,6 +274,42 @@ function finsAl(textData) {
   return ca + ' · Jusqu’au ' + diaFr + ' ' + mesFr;
 }
 
+// Torna «Avui» o «Demà» si la data és avui o demà (Date local a mitjanit),
+// { ca, fr }; null per a qualsevol altre dia.
+function etiquetaRelativa(data, avui) {
+  var dies = Math.round((data.getTime() - avui.getTime()) / MS_PER_DIA);
+  if (dies === 0) {
+    return { ca: 'Avui', fr: 'Aujourd’hui' };
+  }
+  if (dies === 1) {
+    return { ca: 'Demà', fr: 'Demain' };
+  }
+  return null;
+}
+
+// Data completa, per als lectors de pantalla:
+// "Dissabte 5 de desembre de 2026 · Samedi 5 décembre 2026".
+function dataCompleta(data) {
+  var dia = data.getDate();
+  var mesCa = MESOS_CA[data.getMonth()];
+  var prepMes;
+  if (comencaAmbVocal(mesCa)) {
+    prepMes = 'd’';
+  } else {
+    prepMes = 'de ';
+  }
+  var diaFr;
+  if (dia === 1) {
+    diaFr = '1er';
+  } else {
+    diaFr = String(dia);
+  }
+  var any = data.getFullYear();
+  var ca = DIES_CA[data.getDay()] + ' ' + dia + ' ' + prepMes + mesCa + ' de ' + any;
+  var fr = DIES_FR[data.getDay()] + ' ' + diaFr + ' ' + MESOS_FR[data.getMonth()] + ' ' + any;
+  return ca + ' · ' + fr;
+}
+
 // Diu si una paraula comença amb vocal (per a la contracció de/d').
 function comencaAmbVocal(paraula) {
   return 'aeiouàéèíòóú'.indexOf(paraula.charAt(0)) !== -1;
@@ -284,6 +320,44 @@ function majuscula(paraula) {
   return paraula.charAt(0).toUpperCase() + paraula.slice(1);
 }
 
+
+// --------------------------------------------------------------- recompte
+
+// Text del recompte, { ca, fr }: «213 actes» / «213 événements» sense
+// filtres, «24 de 213 actes» / «24 sur 213 événements» amb filtres. El plural
+// el diu Intl.PluralRules (amb filtres, el del total, que va davant del nom).
+function textRecompte(nombre, total, ambFiltres) {
+  if (ambFiltres) {
+    return {
+      ca: nombre + ' de ' + total + ' ' + nomActes(total, 'ca'),
+      fr: nombre + ' sur ' + total + ' ' + nomActes(total, 'fr')
+    };
+  }
+  return {
+    ca: nombre + ' ' + nomActes(nombre, 'ca'),
+    fr: nombre + ' ' + nomActes(nombre, 'fr')
+  };
+}
+
+// «acte»/«actes» en català, «événement»/«événements» en francès.
+function nomActes(nombre, llengua) {
+  var forma = new Intl.PluralRules(llengua).select(nombre);
+  if (llengua === 'fr') {
+    if (forma === 'one') {
+      return 'événement';
+    }
+    return 'événements';
+  }
+  if (forma === 'one') {
+    return 'acte';
+  }
+  return 'actes';
+}
+
+// Diu si hi ha algun filtre actiu a l'estat ({ comarca, categoria, des, fins }).
+function hiHaFiltres(estat) {
+  return estat.comarca !== '' || estat.categoria !== '' || estat.des !== '' || estat.fins !== '';
+}
 
 // ---------------------------------------------------------------- per a Node
 
@@ -309,6 +383,11 @@ if (typeof module !== 'undefined' && module.exports) {
     etiquetaDiaCa: etiquetaDiaCa,
     etiquetaDiaFr: etiquetaDiaFr,
     finsAl: finsAl,
+    etiquetaRelativa: etiquetaRelativa,
+    dataCompleta: dataCompleta,
+    textRecompte: textRecompte,
+    nomActes: nomActes,
+    hiHaFiltres: hiHaFiltres,
     comencaAmbVocal: comencaAmbVocal,
     majuscula: majuscula
   };

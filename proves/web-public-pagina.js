@@ -37,8 +37,8 @@ var PAGINA = path.join(ARREL, 'index.html');
 // Els contenidors que la pàgina omple, en l'ordre en què se serialitzen.
 var IDS_PINTATS = [
   'filtre-comarques', 'selector-categoria', 'boto-esborra-dates',
-  'missatge-estat', 'llista-esdeveniments', 'franja-llarga-durada',
-  'llista-llarga-durada'
+  'recompte', 'missatge-estat', 'boto-esborra-filtres',
+  'llista-esdeveniments', 'franja-llarga-durada', 'llista-llarga-durada'
 ];
 
 
@@ -84,8 +84,15 @@ function ElementFals(etiqueta) {
   this.href = '';
   this.loading = '';
   this.enfocat = 0;
+  this.offsetHeight = 0;
+  this.propietatsCss = {};
 
   var element = this;
+  this.style = {
+    setProperty: function (nom, valor) {
+      element.propietatsCss[nom] = String(valor);
+    }
+  };
   this.classList = {
     add: function (nom) {
       if (element.classes.indexOf(nom) === -1) {
@@ -401,7 +408,9 @@ async function carregaWebPublic(opcions) {
     },
     matchMedia: function () {
       return { matches: false };
-    }
+    },
+    escoltes: {},
+    addEventListener: ElementFals.prototype.addEventListener
   };
   var localStorage = {
     getItem: function (clau) {

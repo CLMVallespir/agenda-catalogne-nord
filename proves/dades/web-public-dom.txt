@@ -22,167 +22,187 @@ select id="selector-categoria"
   option value="Esports" text="Esports · Sports"
   option value="Vida associativa" text="Vida associativa · Vie associative"
 button.boto-esborra-dates id="boto-esborra-dates" hidden
+p.recompte id="recompte"
+  span.recompte-ca text="11 actes"
+  span.recompte-fr lang="fr" text=" · 11 événements"
 p.missatge-estat id="missatge-estat" hidden text="S’està carregant l’agenda… · Chargement de l’agenda…"
+button.boto-esborra-dates id="boto-esborra-filtres" hidden
 div id="llista-esdeveniments"
-  h2.titol-dia
-    span.dia-ca text="21 Juny, Diumenge"
-    span.dia-fr lang="fr" text="· 21 Juin, Dimanche"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M9 18V6l10-2v12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/></svg>"
-      span.banderola-categoria text="Música"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Festa de la Música a Perpinyà"
-      p.comarca text="Rosselló"
-      p.meta
-        span.quan text="19:00 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Plaça de la República, Perpinyà"
-      div.detalls
-        p.descripcio-ca text="Concerts gratuïts al cor de Perpinyà amb grups del país. La plaça de la República acull escenaris oberts des del vespre fins a mitjanit. Hi haurà food trucks i espai per ballar."
-        p.descripcio-fr lang="fr" text="Concerts gratuits au cœur de Perpignan avec des groupes du pays. La place de la République accueille des scènes ouvertes du soir jusqu'à minuit. Food trucks et espace de danse sur place."
-        p.associacio text="Organitza · Organise : Casa de la Música del Rosselló"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="4 Juliol, Dissabte"
-    span.dia-fr lang="fr" text="· 4 Juillet, Samedi"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M14 6l4 4M16 4l4 4-2 2-4-4zM14 8l-9 9 1.5 1.5 9-9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Taller"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Taller de ceràmica catalana"
-      p.comarca text="Conflent"
-      p.meta
-        span.quan text="10:00 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Casa de la Vila, Prada"
-      div.detalls
-        p.descripcio-ca text="Taller d'iniciació a la ceràmica tradicional catalana per a adults i joves a partir de 12 anys. El material va inclòs i cada participant s'endú la seva peça. Cal inscripció prèvia."
-        p.descripcio-fr lang="fr" text="Atelier d'initiation à la céramique traditionnelle catalane pour adultes et jeunes à partir de 12 ans. Le matériel est inclus et chaque participant repart avec sa pièce. Inscription préalable obligatoire."
-        p.associacio text="Organitza · Organise : Terres del Conflent"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="1 Agost, Dissabte"
-    span.dia-fr lang="fr" text="· 1er Août, Samedi"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 8h16l-1.5 11.5H5.5L4 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M8.5 8l3-4.5M15.5 8l-3-4.5M9 12v4M15 12v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Mercat"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Mercat nocturn d'artesania"
-      p.comarca text="Capcir"
-      p.meta
-        span.quan text="18:30 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Carrer Major, Formiguera"
-      div.detalls
-        p.descripcio-ca text="Mercat nocturn amb artesans i productors del Capcir. Es podran tastar formatges, mels i embotits de muntanya mentre els tallers mostren els seus oficis. Animació musical durant tota la vetllada."
-        p.descripcio-fr lang="fr" text="Marché nocturne avec artisans et producteurs du Capcir. Dégustation de fromages, miels et charcuteries de montagne pendant que les ateliers présentent leurs métiers. Animation musicale toute la soirée."
-        p.associacio text="Organitza · Organise : Fira del Capcir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="15 Agost, Dissabte"
-    span.dia-fr lang="fr" text="· 15 Août, Samedi"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16M5 17h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Patrimoni i tradicions"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Aplec de Sant Martí d'Envalls"
-      p.comarca text="Cerdanya"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Ermita de Sant Martí d'Envalls, Angostrina"
-      div.detalls
-        p.descripcio-ca text="Aplec tradicional a l'ermita de Sant Martí d'Envalls amb missa, dinar popular i havaneres a la tarda. Cal portar el dinar; l'organització ofereix la beguda i el cafè. Caminada des del poble a les nou del matí."
-        p.descripcio-fr lang="fr" text="Aplec traditionnel à l'ermitage de Sant Martí d'Envalls avec messe, repas populaire et havaneres l'après-midi. Repas tiré du sac ; l'organisation offre la boisson et le café. Marche depuis le village à neuf heures du matin."
-        p.associacio text="Organitza · Organise : Amics de Sant Martí"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="14 Setembre, Dilluns"
-    span.dia-fr lang="fr" text="· 14 Septembre, Lundi"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><circle cx=\"14\" cy=\"4.5\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 6.5l-2.5 5.5 3.5 2.5-2 5.5M11.5 12L6 9.5M14 8.5l5 1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Dansa i ball"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment
-        a href="https://example.org/festa-major-prats" text="Ball de la festa major"
-      p.comarca text="Vallespir"
-      p.meta
-        span.quan text="18:30 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Plaça del Firal, Prats de Molló"
-      div.detalls
-        p.descripcio-ca text="La festa major de Prats de Molló es tanca amb un ball obert a tothom a la plaça del Firal. L'orquestra local farà ballar petits i grans fins a mitjanit. L'entrada és gratuïta."
-        p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
-        p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="26 Setembre, Dissabte"
-    span.dia-fr lang="fr" text="· 26 Septembre, Samedi"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Conferència"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Conferència: els trobadors del Rosselló"
-      p.comarca text="Rosselló"
-      p.meta
-        span.quan text="17:00 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Biblioteca municipal, Illa"
-      div.detalls
-        p.descripcio-ca text="Xerrada sobre la poesia trobadoresca a la Catalunya Nord medieval, amb lectura de textos originals. L'acte es clourà amb un petit refrigeri. Entrada lliure fins a omplir l'aforament."
-        p.descripcio-fr lang="fr" text="Conférence sur la poésie des troubadours dans la Catalogne Nord médiévale, avec lecture de textes originaux. La séance se terminera par un petit rafraîchissement. Entrée libre dans la limite des places disponibles."
-        p.associacio text="Organitza · Organise : Cercle d'Estudis Nord-Catalans"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="11 Octubre, Diumenge"
-    span.dia-fr lang="fr" text="· 11 Octobre, Dimanche"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M12 3c3 0 5 2.5 5 6s-2 6-5 6-5-2.5-5-6 2-6 5-6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M12 15v3M10.5 21c0-1.5 3-1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Activitat infantil"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Titelles per als menuts: «El drac de Sant Jordi»"
-      p.comarca text="Rosselló"
-      p.meta
-        span.quan text="16:00 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Teatre municipal, Elna"
-      div.detalls
-        p.descripcio-ca text="Espectacle de titelles en català per a infants a partir de 3 anys. La companyia adapta la llegenda de Sant Jordi amb música en directe. Després de la funció, els infants podran conèixer els titelles de prop."
-        p.descripcio-fr lang="fr" text="Spectacle de marionnettes en catalan pour les enfants à partir de 3 ans. La compagnie adapte la légende de Sant Jordi avec musique en direct. Après la représentation, les enfants pourront découvrir les marionnettes de près."
-        p.associacio text="Organitza · Organise : Titelles del Nord"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="7 Novembre, Dissabte"
-    span.dia-fr lang="fr" text="· 7 Novembre, Samedi"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M4 9h16M8.5 3v4M15.5 3v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Circ"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Prova hostil: comarca i categoria fora d'enum"
-      p.comarca text="Occitània"
-      p.meta
-        span.quan text="20:00 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Lloc de proves, Cotlliure"
-      div.detalls
-        p.descripcio-ca text="Esdeveniment amb una comarca i una categoria que NO són a les llistes permeses. Ha de renderitzar-se sense trencar els filtres i només ha de sortir a «Totes»."
-        p.descripcio-fr lang="fr" text="Événement avec une comarca et une catégorie hors des listes autorisées. Il doit s'afficher sans casser les filtres et n'apparaître que dans « Toutes »."
-        p.associacio text="Organitza · Organise : Associació de proves"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-06-21"
+    h2.titol-dia
+      span.dia-ca text="21 Juny, Diumenge"
+      span.dia-fr lang="fr" text="· 21 Juin, Dimanche"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M9 18V6l10-2v12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/></svg>"
+        span.banderola-categoria text="Música"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Festa de la Música a Perpinyà"
+        p.visualment-amagat text="Diumenge 21 de juny de 2026 · Dimanche 21 juin 2026"
+        p.comarca text="Rosselló"
+        p.meta
+          span.quan text="19:00 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Plaça de la República, Perpinyà"
+        div.detalls
+          p.descripcio-ca text="Concerts gratuïts al cor de Perpinyà amb grups del país. La plaça de la República acull escenaris oberts des del vespre fins a mitjanit. Hi haurà food trucks i espai per ballar."
+          p.descripcio-fr lang="fr" text="Concerts gratuits au cœur de Perpignan avec des groupes du pays. La place de la République accueille des scènes ouvertes du soir jusqu'à minuit. Food trucks et espace de danse sur place."
+          p.associacio text="Organitza · Organise : Casa de la Música del Rosselló"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-07-04"
+    h2.titol-dia
+      span.dia-ca text="4 Juliol, Dissabte"
+      span.dia-fr lang="fr" text="· 4 Juillet, Samedi"
+    article.esdeveniment.gir-dreta
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M14 6l4 4M16 4l4 4-2 2-4-4zM14 8l-9 9 1.5 1.5 9-9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>"
+        span.banderola-categoria text="Taller"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Taller de ceràmica catalana"
+        p.visualment-amagat text="Dissabte 4 de juliol de 2026 · Samedi 4 juillet 2026"
+        p.comarca text="Conflent"
+        p.meta
+          span.quan text="10:00 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Casa de la Vila, Prada"
+        div.detalls
+          p.descripcio-ca text="Taller d'iniciació a la ceràmica tradicional catalana per a adults i joves a partir de 12 anys. El material va inclòs i cada participant s'endú la seva peça. Cal inscripció prèvia."
+          p.descripcio-fr lang="fr" text="Atelier d'initiation à la céramique traditionnelle catalane pour adultes et jeunes à partir de 12 ans. Le matériel est inclus et chaque participant repart avec sa pièce. Inscription préalable obligatoire."
+          p.associacio text="Organitza · Organise : Terres del Conflent"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-08-01"
+    h2.titol-dia
+      span.dia-ca text="1 Agost, Dissabte"
+      span.dia-fr lang="fr" text="· 1er Août, Samedi"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 8h16l-1.5 11.5H5.5L4 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M8.5 8l3-4.5M15.5 8l-3-4.5M9 12v4M15 12v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
+        span.banderola-categoria text="Mercat"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Mercat nocturn d'artesania"
+        p.visualment-amagat text="Dissabte 1 d’agost de 2026 · Samedi 1er août 2026"
+        p.comarca text="Capcir"
+        p.meta
+          span.quan text="18:30 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Carrer Major, Formiguera"
+        div.detalls
+          p.descripcio-ca text="Mercat nocturn amb artesans i productors del Capcir. Es podran tastar formatges, mels i embotits de muntanya mentre els tallers mostren els seus oficis. Animació musical durant tota la vetllada."
+          p.descripcio-fr lang="fr" text="Marché nocturne avec artisans et producteurs du Capcir. Dégustation de fromages, miels et charcuteries de montagne pendant que les ateliers présentent leurs métiers. Animation musicale toute la soirée."
+          p.associacio text="Organitza · Organise : Fira del Capcir"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-08-15"
+    h2.titol-dia
+      span.dia-ca text="15 Agost, Dissabte"
+      span.dia-fr lang="fr" text="· 15 Août, Samedi"
+    article.esdeveniment.gir-dreta
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16M5 17h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+        span.banderola-categoria text="Patrimoni i tradicions"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Aplec de Sant Martí d'Envalls"
+        p.visualment-amagat text="Dissabte 15 d’agost de 2026 · Samedi 15 août 2026"
+        p.comarca text="Cerdanya"
+        p.meta
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Ermita de Sant Martí d'Envalls, Angostrina"
+        div.detalls
+          p.descripcio-ca text="Aplec tradicional a l'ermita de Sant Martí d'Envalls amb missa, dinar popular i havaneres a la tarda. Cal portar el dinar; l'organització ofereix la beguda i el cafè. Caminada des del poble a les nou del matí."
+          p.descripcio-fr lang="fr" text="Aplec traditionnel à l'ermitage de Sant Martí d'Envalls avec messe, repas populaire et havaneres l'après-midi. Repas tiré du sac ; l'organisation offre la boisson et le café. Marche depuis le village à neuf heures du matin."
+          p.associacio text="Organitza · Organise : Amics de Sant Martí"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-09-14"
+    h2.titol-dia
+      span.dia-ca text="14 Setembre, Dilluns"
+      span.dia-fr lang="fr" text="· 14 Septembre, Lundi"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><circle cx=\"14\" cy=\"4.5\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 6.5l-2.5 5.5 3.5 2.5-2 5.5M11.5 12L6 9.5M14 8.5l5 1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+        span.banderola-categoria text="Dansa i ball"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment
+          a href="https://example.org/festa-major-prats" text="Ball de la festa major"
+        p.visualment-amagat text="Dilluns 14 de setembre de 2026 · Lundi 14 septembre 2026"
+        p.comarca text="Vallespir"
+        p.meta
+          span.quan text="18:30 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Plaça del Firal, Prats de Molló"
+        div.detalls
+          p.descripcio-ca text="La festa major de Prats de Molló es tanca amb un ball obert a tothom a la plaça del Firal. L'orquestra local farà ballar petits i grans fins a mitjanit. L'entrada és gratuïta."
+          p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
+          p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-09-26"
+    h2.titol-dia
+      span.dia-ca text="26 Setembre, Dissabte"
+      span.dia-fr lang="fr" text="· 26 Septembre, Samedi"
+    article.esdeveniment.gir-dreta
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
+        span.banderola-categoria text="Conferència"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Conferència: els trobadors del Rosselló"
+        p.visualment-amagat text="Dissabte 26 de setembre de 2026 · Samedi 26 septembre 2026"
+        p.comarca text="Rosselló"
+        p.meta
+          span.quan text="17:00 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Biblioteca municipal, Illa"
+        div.detalls
+          p.descripcio-ca text="Xerrada sobre la poesia trobadoresca a la Catalunya Nord medieval, amb lectura de textos originals. L'acte es clourà amb un petit refrigeri. Entrada lliure fins a omplir l'aforament."
+          p.descripcio-fr lang="fr" text="Conférence sur la poésie des troubadours dans la Catalogne Nord médiévale, avec lecture de textes originaux. La séance se terminera par un petit rafraîchissement. Entrée libre dans la limite des places disponibles."
+          p.associacio text="Organitza · Organise : Cercle d'Estudis Nord-Catalans"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-10-11"
+    h2.titol-dia
+      span.dia-ca text="11 Octubre, Diumenge"
+      span.dia-fr lang="fr" text="· 11 Octobre, Dimanche"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M12 3c3 0 5 2.5 5 6s-2 6-5 6-5-2.5-5-6 2-6 5-6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M12 15v3M10.5 21c0-1.5 3-1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
+        span.banderola-categoria text="Activitat infantil"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Titelles per als menuts: «El drac de Sant Jordi»"
+        p.visualment-amagat text="Diumenge 11 d’octubre de 2026 · Dimanche 11 octobre 2026"
+        p.comarca text="Rosselló"
+        p.meta
+          span.quan text="16:00 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Teatre municipal, Elna"
+        div.detalls
+          p.descripcio-ca text="Espectacle de titelles en català per a infants a partir de 3 anys. La companyia adapta la llegenda de Sant Jordi amb música en directe. Després de la funció, els infants podran conèixer els titelles de prop."
+          p.descripcio-fr lang="fr" text="Spectacle de marionnettes en catalan pour les enfants à partir de 3 ans. La compagnie adapte la légende de Sant Jordi avec musique en direct. Après la représentation, les enfants pourront découvrir les marionnettes de près."
+          p.associacio text="Organitza · Organise : Titelles del Nord"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-11-07"
+    h2.titol-dia
+      span.dia-ca text="7 Novembre, Dissabte"
+      span.dia-fr lang="fr" text="· 7 Novembre, Samedi"
+    article.esdeveniment.gir-dreta
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M4 9h16M8.5 3v4M15.5 3v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
+        span.banderola-categoria text="Circ"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Prova hostil: comarca i categoria fora d'enum"
+        p.visualment-amagat text="Dissabte 7 de novembre de 2026 · Samedi 7 novembre 2026"
+        p.comarca text="Occitània"
+        p.meta
+          span.quan text="20:00 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Lloc de proves, Cotlliure"
+        div.detalls
+          p.descripcio-ca text="Esdeveniment amb una comarca i una categoria que NO són a les llistes permeses. Ha de renderitzar-se sense trencar els filtres i només ha de sortir a «Totes»."
+          p.descripcio-fr lang="fr" text="Événement avec une comarca et une catégorie hors des listes autorisées. Il doit s'afficher sans casser les filtres et n'apparaître que dans « Toutes »."
+          p.associacio text="Organitza · Organise : Associació de proves"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
   article.esdeveniment.gir-esquerra
@@ -263,29 +283,35 @@ select id="selector-categoria"
   option value="Esports" text="Esports · Sports"
   option value="Vida associativa" text="Vida associativa · Vie associative"
 button.boto-esborra-dates id="boto-esborra-dates" hidden
+p.recompte id="recompte"
+  span.recompte-ca text="3 de 11 actes"
+  span.recompte-fr lang="fr" text=" · 3 sur 11 événements"
 p.missatge-estat id="missatge-estat" hidden text="S’està carregant l’agenda… · Chargement de l’agenda…"
+button.boto-esborra-dates id="boto-esborra-filtres" hidden
 div id="llista-esdeveniments"
-  h2.titol-dia
-    span.dia-ca text="14 Setembre, Dilluns"
-    span.dia-fr lang="fr" text="· 14 Septembre, Lundi"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><circle cx=\"14\" cy=\"4.5\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 6.5l-2.5 5.5 3.5 2.5-2 5.5M11.5 12L6 9.5M14 8.5l5 1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Dansa i ball"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment
-        a href="https://example.org/festa-major-prats" text="Ball de la festa major"
-      p.comarca text="Vallespir"
-      p.meta
-        span.quan text="18:30 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Plaça del Firal, Prats de Molló"
-      div.detalls
-        p.descripcio-ca text="La festa major de Prats de Molló es tanca amb un ball obert a tothom a la plaça del Firal. L'orquestra local farà ballar petits i grans fins a mitjanit. L'entrada és gratuïta."
-        p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
-        p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-09-14"
+    h2.titol-dia
+      span.dia-ca text="14 Setembre, Dilluns"
+      span.dia-fr lang="fr" text="· 14 Septembre, Lundi"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><circle cx=\"14\" cy=\"4.5\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 6.5l-2.5 5.5 3.5 2.5-2 5.5M11.5 12L6 9.5M14 8.5l5 1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+        span.banderola-categoria text="Dansa i ball"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment
+          a href="https://example.org/festa-major-prats" text="Ball de la festa major"
+        p.visualment-amagat text="Dilluns 14 de setembre de 2026 · Lundi 14 septembre 2026"
+        p.comarca text="Vallespir"
+        p.meta
+          span.quan text="18:30 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Plaça del Firal, Prats de Molló"
+        div.detalls
+          p.descripcio-ca text="La festa major de Prats de Molló es tanca amb un ball obert a tothom a la plaça del Firal. L'orquestra local farà ballar petits i grans fins a mitjanit. L'entrada és gratuïta."
+          p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
+          p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
   article.esdeveniment.gir-esquerra
@@ -347,28 +373,34 @@ select id="selector-categoria" value="Música"
   option value="Esports" text="Esports · Sports"
   option value="Vida associativa" text="Vida associativa · Vie associative"
 button.boto-esborra-dates id="boto-esborra-dates" hidden
+p.recompte id="recompte"
+  span.recompte-ca text="1 de 11 actes"
+  span.recompte-fr lang="fr" text=" · 1 sur 11 événements"
 p.missatge-estat id="missatge-estat" hidden text="S’està carregant l’agenda… · Chargement de l’agenda…"
+button.boto-esborra-dates id="boto-esborra-filtres" hidden
 div id="llista-esdeveniments"
-  h2.titol-dia
-    span.dia-ca text="21 Juny, Diumenge"
-    span.dia-fr lang="fr" text="· 21 Juin, Dimanche"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M9 18V6l10-2v12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/></svg>"
-      span.banderola-categoria text="Música"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Festa de la Música a Perpinyà"
-      p.comarca text="Rosselló"
-      p.meta
-        span.quan text="19:00 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Plaça de la República, Perpinyà"
-      div.detalls
-        p.descripcio-ca text="Concerts gratuïts al cor de Perpinyà amb grups del país. La plaça de la República acull escenaris oberts des del vespre fins a mitjanit. Hi haurà food trucks i espai per ballar."
-        p.descripcio-fr lang="fr" text="Concerts gratuits au cœur de Perpignan avec des groupes du pays. La place de la République accueille des scènes ouvertes du soir jusqu'à minuit. Food trucks et espace de danse sur place."
-        p.associacio text="Organitza · Organise : Casa de la Música del Rosselló"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-06-21"
+    h2.titol-dia
+      span.dia-ca text="21 Juny, Diumenge"
+      span.dia-fr lang="fr" text="· 21 Juin, Dimanche"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M9 18V6l10-2v12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/></svg>"
+        span.banderola-categoria text="Música"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Festa de la Música a Perpinyà"
+        p.visualment-amagat text="Diumenge 21 de juny de 2026 · Dimanche 21 juin 2026"
+        p.comarca text="Rosselló"
+        p.meta
+          span.quan text="19:00 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Plaça de la República, Perpinyà"
+        div.detalls
+          p.descripcio-ca text="Concerts gratuïts al cor de Perpinyà amb grups del país. La plaça de la República acull escenaris oberts des del vespre fins a mitjanit. Hi haurà food trucks i espai per ballar."
+          p.descripcio-fr lang="fr" text="Concerts gratuits au cœur de Perpignan avec des groupes du pays. La place de la République accueille des scènes ouvertes du soir jusqu'à minuit. Food trucks et espace de danse sur place."
+          p.associacio text="Organitza · Organise : Casa de la Música del Rosselló"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 section.franja-llarga id="franja-llarga-durada" hidden
 div id="llista-llarga-durada"
 === del 2026-08-01 al 2026-09-30
@@ -395,87 +427,99 @@ select id="selector-categoria"
   option value="Esports" text="Esports · Sports"
   option value="Vida associativa" text="Vida associativa · Vie associative"
 button.boto-esborra-dates id="boto-esborra-dates"
+p.recompte id="recompte"
+  span.recompte-ca text="5 de 11 actes"
+  span.recompte-fr lang="fr" text=" · 5 sur 11 événements"
 p.missatge-estat id="missatge-estat" hidden text="S’està carregant l’agenda… · Chargement de l’agenda…"
+button.boto-esborra-dates id="boto-esborra-filtres" hidden
 div id="llista-esdeveniments"
-  h2.titol-dia
-    span.dia-ca text="1 Agost, Dissabte"
-    span.dia-fr lang="fr" text="· 1er Août, Samedi"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 8h16l-1.5 11.5H5.5L4 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M8.5 8l3-4.5M15.5 8l-3-4.5M9 12v4M15 12v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Mercat"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Mercat nocturn d'artesania"
-      p.comarca text="Capcir"
-      p.meta
-        span.quan text="18:30 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Carrer Major, Formiguera"
-      div.detalls
-        p.descripcio-ca text="Mercat nocturn amb artesans i productors del Capcir. Es podran tastar formatges, mels i embotits de muntanya mentre els tallers mostren els seus oficis. Animació musical durant tota la vetllada."
-        p.descripcio-fr lang="fr" text="Marché nocturne avec artisans et producteurs du Capcir. Dégustation de fromages, miels et charcuteries de montagne pendant que les ateliers présentent leurs métiers. Animation musicale toute la soirée."
-        p.associacio text="Organitza · Organise : Fira del Capcir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="15 Agost, Dissabte"
-    span.dia-fr lang="fr" text="· 15 Août, Samedi"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16M5 17h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Patrimoni i tradicions"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Aplec de Sant Martí d'Envalls"
-      p.comarca text="Cerdanya"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Ermita de Sant Martí d'Envalls, Angostrina"
-      div.detalls
-        p.descripcio-ca text="Aplec tradicional a l'ermita de Sant Martí d'Envalls amb missa, dinar popular i havaneres a la tarda. Cal portar el dinar; l'organització ofereix la beguda i el cafè. Caminada des del poble a les nou del matí."
-        p.descripcio-fr lang="fr" text="Aplec traditionnel à l'ermitage de Sant Martí d'Envalls avec messe, repas populaire et havaneres l'après-midi. Repas tiré du sac ; l'organisation offre la boisson et le café. Marche depuis le village à neuf heures du matin."
-        p.associacio text="Organitza · Organise : Amics de Sant Martí"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="14 Setembre, Dilluns"
-    span.dia-fr lang="fr" text="· 14 Septembre, Lundi"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><circle cx=\"14\" cy=\"4.5\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 6.5l-2.5 5.5 3.5 2.5-2 5.5M11.5 12L6 9.5M14 8.5l5 1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Dansa i ball"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment
-        a href="https://example.org/festa-major-prats" text="Ball de la festa major"
-      p.comarca text="Vallespir"
-      p.meta
-        span.quan text="18:30 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Plaça del Firal, Prats de Molló"
-      div.detalls
-        p.descripcio-ca text="La festa major de Prats de Molló es tanca amb un ball obert a tothom a la plaça del Firal. L'orquestra local farà ballar petits i grans fins a mitjanit. L'entrada és gratuïta."
-        p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
-        p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  h2.titol-dia
-    span.dia-ca text="26 Setembre, Dissabte"
-    span.dia-fr lang="fr" text="· 26 Septembre, Samedi"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Conferència"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Conferència: els trobadors del Rosselló"
-      p.comarca text="Rosselló"
-      p.meta
-        span.quan text="17:00 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Biblioteca municipal, Illa"
-      div.detalls
-        p.descripcio-ca text="Xerrada sobre la poesia trobadoresca a la Catalunya Nord medieval, amb lectura de textos originals. L'acte es clourà amb un petit refrigeri. Entrada lliure fins a omplir l'aforament."
-        p.descripcio-fr lang="fr" text="Conférence sur la poésie des troubadours dans la Catalogne Nord médiévale, avec lecture de textes originaux. La séance se terminera par un petit rafraîchissement. Entrée libre dans la limite des places disponibles."
-        p.associacio text="Organitza · Organise : Cercle d'Estudis Nord-Catalans"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-08-01"
+    h2.titol-dia
+      span.dia-ca text="1 Agost, Dissabte"
+      span.dia-fr lang="fr" text="· 1er Août, Samedi"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 8h16l-1.5 11.5H5.5L4 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M8.5 8l3-4.5M15.5 8l-3-4.5M9 12v4M15 12v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
+        span.banderola-categoria text="Mercat"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Mercat nocturn d'artesania"
+        p.visualment-amagat text="Dissabte 1 d’agost de 2026 · Samedi 1er août 2026"
+        p.comarca text="Capcir"
+        p.meta
+          span.quan text="18:30 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Carrer Major, Formiguera"
+        div.detalls
+          p.descripcio-ca text="Mercat nocturn amb artesans i productors del Capcir. Es podran tastar formatges, mels i embotits de muntanya mentre els tallers mostren els seus oficis. Animació musical durant tota la vetllada."
+          p.descripcio-fr lang="fr" text="Marché nocturne avec artisans et producteurs du Capcir. Dégustation de fromages, miels et charcuteries de montagne pendant que les ateliers présentent leurs métiers. Animation musicale toute la soirée."
+          p.associacio text="Organitza · Organise : Fira del Capcir"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-08-15"
+    h2.titol-dia
+      span.dia-ca text="15 Agost, Dissabte"
+      span.dia-fr lang="fr" text="· 15 Août, Samedi"
+    article.esdeveniment.gir-dreta
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16M5 17h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+        span.banderola-categoria text="Patrimoni i tradicions"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Aplec de Sant Martí d'Envalls"
+        p.visualment-amagat text="Dissabte 15 d’agost de 2026 · Samedi 15 août 2026"
+        p.comarca text="Cerdanya"
+        p.meta
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Ermita de Sant Martí d'Envalls, Angostrina"
+        div.detalls
+          p.descripcio-ca text="Aplec tradicional a l'ermita de Sant Martí d'Envalls amb missa, dinar popular i havaneres a la tarda. Cal portar el dinar; l'organització ofereix la beguda i el cafè. Caminada des del poble a les nou del matí."
+          p.descripcio-fr lang="fr" text="Aplec traditionnel à l'ermitage de Sant Martí d'Envalls avec messe, repas populaire et havaneres l'après-midi. Repas tiré du sac ; l'organisation offre la boisson et le café. Marche depuis le village à neuf heures du matin."
+          p.associacio text="Organitza · Organise : Amics de Sant Martí"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-09-14"
+    h2.titol-dia
+      span.dia-ca text="14 Setembre, Dilluns"
+      span.dia-fr lang="fr" text="· 14 Septembre, Lundi"
+    article.esdeveniment.gir-esquerra
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><circle cx=\"14\" cy=\"4.5\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 6.5l-2.5 5.5 3.5 2.5-2 5.5M11.5 12L6 9.5M14 8.5l5 1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+        span.banderola-categoria text="Dansa i ball"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment
+          a href="https://example.org/festa-major-prats" text="Ball de la festa major"
+        p.visualment-amagat text="Dilluns 14 de setembre de 2026 · Lundi 14 septembre 2026"
+        p.comarca text="Vallespir"
+        p.meta
+          span.quan text="18:30 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Plaça del Firal, Prats de Molló"
+        div.detalls
+          p.descripcio-ca text="La festa major de Prats de Molló es tanca amb un ball obert a tothom a la plaça del Firal. L'orquestra local farà ballar petits i grans fins a mitjanit. L'entrada és gratuïta."
+          p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
+          p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+  section.dia id="d-2026-09-26"
+    h2.titol-dia
+      span.dia-ca text="26 Setembre, Dissabte"
+      span.dia-fr lang="fr" text="· 26 Septembre, Samedi"
+    article.esdeveniment.gir-dreta
+      div.imatge-esdeveniment.sense-imatge
+        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
+        span.banderola-categoria text="Conferència"
+      div.cos-esdeveniment
+        h3.titol-esdeveniment text="Conferència: els trobadors del Rosselló"
+        p.visualment-amagat text="Dissabte 26 de setembre de 2026 · Samedi 26 septembre 2026"
+        p.comarca text="Rosselló"
+        p.meta
+          span.quan text="17:00 h"
+          #text " · "
+          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
+          span text="Biblioteca municipal, Illa"
+        div.detalls
+          p.descripcio-ca text="Xerrada sobre la poesia trobadoresca a la Catalunya Nord medieval, amb lectura de textos originals. L'acte es clourà amb un petit refrigeri. Entrada lliure fins a omplir l'aforament."
+          p.descripcio-fr lang="fr" text="Conférence sur la poésie des troubadours dans la Catalogne Nord médiévale, avec lecture de textes originaux. La séance se terminera par un petit rafraîchissement. Entrée libre dans la limite des places disponibles."
+          p.associacio text="Organitza · Organise : Cercle d'Estudis Nord-Catalans"
+        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
   article.esdeveniment.gir-esquerra

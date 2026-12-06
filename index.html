@@ -64,7 +64,7 @@
     </div>
   </section>
 
-  <nav class="filtres" aria-label="Filtres">
+  <nav class="filtres" id="barra-filtres" aria-label="Filtres">
     <div class="contingut filtres-interior">
       <div class="filtre-comarques" id="filtre-comarques" role="group" aria-label="Filtra per comarca / Filtrer par région">
         <!-- Els botons de comarca es generen a app.js -->
@@ -92,7 +92,10 @@
   </nav>
 
   <main class="contingut">
+    <!-- Recompte viu: quants actes surten amb els filtres d'ara (app.js, pintaRecompte). -->
+    <p id="recompte" class="recompte" aria-live="polite" hidden></p>
     <p id="missatge-estat" class="missatge-estat" hidden></p>
+    <button type="button" id="boto-esborra-filtres" class="boto-esborra-dates" hidden>Esborra els filtres · Effacer les filtres</button>
     <div id="llista-esdeveniments">
       <!-- Els esdeveniments es generen a app.js -->
     </div>
