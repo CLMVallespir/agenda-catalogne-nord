@@ -290,24 +290,57 @@ function etiquetaRelativa(data, avui) {
 // Data completa, per als lectors de pantalla:
 // "Dissabte 5 de desembre de 2026 · Samedi 5 décembre 2026".
 function dataCompleta(data) {
-  var dia = data.getDate();
-  var mesCa = MESOS_CA[data.getMonth()];
-  var prepMes;
-  if (comencaAmbVocal(mesCa)) {
-    prepMes = 'd’';
-  } else {
-    prepMes = 'de ';
-  }
-  var diaFr;
-  if (dia === 1) {
-    diaFr = '1er';
-  } else {
-    diaFr = String(dia);
-  }
   var any = data.getFullYear();
-  var ca = DIES_CA[data.getDay()] + ' ' + dia + ' ' + prepMes + mesCa + ' de ' + any;
-  var fr = DIES_FR[data.getDay()] + ' ' + diaFr + ' ' + MESOS_FR[data.getMonth()] + ' ' + any;
+  var ca = DIES_CA[data.getDay()] + ' ' + diaIMesCa(data) + ' de ' + any;
+  var fr = DIES_FR[data.getDay()] + ' ' + diaIMesFr(data) + ' ' + any;
   return ca + ' · ' + fr;
+}
+
+// "5 de desembre", "1 d’abril".
+function diaIMesCa(data) {
+  var mesCa = MESOS_CA[data.getMonth()];
+  if (comencaAmbVocal(mesCa)) {
+    return data.getDate() + ' d’' + mesCa;
+  }
+  return data.getDate() + ' de ' + mesCa;
+}
+
+// "5 décembre", "1er avril".
+function diaIMesFr(data) {
+  var dia = data.getDate();
+  var mesFr = MESOS_FR[data.getMonth()];
+  if (dia === 1) {
+    return '1er ' + mesFr;
+  }
+  return dia + ' ' + mesFr;
+}
+
+// Text de l'interval de dates d'un xip de filtre actiu, { ca, fr }:
+// "12 de desembre – 13 de desembre", "A partir del 12 de desembre",
+// "Fins al 13 de desembre". '' a les dues si no hi ha cap data.
+function textIntervalDates(des, fins) {
+  var dataDes = analitzaData(des);
+  var dataFins = analitzaData(fins);
+  if (dataDes !== null && dataFins !== null) {
+    return {
+      ca: diaIMesCa(dataDes) + ' – ' + diaIMesCa(dataFins),
+      fr: diaIMesFr(dataDes) + ' – ' + diaIMesFr(dataFins)
+    };
+  }
+  if (dataDes !== null) {
+    var articleCa;
+    if (dataDes.getDate() === 1 || dataDes.getDate() === 11) {
+      articleCa = 'de l’';
+    } else {
+      articleCa = 'del ';
+    }
+    return { ca: 'A partir ' + articleCa + diaIMesCa(dataDes), fr: 'À partir du ' + diaIMesFr(dataDes) };
+  }
+  if (dataFins !== null) {
+    var parts = finsAl(fins).split(' · ');
+    return { ca: parts[0], fr: parts[1] };
+  }
+  return { ca: '', fr: '' };
 }
 
 // Diu si una paraula comença amb vocal (per a la contracció de/d').
@@ -359,6 +392,80 @@ function hiHaFiltres(estat) {
   return estat.comarca !== '' || estat.categoria !== '' || estat.des !== '' || estat.fins !== '';
 }
 
+// --------------------------------------------------- dreceres i comptadors
+
+// Les dreceres de dates, en l'ordre de la barra. Omplen des i fins: cap estat nou.
+var DRECERES = ['avui', 'dema', 'cap-de-setmana', 'setmana'];
+
+// Date local → 'AAAA-MM-DD'.
+function textDeData(data) {
+  var mes = String(data.getMonth() + 1);
+  var dia = String(data.getDate());
+  if (mes.length === 1) {
+    mes = '0' + mes;
+  }
+  if (dia.length === 1) {
+    dia = '0' + dia;
+  }
+  return data.getFullYear() + '-' + mes + '-' + dia;
+}
+
+// La data de `dies` dies després de `data` (Date local a mitjanit).
+function sumaDies(data, dies) {
+  return new Date(data.getFullYear(), data.getMonth(), data.getDate() + dies);
+}
+
+// L'interval { des, fins } d'una drecera, a partir d'avui (Date local).
+// Cap de setmana: el dissabte i el diumenge que venen; si avui és dissabte,
+// avui i demà; si és diumenge, només avui. Aquesta setmana: d'avui a diumenge.
+function intervalDeDrecera(nom, avui) {
+  var diaSetmana = avui.getDay(); // 0 = diumenge, 6 = dissabte
+  var finsDiumenge = (7 - diaSetmana) % 7;
+  if (nom === 'avui') {
+    return { des: textDeData(avui), fins: textDeData(avui) };
+  }
+  if (nom === 'dema') {
+    return { des: textDeData(sumaDies(avui, 1)), fins: textDeData(sumaDies(avui, 1)) };
+  }
+  if (nom === 'cap-de-setmana') {
+    if (diaSetmana === 0) {
+      return { des: textDeData(avui), fins: textDeData(avui) };
+    }
+    return { des: textDeData(sumaDies(avui, finsDiumenge - 1)), fins: textDeData(sumaDies(avui, finsDiumenge)) };
+  }
+  if (nom === 'setmana') {
+    return { des: textDeData(avui), fins: textDeData(sumaDies(avui, finsDiumenge)) };
+  }
+  return { des: '', fins: '' };
+}
+
+// Diu si una drecera és activa: l'interval de l'estat és exactament el seu.
+function esDreceraActiva(nom, estat, avui) {
+  var interval = intervalDeDrecera(nom, avui);
+  return estat.des === interval.des && estat.fins === interval.fins;
+}
+
+// Compta quants actes hi ha per a cada valor d'una faceta ('comarca' o
+// 'categoria') amb els ALTRES filtres actius. Torna { valor: nombre }, amb
+// la clau '' per al total («Totes»).
+function comptaPerFaceta(esdeveniments, estat, faceta) {
+  var altres = { comarca: estat.comarca, categoria: estat.categoria, des: estat.des, fins: estat.fins };
+  altres[faceta] = '';
+  var recomptes = { '': 0 };
+  esdevenimentsFiltrats(esdeveniments, altres).forEach(function (e) {
+    var valor = e[faceta];
+    recomptes[''] = recomptes[''] + 1;
+    if (valor === '') {
+      return; // un acte sense comarca (o categoria) només compta al total
+    }
+    if (!(valor in recomptes)) {
+      recomptes[valor] = 0;
+    }
+    recomptes[valor] = recomptes[valor] + 1;
+  });
+  return recomptes;
+}
+
 // ---------------------------------------------------------------- per a Node
 
 // Al navegador `module` no existeix i tot el de dalt ja és global; a Node,
@@ -385,6 +492,15 @@ if (typeof module !== 'undefined' && module.exports) {
     finsAl: finsAl,
     etiquetaRelativa: etiquetaRelativa,
     dataCompleta: dataCompleta,
+    diaIMesCa: diaIMesCa,
+    diaIMesFr: diaIMesFr,
+    textIntervalDates: textIntervalDates,
+    DRECERES: DRECERES,
+    textDeData: textDeData,
+    sumaDies: sumaDies,
+    intervalDeDrecera: intervalDeDrecera,
+    esDreceraActiva: esDreceraActiva,
+    comptaPerFaceta: comptaPerFaceta,
     textRecompte: textRecompte,
     nomActes: nomActes,
     hiHaFiltres: hiHaFiltres,

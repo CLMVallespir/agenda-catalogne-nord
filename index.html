@@ -75,6 +75,10 @@
           <!-- Les opcions de categoria es generen a app.js -->
         </select>
       </div>
+      <!-- Dreceres de dates: omplen els dos camps de sota (app.js, construeixDreceres). -->
+      <div class="dreceres-dates" id="dreceres-dates" role="group" aria-label="Dreceres de dates / Raccourcis de dates">
+        <!-- Els botons es generen a app.js -->
+      </div>
       <!-- Filtre per dates: interval opcional. Un sol dia = mateixa data als dos camps;
            un camp buit no limita. La lògica és a app.js (construeixFiltreDates).
            En pantalla estreta el CSS amaga les etiquetes franceses (.etiqueta-fr)
@@ -92,6 +96,8 @@
   </nav>
 
   <main class="contingut">
+    <!-- Filtres actius com a xips que es treuen d'un toc (app.js, pintaFiltresActius). -->
+    <div id="filtres-actius" class="filtres-actius" role="group" aria-label="Filtres actius / Filtres actifs" hidden></div>
     <!-- Recompte viu: quants actes surten amb els filtres d'ara (app.js, pintaRecompte). -->
     <p id="recompte" class="recompte" aria-live="polite" hidden></p>
     <p id="missatge-estat" class="missatge-estat" hidden></p>

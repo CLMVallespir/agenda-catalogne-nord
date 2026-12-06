@@ -37,6 +37,14 @@ var CATEGORIES = [
   { ca: 'Vida associativa', fr: 'Vie associative' }
 ];
 
+// Les dreceres de dates (els noms són DRECERES, a agenda-logica.js).
+var ETIQUETES_DRECERES = {
+  'avui': { ca: 'Avui', fr: 'Aujourd’hui' },
+  'dema': { ca: 'Demà', fr: 'Demain' },
+  'cap-de-setmana': { ca: 'Cap de setmana', fr: 'Week-end' },
+  'setmana': { ca: 'Aquesta setmana', fr: 'Cette semaine' }
+};
+
 // Icones SVG d'interfície (constants).
 var ICONA_PIN = '<svg viewBox="0 0 24 24" width="13" height="13" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
 var ICONA_LLUNA = '<svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/></svg>';
@@ -178,6 +186,10 @@ function construeixFiltres() {
     boto.className = 'boto-comarca';
     boto.textContent = nom === '' ? 'Totes · Toutes' : nom;
     boto.dataset.comarca = nom;
+    var comptador = document.createElement('span');
+    comptador.className = 'comptador-faceta';
+    boto.appendChild(comptador);
+    boto.setAttribute('aria-pressed', nom === estatFiltres.comarca ? 'true' : 'false');
     if (nom === estatFiltres.comarca) {
       boto.classList.add('actiu');
     }
@@ -197,7 +209,7 @@ function construeixFiltres() {
   CATEGORIES.forEach(function (cat) {
     var opcio = document.createElement('option');
     opcio.value = cat.ca;
-    opcio.textContent = cat.ca + ' · ' + cat.fr;
+    opcio.textContent = textOpcioCategoria(cat, null);
     selector.appendChild(opcio);
   });
   selector.value = estatFiltres.categoria;
@@ -239,6 +251,193 @@ function construeixFiltreDates() {
   });
 }
 
+// Text d'una opció de categoria, amb el recompte entre parèntesis si n'hi ha.
+function textOpcioCategoria(cat, nombre) {
+  var text = cat.ca + ' · ' + cat.fr;
+  if (nombre === null) {
+    return text;
+  }
+  return text + ' (' + nombre + ')';
+}
+
+// Construeix les quatre dreceres de dates (Avui, Demà, Cap de setmana,
+// Aquesta setmana). Omplen des i fins; tornar-hi a pitjar les buida.
+function construeixDreceres() {
+  var grup = document.getElementById('dreceres-dates');
+  DRECERES.forEach(function (nom) {
+    var etiqueta = ETIQUETES_DRECERES[nom];
+    var boto = document.createElement('button');
+    boto.type = 'button';
+    boto.className = 'boto-drecera';
+    boto.dataset.drecera = nom;
+    boto.setAttribute('aria-pressed', 'false');
+    afegeixTextBilingue(boto, etiqueta.ca, etiqueta.fr);
+    boto.addEventListener('click', function () {
+      triaDrecera(nom);
+    });
+    grup.appendChild(boto);
+  });
+}
+
+// Aplica una drecera; si ja era activa, treu les dates.
+function triaDrecera(nom) {
+  var avui = avuiAMitjanit();
+  if (esDreceraActiva(nom, estatFiltres, avui)) {
+    estatFiltres.des = '';
+    estatFiltres.fins = '';
+  } else {
+    var interval = intervalDeDrecera(nom, avui);
+    estatFiltres.des = interval.des;
+    estatFiltres.fins = interval.fins;
+  }
+  sincronitzaControls();
+  aplicaCanviDeFiltre();
+}
+
+// Avui, a les 00:00 locals.
+function avuiAMitjanit() {
+  var avui = new Date();
+  avui.setHours(0, 0, 0, 0);
+  return avui;
+}
+
+// Afegeix a un element el català i, al costat, el francès en el seu estil.
+function afegeixTextBilingue(element, textCa, textFr) {
+  var ca = document.createElement('span');
+  ca.className = 'text-ca';
+  ca.textContent = textCa;
+  element.appendChild(ca);
+  var fr = document.createElement('span');
+  fr.className = 'text-fr';
+  fr.lang = 'fr';
+  fr.textContent = ' · ' + textFr;
+  element.appendChild(fr);
+}
+
+// Posa al dia el que la barra diu de l'estat: comptadors, dreceres actives
+// i xips de filtres actius. Es crida a cada pintat.
+function actualitzaBarra() {
+  pintaComptadors();
+  marcaDreceresActives();
+  pintaFiltresActius();
+}
+
+// Escriu el recompte de cada comarca i de cada categoria, calculat amb els
+// altres filtres actius. Un valor amb 0 es mostra apagat, no s'amaga.
+function pintaComptadors() {
+  var perComarca = comptaPerFaceta(esdeveniments, estatFiltres, 'comarca');
+  document.querySelectorAll('.boto-comarca').forEach(function (boto) {
+    var nombre = perComarca[boto.dataset.comarca] || 0;
+    boto.querySelector('.comptador-faceta').textContent = ' ' + nombre;
+    boto.classList.toggle('sense-actes', nombre === 0);
+  });
+
+  var perCategoria = comptaPerFaceta(esdeveniments, estatFiltres, 'categoria');
+  var opcions = document.getElementById('selector-categoria').options;
+  for (var i = 0; i < opcions.length; i++) {
+    var opcio = opcions[i];
+    var nombre = perCategoria[opcio.value] || 0;
+    if (opcio.value === '') {
+      opcio.textContent = 'Totes les categories · Toutes les catégories (' + nombre + ')';
+    } else {
+      opcio.textContent = textOpcioCategoria(categoriaPerNom(opcio.value), nombre);
+    }
+    opcio.classList.toggle('sense-actes', nombre === 0);
+  }
+}
+
+// La categoria { ca, fr } de CATEGORIES que porta aquest nom català.
+function categoriaPerNom(nom) {
+  return CATEGORIES.filter(function (cat) {
+    return cat.ca === nom;
+  })[0];
+}
+
+// Marca amb aria-pressed les dreceres l'interval de les quals és el de l'estat.
+function marcaDreceresActives() {
+  var avui = avuiAMitjanit();
+  document.querySelectorAll('.boto-drecera').forEach(function (boto) {
+    var activa = esDreceraActiva(boto.dataset.drecera, estatFiltres, avui);
+    boto.setAttribute('aria-pressed', activa ? 'true' : 'false');
+  });
+}
+
+// Pinta, sota la barra, un xip per filtre actiu (es treu d'un toc) i
+// «Esborra-ho tot». Sense cap filtre actiu, el bloc s'amaga.
+function pintaFiltresActius() {
+  var bloc = document.getElementById('filtres-actius');
+  bloc.textContent = '';
+  if (!hiHaFiltres(estatFiltres)) {
+    bloc.hidden = true;
+    return;
+  }
+  if (estatFiltres.comarca !== '') {
+    bloc.appendChild(creaXipActiu(estatFiltres.comarca, '', function () {
+      estatFiltres.comarca = '';
+    }));
+  }
+  if (estatFiltres.categoria !== '') {
+    var cat = categoriaPerNom(estatFiltres.categoria);
+    bloc.appendChild(creaXipActiu(cat.ca, cat.fr, function () {
+      estatFiltres.categoria = '';
+    }));
+  }
+  if (estatFiltres.des !== '' || estatFiltres.fins !== '') {
+    var interval = textIntervalDeLEstat();
+    bloc.appendChild(creaXipActiu(interval.ca, interval.fr, function () {
+      estatFiltres.des = '';
+      estatFiltres.fins = '';
+    }));
+  }
+  var esborra = document.createElement('button');
+  esborra.type = 'button';
+  esborra.className = 'boto-esborra-tot';
+  afegeixTextBilingue(esborra, 'Esborra-ho tot', 'Tout effacer');
+  esborra.addEventListener('click', esborraTotsElsFiltres);
+  bloc.appendChild(esborra);
+  bloc.hidden = false;
+}
+
+// El text del xip de dates: el nom de la drecera si n'hi ha una d'activa,
+// si no l'interval («12 de desembre – 13 de desembre»).
+function textIntervalDeLEstat() {
+  var avui = avuiAMitjanit();
+  var activa = DRECERES.filter(function (nom) {
+    return esDreceraActiva(nom, estatFiltres, avui);
+  })[0];
+  if (activa) {
+    return ETIQUETES_DRECERES[activa];
+  }
+  return textIntervalDates(estatFiltres.des, estatFiltres.fins);
+}
+
+// Crea un xip de filtre actiu; en pitjar-lo, `treu` canvia l'estat i es repinta.
+// textFr pot ser '' (una comarca es diu igual en les dues llengües).
+function creaXipActiu(textCa, textFr, treu) {
+  var xip = document.createElement('button');
+  xip.type = 'button';
+  xip.className = 'xip-actiu';
+  var nom = textCa;
+  if (textFr !== '') {
+    afegeixTextBilingue(xip, textCa, textFr);
+    nom = textCa + ' · ' + textFr;
+  } else {
+    xip.textContent = textCa;
+  }
+  xip.setAttribute('aria-label', 'Treu el filtre ' + nom + ' · Retirer le filtre ' + nom);
+  var creu = document.createElement('span');
+  creu.className = 'creu-xip';
+  creu.setAttribute('aria-hidden', 'true');
+  creu.textContent = '×';
+  xip.appendChild(creu);
+  xip.addEventListener('click', function () {
+    treu();
+    sincronitzaControls();
+    aplicaCanviDeFiltre();
+  });
+  return xip;
+}
+
 // Mostra el botó d'esborrar només quan hi ha alguna data triada.
 function actualitzaBotoEsborraDates() {
   var botoEsborra = document.getElementById('boto-esborra-dates');
@@ -249,7 +448,9 @@ function actualitzaBotoEsborraDates() {
 function marcaBotoActiu() {
   var botons = document.querySelectorAll('.boto-comarca');
   botons.forEach(function (boto) {
-    boto.classList.toggle('actiu', boto.dataset.comarca === estatFiltres.comarca);
+    var actiu = boto.dataset.comarca === estatFiltres.comarca;
+    boto.classList.toggle('actiu', actiu);
+    boto.setAttribute('aria-pressed', actiu ? 'true' : 'false');
   });
 }
 
@@ -262,6 +463,7 @@ function pintaTot() {
   llista.textContent = '';
   buidaFranjaLlarga();
   document.getElementById('boto-esborra-filtres').hidden = true;
+  actualitzaBarra();
 
   if (esdeveniments.length === 0) {
     amagaRecompte();
@@ -323,8 +525,7 @@ function amagaRecompte() {
 // Pinta la llista cronològica agrupada per dia dins del contenidor donat:
 // una <section id="d-AAAA-MM-DD"> per dia, amb la capçalera i les targetes.
 function pintaLlistaPerDies(llistaEsdeveniments, contenidor) {
-  var avui = new Date();
-  avui.setHours(0, 0, 0, 0);
+  var avui = avuiAMitjanit();
   var diaAnterior = '';
   var seccio = null;
   var comptador = 0;
@@ -803,6 +1004,7 @@ configuraTema();
 configuraVisor();
 carregaFiltresDeLURL();
 construeixFiltres();
+construeixDreceres();
 construeixFiltreDates();
 configuraBotoEsborraFiltres();
 vigilaBarraFiltres();

@@ -36,8 +36,8 @@ var PAGINA = path.join(ARREL, 'index.html');
 
 // Els contenidors que la pàgina omple, en l'ordre en què se serialitzen.
 var IDS_PINTATS = [
-  'filtre-comarques', 'selector-categoria', 'boto-esborra-dates',
-  'recompte', 'missatge-estat', 'boto-esborra-filtres',
+  'filtre-comarques', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
+  'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
   'llista-esdeveniments', 'franja-llarga-durada', 'llista-llarga-durada'
 ];
 
@@ -152,6 +152,15 @@ Object.defineProperty(ElementFals.prototype, 'textContent', {
   set: function (text) {
     this.fills = [];
     this.text = String(text);
+  }
+});
+
+// options: les <option> d'un <select>, com al navegador.
+Object.defineProperty(ElementFals.prototype, 'options', {
+  get: function () {
+    return this.fills.filter(function (fill) {
+      return fill.etiqueta === 'option';
+    });
   }
 });
 

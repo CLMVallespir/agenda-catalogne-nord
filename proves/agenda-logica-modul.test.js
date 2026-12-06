@@ -65,7 +65,7 @@ test('el mòdul exporta exactament les funcions i constants que la pàgina veu c
       assert.equal(String(p.ctx[nom]), String(logica[nom]), nom);
     }
   });
-  assert.equal(Object.keys(logica).length, 25);
+  assert.equal(Object.keys(logica).length, 34);
 });
 
 
@@ -268,4 +268,70 @@ test('hiHaFiltres: qualsevol dels quatre', function () {
   assert.equal(logica.hiHaFiltres(SENSE_FILTRES), false);
   assert.equal(logica.hiHaFiltres({ comarca: '', categoria: '', des: '', fins: '2026-06-01' }), true);
   assert.equal(logica.hiHaFiltres({ comarca: 'Capcir', categoria: '', des: '', fins: '' }), true);
+});
+
+
+// --- Dreceres de dates i comptadors (ENC-011) ---------------------------------
+
+test('intervalDeDrecera: cada dia de la setmana com a «avui»', function () {
+  // del dilluns 7 al diumenge 13 de desembre de 2026
+  var esperat = {
+    '2026-12-07': { cap: ['2026-12-12', '2026-12-13'], setmana: ['2026-12-07', '2026-12-13'] },
+    '2026-12-08': { cap: ['2026-12-12', '2026-12-13'], setmana: ['2026-12-08', '2026-12-13'] },
+    '2026-12-09': { cap: ['2026-12-12', '2026-12-13'], setmana: ['2026-12-09', '2026-12-13'] },
+    '2026-12-10': { cap: ['2026-12-12', '2026-12-13'], setmana: ['2026-12-10', '2026-12-13'] },
+    '2026-12-11': { cap: ['2026-12-12', '2026-12-13'], setmana: ['2026-12-11', '2026-12-13'] },
+    '2026-12-12': { cap: ['2026-12-12', '2026-12-13'], setmana: ['2026-12-12', '2026-12-13'] },
+    '2026-12-13': { cap: ['2026-12-13', '2026-12-13'], setmana: ['2026-12-13', '2026-12-13'] }
+  };
+  Object.keys(esperat).forEach(function (dia) {
+    var avui = data(dia);
+    var cap = logica.intervalDeDrecera('cap-de-setmana', avui);
+    var setmana = logica.intervalDeDrecera('setmana', avui);
+    assert.deepEqual([cap.des, cap.fins], esperat[dia].cap, 'cap de setmana, ' + dia);
+    assert.deepEqual([setmana.des, setmana.fins], esperat[dia].setmana, 'setmana, ' + dia);
+    assert.deepEqual(logica.intervalDeDrecera('avui', avui), { des: dia, fins: dia });
+  });
+  assert.deepEqual(logica.intervalDeDrecera('dema', data('2026-12-31')), { des: '2027-01-01', fins: '2027-01-01' });
+  assert.deepEqual(logica.intervalDeDrecera('cap-de-setmana', data('2026-12-30')), { des: '2027-01-02', fins: '2027-01-03' });
+  assert.deepEqual(logica.intervalDeDrecera('desconeguda', data('2026-12-30')), { des: '', fins: '' });
+});
+
+test('esDreceraActiva: només quan l’interval coincideix exactament', function () {
+  var avui = data('2026-12-09');
+  var cap = { comarca: '', categoria: '', des: '2026-12-12', fins: '2026-12-13' };
+  assert.equal(logica.esDreceraActiva('cap-de-setmana', cap, avui), true);
+  assert.equal(logica.esDreceraActiva('setmana', cap, avui), false);
+  assert.equal(logica.esDreceraActiva('cap-de-setmana', { comarca: '', categoria: '', des: '2026-12-12', fins: '' }, avui), false);
+  // diumenge: avui, cap de setmana i aquesta setmana són el mateix dia
+  var diumenge = data('2026-12-13');
+  var nomesAvui = { comarca: '', categoria: '', des: '2026-12-13', fins: '2026-12-13' };
+  assert.deepEqual(logica.DRECERES.filter(function (nom) {
+    return logica.esDreceraActiva(nom, nomesAvui, diumenge);
+  }), ['avui', 'cap-de-setmana', 'setmana']);
+});
+
+test('comptaPerFaceta: cada faceta compta amb els altres filtres, no amb el seu', function () {
+  var llista = [
+    acte({ titol: 'a', comarca: 'Vallespir', categoria: 'Música', data_inici: '2026-06-10', data_fi: '2026-06-10' }),
+    acte({ titol: 'b', comarca: 'Vallespir', categoria: 'Teatre', data_inici: '2026-06-11', data_fi: '2026-06-11' }),
+    acte({ titol: 'c', comarca: 'Rosselló', categoria: 'Música', data_inici: '2026-06-12', data_fi: '2026-06-12' }),
+    acte({ titol: 'd', comarca: 'Rosselló', categoria: 'Música', data_inici: '2026-07-12', data_fi: '2026-07-12' })
+  ];
+  var estat = { comarca: 'Vallespir', categoria: 'Música', des: '2026-06-01', fins: '2026-06-30' };
+  assert.deepEqual(logica.comptaPerFaceta(llista, estat, 'comarca'), { '': 2, 'Vallespir': 1, 'Rosselló': 1 });
+  assert.deepEqual(logica.comptaPerFaceta(llista, estat, 'categoria'), { '': 2, 'Música': 1, 'Teatre': 1 });
+  assert.deepEqual(logica.comptaPerFaceta(llista, SENSE_FILTRES, 'comarca'), { '': 4, 'Vallespir': 2, 'Rosselló': 2 });
+  assert.deepEqual(logica.comptaPerFaceta([], estat, 'comarca'), { '': 0 });
+  var senseComarca = llista.concat([acte({ titol: 'e', comarca: '', data_inici: '2026-06-13', data_fi: '2026-06-13' })]);
+  assert.deepEqual(logica.comptaPerFaceta(senseComarca, SENSE_FILTRES, 'comarca'), { '': 5, 'Vallespir': 2, 'Rosselló': 2 });
+});
+
+test('textIntervalDates: interval, només des, només fins', function () {
+  assert.deepEqual(logica.textIntervalDates('2026-12-12', '2026-12-13'),
+    { ca: '12 de desembre – 13 de desembre', fr: '12 décembre – 13 décembre' });
+  assert.deepEqual(logica.textIntervalDates('2027-04-01', ''), { ca: 'A partir de l’1 d’abril', fr: 'À partir du 1er avril' });
+  assert.deepEqual(logica.textIntervalDates('2026-12-12', ''), { ca: 'A partir del 12 de desembre', fr: 'À partir du 12 décembre' });
+  assert.deepEqual(logica.textIntervalDates('', '2026-12-20'), { ca: 'Fins al 20 de desembre', fr: 'Jusqu’au 20 décembre' });
+  assert.deepEqual(logica.textIntervalDates('', ''), { ca: '', fr: '' });
 });
