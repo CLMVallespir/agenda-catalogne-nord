@@ -3487,5 +3487,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.658Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-08-club-de-lectura",
+    "titol": "Club de lectura",
+    "data_inici": "2026-12-08",
+    "data_fi": "2026-12-08",
+    "hora": "15:30",
+    "lloc": "",
+    "municipi": "Sant Genís de Fontanes",
+    "comarca": "Rosselló",
+    "categoria": "Conferència",
+    "descripcio_ca": "L'acte permet intercanviar impressions sobre novel·les, còmics i pel·lícules, al voltant d'un petit refrigeri. Es desenvolupa en un ambient d'alegria i bon humor.",
+    "descripcio_fr": "L'activité permet d'échanger sur des romans, des bandes dessinées et des films, autour d'une légère collation. Elle se déroule dans la gaieté et la bonne humeur.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588987/geralt-library-10171008_zoanux.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.659Z",
+    "periodicitat": ""
   }
 ]
