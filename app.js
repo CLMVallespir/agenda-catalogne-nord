@@ -3,6 +3,9 @@
 // Carrega events.json, filtra per comarca, categoria i interval de dates,
 // i pinta la llista cronològica agrupada per dia. Vanilla JS, sense dependències.
 //
+// La lògica que no toca el DOM (dates, durades, ordre, filtres, etiquetes de
+// dia) és a agenda-logica.js, que index.html carrega abans d'aquest fitxer.
+//
 // Mode de prova: afegiu ?prova=1 a l'URL per carregar events-exemple.json
 // en lloc de events.json (útil per veure l'aspecte abans de publicar res).
 //
@@ -29,22 +32,6 @@ var CATEGORIES = [
   { ca: 'Esports', fr: 'Sports' },
   { ca: 'Vida associativa', fr: 'Vie associative' }
 ];
-
-// Un acte que dura MÉS d'aquests dies no surt a la llista del dia:
-// passa a la franja de llarga durada, al peu de la pàgina. Així un cap
-// de setmana llarg o una fira de quatre dies es queden al seu lloc
-// cronològic, i una exposició de dos mesos no encalla la llista.
-var DIES_LLARGA_DURADA = 5;
-
-// Mil·lisegons en un dia, per mesurar la durada d'un acte.
-var MS_PER_DIA = 24 * 60 * 60 * 1000;
-
-var MESOS_CA = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny',
-  'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
-var MESOS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin',
-  'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-var DIES_CA = ['Diumenge', 'Dilluns', 'Dimarts', 'Dimecres', 'Dijous', 'Divendres', 'Dissabte'];
-var DIES_FR = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 
 // Icones SVG d'interfície (constants).
 var ICONA_PIN = '<svg viewBox="0 0 24 24" width="13" height="13" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
@@ -106,51 +93,6 @@ function carregaEsdeveniments() {
       console.error('Error carregant les dades:', error);
       mostraMissatge('No s’ha pogut carregar l’agenda. · Impossible de charger l’agenda.');
     });
-}
-
-// Filtra els esdeveniments vàlids i futurs, i els ordena cronològicament.
-function preparaEsdeveniments(dades) {
-  var avui = new Date();
-  avui.setHours(0, 0, 0, 0);
-
-  var valids = dades.filter(function (e) {
-    var inici = analitzaData(e.data_inici);
-    if (inici === null) {
-      return false; // sense data no es pot situar a la llista
-    }
-    var fi = analitzaData(e.data_fi) || inici;
-    return fi >= avui; // amaga els esdeveniments ja passats
-  });
-
-  // Ordena per data i, a igualtat de data, per hora. Explícit amb if
-  // (regla de casa: gens de ternaris encadenats). Bessó de
-  // comparaPerDataIHora a sendWeeklyDigest.gs — si toques un, toca l'altre.
-  valids.sort(function (a, b) {
-    if (a.data_inici < b.data_inici) {
-      return -1;
-    }
-    if (a.data_inici > b.data_inici) {
-      return 1;
-    }
-    if (a.hora < b.hora) {
-      return -1;
-    }
-    if (a.hora > b.hora) {
-      return 1;
-    }
-    return 0;
-  });
-
-  return valids;
-}
-
-// 'AAAA-MM-DD' → Date (hora local), o null si no és vàlida.
-function analitzaData(text) {
-  if (!text || !/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-    return null;
-  }
-  var parts = text.split('-');
-  return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
 }
 
 // ----------------------------------------------------------------- filtres
@@ -235,51 +177,6 @@ function marcaBotoActiu() {
   });
 }
 
-// Torna els esdeveniments que passen els filtres actius.
-function esdevenimentsFiltrats() {
-  return esdeveniments.filter(function (e) {
-    if (comarcaActiva !== 'Totes' && e.comarca !== comarcaActiva) {
-      return false;
-    }
-    if (categoriaActiva !== 'Totes' && e.categoria !== categoriaActiva) {
-      return false;
-    }
-    if (!passaFiltreDates(e)) {
-      return false;
-    }
-    return true;
-  });
-}
-
-// Diu si un esdeveniment cau dins de l'interval de dates triat.
-// Es mostra si el seu període [data_inici, data_fi] TOCA l'interval
-// [dataDesActiva, dataFinsActiva]: així una exposició llarga surt també
-// quan l'interval només n'agafa un tros. Un camp buit no limita.
-// Si l'interval és impossible (Del > al), no hi passa res: llista buida
-// i el missatge «Cap esdeveniment no coincideix…» ja ho explica.
-function passaFiltreDates(e) {
-  var inici = analitzaData(e.data_inici);
-  if (inici === null) {
-    return false; // sense data d'inici no es pot situar (mai no arriba aquí: preparaEsdeveniments ja els treu)
-  }
-  var fi = analitzaData(e.data_fi);
-  if (fi === null) {
-    fi = inici; // data_fi buida o malformada: es tracta com un sol dia
-  }
-
-  var des = analitzaData(dataDesActiva);
-  if (des !== null && fi < des) {
-    return false; // s'acaba abans de l'inici de l'interval
-  }
-
-  var fins = analitzaData(dataFinsActiva);
-  if (fins !== null && inici > fins) {
-    return false; // comença després del final de l'interval
-  }
-
-  return true;
-}
-
 // ------------------------------------------------------------------ pintat
 
 // Pinta la pàgina sencera: la llista per dies i la franja de llarga durada
@@ -294,7 +191,12 @@ function pintaTot() {
     return;
   }
 
-  var filtrats = esdevenimentsFiltrats();
+  var filtrats = esdevenimentsFiltrats(esdeveniments, {
+    comarca: comarcaActiva,
+    categoria: categoriaActiva,
+    des: dataDesActiva,
+    fins: dataFinsActiva
+  });
   if (filtrats.length === 0) {
     mostraMissatge('Cap esdeveniment no coincideix amb els filtres. · Aucun événement ne correspond aux filtres.');
     return;
@@ -316,21 +218,6 @@ function pintaTot() {
 
   pintaLlistaPerDies(curts, llista);
   pintaFranjaLlarga(llargs);
-}
-
-// Diu si un acte dura més de DIES_LLARGA_DURADA dies. Un acte sense
-// dates vàlides no és mai de llarga durada: es queda a la llista del dia.
-function esLlargaDurada(e) {
-  var inici = analitzaData(e.data_inici);
-  if (inici === null) {
-    return false;
-  }
-  var fi = analitzaData(e.data_fi);
-  if (fi === null) {
-    return false; // data_fi buida o malformada: es tracta com un sol dia
-  }
-  var dies = Math.round((fi.getTime() - inici.getTime()) / MS_PER_DIA);
-  return dies > DIES_LLARGA_DURADA;
 }
 
 // Pinta la llista cronològica agrupada per dia dins del contenidor donat.
@@ -417,24 +304,6 @@ function creaTitolDia(textData) {
   titol.appendChild(fr);
 
   return titol;
-}
-
-// Torna l'etiqueta catalana del dia: "23 Juny, Dimarts".
-function etiquetaDiaCa(data) {
-  return data.getDate() + ' ' + majuscula(MESOS_CA[data.getMonth()]) + ', ' + DIES_CA[data.getDay()];
-}
-
-// Torna l'etiqueta francesa del dia: "23 Juin, Mardi" (1er per al dia 1).
-// Bessó d'etiquetaDiaFrances a sendWeeklyDigest.gs (digestHtml.gs).
-function etiquetaDiaFr(data) {
-  var dia = data.getDate();
-  var diaFr;
-  if (dia === 1) {
-    diaFr = '1er';
-  } else {
-    diaFr = String(dia);
-  }
-  return diaFr + ' ' + majuscula(MESOS_FR[data.getMonth()]) + ', ' + DIES_FR[data.getDay()];
 }
 
 // Crea la targeta d'un esdeveniment (cartell + cos); l'índex alterna la inclinació.
@@ -627,7 +496,7 @@ function creaMeta(e) {
 
   // Calcula "Fins al ..." ABANS d'afegir el separador: si finsAl torna ''
   // (data_fi malformada en un JSON editat a mà), no volem un separador orfe
-  // al final de la meta. Bessó de construeixMeta a sendWeeklyDigest.gs.
+  // al final de la meta. Bessó de construeixMeta a worker/worker.js.
   if (e.data_fi && e.data_fi !== e.data_inici) {
     var textFins = finsAl(e.data_fi);
     if (textFins) {
@@ -658,47 +527,6 @@ function textLloc(e) {
   return '';
 }
 
-// 'Fins al 20 de setembre · Jusqu’au 20 septembre' (amb apòstrofs catalans correctes).
-// Bessó de finsAl a sendWeeklyDigest.gs (digestHtml.gs) — mateixa lògica,
-// mateix estil if/else; si toques un, toca l'altre.
-function finsAl(textData) {
-  var data = analitzaData(textData);
-  if (data === null) {
-    return '';
-  }
-  var dia = data.getDate();
-  var mesCa = MESOS_CA[data.getMonth()];
-  var mesFr = MESOS_FR[data.getMonth()];
-
-  var diaCa;
-  if (dia === 1 || dia === 11) {
-    diaCa = 'a l’' + dia;
-  } else {
-    diaCa = 'al ' + dia;
-  }
-
-  var prepMes;
-  if (comencaAmbVocal(mesCa)) {
-    prepMes = 'd’';
-  } else {
-    prepMes = 'de ';
-  }
-  var ca = 'Fins ' + diaCa + ' ' + prepMes + mesCa;
-
-  var diaFr;
-  if (dia === 1) {
-    diaFr = '1er';
-  } else {
-    diaFr = String(dia);
-  }
-  return ca + ' · Jusqu’au ' + diaFr + ' ' + mesFr;
-}
-
-// Diu si una paraula comença amb vocal (per a la contracció de/d').
-function comencaAmbVocal(paraula) {
-  return 'aeiouàéèíòóú'.indexOf(paraula.charAt(0)) !== -1;
-}
-
 // --------------------------------------------------------------- utilitats
 
 // Mostra el missatge d'estat (càrrega, buit, error, sense resultats).
@@ -711,11 +539,6 @@ function mostraMissatge(text) {
 // Amaga el missatge d'estat.
 function amagaMissatge() {
   document.getElementById('missatge-estat').hidden = true;
-}
-
-// Posa la primera lletra en majúscula.
-function majuscula(paraula) {
-  return paraula.charAt(0).toUpperCase() + paraula.slice(1);
 }
 
 // ------------------------------------------------------------------- tema

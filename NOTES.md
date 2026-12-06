@@ -772,6 +772,16 @@ filtre previ ni el `ja_publicat` de la capa 2. L'esperat es regenera
 abans del filtre de finestra, i una oferta que canvia de branca mou també els
 comptadors derivats.
 
+**Com es prova el web públic.** *6 de desembre (ENC-008).*
+`proves/web-public-pagina.js` carrega `index.html` i els seus scripts locals
+dins de `vm`, amb un avui fixat i un `fetch` fals (`proves/dades/events.json`,
+o `events-exemple.json` amb `?prova=1`); `proves/web-public.test.js` hi prova
+els filtres pitjant botons, i compara el DOM pintat amb
+`proves/dades/web-public-dom.txt`. La lògica sense DOM és a
+`agenda-logica.js`, que `proves/agenda-logica-modul.test.js` carrega amb
+`require`. La fotografia es regenera (`node proves/regenera-dom-web-public.js`)
+només quan un canvi del que es veu és a posta; mai en una refactorització.
+
 **A Git Bash, `grep -c $'\r$'` menteix.** *6 d'octubre.* Amb
 `core.autocrlf=true`, la font fiable dels finals de línia és
 `git ls-files --eol`.
@@ -913,7 +923,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-008.
+següent és l'ENC-009.
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -925,6 +935,7 @@ següent és l'ENC-008.
 | 005 | 2026-10-06 | El Cinema d'Elna, exclòs només per l'adreça | dues ofertes sintètiques d'Elna a la xarxa |
 | 006 | 2026-10-07 | El criteri editorial automàtic en un sol mòdul (ARQ-07) | `aplicaCriteriAutomatic()`, sense canvi de comportament |
 | 007 | 2026-10-07 | Les portes manuals: imatge, dates invertides, D-04 i D-05 | fet; el Worker, enganxat el 30 d'octubre |
+| 008 | 2026-12-06 | Xarxa del web públic i partició d'`app.js` | 27 proves; la lògica sense DOM a `agenda-logica.js`, cap canvi visible |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
