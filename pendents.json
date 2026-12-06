@@ -780,7 +780,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZTRX] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-09-conference-association-le",
+    "id": "2026-12-09-conferencia-association-le",
     "titol": "Conferència Association Le Patrimoine Aristide Maillol",
     "data_inici": "2026-12-09",
     "data_fi": "2026-12-09",
@@ -792,9 +792,9 @@
     "descripcio_ca": "Alexandre Charrett-Dykes, doctor en història de l'art, proposa una mirada sobre l'obra d'Aristide Maillol, un artista de talent remarcable. La conferència tracta l'harmonia de les formes, la recerca de la simplicitat i la figura femenina, present en tota la seva obra, i il·lustra aquesta estètica amb l'estatueta Léda, de terracota blanca, feta el 1901. Proper al grup dels Nabis i influït per Gauguin, Maillol també mira cap als mestres antics, en particular el Quattrocento italià. L'artista és conegut per les estàtues i els monuments als morts que es troben arreu del departament.",
     "descripcio_fr": "Alexandre Charrett-Dykes, docteur en histoire de l'art, propose un regard sur l'œuvre d'Aristide Maillol, un artiste au talent remarquable. La conférence aborde l'harmonie des formes, la recherche de simplicité et la figure féminine, présente dans toute son œuvre, et illustre cette esthétique avec la statuette Léda, en terre cuite blanche, réalisée en 1901. Proche des Nabis et influencé par Gauguin, Maillol regarde aussi vers les maîtres anciens, en particulier le Quattrocento italien. L'artiste est connu pour les statues et les monuments aux morts qui jalonnent le département.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/pexels-pavel-danilyuk-8761641.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589127/pexels-pavel-danilyuk-8761641_cz78uy.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.649Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTSB] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
