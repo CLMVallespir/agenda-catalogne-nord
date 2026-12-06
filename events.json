@@ -3772,5 +3772,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.664Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-11-conferencia-culture-et",
+    "titol": "Conferència Culture et Patrimoine",
+    "data_inici": "2026-12-11",
+    "data_fi": "2026-12-11",
+    "hora": "17:30",
+    "lloc": "14 Rue du 14 Juillet",
+    "municipi": "Banyuls de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Conferència",
+    "descripcio_ca": "La conferència, a càrrec de Philibert Gourmez, intèrpret (cantant, narrador i guitarrista) del trio Brassens inoublié, tracta de la relació de Georges Brassens amb la religió. L'anàlisi d'un centenar de cançons del seu extens repertori mostra la presència constant de Déu i de la religió cristiana en el seu pensament i en els seus textos. Aquesta anàlisi es recolza en les portades de la premsa catòlica i protestant que s'hi van interessar tard, però de prop, pel poeta iconoclasta, sens dubte en recerca de la fe. Lluny de la imatge de l'ós mal llepat que molts havien criticat.",
+    "descripcio_fr": "La conférence, présentée par Philibert Gourmez, interprète (chanteur, narrateur et guitariste) du trio Brassens inoublié, traite de la relation de Georges Brassens avec la religion. L'analyse d'une centaine de chansons de son vaste répertoire montre la présence constante de Dieu et de la religion chrétienne dans sa pensée et dans ses textes. Cette analyse s'appuie sur les unes de la presse catholique et protestante qui se sont intéressées tardivement mais de près à ce poète iconoclaste, sans aucun doute en quête de la foi. Loin de l'image de l'ours mal léché que beaucoup avaient critiquée.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589222/11-12-CPCV-Gourmez_vlpoab.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.425Z",
+    "periodicitat": ""
   }
 ]
