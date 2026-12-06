@@ -660,7 +660,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZWCW] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-08-cinema-osseja-scrooge",
+    "id": "2026-12-08-cinema-scrooge",
     "titol": "Cinema - Scrooge",
     "data_inici": "2026-12-08",
     "data_fi": "2026-12-08",
@@ -672,9 +672,9 @@
     "descripcio_ca": "La pel·lícula Scrooge, amb Johnny Depp, Rupert Grint i Andrea Riseborough, narra la història d'Ebenezer Scrooge, un vell avar, mesquí i solitari que detesta el Nadal i tot el que porta felicitat. Un dia rep la visita del fantasma d'un antic soci i dels esperits dels Nadals del passat, del present i del futur.",
     "descripcio_fr": "Le film Scrooge, avec Johnny Depp, Rupert Grint et Andrea Riseborough, raconte l'histoire d'Ebenezer Scrooge, un vieil homme avare, pingre et solitaire qui déteste Noël et tout ce qui apporte le bonheur. Un jour, il reçoit la visite du fantôme d'un ancien associé ainsi que des esprits des Noëls du passé, du présent et du futur.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/SCROOGE.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589070/SCROOGE_o5a72u.webp",
     "font_url": "https://www.pyrenees-cerdagne.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.671Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWRR] L'acte es fa 3 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
