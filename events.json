@@ -3962,5 +3962,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.434Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-nadal-magic",
+    "titol": "Nadal màgic",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "17:00",
+    "lloc": "Place de la république",
+    "municipi": "Vilallonga de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "El programa inclou cants de Nadal i una exhibició de focs artificials. Hi haurà l'arribada del Pare Noel i l'obertura del poble. Amandine Arrufat ofereix un recital de cant, i després una sessió de cant i animació musical a càrrec de DJ Noa.",
+    "descripcio_fr": "Le programme comprend des chants de Noël et un feu d'artifice. Il y aura l'arrivée du Père Noël et l'ouverture du village. Amandine Arrufat propose un tour de chant, puis une séance de chant et d'animation musicale avec DJ Noa.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589333/Marche-de-noel-3_jwxjii.webp",
+    "font_url": "https://www.villelongue-de-la-salanque.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.463Z",
+    "periodicitat": ""
   }
 ]
