@@ -3753,5 +3753,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.661Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-10-concert-de-nadal",
+    "titol": "Concert de Nadal",
+    "data_inici": "2026-12-10",
+    "data_fi": "2026-12-10",
+    "hora": "18:00",
+    "lloc": "Rue de l'Église",
+    "municipi": "El Barcarès",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'associació Les Voix du Lydia organitza un concert de Nadal amb més de vint cançons emblemàtiques d'aquesta festa. Les interpreten més de vint coristes apassionats, sota la direcció de la directora de cor Hélène Rivrain. Es tracta d'un moment musical càlid i festiu, marcat pel compartir i l'emoció, amb els cants de Nadal més bells. Està pensat per als amants de la música i del Nadal.",
+    "descripcio_fr": "L'association Les Voix du Lydia organise un concert de Noël avec plus de vingt chansons emblématiques de cette fête. Elles sont interprétées par plus de vingt choristes passionnés, sous la direction de la cheffe de chœur Hélène Rivrain. Il s'agit d'un moment musical chaleureux et festif, placé sous le signe du partage et de l'émotion, avec les plus beaux chants de Noël. Il est destiné aux amoureux de la musique et de Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589205/telechargement-2_leoa7i.webp",
+    "font_url": "https://www.lebarcares-tourisme.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.664Z",
+    "periodicitat": ""
   }
 ]
