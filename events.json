@@ -3734,5 +3734,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.649Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-10-converses-calatanes",
+    "titol": "Converses calatanes",
+    "data_inici": "2026-12-10",
+    "data_fi": "2026-12-10",
+    "hora": "18:00",
+    "lloc": "",
+    "municipi": "Sant Andreu de Sureda",
+    "comarca": "Rosselló",
+    "categoria": "Conferència",
+    "descripcio_ca": "L'activitat consisteix en intercanvis i converses en català, dirigits per l'animadora Martine Camiade. Es desenvolupa en un ambient d'alegria i bon humor.",
+    "descripcio_fr": "L'activité consiste en échanges et conversations en catalan, menés par l'animatrice Martine Camiade. Elle se déroule dans une ambiance de joie et de bonne humeur.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589195/conference-64_kcnc0s.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.661Z",
+    "periodicitat": ""
   }
 ]
