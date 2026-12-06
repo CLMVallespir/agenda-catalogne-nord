@@ -3411,5 +3411,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.638Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-08-festival-omnium-de",
+    "titol": "Festival Òmnium de Cinema",
+    "data_inici": "2026-12-08",
+    "data_fi": "2026-12-08",
+    "hora": "20:30",
+    "lloc": "174 Avenue du Général de Gaulle",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Cinema",
+    "descripcio_ca": "El Festival Òmnium de Cinema permet descobrir i apreciar els millors films de l'any. Té com a objectiu afavorir la difusió i els hàbits de consum del cinema català. La programació consta de dues sessions de cinc curts metratges catalans cadascuna, subtitulats en francès.",
+    "descripcio_fr": "Le Festival Òmnium de Cinema permet de découvrir et d'apprécier les meilleurs films de l'année. Il a pour objectif de favoriser la diffusion et les habitudes de consommation du cinéma catalan. La programmation comprend deux séances de cinq courts métrages catalans chacune, sous-titrés en français.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588774/Capture-d-ecran--86-_bigfx2.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.642Z",
+    "periodicitat": ""
   }
 ]
