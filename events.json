@@ -3107,5 +3107,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.631Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-06-taller-descriptura-niki",
+    "titol": "Taller d'escriptura: Niki de Saint Phalle, mois après mois, moi après moi",
+    "data_inici": "2026-12-06",
+    "data_fi": "2026-12-06",
+    "hora": "15:00",
+    "lloc": "",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "El taller d'escriptura permet a cada persona descobrir la seva part poètica, un espai de construcció i les emocions amagades, sense cap judici ni objectiu a assolir. El grup és guiat a través de mini-conferències, debats, textos llegits i compartits, imatges estimulants i una escolta respectuosa. El que en marca el to és el plaer d'estar junts, de dir-se, de llegir-se i d'escoltar-se, i de descobrir autors i artistes. Participar-hi acostuma a provocar sorpresa i satisfacció amb un mateix i amb la creativitat present i futura.",
+    "descripcio_fr": "L'atelier d'écriture permet à chacun de découvrir sa part poétique, un espace de construction et ses émotions enfouies, sans jugement ni objectif à atteindre. Le groupe est guidé à travers des mini-conférences, des discussions, des textes lus et partagés, des images stimulantes et une écoute respectueuse. Ce qui donne le ton, c'est le plaisir d'être ensemble, de se dire, de se lire et de s'entendre, et de découvrir des auteurs et artistes. Participer à un atelier d'écriture permet en général d'être surpris et satisfait de soi, de sa créativité présente et à venir.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588671/Blandine-Margoux---Maison-particuliere-a-Perpignan-en-hiver-1_rpyk4k.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.632Z",
+    "periodicitat": ""
   }
 ]
