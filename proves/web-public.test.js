@@ -1,0 +1,311 @@
+// ---------------------------------------------------------------------------
+// XARXA DEL WEB PÚBLIC (index.html + els seus scripts)
+//
+// Fixa el comportament d'ara de la pàgina pública, carregada sencera dins de
+// `vm` (`proves/web-public-pagina.js`) amb un avui fixat. Les funcions que no
+// han canviat mai de forma es criden directament com a globals de la pàgina;
+// els filtres es proven com els fa servir la gent, pitjant botons i triant
+// dates, perquè la prova no depengui d'on viu el codi.
+//
+// L'última prova compara el DOM pintat amb `proves/dades/web-public-dom.txt`.
+// Si falla en una refactorització, la refactorització ha canviat alguna cosa.
+// Només es regenera (`node proves/regenera-dom-web-public.js`) en un
+// encàrrec que canvia el que es veu a posta.
+//
+// Ús: node --test proves/web-public.test.js
+// ---------------------------------------------------------------------------
+
+var test = require('node:test');
+var assert = require('node:assert/strict');
+var fs = require('fs');
+var pagina = require('./web-public-pagina.js');
+
+var pla = pagina.pla;
+
+
+// --- Dades ------------------------------------------------------------------
+
+// Un acte d'events.json amb els disset camps; `canvis` en sobreescriu alguns.
+function acte(canvis) {
+  var fila = {
+    id: '2026-06-10-acte',
+    titol: 'Acte',
+    data_inici: '2026-06-10',
+    data_fi: '2026-06-10',
+    hora: '',
+    lloc: '',
+    municipi: '',
+    comarca: 'Vallespir',
+    categoria: 'Música',
+    descripcio_ca: '',
+    descripcio_fr: '',
+    associacio: '',
+    imatge_url: '',
+    font_url: '',
+    estat: 'publicat',
+    data_entrada: '2026-05-01T10:00:00.000Z',
+    periodicitat: ''
+  };
+  Object.keys(canvis || {}).forEach(function (nom) {
+    fila[nom] = canvis[nom];
+  });
+  return fila;
+}
+
+// Una pàgina amb aquestes dades i avui 2026-06-01.
+function paginaAmb(dades) {
+  return pagina.carregaWebPublic({ avui: '2026-06-01', dades: dades });
+}
+
+// Un Date local a partir de 'AAAA-MM-DD'.
+function data(text) {
+  var parts = text.split('-');
+  return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+}
+
+
+// --- preparaEsdeveniments ---------------------------------------------------
+
+test('preparaEsdeveniments treu els que no tenen data d’inici i els passats', async function () {
+  var p = await paginaAmb([]);
+  var entrada = [
+    acte({ titol: 'sense data', data_inici: '' }),
+    acte({ titol: 'data malformada', data_inici: '10/06/2026' }),
+    acte({ titol: 'ahir', data_inici: '2026-05-31', data_fi: '2026-05-31' }),
+    acte({ titol: 'acaba avui', data_inici: '2026-05-20', data_fi: '2026-06-01' }),
+    acte({ titol: 'passat sense data_fi', data_inici: '2026-05-31', data_fi: '' }),
+    acte({ titol: 'avui sense data_fi', data_inici: '2026-06-01', data_fi: '' }),
+    acte({ titol: 'futur', data_inici: '2026-07-01', data_fi: '2026-07-01' })
+  ];
+  var titols = pla(p.ctx.preparaEsdeveniments(entrada)).map(function (e) {
+    return e.titol;
+  });
+  assert.deepEqual(titols, ['acaba avui', 'avui sense data_fi', 'futur']);
+});
+
+test('preparaEsdeveniments ordena per data i, a igualtat, per hora', async function () {
+  var p = await paginaAmb([]);
+  var entrada = [
+    acte({ titol: 'C', data_inici: '2026-06-12', hora: '10:00' }),
+    acte({ titol: 'B', data_inici: '2026-06-11', hora: '21:00' }),
+    acte({ titol: 'A2', data_inici: '2026-06-11', hora: '09:30' }),
+    acte({ titol: 'A1', data_inici: '2026-06-11', hora: '' })
+  ];
+  var titols = pla(p.ctx.preparaEsdeveniments(entrada)).map(function (e) {
+    return e.titol;
+  });
+  assert.deepEqual(titols, ['A1', 'A2', 'B', 'C']);
+});
+
+
+// --- El filtre de dates (passaFiltreDates, a través de la pàgina) -----------
+
+// Un acte del 10 al 12 de juny i un altre d'un sol dia sense data_fi, el 20.
+var ACTES_DATES = [
+  acte({ titol: 'Del 10 al 12', data_inici: '2026-06-10', data_fi: '2026-06-12' }),
+  acte({ titol: 'El 20, sense fi', data_inici: '2026-06-20', data_fi: '' })
+];
+
+test('filtre de dates: les vores de l’interval toquen l’acte', async function () {
+  var p = await paginaAmb(ACTES_DATES);
+  var casos = [
+    { des: '2026-06-12', fins: '', esperat: ['Del 10 al 12', 'El 20, sense fi'] },
+    { des: '2026-06-13', fins: '', esperat: ['El 20, sense fi'] },
+    { des: '', fins: '2026-06-10', esperat: ['Del 10 al 12'] },
+    { des: '', fins: '2026-06-09', esperat: [] },
+    { des: '2026-06-11', fins: '2026-06-11', esperat: ['Del 10 al 12'] },
+    { des: '2026-06-20', fins: '2026-06-20', esperat: ['El 20, sense fi'] },
+    { des: '2026-06-21', fins: '', esperat: [] }
+  ];
+  casos.forEach(function (cas) {
+    pagina.triaDates(p, cas.des, cas.fins);
+    assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), cas.esperat,
+      'del «' + cas.des + '» al «' + cas.fins + '»');
+  });
+});
+
+test('filtre de dates: camps buits no limiten, i el botó d’esborrar només surt amb una data', async function () {
+  var p = await paginaAmb(ACTES_DATES);
+  assert.equal(p.element('boto-esborra-dates').hidden, true);
+
+  pagina.triaDates(p, '2026-06-13', '');
+  assert.equal(p.element('boto-esborra-dates').hidden, false);
+
+  pagina.triaDates(p, '', '');
+  assert.equal(p.element('boto-esborra-dates').hidden, true);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['Del 10 al 12', 'El 20, sense fi']);
+});
+
+test('filtre de dates: el botó Esborra buida els dos camps i torna la llista sencera', async function () {
+  var p = await paginaAmb(ACTES_DATES);
+  pagina.triaDates(p, '2026-06-13', '2026-06-14');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), []);
+
+  p.element('boto-esborra-dates').dispara('click');
+  assert.equal(p.element('data-des').value, '');
+  assert.equal(p.element('data-fins').value, '');
+  assert.equal(p.element('boto-esborra-dates').hidden, true);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['Del 10 al 12', 'El 20, sense fi']);
+});
+
+test('filtre de dates: un interval impossible (Del > al) no deixa passar res', async function () {
+  var p = await paginaAmb(ACTES_DATES);
+  pagina.triaDates(p, '2026-06-20', '2026-06-10');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), []);
+  assert.equal(p.element('missatge-estat').hidden, false);
+  assert.equal(p.element('missatge-estat').textContent,
+    'Cap esdeveniment no coincideix amb els filtres. · Aucun événement ne correspond aux filtres.');
+});
+
+
+// --- esLlargaDurada ---------------------------------------------------------
+
+test('esLlargaDurada: 5 dies no, 6 sí; sense data_fi o sense inici, no', async function () {
+  var p = await paginaAmb([]);
+  assert.equal(p.ctx.esLlargaDurada(acte({ data_inici: '2026-06-10', data_fi: '2026-06-15' })), false);
+  assert.equal(p.ctx.esLlargaDurada(acte({ data_inici: '2026-06-10', data_fi: '2026-06-16' })), true);
+  assert.equal(p.ctx.esLlargaDurada(acte({ data_inici: '2026-06-10', data_fi: '' })), false);
+  assert.equal(p.ctx.esLlargaDurada(acte({ data_inici: '2026-06-10', data_fi: 'aviat' })), false);
+  assert.equal(p.ctx.esLlargaDurada(acte({ data_inici: '', data_fi: '2026-06-30' })), false);
+});
+
+test('un acte de 5 dies va a la llista; un de 6, o recurrent, a la franja', async function () {
+  var p = await paginaAmb([
+    acte({ titol: 'Cinc dies', data_inici: '2026-06-10', data_fi: '2026-06-15' }),
+    acte({ titol: 'Sis dies', data_inici: '2026-06-10', data_fi: '2026-06-16' }),
+    acte({ titol: 'Cada dissabte', data_inici: '2026-06-20', data_fi: '2026-06-20', periodicitat: 'cada dissabte' })
+  ]);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['Cinc dies']);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'), ['Sis dies', 'Cada dissabte']);
+  assert.equal(p.element('franja-llarga-durada').hidden, false);
+});
+
+test('la franja s’ordena pel que s’acaba abans', async function () {
+  var p = await paginaAmb([
+    acte({ titol: 'Fins a l’agost', data_inici: '2026-06-02', data_fi: '2026-08-31' }),
+    acte({ titol: 'Fins al juliol', data_inici: '2026-06-05', data_fi: '2026-07-31' }),
+    acte({ titol: 'Fins al juliol, comença abans', data_inici: '2026-06-03', data_fi: '2026-07-31' })
+  ]);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'),
+    ['Fins al juliol, comença abans', 'Fins al juliol', 'Fins a l’agost']);
+});
+
+
+// --- Etiquetes de dia i «Fins al» -------------------------------------------
+
+test('etiquetaDiaCa i etiquetaDiaFr, amb «1er» en francès', async function () {
+  var p = await paginaAmb([]);
+  assert.equal(p.ctx.etiquetaDiaCa(data('2026-06-23')), '23 Juny, Dimarts');
+  assert.equal(p.ctx.etiquetaDiaFr(data('2026-06-23')), '23 Juin, Mardi');
+  assert.equal(p.ctx.etiquetaDiaCa(data('2026-08-01')), '1 Agost, Dissabte');
+  assert.equal(p.ctx.etiquetaDiaFr(data('2026-08-01')), '1er Août, Samedi');
+  assert.equal(p.ctx.etiquetaDiaCa(data('2026-12-06')), '6 Desembre, Diumenge');
+  assert.equal(p.ctx.etiquetaDiaFr(data('2026-12-06')), '6 Décembre, Dimanche');
+});
+
+test('finsAl: a l’1, a l’11, al 20; d’abril, de maig; Jusqu’au', async function () {
+  var p = await paginaAmb([]);
+  assert.equal(p.ctx.finsAl('2026-04-01'), 'Fins a l’1 d’abril · Jusqu’au 1er avril');
+  assert.equal(p.ctx.finsAl('2026-05-11'), 'Fins a l’11 de maig · Jusqu’au 11 mai');
+  assert.equal(p.ctx.finsAl('2026-09-20'), 'Fins al 20 de setembre · Jusqu’au 20 septembre');
+  assert.equal(p.ctx.finsAl('2026-10-02'), 'Fins al 2 d’octubre · Jusqu’au 2 octobre');
+  assert.equal(p.ctx.finsAl('2026-08-31'), 'Fins al 31 d’agost · Jusqu’au 31 août');
+  assert.equal(p.ctx.finsAl(''), '');
+  assert.equal(p.ctx.finsAl('31/08/2026'), '');
+});
+
+
+// --- Els filtres combinats (esdevenimentsFiltrats, a través de la pàgina) ---
+
+var ACTES_FILTRES = [
+  acte({ titol: 'Música al Vallespir', comarca: 'Vallespir', categoria: 'Música', data_inici: '2026-06-10' }),
+  acte({ titol: 'Teatre al Vallespir', comarca: 'Vallespir', categoria: 'Teatre', data_inici: '2026-06-11' }),
+  acte({ titol: 'Música al Rosselló', comarca: 'Rosselló', categoria: 'Música', data_inici: '2026-06-12' }),
+  acte({ titol: 'Música al Vallespir, juliol', comarca: 'Vallespir', categoria: 'Música', data_inici: '2026-07-10' }),
+  acte({ titol: 'Sense comarca', comarca: '', categoria: '', data_inici: '2026-06-13' })
+];
+
+test('filtres: comarca, categoria i dates es combinen', async function () {
+  var p = await paginaAmb(ACTES_FILTRES);
+  assert.equal(pagina.titolsPintats(p, 'llista-esdeveniments').length, 5);
+
+  pagina.triaComarca(p, 'Vallespir');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'),
+    ['Música al Vallespir', 'Teatre al Vallespir', 'Música al Vallespir, juliol']);
+
+  pagina.triaCategoria(p, 'Música');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'),
+    ['Música al Vallespir', 'Música al Vallespir, juliol']);
+
+  pagina.triaDates(p, '2026-06-01', '2026-06-30');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['Música al Vallespir']);
+
+  pagina.triaComarca(p, 'Totes');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'),
+    ['Música al Vallespir', 'Música al Rosselló']);
+
+  pagina.triaCategoria(p, 'Totes');
+  pagina.triaDates(p, '', '');
+  assert.equal(pagina.titolsPintats(p, 'llista-esdeveniments').length, 5);
+});
+
+test('filtres: el botó de comarca actiu és l’únic marcat', async function () {
+  var p = await paginaAmb(ACTES_FILTRES);
+  pagina.triaComarca(p, 'Capcir');
+  var actius = p.document.querySelectorAll('.boto-comarca').filter(function (boto) {
+    return boto.classList.contains('actiu');
+  }).map(function (boto) {
+    return boto.dataset.comarca;
+  });
+  assert.deepEqual(actius, ['Capcir']);
+  assert.equal(p.element('missatge-estat').textContent,
+    'Cap esdeveniment no coincideix amb els filtres. · Aucun événement ne correspond aux filtres.');
+});
+
+
+// --- pintaTot ---------------------------------------------------------------
+
+test('pintaTot: un h2 per dia, les targetes a la llista i a la franja', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-09-25' });
+  assert.deepEqual(p.peticions, ['events.json']);
+  assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'h2', 'titol-dia').length, 23);
+  assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'article', 'esdeveniment').length, 194);
+  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'esdeveniment').length, 42);
+  assert.equal(p.element('franja-llarga-durada').hidden, false);
+  assert.equal(p.element('missatge-estat').hidden, true);
+});
+
+test('pintaTot: mode de prova, events-exemple.json', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', cerca: '?prova=1' });
+  assert.deepEqual(p.peticions, ['events-exemple.json']);
+  assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'h2', 'titol-dia').length, 8);
+  assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'article', 'esdeveniment').length, 8);
+  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'esdeveniment').length, 3);
+});
+
+test('pintaTot: sense dades, el missatge ho diu i la franja queda amagada', async function () {
+  var p = await paginaAmb([]);
+  assert.equal(p.element('missatge-estat').hidden, false);
+  assert.equal(p.element('missatge-estat').textContent,
+    'Encara no hi ha esdeveniments publicats. · Aucun événement publié pour le moment.');
+  assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'article', 'esdeveniment').length, 0);
+  assert.equal(p.element('franja-llarga-durada').hidden, true);
+});
+
+test('pintaTot: si la càrrega falla, el missatge d’error bilingüe', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', fallaCarrega: true });
+  assert.equal(p.element('missatge-estat').hidden, false);
+  assert.equal(p.element('missatge-estat').textContent,
+    'No s’ha pogut carregar l’agenda. · Impossible de charger l’agenda.');
+  assert.equal(p.errors.length, 1);
+  assert.match(p.errors[0], /HTTP 500/);
+});
+
+
+// --- La fotografia del DOM --------------------------------------------------
+
+test('el DOM pintat és idèntic a la fotografia (proves/dades/web-public-dom.txt)', async function () {
+  var esperat = fs.readFileSync(pagina.FITXER_DOM, 'utf8');
+  var pintat = await pagina.fotografiaDom();
+  assert.equal(pintat, esperat);
+});
