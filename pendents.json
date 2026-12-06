@@ -40,7 +40,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52UR79] El municipi «VILLENEUVE-LA-RIVIERE» no és a la taula de pobles: el deixo tal com ve. El municipi «VILLENEUVE-LA-RIVIERE» no és a la taula de comarques: cal posar la comarca a mà, o la fila no sortirà al filtre per comarca. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-06-menu-special-foire",
+    "id": "2026-12-06-menu-especial-foire",
     "titol": "Menú especial Foire au gras per La Taverna del Galet",
     "data_inici": "2026-12-06",
     "data_fi": "2026-12-06",
@@ -52,9 +52,9 @@
     "descripcio_ca": "La Taverna del Galet ofereix un menú especial amb motiu de la Foire au gras. El menú inclou semicuit de foie gras de fabricació pròpia amb pa de brioix torrat i confitura de figues, i magret d'ànec a la graella amb suc reduït amb Byrrh i patata gratinada a la dofinesa. Com a postres, crumble de poma.",
     "descripcio_fr": "La Taverna del Galet propose un menu spécial à l'occasion de la Foire au gras. Le menu comprend du foie gras mi-cuit maison avec du pain brioché toasté et de la confiture de figues, et du magret de canard grillé avec un jus réduit au Byrrh et une pomme de terre gratinée à la dauphinoise. En dessert, un crumble aux pommes.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-thuir-menufoireaugrasgalet.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588644/Aspres-thuir-menufoireaugrasgalet_a2pkjv.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.488Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52XAHP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
