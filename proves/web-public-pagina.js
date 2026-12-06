@@ -17,8 +17,8 @@
 // la prova li doni.
 //
 // Els elements que `getElementById` coneix són els que porten `id` a
-// `index.html`: un id que la pàgina demanés i que no hi fos tornaria `null`,
-// com al navegador.
+// `index.html` i els que la pàgina ha creat amb un `id` (les seccions de dia);
+// un id que no hi fos tornaria `null`, com al navegador.
 //
 // Compte: tot el que torna el context de `vm` és d'un altre món. Per
 // comparar-ho amb `assert`, passa-ho per `pla()`.
@@ -39,7 +39,7 @@ var IDS_PINTATS = [
   'filtre-comarques', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
   'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
   'llista-esdeveniments', 'franja-llarga-durada', 'llista-llarga-durada',
-  'boto-mostra-actes'
+  'boto-mostra-actes', 'seleccio-setmana', 'llista-seleccio'
 ];
 
 
@@ -209,6 +209,9 @@ ElementFals.prototype.addEventListener = function (tipus, funcio) {
   }
   this.escoltes[tipus].push(funcio);
 };
+ElementFals.prototype.click = function () {
+  this.dispara('click');
+};
 ElementFals.prototype.focus = function () {
   this.enfocat++;
 };
@@ -268,6 +271,24 @@ function cercaPerClasse(element, classe) {
   return trobats;
 }
 
+// Un element creat per la pàgina (no és a l'HTML) que porta aquest id, o null.
+function cercaPerId(elements, id) {
+  for (var i = 0; i < elements.length; i++) {
+    var element = elements[i];
+    if (element.esText) {
+      continue;
+    }
+    if (element.id === id) {
+      return element;
+    }
+    var trobat = cercaPerId(element.fills, id);
+    if (trobat !== null) {
+      return trobat;
+    }
+  }
+  return null;
+}
+
 // Els elements amb `id` d'index.html, amb la classe i el `hidden` de l'HTML.
 function elementsDeLHtml() {
   var html = fs.readFileSync(PAGINA, 'utf8');
@@ -304,7 +325,7 @@ function creaDocumentFals() {
       if (elements[id]) {
         return elements[id];
       }
-      return null;
+      return cercaPerId(arrels, id);
     },
     createElement: function (etiqueta) {
       return new ElementFals(etiqueta);

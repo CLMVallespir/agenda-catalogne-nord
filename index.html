@@ -64,6 +64,18 @@
     </div>
   </section>
 
+  <!-- La tria de la setmana: fins a sis actes dels set dies que venen,
+       triats al navegador (seleccio.js). Només surt sense cap filtre actiu. -->
+  <section id="seleccio-setmana" class="seleccio" aria-labelledby="titol-seleccio" hidden>
+    <div class="contingut">
+      <h2 id="titol-seleccio" class="titol-dia titol-seleccio">
+        <span class="dia-ca">La tria de la setmana</span>
+        <span class="dia-fr" lang="fr">· La sélection de la semaine</span>
+      </h2>
+      <div id="llista-seleccio" class="llista-seleccio"></div>
+    </div>
+  </section>
+
   <nav class="filtres" id="barra-filtres" aria-label="Filtres">
     <!-- En mòbil (per sota de 48rem) la barra és només aquesta fila: el
          recompte i el botó que obre el full de filtres (app.js, obreFullFiltres).
@@ -196,6 +208,7 @@
 
   <script src="url-segura.js"></script>
   <script src="agenda-logica.js"></script>
+  <script src="seleccio.js"></script>
   <script src="app.js"></script>
 
   <!-- Cloudflare Web Analytics: comptador de visites sense galetes (D-11) -->

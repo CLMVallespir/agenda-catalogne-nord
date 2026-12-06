@@ -465,6 +465,7 @@ function pintaTot() {
   buidaFranjaLlarga();
   document.getElementById('boto-esborra-filtres').hidden = true;
   actualitzaBarra();
+  pintaSeleccio(esdeveniments, estatFiltres); // seleccio.js (ENC-013)
 
   if (esdeveniments.length === 0) {
     amagaRecompte();

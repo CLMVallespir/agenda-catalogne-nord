@@ -288,6 +288,8 @@ div id="llista-llarga-durada"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 11 actes"
   span.text-fr lang="fr" text=" · Voir 11 événements"
+section.seleccio id="seleccio-setmana" hidden
+div.llista-seleccio id="llista-seleccio"
 === comarca Vallespir
 div.filtre-comarques id="filtre-comarques"
   button.boto-comarca type="button" aria-pressed="false" data-comarca="" text="Totes · Toutes"
@@ -412,6 +414,8 @@ div id="llista-llarga-durada"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 3 actes"
   span.text-fr lang="fr" text=" · Voir 3 événements"
+section.seleccio id="seleccio-setmana" hidden
+div.llista-seleccio id="llista-seleccio"
 === Rosselló i Música
 div.filtre-comarques id="filtre-comarques"
   button.boto-comarca type="button" aria-pressed="false" data-comarca="" text="Totes · Toutes"
@@ -504,6 +508,8 @@ div id="llista-llarga-durada"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 1 acte"
   span.text-fr lang="fr" text=" · Voir 1 événement"
+section.seleccio id="seleccio-setmana" hidden
+div.llista-seleccio id="llista-seleccio"
 === del 2026-08-01 al 2026-09-30
 div.filtre-comarques id="filtre-comarques"
   button.boto-comarca.actiu type="button" aria-pressed="true" data-comarca="" text="Totes · Toutes"
@@ -677,3 +683,5 @@ div id="llista-llarga-durada"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 5 actes"
   span.text-fr lang="fr" text=" · Voir 5 événements"
+section.seleccio id="seleccio-setmana" hidden
+div.llista-seleccio id="llista-seleccio"
