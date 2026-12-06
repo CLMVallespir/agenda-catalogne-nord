@@ -580,7 +580,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZUO9] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-08-cafe-numerique",
+    "id": "2026-12-08-cafe-numeric",
     "titol": "Cafè numèric",
     "data_inici": "2026-12-08",
     "data_fi": "2026-12-08",
@@ -592,9 +592,9 @@
     "descripcio_ca": "L'activitat és oberta a tothom. És un moment per compartir i intercanviar informació, i també una ocasió per fer un repàs convivial de l'actualitat digital.",
     "descripcio_fr": "L'activité est ouverte à tous. C'est un moment de partage et d'échange d'informations, et aussi l'occasion de faire un tour d'horizon convivial de l'actualité numérique.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/engin-akyurt-coffee-2425303-640.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588964/engin-akyurt-coffee-2425303-640_vfgo32.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.658Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZVWI] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
