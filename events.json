@@ -3354,5 +3354,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.657Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-07-le-truc-joc",
+    "titol": "Le Truc - joc de cartes",
+    "data_inici": "2026-12-07",
+    "data_fi": "2026-12-07",
+    "hora": "18:00",
+    "lloc": "",
+    "municipi": "Sant Andreu de Sureda",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Es tracta d'un joc de cartes que barreja sort, estratègia i farol, en una versió catalana del pòquer mentider. L'acte permet compartir un moment convivial i, sobretot, alguns riures garantits.",
+    "descripcio_fr": "Il s'agit d'un jeu de cartes qui mêle chance, stratégie et bluff, dans une version catalane du poker menteur. L'événement permet de partager un moment convivial et, surtout, quelques fous rires garantis.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588751/jeux-de-cartes_cinmv7.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.660Z",
+    "periodicitat": ""
   }
 ]
