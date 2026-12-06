@@ -3582,5 +3582,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.639Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-09-cinema-les-miserables",
+    "titol": "Cinema «Les Misérables»",
+    "data_inici": "2026-12-09",
+    "data_fi": "2026-12-09",
+    "hora": "18:15",
+    "lloc": "Cinéma \"Le Casteil\"",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Cinema",
+    "descripcio_ca": "Projecció de Les Misérables, drama històric dirigit per Fred Cavayé i amb Vincent Lindon, Tahar Rahim i Camille Cottin com a intèrprets. Després de 19 anys de presidi, Jean Valjean només aspira a una vida nova, però el seu passat el persegueix i l'inspector Javert no li dona treva. En un París en plena revolució, haurà d'arriscar-ho tot per protegir Cosette i aconseguir la redempció.",
+    "descripcio_fr": "Projection du film Les Misérables, drame historique de Fred Cavayé avec Vincent Lindon, Tahar Rahim et Camille Cottin. Après dix-neuf ans de bagne, Jean Valjean n'aspire qu'à une vie nouvelle, mais son passé le rattrape et l'inspecteur Javert le traque sans relâche. Dans un Paris en pleine révolution, il devra tout risquer pour protéger Cosette et conquérir sa rédemption.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589117/les-miserables_bsgtgq.webp",
+    "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.649Z",
+    "periodicitat": ""
   }
 ]
