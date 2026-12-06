@@ -3981,5 +3981,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.463Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-conferencia-alec-upc",
+    "titol": "Conferència ALEC / UPC: una història de la laïcitat",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "17:30",
+    "lloc": "rue Saint Jean de Porto Rico",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Conferència",
+    "descripcio_ca": "Es tracta d'una conferència a càrrec de J. Sentenac. L'acte versa sobre la història de la laïcitat.",
+    "descripcio_fr": "Il s'agit d'une conférence de J. Sentenac. L'intervention porte sur l'histoire de la laïcité.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589344/alec-UPC-2026-2027_ykcmps.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.521Z",
+    "periodicitat": ""
   }
 ]
