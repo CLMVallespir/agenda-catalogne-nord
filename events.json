@@ -3316,5 +3316,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.457Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-07-au-plaisir-des",
+    "titol": "Au plaisir des mots",
+    "data_inici": "2026-12-07",
+    "data_fi": "2026-12-07",
+    "hora": "18:30",
+    "lloc": "14 Rue du 14 Juillet",
+    "municipi": "Argelers",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Es duran a terme lectures de textos en prosa o en vers, extrets de la literatura o escrits pels mateixos participants. També s'hi interpreten cançons i música.",
+    "descripcio_fr": "Des lectures de textes en prose ou en vers, tirés de la littérature ou écrits par les participants eux-mêmes, sont proposées. Des chansons et de la musique y sont également interprétées.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588738/Expression-libre-7-12-26_uqpxxd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.634Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-07-lespiritualitat-de-lhome",
+    "titol": "L'espiritualitat de l'home prehistòric",
+    "data_inici": "2026-12-07",
+    "data_fi": "2026-12-07",
+    "hora": "18:30",
+    "lloc": "6 Allée des Arts et des Lettres",
+    "municipi": "Sant Esteve del Monestir",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "L'acte es pregunta com pot la Prehistòria, centrada en l'estudi de dades materials, aproximar-se a l'espiritualitat de l'home prehistòric. Aquestes situacions, sigui quina sigui la seva interpretació, demostren la manifestació d'una espiritualitat que es intueix rica. El CEPS és animat per Henry Baills, que ha publicat una tesi sobre el neolític de la zona est-pirinenca i que, en els darrers anys, ha orientat la seva recerca cap al paleolític superior i col·labora amb els programes de recerca de la UMR 7194 del MNHM (París).",
+    "descripcio_fr": "L'acte se demande comment la Préhistoire, qui s'attache à l'étude de données matérielles, peut approcher la spiritualité de l'homme préhistorique. Ces situations, quelle que soit leur interprétation, démontrent la manifestation d'une spiritualité que l'on pressent riche. Le CEPS est animé par Henry Baills, qui a publié une thèse sur le Néolithique de la zone est-pyrénéenne et qui, ces dernières années, a orienté sa recherche vers le Paléolithique supérieur et collabore aux programmes de recherche de l'UMR 7194 du MNHM (Paris).",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588740/VENUS-DE-WILLENDORF_quay2g.webp",
+    "font_url": "https://www.theatre-de-letang.fr",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.657Z",
+    "periodicitat": ""
   }
 ]
