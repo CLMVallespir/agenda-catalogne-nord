@@ -75,6 +75,12 @@ var estatFiltres = { comarca: '', categoria: '', des: '', fins: '' };
 // Tots els esdeveniments carregats (ja ordenats).
 var esdeveniments = [];
 
+// La llista per dies d'ara (els actes puntuals filtrats) i el darrer dia que
+// en surt. Els dies de després hi són amagats darrere de «Mostra més actes»
+// (D-15). Es tornen a calcular a cada pintTot.
+var actesDeLaLlista = [];
+var diaDelTall = '';
+
 // ------------------------------------------------------------------ dades
 
 // Tria el fitxer de dades segons l'URL (mode de prova o producció).
@@ -462,6 +468,9 @@ function marcaBotoActiu() {
 function pintaTot() {
   var llista = document.getElementById('llista-esdeveniments');
   llista.textContent = '';
+  actesDeLaLlista = [];
+  diaDelTall = '';
+  document.getElementById('boto-mes-actes').hidden = true;
   buidaFranjaLlarga();
   document.getElementById('boto-esborra-filtres').hidden = true;
   actualitzaBarra();
@@ -495,8 +504,140 @@ function pintaTot() {
     }
   });
 
-  pintaLlistaPerDies(curts, llista);
+  actesDeLaLlista = curts;
+  diaDelTall = diaDelPrimerTall(curts);
+  pintaLlistaPerDies(actesFinsAlTall(curts, '', diaDelTall), llista, 0);
+  pintaBotoMesActes();
   pintaFranjaLlarga(llargs);
+}
+
+// ------------------------------------------------- tall de la llista (D-15)
+
+// El darrer dia que surt d'entrada: el del primer bloc, o el de l'últim acte
+// si hi ha un interval de dates triat (aleshores no es talla res). Si
+// l'adreça porta un dia (#d-AAAA-MM-DD) més enllà, s'hi arriba.
+function diaDelPrimerTall(curts) {
+  if (curts.length === 0) {
+    return '';
+  }
+  var darrer = curts[curts.length - 1].data_inici;
+  if (!esPotTallarLaLlista(estatFiltres)) {
+    return darrer;
+  }
+  var tall = darrerDiaDelBloc(curts, '', textDeData(avuiAMitjanit()));
+  var diaDeLAdreca = diaDeLaMarca(window.location.hash);
+  if (diaDeLAdreca > tall) {
+    tall = diaDeLAdreca;
+  }
+  if (tall > darrer) {
+    tall = darrer;
+  }
+  return tall;
+}
+
+// El dia d'una marca d'adreça '#d-AAAA-MM-DD', o '' si no n'és cap.
+function diaDeLaMarca(marca) {
+  var trobat = /^#d-(\d{4}-\d{2}-\d{2})$/.exec(marca || '');
+  if (trobat === null) {
+    return '';
+  }
+  return trobat[1];
+}
+
+// Els actes de la llista que comencen després de `desDe` i fins a `finsA`.
+function actesFinsAlTall(curts, desDe, finsA) {
+  return curts.filter(function (e) {
+    return e.data_inici > desDe && e.data_inici <= finsA;
+  });
+}
+
+// Mostra el botó «Mostra més actes (N)» sota la llista si queden actes
+// amagats, i l'amaga si no.
+function pintaBotoMesActes() {
+  var boto = document.getElementById('boto-mes-actes');
+  var amagats = nombreDespresDelTall(actesDeLaLlista, diaDelTall);
+  boto.textContent = '';
+  if (amagats === 0) {
+    boto.hidden = true;
+    return;
+  }
+  var text = textBotoMesActes(amagats);
+  var ca = document.createElement('span');
+  ca.className = 'boto-ca';
+  ca.textContent = text.ca;
+  boto.appendChild(ca);
+  var fr = document.createElement('span');
+  fr.className = 'boto-fr';
+  fr.lang = 'fr';
+  fr.textContent = text.fr;
+  boto.appendChild(fr);
+  boto.hidden = false;
+}
+
+// Afegeix a la llista els dies fins a `nouTall` (sense tornar a pintar els
+// que ja hi són) i posa al dia el botó. Torna la primera secció nova, o null.
+function mostraFinsAlDia(nouTall) {
+  if (nouTall <= diaDelTall) {
+    return null;
+  }
+  var llista = document.getElementById('llista-esdeveniments');
+  var jaPintats = actesFinsAlTall(actesDeLaLlista, '', diaDelTall).length;
+  var nous = actesFinsAlTall(actesDeLaLlista, diaDelTall, nouTall);
+  diaDelTall = nouTall;
+  pintaLlistaPerDies(nous, llista, jaPintats);
+  pintaBotoMesActes();
+  if (nous.length === 0) {
+    return null;
+  }
+  return document.getElementById('d-' + nous[0].data_inici);
+}
+
+// «Mostra més actes»: afegeix el bloc següent i hi porta el focus, a la
+// capçalera del primer dia nou, perquè el teclat i el lector de pantalla
+// continuïn on comença el que és nou.
+function mostraBlocSeguent() {
+  var nouTall = darrerDiaDelBloc(actesDeLaLlista, diaDelTall, textDeData(avuiAMitjanit()));
+  var seccio = mostraFinsAlDia(nouTall);
+  if (seccio === null) {
+    return;
+  }
+  var titol = seccio.querySelector('.titol-dia');
+  titol.setAttribute('tabindex', '-1');
+  titol.focus();
+}
+
+// Prepara el botó «Mostra més actes» i l'escolta dels salts a un dia.
+function configuraBotoMesActes() {
+  document.getElementById('boto-mes-actes').addEventListener('click', mostraBlocSeguent);
+  window.addEventListener('hashchange', enCanviarLaMarca);
+}
+
+// Desplega la llista fins al dia donat, si és més enllà del tall (un enllaç
+// de la tria de la setmana o d'una adreça compartida no pot caure al buit).
+function revelaFinsAlDia(dia) {
+  if (dia === '' || dia <= diaDelTall || actesDeLaLlista.length === 0) {
+    return;
+  }
+  var tall = dia;
+  var darrer = actesDeLaLlista[actesDeLaLlista.length - 1].data_inici;
+  if (tall > darrer) {
+    tall = darrer;
+  }
+  mostraFinsAlDia(tall);
+}
+
+// L'adreça ha canviat de marca (#d-AAAA-MM-DD): si el dia era amagat, el
+// desplega i hi salta (el navegador no hi ha pogut saltar, no existia).
+function enCanviarLaMarca() {
+  var dia = diaDeLaMarca(window.location.hash);
+  if (dia === '' || dia <= diaDelTall) {
+    return;
+  }
+  revelaFinsAlDia(dia);
+  var seccio = document.getElementById('d-' + dia);
+  if (seccio !== null) {
+    seccio.scrollIntoView();
+  }
 }
 
 // Pinta el recompte viu: quants actes surten (llista + franja) i de quants.
@@ -583,11 +724,12 @@ function configuraFullFiltres() {
 
 // Pinta la llista cronològica agrupada per dia dins del contenidor donat:
 // una <section id="d-AAAA-MM-DD"> per dia, amb la capçalera i les targetes.
-function pintaLlistaPerDies(llistaEsdeveniments, contenidor) {
+// `primerIndex` continua l'alternança d'inclinació quan s'afegeix un bloc.
+function pintaLlistaPerDies(llistaEsdeveniments, contenidor, primerIndex) {
   var avui = avuiAMitjanit();
   var diaAnterior = '';
   var seccio = null;
-  var comptador = 0;
+  var comptador = primerIndex;
   llistaEsdeveniments.forEach(function (e) {
     var dia = e.data_inici;
     if (dia !== diaAnterior) {
@@ -1067,5 +1209,6 @@ construeixDreceres();
 construeixFiltreDates();
 configuraBotoEsborraFiltres();
 configuraFullFiltres();
+configuraBotoMesActes();
 vigilaBarraFiltres();
 carregaEsdeveniments();

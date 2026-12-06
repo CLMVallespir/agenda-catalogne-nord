@@ -226,6 +226,21 @@ protocol de coordinació.
   llengua de l'acte, de preu ni d'infants, i cap efemèride. La tria manual de
   la selecció (`seleccio.json`, un tercer fitxer d'estat) queda fora fins a una
   decisió pròpia. Va néixer de la inspecció d'All City Athens (5 de desembre).
+- **D-15 · 6 de desembre.** La llista per dies del web públic surt tallada:
+  d'entrada, una setmana d'actes puntuals (`DIES_PER_BLOC` = 7), i menys si
+  n'hi ha més de `MAX_ACTES_PER_BLOC` = 87, la mitjana setmanal mesurada a
+  l'historial d'`events.json` (21 de setembre – 6 de desembre de 2026, onze
+  setmanes senceres, de 30 a 139 actes; mitjana 86,8). Els dies no es
+  parteixen mai, i el primer hi va sempre. Un botó «Mostra més actes · Voir
+  plus d'événements (N)» afegeix el bloc següent amb la mateixa regla. **Amb un
+  interval de dates (`des`/`fins`) no es talla res**: qui tria unes dates, o
+  obre una adreça que les porta, ho veu tot. Amb comarca o categoria sí, i
+  el botó diu quants actes queden. Una marca `#d-AAAA-MM-DD` (adreça
+  compartida, tria de la setmana) desplega la llista fins a aquell dia. La
+  franja de llarga durada i recurrents no es talla. El recompte continua
+  comptant-ho tot. Ho va demanar el propietari: la llista era tan llarga que
+  ningú no arribava a les activitats permanents del peu. Si la mitjana
+  setmanal es mou molt, es torna a mesurar i es canvia la constant.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -937,7 +952,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-014.
+següent és l'ENC-016.
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -956,6 +971,7 @@ següent és l'ENC-014.
 | 012 | 2026-12-06 | Mòbil: els filtres en un full | per sota de 48rem la barra és una fila (recompte + «Filtres (N)», 65 px) i els controls es mouen a un `<dialog>` amb `showModal()`; per sobre, cap canvi; 64 proves |
 | 013 | 2026-12-06 | Selecció de la setmana, pas 1 | `seleccio.js`: fins a sis actes amb cartell dels set dies que venen, per nivells (organització, categoria) i 2 per comarca, només sense filtres; 16 organitzacions preferides del propietari, i una plaça que els nivells 1 i 2 no omplen queda buida; 80 proves |
 | 014 | 2026-12-06 | L'organitzador de l'ADT66 sense noms privats | `organitzadorDeContacte()` a `mapeja-adt66.js`; 39 files d'`events.json` i 112 de `pendents.json` netejades amb la mateixa regla (28 i 84 buides); 4 casos nous a la bateria; esperat de la passada regenerat (només `associacio`) |
+| 015 | 2026-12-06 | La llista tallada a una setmana (D-15) | `darrerDiaDelBloc()` a `agenda-logica.js`: set dies o 87 actes, dies sencers; botó «Mostra més actes (N)»; sense tall amb interval de dates; `#d-…` desplega fins al dia; 78 proves al web públic i la lògica |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

@@ -249,7 +249,28 @@ body {
 .boto-hero:hover { background: transparent; color: var(--tinta); }
 
 /* Anell d'accent quan s'hi arriba amb el teclat (accessibilitat). */
+/* «Mostra més actes» al peu de la llista tallada (D-15): la mateixa peça
+   que el botó de subscripció, però buida, perquè no li faci competència. */
+.boto-mes-actes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.75rem auto 0.5rem;
+  text-align: center;
+  line-height: 1.3;
+  padding: 0.65rem 1.7rem 0.75rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.boto-mes-actes:hover { background: var(--tinta); color: var(--fons); }
+.boto-mes-actes[hidden] { display: none; }
+
 .boto-hero:focus-visible,
+.boto-mes-actes:focus-visible,
 .boto-peu:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

@@ -125,6 +125,10 @@
     <div id="llista-esdeveniments">
       <!-- Els esdeveniments es generen a app.js -->
     </div>
+    <!-- La llista surt tallada a una setmana d'actes, o menys si n'hi ha molts
+         (D-15); aquest botó n'afegeix el bloc següent (app.js, mostraBlocSeguent).
+         Amb un interval de dates triat no es talla res i el botó no surt. -->
+    <button type="button" id="boto-mes-actes" class="boto-mes-actes" hidden></button>
 
     <!-- Franja de llarga durada: els actes que duren més de 5 dies
          (típicament exposicions) o que tenen `periodicitat` no buida
