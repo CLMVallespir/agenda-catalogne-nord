@@ -3791,5 +3791,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.425Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-11-concert-orchestre-de",
+    "titol": "Concert Orchestre de Chambre",
+    "data_inici": "2026-12-11",
+    "data_fi": "2026-12-11",
+    "hora": "18:30",
+    "lloc": "boulevard Violet",
+    "municipi": "Tuïr",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Concert amb què l'Orchestre de Chambre de Tuïr celebra els seus 10 anys. El dirigeix Nadège Robles i la presideix Annick Blanchard. Hi participen vint músics, amateurs i alumnes, i el programa combina temes de Nadal amb músiques del món.",
+    "descripcio_fr": "Concert par lequel l'Orchestre de Chambre de Tuïr fête ses 10 ans. Il est dirigé par Nadège Robles et présidé par Annick Blanchard. Vingt musiciens, amateurs et élèves, y participent, et le programme associe des thèmes de Noël et des musiques du monde.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589232/Aspres-thuir-concert11dec_o85vlz.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.440Z",
+    "periodicitat": ""
   }
 ]
