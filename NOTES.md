@@ -213,6 +213,19 @@ protocol de coordinació.
   altre, i els butlletins de llistes de distribució amb el programa del mes.
   Els límits (deu per correu, vint per dia, `CLAUDE_MAX_TOKENS` = 8192) no es
   van tocar: s'ajustaran amb dades reals.
+- **D-14 · 6 de desembre.** El web públic guanya peces noves dins el
+  llenguatge visual tancat: l'estat dels filtres a la cadena de consulta
+  (`comarca`, `categoria`, `des`, `fins`, amb `replaceState`), capçaleres de
+  dia enganxades amb un `id` per dia, etiquetes «Avui»/«Demà», recompte viu,
+  dreceres de dates que omplen l'interval, comptadors per faceta, xips de
+  filtres actius, full de filtres en mòbil i una selecció de la setmana
+  automàtica calculada al navegador. Cap color, tipografia ni component visual
+  nou fora d'aquests; cap fitxer d'estat nou; cap pàgina pregenerada (no hi ha
+  compilació, `CLAUDE.md` §3). `CLAUDE.md` §9 («No toquis el disseny del web
+  públic») s'entén amb aquesta excepció. L'esquema no creix: cap camp de
+  llengua de l'acte, de preu ni d'infants, i cap efemèride. La tria manual de
+  la selecció (`seleccio.json`, un tercer fitxer d'estat) queda fora fins a una
+  decisió pròpia. Va néixer de la inspecció d'All City Athens (5 de desembre).
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
