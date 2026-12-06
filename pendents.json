@@ -620,7 +620,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZVWU] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-08-club-de-lecture",
+    "id": "2026-12-08-club-de-lectura",
     "titol": "Club de lectura",
     "data_inici": "2026-12-08",
     "data_fi": "2026-12-08",
@@ -632,9 +632,9 @@
     "descripcio_ca": "L'acte permet intercanviar impressions sobre novel·les, còmics i pel·lícules, al voltant d'un petit refrigeri. Es desenvolupa en un ambient d'alegria i bon humor.",
     "descripcio_fr": "L'activité permet d'échanger sur des romans, des bandes dessinées et des films, autour d'une légère collation. Elle se déroule dans la gaieté et la bonne humeur.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/geralt-library-10171008.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796588987/geralt-library-10171008_zoanux.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.659Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZVXK] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
