@@ -606,9 +606,11 @@ function mostraBlocSeguent() {
   titol.focus();
 }
 
-// Prepara el botó «Mostra més actes» i l'escolta dels salts a un dia.
+// Prepara els botons «Mostra més actes» i «Mostra totes les activitats»,
+// i l'escolta dels salts a un dia.
 function configuraBotoMesActes() {
   document.getElementById('boto-mes-actes').addEventListener('click', mostraBlocSeguent);
+  document.getElementById('boto-mes-franja').addEventListener('click', desplegaFranja);
   window.addEventListener('hashchange', enCanviarLaMarca);
 }
 
@@ -751,6 +753,13 @@ function creaSeccioDia(textData, avui) {
   return seccio;
 }
 
+// La franja va al davant de la llista: d'entrada, només les primeres
+// targetes (les que s'acaben abans); el botó de sota hi posa la resta.
+var MAX_FRANJA_PLEGADA = 3;
+
+// Les targetes de la franja d'ara, ja ordenades (per al botó de desplegar).
+var franjaOrdenada = [];
+
 // Buida la franja de llarga durada i l'amaga. Es crida al principi de
 // cada pintat, perquè un canvi de filtre no hi deixi targetes velles.
 function buidaFranjaLlarga() {
@@ -761,6 +770,7 @@ function buidaFranjaLlarga() {
   }
   llista.textContent = '';
   franja.hidden = true;
+  document.getElementById('boto-mes-franja').hidden = true;
 }
 
 // Pinta la franja de llarga durada, ordenada pel que s'acaba abans:
@@ -793,13 +803,53 @@ function pintaFranjaLlarga(llargs) {
     return 0;
   });
 
-  var comptador = 0;
-  ordenats.forEach(function (e) {
-    llista.appendChild(creaTargeta(e, comptador));
-    comptador++;
+  ordenats.slice(0, MAX_FRANJA_PLEGADA).forEach(function (e, index) {
+    llista.appendChild(creaTargeta(e, index));
   });
+  franjaOrdenada = ordenats;
+  pintaBotoMesFranja(ordenats);
 
   franja.hidden = false;
+}
+
+// Si la franja té més targetes de les que surten plegada, el botó
+// «Mostra totes les activitats (N)» les afegeix i desapareix.
+function pintaBotoMesFranja(ordenats) {
+  var boto = document.getElementById('boto-mes-franja');
+  var amagats = ordenats.length - MAX_FRANJA_PLEGADA;
+  boto.textContent = '';
+  if (amagats <= 0) {
+    boto.hidden = true;
+    return;
+  }
+  var ca = document.createElement('span');
+  ca.className = 'boto-ca';
+  ca.textContent = 'Mostra totes les activitats (' + ordenats.length + ')';
+  boto.appendChild(ca);
+  var fr = document.createElement('span');
+  fr.className = 'boto-fr';
+  fr.lang = 'fr';
+  fr.textContent = 'Voir toutes les activités (' + ordenats.length + ')';
+  boto.appendChild(fr);
+  boto.hidden = false;
+}
+
+// Afegeix a la franja les targetes que hi faltaven, amaga el botó i porta
+// el focus a la primera targeta nova.
+function desplegaFranja() {
+  var ordenats = franjaOrdenada;
+  var llista = document.getElementById('llista-llarga-durada');
+  var primera = null;
+  ordenats.slice(MAX_FRANJA_PLEGADA).forEach(function (e, index) {
+    var targeta = creaTargeta(e, MAX_FRANJA_PLEGADA + index);
+    llista.appendChild(targeta);
+    if (primera === null) {
+      primera = targeta;
+    }
+  });
+  document.getElementById('boto-mes-franja').hidden = true;
+  primera.setAttribute('tabindex', '-1');
+  primera.focus();
 }
 
 // Crea la capçalera d'un dia: "23 Juny, Dimarts · 23 Juin, Mardi", amb

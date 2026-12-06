@@ -276,6 +276,7 @@ test('filtres: el botó de comarca actiu és l’únic marcat', async function (
 test('pintaTot: un h2 per dia, les targetes a la llista i a la franja', async function () {
   var p = await pagina.carregaWebPublic({ avui: '2026-09-25' });
   pagina.mostraTotaLaLlista(p);
+  pagina.mostraTotaLaFranja(p);
   assert.deepEqual(p.peticions, ['events.json']);
   assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'h2', 'titol-dia').length, 23);
   assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'article', 'esdeveniment').length, 194);
@@ -696,6 +697,46 @@ test('tall: saltar a un dia amagat (hashchange, tria de la setmana) el desplega'
 
   p.ctx.desplegaActeDeLaLlista(actesDeTresSetmanes()[14]); // el 15 de juny
   assert.equal(diesPintats(p).length, 15);
+});
+
+
+// --- La franja, al davant de la llista i plegada a tres targetes -------------
+
+// Cinc exposicions llargues, que s'acaben un dia diferent de juliol.
+function cincExposicions() {
+  var llista = [];
+  for (var d = 5; d >= 1; d--) {
+    llista.push(acte({ titol: 'Fins al ' + d, data_inici: '2026-05-01', data_fi: '2026-07-0' + d }));
+  }
+  return llista;
+}
+
+test('franja: d’entrada, les tres que s’acaben abans, i el botó amb el total', async function () {
+  var p = await paginaAmb(cincExposicions());
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'), ['Fins al 1', 'Fins al 2', 'Fins al 3']);
+  var boto = p.element('boto-mes-franja');
+  assert.equal(boto.hidden, false);
+  assert.equal(boto.textContent, 'Mostra totes les activitats (5)Voir toutes les activités (5)');
+});
+
+test('franja: el botó hi posa la resta, hi porta el focus i desapareix', async function () {
+  var p = await paginaAmb(cincExposicions());
+  p.element('boto-mes-franja').dispara('click');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'),
+    ['Fins al 1', 'Fins al 2', 'Fins al 3', 'Fins al 4', 'Fins al 5']);
+  assert.equal(p.element('boto-mes-franja').hidden, true);
+  var targetes = pagina.cerca(p, 'llista-llarga-durada', 'article', 'esdeveniment');
+  assert.equal(targetes[3].enfocat, 1);
+});
+
+test('franja: amb tres o menys no hi ha botó, i un filtre la torna a plegar', async function () {
+  var p = await paginaAmb(cincExposicions().slice(0, 3));
+  assert.equal(p.element('boto-mes-franja').hidden, true);
+  var q = await paginaAmb(cincExposicions());
+  q.element('boto-mes-franja').dispara('click');
+  pagina.triaComarca(q, 'Vallespir');
+  assert.equal(pagina.titolsPintats(q, 'llista-llarga-durada').length, 3);
+  assert.equal(q.element('boto-mes-franja').hidden, false);
 });
 
 

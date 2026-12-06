@@ -553,6 +553,14 @@ function mostraTotaLaLlista(pagina) {
   }
 }
 
+// Pitja «Mostra totes les activitats» si hi és: la franja sencera.
+function mostraTotaLaFranja(pagina) {
+  var boto = pagina.element('boto-mes-franja');
+  if (boto.hidden === false) {
+    boto.dispara('click');
+  }
+}
+
 
 // --- Lectura del que s'ha pintat --------------------------------------------
 
@@ -660,6 +668,7 @@ module.exports = {
   triaCategoria: triaCategoria,
   triaDates: triaDates,
   mostraTotaLaLlista: mostraTotaLaLlista,
+  mostraTotaLaFranja: mostraTotaLaFranja,
   cerca: cerca,
   titolsPintats: titolsPintats,
   serialitzaPagina: serialitzaPagina

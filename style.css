@@ -469,12 +469,13 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 
 /* --------------------------------------------------------------------
    Franja de llarga durada: els actes de més de 5 dies (exposicions)
-   surten de la llista cronològica i es recullen aquí, al peu. Es
+   surten de la llista cronològica i es recullen aquí, al davant. Es
    distingeix de la llista amb el mateix marge que separa un dia del
    següent — el bloc invers de la capçalera ja és prou separació.
 -------------------------------------------------------------------- */
 .franja-llarga {
   margin-top: 1.85rem;
+  margin-bottom: 1rem;
 }
 
 /* Capçalera de la franja: bloc de colors invertits a tota l'amplada de la

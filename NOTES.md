@@ -241,6 +241,9 @@ protocol de coordinació.
   comptant-ho tot. Ho va demanar el propietari: la llista era tan llarga que
   ningú no arribava a les activitats permanents del peu. Si la mitjana
   setmanal es mou molt, es torna a mesurar i es canvia la constant.
+  Per la mateixa raó, la franja de llarga durada i recurrents passa del peu
+  al davant de la llista, plegada a tres targetes (les que s'acaben abans,
+  `MAX_FRANJA_PLEGADA`) amb «Mostra totes les activitats (N)».
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -971,7 +974,7 @@ següent és l'ENC-016.
 | 012 | 2026-12-06 | Mòbil: els filtres en un full | per sota de 48rem la barra és una fila (recompte + «Filtres (N)», 65 px) i els controls es mouen a un `<dialog>` amb `showModal()`; per sobre, cap canvi; 64 proves |
 | 013 | 2026-12-06 | Selecció de la setmana, pas 1 | `seleccio.js`: fins a sis actes amb cartell dels set dies que venen, per nivells (organització, categoria) i 2 per comarca, només sense filtres; 16 organitzacions preferides del propietari, i una plaça que els nivells 1 i 2 no omplen queda buida; 80 proves |
 | 014 | 2026-12-06 | L'organitzador de l'ADT66 sense noms privats | `organitzadorDeContacte()` a `mapeja-adt66.js`; 39 files d'`events.json` i 112 de `pendents.json` netejades amb la mateixa regla (28 i 84 buides); 4 casos nous a la bateria; esperat de la passada regenerat (només `associacio`) |
-| 015 | 2026-12-06 | La llista tallada a una setmana (D-15) | `darrerDiaDelBloc()` a `agenda-logica.js`: set dies o 87 actes, dies sencers; botó «Mostra més actes (N)»; sense tall amb interval de dates; `#d-…` desplega fins al dia; 78 proves al web públic i la lògica |
+| 015 | 2026-12-06 | La llista tallada a una setmana (D-15) | `darrerDiaDelBloc()` a `agenda-logica.js`: set dies o 87 actes, dies sencers; botó «Mostra més actes (N)»; sense tall amb interval de dates; `#d-…` desplega fins al dia; la franja, al davant i plegada a tres (commit a part); 81 proves al web públic i la lògica |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
