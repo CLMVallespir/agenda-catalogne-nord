@@ -3943,5 +3943,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.665Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-train-du-pere",
+    "titol": "Train du Père Noël",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "14:10",
+    "lloc": "Avenue Georges Pèzières",
+    "municipi": "Sant Pau de Fenollet",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "El tren, vestit de vermell i decorat amb garlandes i llums brillants, és el protagonista d'aquest viatge festiu. El trajecte es presenta com a màgic, ple de sorpreses i pensat tant per als petits com per als grans. Pare Noel viatja a bord per rebre els passatgers, escoltar-ne els desitjos i repartir regals, i es poden fer fotos amb ell.",
+    "descripcio_fr": "Le train, habillé de rouge et décoré de guirlandes et de lumières scintillantes, est le protagoniste de ce voyage festif. Le trajet est présenté comme magique, plein de surprises et conçu aussi bien pour les petits que pour les grands. Le Père Noël voyage à bord pour accueillir les passagers, écouter leurs souhaits et distribuer des cadeaux, et il est possible de prendre des photos avec lui.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589322/Affiche-train-noel-2026_cd6w2p.webp",
+    "font_url": "https://www.letrainrouge.fr/pere-noel",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.434Z",
+    "periodicitat": ""
   }
 ]
