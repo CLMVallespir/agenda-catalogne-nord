@@ -4038,5 +4038,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.635Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-pastis-i-conversa",
+    "titol": "Pastís i conversa",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "10:00",
+    "lloc": "Avenue Léon-Jean Grégory",
+    "municipi": "El Voló",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "Es tracta d'un moment per compartir un cafè, un te i uns pastissos mentre es conversa en català. La conversa és lliure i es fa exclusivament en català.",
+    "descripcio_fr": "Il s'agit d'un moment de partage autour d'un café, d'un thé et de gâteaux, en conversant en catalan. La discussion est libre et se déroule exclusivement en catalan.",
+    "associacio": "Casal del Voló",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589389/Aff-pastis-i-convers-1226_sbezlk.webp",
+    "font_url": "http://www.mediatheque-leboulou.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.638Z",
+    "periodicitat": ""
   }
 ]
