@@ -3696,5 +3696,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.671Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-10-rifle-dels-seniors",
+    "titol": "Rifle dels seniors",
+    "data_inici": "2026-12-10",
+    "data_fi": "2026-12-10",
+    "hora": "14:00",
+    "lloc": "13 Rue Jules Michelet",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "La rifle dels seniors és una activitat de joc que es fa a Cotlliure, dirigida a les persones grans. Es presenta com una tarda convivial, marcada pel joc i el bon humor.",
+    "descripcio_fr": "La rifle des seniors est une activité de jeu qui se déroule à Cotlliure, destinée aux seniors. Elle se présente comme un après-midi convivial, marqué par le jeu et la bonne humeur.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589167/Rifle-des-seniors-2026_a7wzzx.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.442Z",
+    "periodicitat": ""
   }
 ]
