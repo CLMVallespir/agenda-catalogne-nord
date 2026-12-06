@@ -311,6 +311,18 @@ i el 4 de setembre de 2026 sobre el flux sencer (1 463–1 543 ofertes).
   `SyndicStructureId` és un GUID sense nom i `DETAILCONTACT` és buit a 1 213 de
   1 513 ofertes. Per això les regles R3, R4 (per organitzador) i R7 del criteri
   editorial no es poden fer amb codi: són del curador.
+- **`DETAILCONTACT` és a qui trucar, no qui organitza** *(6 de desembre,
+  ENC-014)*. Ve com «Contacter Madame X», «Contacter BILLETTERIE» o
+  «Contacter ASSOCIATION …», i fins aleshores anava tal qual a `associacio`:
+  39 actes publicats mostraven un contacte com a organitzador, molts amb el
+  nom d'una persona particular. Ara `organitzadorDeContacte()` només se'n
+  queda el nom que porta una paraula d'entitat (`PARAULES_D_ENTITAT`) i torna
+  `""` per a tota la resta. El perquè: un organitzador que falta no fa mal a
+  ningú, un nom privat publicat sí. Conseqüència: el filtre de soroll de
+  `filtraCandidats()` ja no veu el contacte cru com a organitzador (no s'hi
+  havia vist mai cap paraula de soroll). Les 16 organitzacions preferides de
+  `seleccio.js` no surten a cap contacte de l'ADT66: el nivell 1 de la tria
+  només s'omple amb el que arriba per correu o formulari.
 - **`CHAMPSYSTEME`** («Offre modifiée le … par X») diu quina oficina edita
   l'oferta, amb 28 editors (Perpignan Tourisme, OTI Pyrénées Méditerranée i OTI
   Conflent Canigó en fan més de 200 cadascuna). És l'únic indici de procedència
@@ -943,6 +955,7 @@ següent és l'ENC-014.
 | 011 | 2026-12-06 | Els filtres: dreceres, comptadors, xips actius | quatre dreceres que omplen `des`/`fins`, comptador per faceta amb els altres filtres, xips actius sota la barra; en mòbil la barra passa de 161 a 292 px, d'aquí l'ENC-012; 59 proves |
 | 012 | 2026-12-06 | Mòbil: els filtres en un full | per sota de 48rem la barra és una fila (recompte + «Filtres (N)», 65 px) i els controls es mouen a un `<dialog>` amb `showModal()`; per sobre, cap canvi; 64 proves |
 | 013 | 2026-12-06 | Selecció de la setmana, pas 1 | `seleccio.js`: fins a sis actes amb cartell dels set dies que venen, per nivells (organització, categoria) i 2 per comarca, només sense filtres; 16 organitzacions preferides del propietari, i una plaça que els nivells 1 i 2 no omplen queda buida; 80 proves |
+| 014 | 2026-12-06 | L'organitzador de l'ADT66 sense noms privats | `organitzadorDeContacte()` a `mapeja-adt66.js`; 39 files d'`events.json` i 112 de `pendents.json` netejades amb la mateixa regla (28 i 84 buides); 4 casos nous a la bateria; esperat de la passada regenerat (només `associacio`) |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
