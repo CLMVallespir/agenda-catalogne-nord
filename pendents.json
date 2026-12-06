@@ -860,7 +860,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZWRU] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-09-cinema-osseja-hunger",
+    "id": "2026-12-09-cinema-hunger-games",
     "titol": "Cinema: Hunger Games",
     "data_inici": "2026-12-09",
     "data_fi": "2026-12-09",
@@ -872,9 +872,9 @@
     "descripcio_ca": "Es projecta la pel·lícula Hunger Games: Lever de soleil sur la moisson. La història segueix Haymitch Abernathy, un noi de 16 anys escollit per participar en la cinquantena edició dels Hunger Games, els més cruels mai organitzats. A l'arena, on lluiten el doble de tributs, s'alia amb Maysilee Donner i descobreix una altra lluita, la que es lliura entre bastidors contra el Capitole i el president Snow. Haymitch haurà de trencar les regles del joc per encendre una rebel·lió que canviarà Panem per sempre.",
     "descripcio_fr": "Le film Hunger Games: Lever de soleil sur la moisson raconte l'histoire d'Haymitch Abernathy, un jeune de 16 ans choisi pour participer à la cinquantième édition des Hunger Games, les plus cruels jamais organisés. Dans l'arène, où s'affrontent le double de tributs, il s'allie à Maysilee Donner et découvre une autre lutte, celle qui se joue en coulisses contre le Capitole et le président Snow. Haymitch devra briser les règles du jeu pour faire naître une rébellion qui changera Panem pour toujours.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/HUNGER.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796589158/HUNGER_xizpih.webp",
     "font_url": "https://www.pyrenees-cerdagne.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.671Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWRX] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
