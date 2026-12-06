@@ -37,8 +37,9 @@ var PAGINA = path.join(ARREL, 'index.html');
 // Els contenidors que la pàgina omple, en l'ordre en què se serialitzen.
 var IDS_PINTATS = [
   'filtre-comarques', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
-  'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
-  'llista-esdeveniments', 'franja-llarga-durada', 'llista-llarga-durada'
+  'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
+  'llista-esdeveniments', 'franja-llarga-durada', 'llista-llarga-durada',
+  'boto-mostra-actes'
 ];
 
 
@@ -85,6 +86,8 @@ function ElementFals(etiqueta) {
   this.loading = '';
   this.enfocat = 0;
   this.offsetHeight = 0;
+  this.open = false;
+  this.pare = null;
   this.propietatsCss = {};
 
   var element = this;
@@ -171,9 +174,25 @@ Object.defineProperty(ElementFals.prototype, 'childNodes', {
   }
 });
 
+// Com al navegador, afegir un node que ja era en un altre lloc el mou.
 ElementFals.prototype.appendChild = function (fill) {
+  if (fill.pare) {
+    var posicio = fill.pare.fills.indexOf(fill);
+    if (posicio !== -1) {
+      fill.pare.fills.splice(posicio, 1);
+    }
+  }
+  fill.pare = this;
   this.fills.push(fill);
   return fill;
+};
+// Un <dialog>: showModal() l'obre, close() el tanca i avisa 'close'.
+ElementFals.prototype.showModal = function () {
+  this.open = true;
+};
+ElementFals.prototype.close = function () {
+  this.open = false;
+  this.dispara('close');
 };
 ElementFals.prototype.setAttribute = function (nom, valor) {
   this.atributs[nom] = String(valor);

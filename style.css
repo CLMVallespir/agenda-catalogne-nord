@@ -921,3 +921,90 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 /* Amb el visor obert, la pàgina de sota no ha de moure's. */
 body.visor-obert { overflow: hidden; }
   
+/* --------------------------------------------------------------------
+   Mòbil: la barra enganxada en una sola fila (recompte + «Filtres (N)»)
+   i els controls dins d'un full a pantalla completa (D-14, ENC-012).
+   Per sobre de 48rem no canvia res: la fila s'amaga i els controls hi són.
+-------------------------------------------------------------------- */
+.fila-mobil { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.fila-mobil .recompte { flex: 1 1 auto; min-width: 0; }
+
+.boto-obre-filtres {
+  font-family: var(--tipo-ui);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.85rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--fons);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.boto-obre-filtres:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 47.99rem) {
+  .filtres > .filtres-interior { display: none; }
+  #recompte { display: none; }
+}
+@media (min-width: 48rem) {
+  .fila-mobil { display: none; }
+}
+
+.full-filtres {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--fons);
+  color: var(--tinta);
+}
+.full-filtres[open] { display: flex; flex-direction: column; }
+.full-filtres::backdrop { background: var(--fons); }
+
+.full-capcalera,
+.full-peu {
+  position: sticky;
+  background: var(--fons);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.full-capcalera { top: 0; justify-content: space-between; border-bottom: 1px solid var(--vora); }
+.full-peu { bottom: 0; border-top: 1px solid var(--vora); flex-wrap: wrap; }
+
+.full-titol { margin: 0; font-family: var(--tipo-titol); font-size: 1.15rem; }
+.full-titol .text-fr { font-size: 0.85em; color: var(--tinta-suau); }
+
+.full-tanca {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--tinta);
+  background: transparent;
+  color: var(--tinta);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.full-cos { flex: 1 1 auto; overflow-y: auto; padding: 1rem; }
+.full-cos .filtres-interior { padding: 0; flex-direction: column; align-items: flex-start; gap: 1rem; }
+
+.boto-mostra-actes {
+  font-family: var(--tipo-ui);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.1rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 8px;
+  background: var(--tinta);
+  color: var(--fons);
+  cursor: pointer;
+  flex: 1 1 auto;
+}
+.full-tanca:focus-visible,
+.boto-mostra-actes:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

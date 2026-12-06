@@ -65,7 +65,15 @@
   </section>
 
   <nav class="filtres" id="barra-filtres" aria-label="Filtres">
-    <div class="contingut filtres-interior">
+    <!-- En mòbil (per sota de 48rem) la barra és només aquesta fila: el
+         recompte i el botó que obre el full de filtres (app.js, obreFullFiltres).
+         Per sobre, aquesta fila s'amaga i es veuen els controls de sota. -->
+    <div class="contingut fila-mobil">
+      <p id="recompte-barra" class="recompte" aria-live="polite"></p>
+      <button type="button" id="boto-obre-filtres" class="boto-obre-filtres" aria-haspopup="dialog"></button>
+    </div>
+    <!-- Els controls: en mòbil es mouen dins del full (el mateix node, cap còpia). -->
+    <div class="contingut filtres-interior" id="controls-filtres">
       <div class="filtre-comarques" id="filtre-comarques" role="group" aria-label="Filtra per comarca / Filtrer par région">
         <!-- Els botons de comarca es generen a app.js -->
       </div>
@@ -158,6 +166,22 @@
       </p>
     </div>
   </footer>
+
+  <!-- Full de filtres del mòbil: un <dialog> natiu a pantalla completa.
+       showModal() deixa inert el fons i Esc el tanca; app.js hi mou els
+       controls de la barra en obrir-lo i els hi torna en tancar-lo. -->
+  <dialog id="full-filtres" class="full-filtres" aria-labelledby="titol-full-filtres">
+    <div class="full-capcalera">
+      <h2 id="titol-full-filtres" class="full-titol">Tots els filtres <span class="text-fr" lang="fr">· Tous les filtres</span></h2>
+      <button type="button" id="boto-tanca-filtres" class="full-tanca"
+              aria-label="Tanca els filtres · Fermer les filtres">×</button>
+    </div>
+    <div id="cos-full-filtres" class="full-cos"></div>
+    <div class="full-peu">
+      <button type="button" id="boto-mostra-actes" class="boto-mostra-actes"></button>
+      <button type="button" id="boto-esborra-full" class="boto-esborra-tot">Esborra-ho tot <span class="text-fr" lang="fr">· Tout effacer</span></button>
+    </div>
+  </dialog>
 
   <!-- Visor del cartell: capa negra a pantalla completa amb la imatge sencera.
        S'obre en pitjar la miniatura d'un cartell i es tanca amb la creu, amb

@@ -549,6 +549,55 @@ test('filtres actius: un interval que no és cap drecera es diu amb les dates', 
 });
 
 
+// --- El full de filtres del mòbil (ENC-012) ---------------------------------
+
+test('full: el botó diu quants filtres hi ha actius', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir&des=2026-06-06&fins=2026-06-07');
+  assert.equal(p.element('boto-obre-filtres').textContent, 'Filtres · Filtres (2)');
+  pagina.triaComarca(p, '');
+  assert.equal(p.element('boto-obre-filtres').textContent, 'Filtres · Filtres (1)');
+  p.element('boto-esborra-dates').dispara('click');
+  assert.equal(p.element('boto-obre-filtres').textContent, 'Filtres · Filtres');
+});
+
+test('full: obrir-lo hi mou els controls (el mateix node) i tancar-lo els torna i retorna el focus', async function () {
+  var p = await paginaAmb(ACTES_FILTRES);
+  var controls = p.element('controls-filtres');
+  var full = p.element('full-filtres');
+  assert.equal(controls.pare, null, 'abans d’obrir, els controls són a la barra de l’HTML');
+
+  p.element('boto-obre-filtres').dispara('click');
+  assert.equal(full.open, true);
+  assert.equal(controls.pare, p.element('cos-full-filtres'));
+
+  // dins del full, els controls funcionen com sempre
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(p.element('boto-mostra-actes').textContent, 'Mostra 3 actes · Voir 3 événements');
+  assert.equal(p.element('recompte-barra').textContent, '3 de 5 actes · 3 sur 5 événements');
+
+  var focusAbans = p.element('boto-obre-filtres').enfocat;
+  p.element('boto-mostra-actes').dispara('click');
+  assert.equal(full.open, false);
+  assert.equal(controls.pare, p.element('barra-filtres'));
+  assert.equal(p.element('boto-obre-filtres').enfocat, focusAbans + 1);
+});
+
+test('full: la creu i Esc (close) el tanquen; «Esborra-ho tot» ho treu tot', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir&categoria=M%C3%BAsica');
+  var full = p.element('full-filtres');
+  p.element('boto-obre-filtres').dispara('click');
+  p.element('boto-esborra-full').dispara('click');
+  assert.equal(p.cercaActual(), '');
+  assert.equal(p.element('boto-mostra-actes').textContent, 'Mostra 5 actes · Voir 5 événements');
+  p.element('boto-tanca-filtres').dispara('click');
+  assert.equal(full.open, false);
+
+  p.element('boto-obre-filtres').dispara('click');
+  full.close(); // el que fa el navegador amb Esc
+  assert.equal(p.element('controls-filtres').pare, p.element('barra-filtres'));
+});
+
+
 // --- La fotografia del DOM --------------------------------------------------
 
 test('el DOM pintat és idèntic a la fotografia (proves/dades/web-public-dom.txt)', async function () {

@@ -392,6 +392,28 @@ function hiHaFiltres(estat) {
   return estat.comarca !== '' || estat.categoria !== '' || estat.des !== '' || estat.fins !== '';
 }
 
+// Quants filtres hi ha actius, per al botó del mòbil «Filtres (N)»: comarca,
+// categoria i l'interval de dates (que compta per un).
+function nombreFiltresActius(estat) {
+  var nombre = 0;
+  if (estat.comarca !== '') {
+    nombre = nombre + 1;
+  }
+  if (estat.categoria !== '') {
+    nombre = nombre + 1;
+  }
+  if (estat.des !== '' || estat.fins !== '') {
+    nombre = nombre + 1;
+  }
+  return nombre;
+}
+
+// Text del botó del peu del full de filtres, { ca, fr }:
+// «Mostra 24 actes» / «Voir 24 événements».
+function textBotoMostra(nombre) {
+  return { ca: 'Mostra ' + nombre + ' ' + nomActes(nombre, 'ca'), fr: 'Voir ' + nombre + ' ' + nomActes(nombre, 'fr') };
+}
+
 // --------------------------------------------------- dreceres i comptadors
 
 // Les dreceres de dates, en l'ordre de la barra. Omplen des i fins: cap estat nou.
@@ -504,6 +526,8 @@ if (typeof module !== 'undefined' && module.exports) {
     textRecompte: textRecompte,
     nomActes: nomActes,
     hiHaFiltres: hiHaFiltres,
+    nombreFiltresActius: nombreFiltresActius,
+    textBotoMostra: textBotoMostra,
     comencaAmbVocal: comencaAmbVocal,
     majuscula: majuscula
   };

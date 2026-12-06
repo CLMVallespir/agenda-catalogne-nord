@@ -65,7 +65,7 @@ test('el mòdul exporta exactament les funcions i constants que la pàgina veu c
       assert.equal(String(p.ctx[nom]), String(logica[nom]), nom);
     }
   });
-  assert.equal(Object.keys(logica).length, 34);
+  assert.equal(Object.keys(logica).length, 36);
 });
 
 
@@ -334,4 +334,20 @@ test('textIntervalDates: interval, només des, només fins', function () {
   assert.deepEqual(logica.textIntervalDates('2026-12-12', ''), { ca: 'A partir del 12 de desembre', fr: 'À partir du 12 décembre' });
   assert.deepEqual(logica.textIntervalDates('', '2026-12-20'), { ca: 'Fins al 20 de desembre', fr: 'Jusqu’au 20 décembre' });
   assert.deepEqual(logica.textIntervalDates('', ''), { ca: '', fr: '' });
+});
+
+
+// --- El full de filtres del mòbil (ENC-012) -----------------------------------
+
+test('nombreFiltresActius: l’interval de dates compta per un', function () {
+  assert.equal(logica.nombreFiltresActius(SENSE_FILTRES), 0);
+  assert.equal(logica.nombreFiltresActius({ comarca: 'Capcir', categoria: '', des: '', fins: '' }), 1);
+  assert.equal(logica.nombreFiltresActius({ comarca: '', categoria: '', des: '2026-06-01', fins: '2026-06-02' }), 1);
+  assert.equal(logica.nombreFiltresActius({ comarca: 'Capcir', categoria: 'Música', des: '', fins: '2026-06-02' }), 3);
+});
+
+test('textBotoMostra: 0, 1 i n', function () {
+  assert.deepEqual(logica.textBotoMostra(0), { ca: 'Mostra 0 actes', fr: 'Voir 0 événement' });
+  assert.deepEqual(logica.textBotoMostra(1), { ca: 'Mostra 1 acte', fr: 'Voir 1 événement' });
+  assert.deepEqual(logica.textBotoMostra(24), { ca: 'Mostra 24 actes', fr: 'Voir 24 événements' });
 });

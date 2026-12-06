@@ -314,9 +314,10 @@ function afegeixTextBilingue(element, textCa, textFr) {
   element.appendChild(fr);
 }
 
-// Posa al dia el que la barra diu de l'estat: comptadors, dreceres actives
-// i xips de filtres actius. Es crida a cada pintat.
+// Posa al dia el que la barra diu de l'estat: el botó del mòbil, comptadors,
+// dreceres actives i xips de filtres actius. Es crida a cada pintat.
 function actualitzaBarra() {
+  pintaBotoObreFiltres();
   pintaComptadors();
   marcaDreceresActives();
   pintaFiltresActius();
@@ -498,28 +499,85 @@ function pintaTot() {
 }
 
 // Pinta el recompte viu: quants actes surten (llista + franja) i de quants.
+// N'hi ha dos, el de sobre la llista i el de la fila del mòbil: el CSS en
+// mostra un de sol segons l'amplada. També posa al dia «Mostra N actes».
 function pintaRecompte(nombre) {
   var text = textRecompte(nombre, esdeveniments.length, hiHaFiltres(estatFiltres));
-  var recompte = document.getElementById('recompte');
-  recompte.textContent = '';
+  ['recompte', 'recompte-barra'].forEach(function (id) {
+    var recompte = document.getElementById(id);
+    recompte.textContent = '';
 
-  var ca = document.createElement('span');
-  ca.className = 'recompte-ca';
-  ca.textContent = text.ca;
-  recompte.appendChild(ca);
+    var ca = document.createElement('span');
+    ca.className = 'recompte-ca';
+    ca.textContent = text.ca;
+    recompte.appendChild(ca);
 
-  var fr = document.createElement('span');
-  fr.className = 'recompte-fr';
-  fr.lang = 'fr';
-  fr.textContent = ' · ' + text.fr;
-  recompte.appendChild(fr);
+    var fr = document.createElement('span');
+    fr.className = 'recompte-fr';
+    fr.lang = 'fr';
+    fr.textContent = ' · ' + text.fr;
+    recompte.appendChild(fr);
 
-  recompte.hidden = false;
+    recompte.hidden = false;
+  });
+
+  var mostra = textBotoMostra(nombre);
+  var boto = document.getElementById('boto-mostra-actes');
+  boto.textContent = '';
+  afegeixTextBilingue(boto, mostra.ca, mostra.fr);
 }
 
 // Amaga el recompte (sense dades o amb error de càrrega no hi ha res a comptar).
 function amagaRecompte() {
   document.getElementById('recompte').hidden = true;
+  document.getElementById('recompte-barra').hidden = true;
+}
+
+// ------------------------------------------------- full de filtres (mòbil)
+
+// Posa el botó «Filtres · Filtres (N)» de la fila del mòbil.
+function pintaBotoObreFiltres() {
+  var boto = document.getElementById('boto-obre-filtres');
+  var nombre = nombreFiltresActius(estatFiltres);
+  var sufix = '';
+  if (nombre > 0) {
+    sufix = ' (' + nombre + ')';
+  }
+  boto.textContent = '';
+  afegeixTextBilingue(boto, 'Filtres', 'Filtres' + sufix);
+}
+
+// Obre el full: hi mou els controls de la barra (el mateix node) i el mostra
+// amb showModal(), que deixa el fons inert.
+function obreFullFiltres() {
+  var full = document.getElementById('full-filtres');
+  document.getElementById('cos-full-filtres').appendChild(document.getElementById('controls-filtres'));
+  full.showModal();
+}
+
+// En tancar el full (creu, «Mostra N actes» o Esc), els controls tornen a la
+// barra i el focus, al botó que l'ha obert.
+function enTancarFullFiltres() {
+  document.getElementById('barra-filtres').appendChild(document.getElementById('controls-filtres'));
+  document.getElementById('boto-obre-filtres').focus();
+}
+
+// Tanca el full si és obert.
+function tancaFullFiltres() {
+  var full = document.getElementById('full-filtres');
+  if (full.open) {
+    full.close();
+  }
+}
+
+// Prepara el botó que obre el full i els tres que el tanquen o el buiden.
+function configuraFullFiltres() {
+  pintaBotoObreFiltres();
+  document.getElementById('boto-obre-filtres').addEventListener('click', obreFullFiltres);
+  document.getElementById('boto-tanca-filtres').addEventListener('click', tancaFullFiltres);
+  document.getElementById('boto-mostra-actes').addEventListener('click', tancaFullFiltres);
+  document.getElementById('boto-esborra-full').addEventListener('click', esborraTotsElsFiltres);
+  document.getElementById('full-filtres').addEventListener('close', enTancarFullFiltres);
 }
 
 // Pinta la llista cronològica agrupada per dia dins del contenidor donat:
@@ -1007,5 +1065,6 @@ construeixFiltres();
 construeixDreceres();
 construeixFiltreDates();
 configuraBotoEsborraFiltres();
+configuraFullFiltres();
 vigilaBarraFiltres();
 carregaEsdeveniments();

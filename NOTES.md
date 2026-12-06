@@ -925,7 +925,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-012.
+següent és l'ENC-013.
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -941,6 +941,7 @@ següent és l'ENC-012.
 | 009 | 2026-12-06 | L'estat dels filtres a l'adreça | `?comarca=…&categoria=…&des=…&fins=…`, amb `replaceState`; `estatFiltres` amb `''` per «sense filtre»; 38 proves |
 | 010 | 2026-12-06 | La llista: dies enganxats, «Avui»/«Demà», recompte | una `section#d-AAAA-MM-DD` per dia amb la capçalera `sticky` sota la barra (`--sticky-top`); recompte viu `aria-live`; 49 proves |
 | 011 | 2026-12-06 | Els filtres: dreceres, comptadors, xips actius | quatre dreceres que omplen `des`/`fins`, comptador per faceta amb els altres filtres, xips actius sota la barra; en mòbil la barra passa de 161 a 292 px, d'aquí l'ENC-012; 59 proves |
+| 012 | 2026-12-06 | Mòbil: els filtres en un full | per sota de 48rem la barra és una fila (recompte + «Filtres (N)», 65 px) i els controls es mouen a un `<dialog>` amb `showModal()`; per sobre, cap canvi; 64 proves |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
