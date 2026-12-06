@@ -1,10 +1,10 @@
 // =========================================================================
 // AGENDA-LOGICA — la lògica del web públic que no toca el DOM
 //
-// Dates, durades, ordre, filtres i etiquetes de dia: les peces d'app.js que
-// reben dades i en tornen de noves, sense document, sense xarxa i sense
-// llegir cap variable global de la pàgina. Moure-les aquí (ENC-008, desembre
-// de 2026) és el que les deixa provar a Node.
+// Dates, durades, ordre, filtres (i la seva adreça) i etiquetes de dia: les
+// peces d'app.js que reben dades i en tornen de noves, sense document, sense
+// xarxa i sense llegir cap variable global de la pàgina. Moure-les aquí
+// (ENC-008, desembre de 2026) és el que les deixa provar a Node.
 //
 // Els dos camins de càrrega són el mateix fitxer, sense còpies (el mateix
 // patró que curador-cua.js):
@@ -104,13 +104,13 @@ function esLlargaDurada(e) {
 // ----------------------------------------------------------------- filtres
 
 // Torna els esdeveniments de la llista que passen els filtres donats
-// ({ comarca, categoria, des, fins }; 'Totes' i '' volen dir «sense filtre»).
+// ({ comarca, categoria, des, fins }; '' vol dir «sense filtre»).
 function esdevenimentsFiltrats(llista, filtres) {
   return llista.filter(function (e) {
-    if (filtres.comarca !== 'Totes' && e.comarca !== filtres.comarca) {
+    if (filtres.comarca !== '' && e.comarca !== filtres.comarca) {
       return false;
     }
-    if (filtres.categoria !== 'Totes' && e.categoria !== filtres.categoria) {
+    if (filtres.categoria !== '' && e.categoria !== filtres.categoria) {
       return false;
     }
     if (!passaFiltreDates(e, filtres.des, filtres.fins)) {
@@ -147,6 +147,75 @@ function passaFiltreDates(e, des, fins) {
   }
 
   return true;
+}
+
+// ------------------------------------------------------ filtres a l'adreça
+
+// Els quatre paràmetres de filtre de l'adreça, en l'ordre en què s'escriuen.
+var PARAMETRES_FILTRE = ['comarca', 'categoria', 'des', 'fins'];
+
+// Diu si un text és una data real 'AAAA-MM-DD' (rebutja 2026-13-99, que
+// analitzaData() deixaria desbordar i que un camp de data no acceptaria).
+function esDataDeFiltre(text) {
+  var data = analitzaData(text);
+  if (data === null) {
+    return false;
+  }
+  var parts = text.split('-');
+  if (data.getFullYear() !== Number(parts[0])) {
+    return false;
+  }
+  if (data.getMonth() !== Number(parts[1]) - 1) {
+    return false;
+  }
+  return data.getDate() === Number(parts[2]);
+}
+
+// Llegeix els filtres de la cadena de cerca ('?comarca=Vallespir&…') i torna
+// { comarca, categoria, des, fins }. Un valor que no és a la llista permesa,
+// o una data que no és real, s'ignora i queda '': mai un error.
+// Les llistes arriben com a argument perquè viuen a app.js (verifica-enum.js).
+function llegeixFiltresDeLURL(cadena, comarques, categories) {
+  var params = new URLSearchParams(cadena);
+  var filtres = { comarca: '', categoria: '', des: '', fins: '' };
+
+  var comarca = params.get('comarca');
+  if (comarques.indexOf(comarca) !== -1) {
+    filtres.comarca = comarca;
+  }
+  var categoria = params.get('categoria');
+  if (categories.indexOf(categoria) !== -1) {
+    filtres.categoria = categoria;
+  }
+  var des = params.get('des');
+  if (esDataDeFiltre(des)) {
+    filtres.des = des;
+  }
+  var fins = params.get('fins');
+  if (esDataDeFiltre(fins)) {
+    filtres.fins = fins;
+  }
+  return filtres;
+}
+
+// Torna la cadena de cerca nova per a uns filtres: conserva els altres
+// paràmetres (prova=1) i hi afegeix, en ordre fix, només els filtres que
+// tenen valor. '' si no en queda cap.
+function escriuFiltresALURL(estat, cadenaActual) {
+  var params = new URLSearchParams(cadenaActual);
+  PARAMETRES_FILTRE.forEach(function (nom) {
+    params.delete(nom);
+  });
+  PARAMETRES_FILTRE.forEach(function (nom) {
+    if (estat[nom] !== '') {
+      params.append(nom, estat[nom]);
+    }
+  });
+  var text = params.toString();
+  if (text === '') {
+    return '';
+  }
+  return '?' + text;
 }
 
 // --------------------------------------------------------------- etiquetes
@@ -205,6 +274,75 @@ function finsAl(textData) {
   return ca + ' · Jusqu’au ' + diaFr + ' ' + mesFr;
 }
 
+// Torna «Avui» o «Demà» si la data és avui o demà (Date local a mitjanit),
+// { ca, fr }; null per a qualsevol altre dia.
+function etiquetaRelativa(data, avui) {
+  var dies = Math.round((data.getTime() - avui.getTime()) / MS_PER_DIA);
+  if (dies === 0) {
+    return { ca: 'Avui', fr: 'Aujourd’hui' };
+  }
+  if (dies === 1) {
+    return { ca: 'Demà', fr: 'Demain' };
+  }
+  return null;
+}
+
+// Data completa, per als lectors de pantalla:
+// "Dissabte 5 de desembre de 2026 · Samedi 5 décembre 2026".
+function dataCompleta(data) {
+  var any = data.getFullYear();
+  var ca = DIES_CA[data.getDay()] + ' ' + diaIMesCa(data) + ' de ' + any;
+  var fr = DIES_FR[data.getDay()] + ' ' + diaIMesFr(data) + ' ' + any;
+  return ca + ' · ' + fr;
+}
+
+// "5 de desembre", "1 d’abril".
+function diaIMesCa(data) {
+  var mesCa = MESOS_CA[data.getMonth()];
+  if (comencaAmbVocal(mesCa)) {
+    return data.getDate() + ' d’' + mesCa;
+  }
+  return data.getDate() + ' de ' + mesCa;
+}
+
+// "5 décembre", "1er avril".
+function diaIMesFr(data) {
+  var dia = data.getDate();
+  var mesFr = MESOS_FR[data.getMonth()];
+  if (dia === 1) {
+    return '1er ' + mesFr;
+  }
+  return dia + ' ' + mesFr;
+}
+
+// Text de l'interval de dates d'un xip de filtre actiu, { ca, fr }:
+// "12 de desembre – 13 de desembre", "A partir del 12 de desembre",
+// "Fins al 13 de desembre". '' a les dues si no hi ha cap data.
+function textIntervalDates(des, fins) {
+  var dataDes = analitzaData(des);
+  var dataFins = analitzaData(fins);
+  if (dataDes !== null && dataFins !== null) {
+    return {
+      ca: diaIMesCa(dataDes) + ' – ' + diaIMesCa(dataFins),
+      fr: diaIMesFr(dataDes) + ' – ' + diaIMesFr(dataFins)
+    };
+  }
+  if (dataDes !== null) {
+    var articleCa;
+    if (dataDes.getDate() === 1 || dataDes.getDate() === 11) {
+      articleCa = 'de l’';
+    } else {
+      articleCa = 'del ';
+    }
+    return { ca: 'A partir ' + articleCa + diaIMesCa(dataDes), fr: 'À partir du ' + diaIMesFr(dataDes) };
+  }
+  if (dataFins !== null) {
+    var parts = finsAl(fins).split(' · ');
+    return { ca: parts[0], fr: parts[1] };
+  }
+  return { ca: '', fr: '' };
+}
+
 // Diu si una paraula comença amb vocal (per a la contracció de/d').
 function comencaAmbVocal(paraula) {
   return 'aeiouàéèíòóú'.indexOf(paraula.charAt(0)) !== -1;
@@ -215,6 +353,140 @@ function majuscula(paraula) {
   return paraula.charAt(0).toUpperCase() + paraula.slice(1);
 }
 
+
+// --------------------------------------------------------------- recompte
+
+// Text del recompte, { ca, fr }: «213 actes» / «213 événements» sense
+// filtres, «24 de 213 actes» / «24 sur 213 événements» amb filtres. El plural
+// el diu Intl.PluralRules (amb filtres, el del total, que va davant del nom).
+function textRecompte(nombre, total, ambFiltres) {
+  if (ambFiltres) {
+    return {
+      ca: nombre + ' de ' + total + ' ' + nomActes(total, 'ca'),
+      fr: nombre + ' sur ' + total + ' ' + nomActes(total, 'fr')
+    };
+  }
+  return {
+    ca: nombre + ' ' + nomActes(nombre, 'ca'),
+    fr: nombre + ' ' + nomActes(nombre, 'fr')
+  };
+}
+
+// «acte»/«actes» en català, «événement»/«événements» en francès.
+function nomActes(nombre, llengua) {
+  var forma = new Intl.PluralRules(llengua).select(nombre);
+  if (llengua === 'fr') {
+    if (forma === 'one') {
+      return 'événement';
+    }
+    return 'événements';
+  }
+  if (forma === 'one') {
+    return 'acte';
+  }
+  return 'actes';
+}
+
+// Diu si hi ha algun filtre actiu a l'estat ({ comarca, categoria, des, fins }).
+function hiHaFiltres(estat) {
+  return estat.comarca !== '' || estat.categoria !== '' || estat.des !== '' || estat.fins !== '';
+}
+
+// Quants filtres hi ha actius, per al botó del mòbil «Filtres (N)»: comarca,
+// categoria i l'interval de dates (que compta per un).
+function nombreFiltresActius(estat) {
+  var nombre = 0;
+  if (estat.comarca !== '') {
+    nombre = nombre + 1;
+  }
+  if (estat.categoria !== '') {
+    nombre = nombre + 1;
+  }
+  if (estat.des !== '' || estat.fins !== '') {
+    nombre = nombre + 1;
+  }
+  return nombre;
+}
+
+// Text del botó del peu del full de filtres, { ca, fr }:
+// «Mostra 24 actes» / «Voir 24 événements».
+function textBotoMostra(nombre) {
+  return { ca: 'Mostra ' + nombre + ' ' + nomActes(nombre, 'ca'), fr: 'Voir ' + nombre + ' ' + nomActes(nombre, 'fr') };
+}
+
+// --------------------------------------------------- dreceres i comptadors
+
+// Les dreceres de dates, en l'ordre de la barra. Omplen des i fins: cap estat nou.
+var DRECERES = ['avui', 'dema', 'cap-de-setmana', 'setmana'];
+
+// Date local → 'AAAA-MM-DD'.
+function textDeData(data) {
+  var mes = String(data.getMonth() + 1);
+  var dia = String(data.getDate());
+  if (mes.length === 1) {
+    mes = '0' + mes;
+  }
+  if (dia.length === 1) {
+    dia = '0' + dia;
+  }
+  return data.getFullYear() + '-' + mes + '-' + dia;
+}
+
+// La data de `dies` dies després de `data` (Date local a mitjanit).
+function sumaDies(data, dies) {
+  return new Date(data.getFullYear(), data.getMonth(), data.getDate() + dies);
+}
+
+// L'interval { des, fins } d'una drecera, a partir d'avui (Date local).
+// Cap de setmana: el dissabte i el diumenge que venen; si avui és dissabte,
+// avui i demà; si és diumenge, només avui. Aquesta setmana: d'avui a diumenge.
+function intervalDeDrecera(nom, avui) {
+  var diaSetmana = avui.getDay(); // 0 = diumenge, 6 = dissabte
+  var finsDiumenge = (7 - diaSetmana) % 7;
+  if (nom === 'avui') {
+    return { des: textDeData(avui), fins: textDeData(avui) };
+  }
+  if (nom === 'dema') {
+    return { des: textDeData(sumaDies(avui, 1)), fins: textDeData(sumaDies(avui, 1)) };
+  }
+  if (nom === 'cap-de-setmana') {
+    if (diaSetmana === 0) {
+      return { des: textDeData(avui), fins: textDeData(avui) };
+    }
+    return { des: textDeData(sumaDies(avui, finsDiumenge - 1)), fins: textDeData(sumaDies(avui, finsDiumenge)) };
+  }
+  if (nom === 'setmana') {
+    return { des: textDeData(avui), fins: textDeData(sumaDies(avui, finsDiumenge)) };
+  }
+  return { des: '', fins: '' };
+}
+
+// Diu si una drecera és activa: l'interval de l'estat és exactament el seu.
+function esDreceraActiva(nom, estat, avui) {
+  var interval = intervalDeDrecera(nom, avui);
+  return estat.des === interval.des && estat.fins === interval.fins;
+}
+
+// Compta quants actes hi ha per a cada valor d'una faceta ('comarca' o
+// 'categoria') amb els ALTRES filtres actius. Torna { valor: nombre }, amb
+// la clau '' per al total («Totes»).
+function comptaPerFaceta(esdeveniments, estat, faceta) {
+  var altres = { comarca: estat.comarca, categoria: estat.categoria, des: estat.des, fins: estat.fins };
+  altres[faceta] = '';
+  var recomptes = { '': 0 };
+  esdevenimentsFiltrats(esdeveniments, altres).forEach(function (e) {
+    var valor = e[faceta];
+    recomptes[''] = recomptes[''] + 1;
+    if (valor === '') {
+      return; // un acte sense comarca (o categoria) només compta al total
+    }
+    if (!(valor in recomptes)) {
+      recomptes[valor] = 0;
+    }
+    recomptes[valor] = recomptes[valor] + 1;
+  });
+  return recomptes;
+}
 
 // ---------------------------------------------------------------- per a Node
 
@@ -233,9 +505,29 @@ if (typeof module !== 'undefined' && module.exports) {
     esLlargaDurada: esLlargaDurada,
     esdevenimentsFiltrats: esdevenimentsFiltrats,
     passaFiltreDates: passaFiltreDates,
+    PARAMETRES_FILTRE: PARAMETRES_FILTRE,
+    esDataDeFiltre: esDataDeFiltre,
+    llegeixFiltresDeLURL: llegeixFiltresDeLURL,
+    escriuFiltresALURL: escriuFiltresALURL,
     etiquetaDiaCa: etiquetaDiaCa,
     etiquetaDiaFr: etiquetaDiaFr,
     finsAl: finsAl,
+    etiquetaRelativa: etiquetaRelativa,
+    dataCompleta: dataCompleta,
+    diaIMesCa: diaIMesCa,
+    diaIMesFr: diaIMesFr,
+    textIntervalDates: textIntervalDates,
+    DRECERES: DRECERES,
+    textDeData: textDeData,
+    sumaDies: sumaDies,
+    intervalDeDrecera: intervalDeDrecera,
+    esDreceraActiva: esDreceraActiva,
+    comptaPerFaceta: comptaPerFaceta,
+    textRecompte: textRecompte,
+    nomActes: nomActes,
+    hiHaFiltres: hiHaFiltres,
+    nombreFiltresActius: nombreFiltresActius,
+    textBotoMostra: textBotoMostra,
     comencaAmbVocal: comencaAmbVocal,
     majuscula: majuscula
   };

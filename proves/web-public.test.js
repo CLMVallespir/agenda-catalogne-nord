@@ -154,7 +154,7 @@ test('filtre de dates: un interval impossible (Del > al) no deixa passar res', a
   assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), []);
   assert.equal(p.element('missatge-estat').hidden, false);
   assert.equal(p.element('missatge-estat').textContent,
-    'Cap esdeveniment no coincideix amb els filtres. · Aucun événement ne correspond aux filtres.');
+    'Cap acte no coincideix amb els filtres · Aucun événement ne correspond aux filtres');
 });
 
 
@@ -240,11 +240,11 @@ test('filtres: comarca, categoria i dates es combinen', async function () {
   pagina.triaDates(p, '2026-06-01', '2026-06-30');
   assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['Música al Vallespir']);
 
-  pagina.triaComarca(p, 'Totes');
+  pagina.triaComarca(p, '');
   assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'),
     ['Música al Vallespir', 'Música al Rosselló']);
 
-  pagina.triaCategoria(p, 'Totes');
+  pagina.triaCategoria(p, '');
   pagina.triaDates(p, '', '');
   assert.equal(pagina.titolsPintats(p, 'llista-esdeveniments').length, 5);
 });
@@ -259,7 +259,7 @@ test('filtres: el botó de comarca actiu és l’únic marcat', async function (
   });
   assert.deepEqual(actius, ['Capcir']);
   assert.equal(p.element('missatge-estat').textContent,
-    'Cap esdeveniment no coincideix amb els filtres. · Aucun événement ne correspond aux filtres.');
+    'Cap acte no coincideix amb els filtres · Aucun événement ne correspond aux filtres');
 });
 
 
@@ -299,6 +299,302 @@ test('pintaTot: si la càrrega falla, el missatge d’error bilingüe', async fu
     'No s’ha pogut carregar l’agenda. · Impossible de charger l’agenda.');
   assert.equal(p.errors.length, 1);
   assert.match(p.errors[0], /HTTP 500/);
+});
+
+
+// --- Filtres a l'adreça (ENC-009) ---------------------------------------------
+
+// Carrega la pàgina amb ACTES_FILTRES i una cadena de cerca.
+function paginaAmbCerca(cerca) {
+  return pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_FILTRES, cerca: cerca });
+}
+
+// Les comarques dels botons marcats com a actius.
+function comarquesActives(p) {
+  return p.document.querySelectorAll('.boto-comarca').filter(function (boto) {
+    return boto.classList.contains('actiu');
+  }).map(function (boto) {
+    return boto.dataset.comarca;
+  });
+}
+
+test('adreça: /?comarca=Vallespir pinta el xip de Vallespir actiu i la llista filtrada', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir');
+  assert.deepEqual(comarquesActives(p), ['Vallespir']);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'),
+    ['Música al Vallespir', 'Teatre al Vallespir', 'Música al Vallespir, juliol']);
+  assert.deepEqual(p.adreces, [], 'llegir l’adreça no la reescriu');
+});
+
+test('adreça: els quatre filtres arriben als controls i a la llista', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir&categoria=M%C3%BAsica&des=2026-06-01&fins=2026-06-30');
+  assert.deepEqual(comarquesActives(p), ['Vallespir']);
+  assert.equal(p.element('selector-categoria').value, 'Música');
+  assert.equal(p.element('data-des').value, '2026-06-01');
+  assert.equal(p.element('data-fins').value, '2026-06-30');
+  assert.equal(p.element('boto-esborra-dates').hidden, false);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['Música al Vallespir']);
+});
+
+test('adreça: un paràmetre dolent no buida la llista ni dona error', async function () {
+  var p = await paginaAmbCerca('?comarca=Andorra&categoria=Opera&des=2026-13-99');
+  assert.deepEqual(comarquesActives(p), ['']);
+  assert.equal(p.element('selector-categoria').value, '');
+  assert.equal(p.element('data-des').value, '');
+  assert.equal(pagina.titolsPintats(p, 'llista-esdeveniments').length, 5);
+  assert.deepEqual(p.errors, []);
+});
+
+test('adreça: cada canvi de filtre s’hi escriu amb replaceState, i prova=1 es queda', async function () {
+  var p = await paginaAmbCerca('?prova=1');
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(p.cercaActual(), '?prova=1&comarca=Vallespir');
+  pagina.triaCategoria(p, 'Música');
+  assert.equal(p.cercaActual(), '?prova=1&comarca=Vallespir&categoria=M%C3%BAsica');
+  pagina.triaDates(p, '2026-06-01', '2026-06-30');
+  assert.equal(p.cercaActual(), '?prova=1&comarca=Vallespir&categoria=M%C3%BAsica&des=2026-06-01&fins=2026-06-30');
+  p.element('boto-esborra-dates').dispara('click');
+  pagina.triaComarca(p, '');
+  pagina.triaCategoria(p, '');
+  assert.equal(p.cercaActual(), '?prova=1');
+  assert.equal(p.adreces[p.adreces.length - 1], '/?prova=1');
+  assert.equal(p.adreces.length, 7);
+});
+
+test('adreça: sense cap filtre l’adreça queda neta', async function () {
+  var p = await paginaAmbCerca('?comarca=Capcir');
+  pagina.triaComarca(p, '');
+  assert.equal(p.cercaActual(), '');
+  assert.deepEqual(p.adreces, ['/']);
+});
+
+
+// --- La llista per dies, el recompte i «Esborra els filtres» (ENC-010) -------
+
+test('llista: una section per dia amb id d-AAAA-MM-DD, i les targetes a dins', async function () {
+  var p = await paginaAmb(ACTES_FILTRES);
+  var seccions = pagina.cerca(p, 'llista-esdeveniments', 'section', 'dia');
+  assert.deepEqual(seccions.map(function (s) { return s.id; }),
+    ['d-2026-06-10', 'd-2026-06-11', 'd-2026-06-12', 'd-2026-06-13', 'd-2026-07-10']);
+  seccions.forEach(function (seccio) {
+    assert.equal(seccio.fills[0].etiqueta, 'h2');
+    assert.equal(seccio.fills.length, 2);
+    assert.equal(seccio.fills[1].etiqueta, 'article');
+  });
+});
+
+test('llista: «Avui» i «Demà» davant de la data a la capçalera', async function () {
+  var p = await paginaAmb([
+    acte({ titol: 'avui', data_inici: '2026-06-01', data_fi: '2026-06-01' }),
+    acte({ titol: 'demà', data_inici: '2026-06-02', data_fi: '2026-06-02' }),
+    acte({ titol: 'després', data_inici: '2026-06-03', data_fi: '2026-06-03' })
+  ]);
+  var titols = pagina.cerca(p, 'llista-esdeveniments', 'h2', 'titol-dia').map(function (h2) {
+    return h2.textContent;
+  });
+  assert.deepEqual(titols, [
+    'Avui, 1 Juny, Dilluns· Aujourd’hui, 1er Juin, Lundi',
+    'Demà, 2 Juny, Dimarts· Demain, 2 Juin, Mardi',
+    '3 Juny, Dimecres· 3 Juin, Mercredi'
+  ]);
+});
+
+test('llista: cada targeta de la llista porta la data completa per a lectors de pantalla', async function () {
+  var p = await paginaAmb(ACTES_FILTRES);
+  var amagades = pagina.cerca(p, 'llista-esdeveniments', 'p', 'visualment-amagat');
+  assert.equal(amagades.length, 5);
+  assert.equal(amagades[0].textContent, 'Dimecres 10 de juny de 2026 · Mercredi 10 juin 2026');
+});
+
+test('recompte: llista + franja, i «de N» amb filtres', async function () {
+  var p = await paginaAmb(ACTES_FILTRES.concat([
+    acte({ titol: 'Exposició llarga', comarca: 'Vallespir', data_inici: '2026-06-01', data_fi: '2026-08-01' })
+  ]));
+  var recompte = p.element('recompte');
+  assert.equal(recompte.hidden, false);
+  assert.equal(recompte.atributs['aria-live'], undefined, 'aria-live ve de l’HTML');
+  assert.equal(recompte.textContent, '6 actes · 6 événements');
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(recompte.textContent, '4 de 6 actes · 4 sur 6 événements');
+  pagina.triaComarca(p, 'Capcir');
+  assert.equal(recompte.textContent, '0 de 6 actes · 0 sur 6 événements');
+});
+
+test('recompte: amagat sense dades i quan la càrrega falla', async function () {
+  var buida = await paginaAmb([]);
+  assert.equal(buida.element('recompte').hidden, true);
+  var fallada = await pagina.carregaWebPublic({ avui: '2026-06-01', fallaCarrega: true });
+  assert.equal(fallada.element('recompte').hidden, true);
+});
+
+test('cap coincidència: el botó «Esborra els filtres» surt i ho treu tot', async function () {
+  var p = await paginaAmbCerca('?comarca=Capcir&categoria=M%C3%BAsica&des=2026-06-01&fins=2026-06-30');
+  var boto = p.element('boto-esborra-filtres');
+  assert.equal(boto.hidden, false);
+  boto.dispara('click');
+  assert.equal(boto.hidden, true);
+  assert.equal(p.cercaActual(), '');
+  assert.deepEqual(comarquesActives(p), ['']);
+  assert.equal(p.element('selector-categoria').value, '');
+  assert.equal(p.element('data-des').value, '');
+  assert.equal(p.element('boto-esborra-dates').hidden, true);
+  assert.equal(pagina.titolsPintats(p, 'llista-esdeveniments').length, 5);
+});
+
+test('barra enganxada: l’alçada de la barra va a --sticky-top', async function () {
+  var p = await paginaAmb([]);
+  assert.equal(p.document.documentElement.propietatsCss['--sticky-top'], '0px');
+  p.element('barra-filtres').offsetHeight = 97;
+  p.ctx.window.escoltes.resize.forEach(function (funcio) { funcio(); });
+  assert.equal(p.document.documentElement.propietatsCss['--sticky-top'], '97px');
+});
+
+
+// --- Dreceres, comptadors i xips de filtres actius (ENC-011) ----------------
+
+// El botó de drecera que porta aquest nom.
+function botoDrecera(p, nom) {
+  return p.document.querySelectorAll('.boto-drecera').filter(function (b) {
+    return b.dataset.drecera === nom;
+  })[0];
+}
+
+test('dreceres: «Avui» omple les dues dates, l’adreça les porta i es marca premuda', async function () {
+  var p = await paginaAmb([
+    acte({ titol: 'avui', data_inici: '2026-06-01', data_fi: '2026-06-01' }),
+    acte({ titol: 'demà', data_inici: '2026-06-02', data_fi: '2026-06-02' })
+  ]);
+  botoDrecera(p, 'avui').dispara('click');
+  assert.equal(p.element('data-des').value, '2026-06-01');
+  assert.equal(p.element('data-fins').value, '2026-06-01');
+  assert.equal(p.cercaActual(), '?des=2026-06-01&fins=2026-06-01');
+  assert.equal(botoDrecera(p, 'avui').getAttribute('aria-pressed'), 'true');
+  assert.equal(botoDrecera(p, 'dema').getAttribute('aria-pressed'), 'false');
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['avui']);
+  botoDrecera(p, 'avui').dispara('click');
+  assert.equal(p.cercaActual(), '', 'tornar-hi a pitjar treu les dates');
+  assert.equal(botoDrecera(p, 'avui').getAttribute('aria-pressed'), 'false');
+});
+
+test('dreceres: una adreça amb l’interval del cap de setmana la marca activa', async function () {
+  // l'1 de juny de 2026 és dilluns: el cap de setmana és el 6 i el 7
+  var p = await paginaAmbCerca('?des=2026-06-06&fins=2026-06-07');
+  assert.equal(botoDrecera(p, 'cap-de-setmana').getAttribute('aria-pressed'), 'true');
+  assert.equal(botoDrecera(p, 'setmana').getAttribute('aria-pressed'), 'false');
+});
+
+test('comptadors: cada xip i cada opció compten amb els altres filtres; 0 es mostra apagat', async function () {
+  var p = await paginaAmb(ACTES_FILTRES);
+  function comptadorDe(nom) {
+    var boto = p.document.querySelectorAll('.boto-comarca').filter(function (b) {
+      return b.dataset.comarca === nom;
+    })[0];
+    return { text: boto.querySelector('.comptador-faceta').textContent, apagat: boto.classList.contains('sense-actes') };
+  }
+  assert.deepEqual(comptadorDe(''), { text: ' 5', apagat: false });
+  assert.deepEqual(comptadorDe('Vallespir'), { text: ' 3', apagat: false });
+  assert.deepEqual(comptadorDe('Capcir'), { text: ' 0', apagat: true });
+
+  pagina.triaCategoria(p, 'Música');
+  assert.deepEqual(comptadorDe('Vallespir'), { text: ' 2', apagat: false });
+  assert.deepEqual(comptadorDe('Rosselló'), { text: ' 1', apagat: false });
+
+  pagina.triaComarca(p, 'Rosselló');
+  var opcions = p.element('selector-categoria').options;
+  var musica = opcions.filter(function (o) { return o.value === 'Música'; })[0];
+  var teatre = opcions.filter(function (o) { return o.value === 'Teatre'; })[0];
+  assert.equal(opcions[0].textContent, 'Totes les categories · Toutes les catégories (1)');
+  assert.equal(musica.textContent, 'Música · Musique (1)');
+  assert.equal(teatre.textContent, 'Teatre · Théâtre (0)');
+  assert.equal(teatre.classList.contains('sense-actes'), true);
+  assert.equal(opcions.length, 14, 'cap opció no s’amaga');
+});
+
+test('aria-pressed als xips de comarca', async function () {
+  var p = await paginaAmbCerca('?comarca=Conflent');
+  var premuts = p.document.querySelectorAll('.boto-comarca').filter(function (b) {
+    return b.getAttribute('aria-pressed') === 'true';
+  }).map(function (b) { return b.dataset.comarca; });
+  assert.deepEqual(premuts, ['Conflent']);
+  pagina.triaComarca(p, '');
+  assert.equal(p.document.querySelectorAll('.boto-comarca')[0].getAttribute('aria-pressed'), 'true');
+});
+
+test('filtres actius: un xip per filtre, cadascun es treu d’un toc, i «Esborra-ho tot»', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir&categoria=M%C3%BAsica&des=2026-06-06&fins=2026-06-07');
+  var bloc = p.element('filtres-actius');
+  assert.equal(bloc.hidden, false);
+  var xips = pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu');
+  assert.deepEqual(xips.map(function (x) { return x.textContent; }),
+    ['Vallespir×', 'Música · Musique×', 'Cap de setmana · Week-end×']);
+
+  xips[1].dispara('click');
+  assert.equal(p.cercaActual(), '?comarca=Vallespir&des=2026-06-06&fins=2026-06-07');
+  assert.equal(p.element('selector-categoria').value, '');
+  assert.equal(pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu').length, 2);
+
+  pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu')[1].dispara('click');
+  assert.equal(p.cercaActual(), '?comarca=Vallespir');
+  assert.equal(p.element('data-des').value, '');
+
+  pagina.cerca(p, 'filtres-actius', 'button', 'boto-esborra-tot')[0].dispara('click');
+  assert.equal(p.cercaActual(), '');
+  assert.equal(bloc.hidden, true);
+});
+
+test('filtres actius: un interval que no és cap drecera es diu amb les dates', async function () {
+  var p = await paginaAmbCerca('?des=2026-06-10');
+  var xips = pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu');
+  assert.deepEqual(xips.map(function (x) { return x.textContent; }), ['A partir del 10 de juny · À partir du 10 juin×']);
+});
+
+
+// --- El full de filtres del mòbil (ENC-012) ---------------------------------
+
+test('full: el botó diu quants filtres hi ha actius', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir&des=2026-06-06&fins=2026-06-07');
+  assert.equal(p.element('boto-obre-filtres').textContent, 'Filtres · Filtres (2)');
+  pagina.triaComarca(p, '');
+  assert.equal(p.element('boto-obre-filtres').textContent, 'Filtres · Filtres (1)');
+  p.element('boto-esborra-dates').dispara('click');
+  assert.equal(p.element('boto-obre-filtres').textContent, 'Filtres · Filtres');
+});
+
+test('full: obrir-lo hi mou els controls (el mateix node) i tancar-lo els torna i retorna el focus', async function () {
+  var p = await paginaAmb(ACTES_FILTRES);
+  var controls = p.element('controls-filtres');
+  var full = p.element('full-filtres');
+  assert.equal(controls.pare, null, 'abans d’obrir, els controls són a la barra de l’HTML');
+
+  p.element('boto-obre-filtres').dispara('click');
+  assert.equal(full.open, true);
+  assert.equal(controls.pare, p.element('cos-full-filtres'));
+
+  // dins del full, els controls funcionen com sempre
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(p.element('boto-mostra-actes').textContent, 'Mostra 3 actes · Voir 3 événements');
+  assert.equal(p.element('recompte-barra').textContent, '3 de 5 actes · 3 sur 5 événements');
+
+  var focusAbans = p.element('boto-obre-filtres').enfocat;
+  p.element('boto-mostra-actes').dispara('click');
+  assert.equal(full.open, false);
+  assert.equal(controls.pare, p.element('barra-filtres'));
+  assert.equal(p.element('boto-obre-filtres').enfocat, focusAbans + 1);
+});
+
+test('full: la creu i Esc (close) el tanquen; «Esborra-ho tot» ho treu tot', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir&categoria=M%C3%BAsica');
+  var full = p.element('full-filtres');
+  p.element('boto-obre-filtres').dispara('click');
+  p.element('boto-esborra-full').dispara('click');
+  assert.equal(p.cercaActual(), '');
+  assert.equal(p.element('boto-mostra-actes').textContent, 'Mostra 5 actes · Voir 5 événements');
+  p.element('boto-tanca-filtres').dispara('click');
+  assert.equal(full.open, false);
+
+  p.element('boto-obre-filtres').dispara('click');
+  full.close(); // el que fa el navegador amb Esc
+  assert.equal(p.element('controls-filtres').pare, p.element('barra-filtres'));
 });
 
 

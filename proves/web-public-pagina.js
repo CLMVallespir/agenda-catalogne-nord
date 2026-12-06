@@ -17,8 +17,8 @@
 // la prova li doni.
 //
 // Els elements que `getElementById` coneix són els que porten `id` a
-// `index.html`: un id que la pàgina demanés i que no hi fos tornaria `null`,
-// com al navegador.
+// `index.html` i els que la pàgina ha creat amb un `id` (les seccions de dia);
+// un id que no hi fos tornaria `null`, com al navegador.
 //
 // Compte: tot el que torna el context de `vm` és d'un altre món. Per
 // comparar-ho amb `assert`, passa-ho per `pla()`.
@@ -36,9 +36,10 @@ var PAGINA = path.join(ARREL, 'index.html');
 
 // Els contenidors que la pàgina omple, en l'ordre en què se serialitzen.
 var IDS_PINTATS = [
-  'filtre-comarques', 'selector-categoria', 'boto-esborra-dates',
-  'missatge-estat', 'llista-esdeveniments', 'franja-llarga-durada',
-  'llista-llarga-durada'
+  'filtre-comarques', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
+  'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
+  'llista-esdeveniments', 'franja-llarga-durada', 'llista-llarga-durada',
+  'boto-mostra-actes', 'seleccio-setmana', 'llista-seleccio'
 ];
 
 
@@ -84,8 +85,17 @@ function ElementFals(etiqueta) {
   this.href = '';
   this.loading = '';
   this.enfocat = 0;
+  this.offsetHeight = 0;
+  this.open = false;
+  this.pare = null;
+  this.propietatsCss = {};
 
   var element = this;
+  this.style = {
+    setProperty: function (nom, valor) {
+      element.propietatsCss[nom] = String(valor);
+    }
+  };
   this.classList = {
     add: function (nom) {
       if (element.classes.indexOf(nom) === -1) {
@@ -148,6 +158,15 @@ Object.defineProperty(ElementFals.prototype, 'textContent', {
   }
 });
 
+// options: les <option> d'un <select>, com al navegador.
+Object.defineProperty(ElementFals.prototype, 'options', {
+  get: function () {
+    return this.fills.filter(function (fill) {
+      return fill.etiqueta === 'option';
+    });
+  }
+});
+
 // childNodes és la mateixa llista de fills.
 Object.defineProperty(ElementFals.prototype, 'childNodes', {
   get: function () {
@@ -155,9 +174,25 @@ Object.defineProperty(ElementFals.prototype, 'childNodes', {
   }
 });
 
+// Com al navegador, afegir un node que ja era en un altre lloc el mou.
 ElementFals.prototype.appendChild = function (fill) {
+  if (fill.pare) {
+    var posicio = fill.pare.fills.indexOf(fill);
+    if (posicio !== -1) {
+      fill.pare.fills.splice(posicio, 1);
+    }
+  }
+  fill.pare = this;
   this.fills.push(fill);
   return fill;
+};
+// Un <dialog>: showModal() l'obre, close() el tanca i avisa 'close'.
+ElementFals.prototype.showModal = function () {
+  this.open = true;
+};
+ElementFals.prototype.close = function () {
+  this.open = false;
+  this.dispara('close');
 };
 ElementFals.prototype.setAttribute = function (nom, valor) {
   this.atributs[nom] = String(valor);
@@ -173,6 +208,9 @@ ElementFals.prototype.addEventListener = function (tipus, funcio) {
     this.escoltes[tipus] = [];
   }
   this.escoltes[tipus].push(funcio);
+};
+ElementFals.prototype.click = function () {
+  this.dispara('click');
 };
 ElementFals.prototype.focus = function () {
   this.enfocat++;
@@ -233,6 +271,24 @@ function cercaPerClasse(element, classe) {
   return trobats;
 }
 
+// Un element creat per la pàgina (no és a l'HTML) que porta aquest id, o null.
+function cercaPerId(elements, id) {
+  for (var i = 0; i < elements.length; i++) {
+    var element = elements[i];
+    if (element.esText) {
+      continue;
+    }
+    if (element.id === id) {
+      return element;
+    }
+    var trobat = cercaPerId(element.fills, id);
+    if (trobat !== null) {
+      return trobat;
+    }
+  }
+  return null;
+}
+
 // Els elements amb `id` d'index.html, amb la classe i el `hidden` de l'HTML.
 function elementsDeLHtml() {
   var html = fs.readFileSync(PAGINA, 'utf8');
@@ -269,7 +325,7 @@ function creaDocumentFals() {
       if (elements[id]) {
         return elements[id];
       }
-      return null;
+      return cercaPerId(arrels, id);
     },
     createElement: function (etiqueta) {
       return new ElementFals(etiqueta);
@@ -370,12 +426,14 @@ async function esperaPromeses() {
 }
 
 // Carrega index.html a un context nou i espera la primera càrrega de dades.
-// Opcions: avui ('AAAA-MM-DD', obligatori), cerca ('?prova=1'), dades (llista),
+// Opcions: avui ('AAAA-MM-DD', obligatori), cerca ('?prova=1&comarca=…'), dades (llista),
 // fallaCarrega (cert per fer fallar la càrrega). Torna:
 //   ctx          el món de la pàgina (funcions i variables globals)
 //   element(id)  l'element fals d'aquell id
 //   document     el document fals
 //   peticions    els URL demanats al fetch
+//   adreces      les adreces escrites amb history.replaceState
+//   cercaActual() la cadena de cerca de l'adreça ara mateix
 //   errors       el que la pàgina ha escrit amb console.error
 async function carregaWebPublic(opcions) {
   var document = creaDocumentFals();
@@ -383,11 +441,25 @@ async function carregaWebPublic(opcions) {
   var errors = [];
   var desat = {};
 
+  var adreces = [];
   var window = {
-    location: { search: opcions.cerca || '' },
+    location: { pathname: '/', search: opcions.cerca || '', hash: '' },
+    history: {
+      replaceState: function (estat, titol, adreca) {
+        adreces.push(adreca);
+        var cerca = /\?[^#]*/.exec(adreca);
+        if (cerca) {
+          window.location.search = cerca[0];
+        } else {
+          window.location.search = '';
+        }
+      }
+    },
     matchMedia: function () {
       return { matches: false };
-    }
+    },
+    escoltes: {},
+    addEventListener: ElementFals.prototype.addEventListener
   };
   var localStorage = {
     getItem: function (clau) {
@@ -428,6 +500,10 @@ async function carregaWebPublic(opcions) {
     document: document,
     element: document.getElementById,
     peticions: peticions,
+    adreces: adreces,
+    cercaActual: function () {
+      return window.location.search;
+    },
     errors: errors
   };
 }
@@ -435,7 +511,7 @@ async function carregaWebPublic(opcions) {
 
 // --- Accions de l'usuari ----------------------------------------------------
 
-// Pitja el botó de comarca que porta aquest nom ('Totes' inclòs).
+// Pitja el botó de comarca que porta aquest nom ('' per a «Totes»).
 function triaComarca(pagina, nom) {
   var botons = pagina.document.querySelectorAll('.boto-comarca');
   var boto = botons.filter(function (b) {
@@ -447,7 +523,7 @@ function triaComarca(pagina, nom) {
   boto.dispara('click');
 }
 
-// Tria una categoria al selector ('Totes' inclòs).
+// Tria una categoria al selector ('' per a «Totes les categories»).
 function triaCategoria(pagina, valor) {
   var selector = pagina.element('selector-categoria');
   selector.value = valor;
