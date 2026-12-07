@@ -3829,5 +3829,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.652Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-gran-salo-del",
+    "titol": "Gran saló del llibre",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "",
+    "lloc": "",
+    "municipi": "Millars",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "El municipi de Millars organitza el seu primer saló del llibre, en partenariat amb el Cercle des auteurs catalans (CAC66). Hi participen més de 80 autors amb obres de polars, thrillers, poesia, literatura fantàstica, novel·la, fotografia i paisatge. Els lectors joves tindran un espai destacat, amb llibres infantils i juvenils, novel·les d'aventures, històries fantàstiques, còmics i mangues. Hi són convidats Hélène Legrais, Therese Cau, Rémy Michelin i Cyril Tricot, juntament amb nombrosos autors catalans i occitans.",
+    "descripcio_fr": "La commune de Millars organise son premier salon du livre, en partenariat avec le Cercle des auteurs catalans (CAC66). Plus de 80 auteurs y participent, avec des ouvrages de polars, thrillers, poésie, littérature fantastique, romans, photographie et paysages. Les jeunes lecteurs disposeront d'un espace particulier, avec des livres jeunesse, des romans d'aventure, des histoires fantastiques, des bandes dessinées et des mangas. Hélène Legrais, Therese Cau, Rémy Michelin et Cyril Tricot y sont invités, ainsi que de nombreux auteurs catalans et occitans.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677995/12-12-_cjq2cf.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.657Z",
+    "periodicitat": ""
   }
 ]
