@@ -213,8 +213,8 @@ Regles de què depèn el codi:
   la publicada (`estat = "publicat"`, `nota_curador` intacta, els 18 camps).
   `events.json` no conserva `nota_curador`, on viu el tag `[ADT66 id: …]`: sense
   la fila, la passada següent no reconeixeria l'oferta publicada.
-- **Corregir o despublicar un acte que dura (D-16)** és la pestanya «Publicats
-  que duren» del curador: escriu només `events.json` i deixa la fila `publicat`
+- **Corregir o despublicar un acte que dura (D-16)** és la pestanya «Activitats
+  recurrents» del curador: escriu només `events.json` i deixa la fila `publicat`
   de `pendents.json` com era, perquè l'ADT66 no el torni a oferir.
 - **La poda de l'Action (`podaCaducades()`) i la del curador (`podaEventsPassats()`, D-08)
   treuen les `pendent`, `rebutjat` i `publicat` que ja han passat**, amb l'única regla

@@ -797,7 +797,7 @@ test('marcaRebutjadaALaCua: si la fila ja no hi és, peta amb el text de sempre'
 });
 
 
-// --- Pestanya «Publicats que duren» --------------------------------------------
+// --- Pestanya «Activitats recurrents» ------------------------------------------
 
 // Una exposició llarga a events.json i un acte puntual.
 function dosPublicats() {
@@ -824,7 +824,7 @@ test('publicats: la pestanya pinta només els actes que duren', async function (
   var p = await preparaPagina([], [d.puntual, d.expo]);
   await p.pag.ctx.carregaPublicats();
   assert.equal(p.pag.element('llista-publicats').fills.length, 1);
-  assert.equal(p.pag.element('missatge-publicats').textContent, '1 exposicions i activitats que duren, publicades.');
+  assert.equal(p.pag.element('missatge-publicats').textContent, '1 expos i activitats recurrents, publicades.');
   assert.deepEqual(p.diposit.registre, ['GET events.json']);
 });
 

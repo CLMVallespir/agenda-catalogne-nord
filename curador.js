@@ -1238,7 +1238,7 @@ function activaTestimoni() {
   }
 }
 
-// --- Pestanya «Publicats que duren» -------------------------------------------
+// --- Pestanya «Activitats recurrents» -----------------------------------------
 // Corregeix o despublica les exposicions i activitats que duren, que són a
 // events.json (actesQueDuren() de curador-cua.js). Escriu NOMÉS events.json,
 // d'una en una i mai alhora que la cua d'escriptura (DESANT).
@@ -1333,7 +1333,7 @@ async function carregaPublicats() {
     if (actes.length === 0) {
       missatge.textContent = 'No hi ha cap exposició ni activitat que duri.';
     } else {
-      missatge.textContent = actes.length + ' exposicions i activitats que duren, publicades.';
+      missatge.textContent = actes.length + ' expos i activitats recurrents, publicades.';
     }
   } catch (error) {
     missatge.textContent = 'No he pogut carregar els publicats.';

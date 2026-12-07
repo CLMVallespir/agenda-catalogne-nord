@@ -402,7 +402,7 @@ function podaEventsPassats(events, avui) {
 }
 
 
-// --- Els publicats que duren (pestanya «Publicats que duren») ---------------
+// --- Els publicats que duren (pestanya «Activitats recurrents») ---------------
 // Les exposicions i activitats que duren són a events.json setmanes o mesos,
 // i un error de dades s'hi veu cada dia. Aquesta pestanya les deixa corregir
 // o despublicar sense passar per la cua. Treballa NOMÉS amb events.json:
@@ -410,7 +410,7 @@ function podaEventsPassats(events, avui) {
 // l'ADT66 no la torni a oferir, també si l'acte es despublica).
 
 // Bessó de DIES_LLARGA_DURADA a agenda-logica.js: un acte de més d'aquests
-// dies surt a la caixa «Exposicions i activitats que duren» del web.
+// dies surt a la caixa «Expos i activitats recurrents» del web.
 var DIES_QUE_DUREN = 5;
 
 // El text exacte de l'error quan l'acte ja no és a events.json tal com
