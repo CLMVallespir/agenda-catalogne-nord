@@ -70,7 +70,7 @@ var ICONA_DEFECTE = '<svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="5
 // Estat dels filtres: '' vol dir «sense filtre». Les dates són 'AAAA-MM-DD'.
 // Es llegeix de l'adreça en carregar (llegeixFiltresDeLURL, agenda-logica.js)
 // i s'hi torna a escriure a cada canvi (desaFiltresALURL).
-var estatFiltres = { comarca: '', categoria: '', des: '', fins: '' };
+var estatFiltres = filtresBuits();
 
 // Tots els esdeveniments carregats (ja ordenats).
 var esdeveniments = [];
@@ -120,7 +120,7 @@ function carregaFiltresDeLURL() {
   var nomsCategories = CATEGORIES.map(function (cat) {
     return cat.ca;
   });
-  estatFiltres = llegeixFiltresDeLURL(window.location.search, COMARQUES, nomsCategories);
+  estatFiltres = llegeixFiltresDeLURL(window.location.search, COMARQUES, nomsCategories, INDEX_POBLES);
 }
 
 // Escriu els filtres a l'adreça sense afegir cap pas a l'historial del
@@ -147,9 +147,20 @@ function sincronitzaControls() {
   actualitzaBotoEsborraDates();
 }
 
+// S'ha tocat un poble al mapa (o el seu botó): el filtra, o treu el filtre
+// si ja era el triat.
+function triaPoble(nom) {
+  if (mateixPoble(nom, estatFiltres.municipi, INDEX_POBLES)) {
+    estatFiltres.municipi = '';
+  } else {
+    estatFiltres.municipi = nom;
+  }
+  aplicaCanviDeFiltre();
+}
+
 // Treu tots els filtres d'un cop.
 function esborraTotsElsFiltres() {
-  estatFiltres = { comarca: '', categoria: '', des: '', fins: '' };
+  estatFiltres = filtresBuits();
   sincronitzaControls();
   aplicaCanviDeFiltre();
 }
@@ -332,14 +343,14 @@ function actualitzaBarra() {
 // Escriu el recompte de cada comarca i de cada categoria, calculat amb els
 // altres filtres actius. Un valor amb 0 es mostra apagat, no s'amaga.
 function pintaComptadors() {
-  var perComarca = comptaPerFaceta(esdeveniments, estatFiltres, 'comarca');
+  var perComarca = comptaPerFaceta(esdeveniments, estatFiltres, 'comarca', INDEX_POBLES);
   document.querySelectorAll('.boto-comarca').forEach(function (boto) {
     var nombre = perComarca[boto.dataset.comarca] || 0;
     boto.querySelector('.comptador-faceta').textContent = ' ' + nombre;
     boto.classList.toggle('sense-actes', nombre === 0);
   });
 
-  var perCategoria = comptaPerFaceta(esdeveniments, estatFiltres, 'categoria');
+  var perCategoria = comptaPerFaceta(esdeveniments, estatFiltres, 'categoria', INDEX_POBLES);
   var opcions = document.getElementById('selector-categoria').options;
   for (var i = 0; i < opcions.length; i++) {
     var opcio = opcions[i];
@@ -381,6 +392,11 @@ function pintaFiltresActius() {
   if (estatFiltres.comarca !== '') {
     bloc.appendChild(creaXipActiu(estatFiltres.comarca, '', function () {
       estatFiltres.comarca = '';
+    }));
+  }
+  if (estatFiltres.municipi !== '') {
+    bloc.appendChild(creaXipActiu(estatFiltres.municipi, '', function () {
+      estatFiltres.municipi = '';
     }));
   }
   if (estatFiltres.categoria !== '') {
@@ -475,6 +491,7 @@ function pintaTot() {
   document.getElementById('boto-esborra-filtres').hidden = true;
   actualitzaBarra();
   pintaSeleccio(esdeveniments, estatFiltres); // seleccio.js (ENC-013)
+  pintaMapa(esdeveniments, estatFiltres, INDEX_POBLES); // mapa.js (D-18)
 
   if (esdeveniments.length === 0) {
     amagaRecompte();
@@ -482,7 +499,7 @@ function pintaTot() {
     return;
   }
 
-  var filtrats = esdevenimentsFiltrats(esdeveniments, estatFiltres);
+  var filtrats = esdevenimentsFiltrats(esdeveniments, estatFiltres, INDEX_POBLES);
   pintaRecompte(filtrats.length);
   if (filtrats.length === 0) {
     mostraMissatge('Cap acte no coincideix amb els filtres · Aucun événement ne correspond aux filtres');
@@ -1324,6 +1341,7 @@ function configuraVisor() {
 configuraTema();
 configuraVisor();
 carregaFiltresDeLURL();
+configuraMapa(triaPoble, estatFiltres.municipi !== '');
 construeixFiltres();
 construeixDreceres();
 construeixFiltreDates();

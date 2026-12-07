@@ -104,10 +104,15 @@ function esLlargaDurada(e) {
 // ----------------------------------------------------------------- filtres
 
 // Torna els esdeveniments de la llista que passen els filtres donats
-// ({ comarca, categoria, des, fins }; '' vol dir «sense filtre»).
-function esdevenimentsFiltrats(llista, filtres) {
+// ({ comarca, municipi, categoria, des, fins }; '' vol dir «sense filtre»).
+// `indexPobles` (de mapa.js) diu quins noms són el mateix poble; sense
+// índex, el municipi es compara pel nom normalitzat.
+function esdevenimentsFiltrats(llista, filtres, indexPobles) {
   return llista.filter(function (e) {
     if (filtres.comarca !== '' && e.comarca !== filtres.comarca) {
+      return false;
+    }
+    if (filtres.municipi !== '' && !mateixPoble(e.municipi, filtres.municipi, indexPobles)) {
       return false;
     }
     if (filtres.categoria !== '' && e.categoria !== filtres.categoria) {
@@ -149,10 +154,58 @@ function passaFiltreDates(e, des, fins) {
   return true;
 }
 
+// ------------------------------------------------------------------ pobles
+
+// Un nom de poble reduït a lletres i xifres, per COMPARAR-lo (mai per
+// mostrar-lo): minúscules, sense accents, apòstrofs, guions ni espais. És la
+// mateixa regla que normalitzaNom() d'eines/pobles-alies.js.
+function normalitzaPoble(text) {
+  if (typeof text !== 'string') {
+    return '';
+  }
+  var net = text.trim().toLowerCase();
+  net = net.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return net.replace(/[^a-z0-9]+/g, '');
+}
+
+// El codi del poble que porta aquest nom a l'índex de mapa.js, o '' si
+// no s'hi troba (o no hi ha índex).
+function codiDePoble(nom, indexPobles) {
+  if (!indexPobles) {
+    return '';
+  }
+  var clau = normalitzaPoble(nom);
+  if (clau === '' || !Object.prototype.hasOwnProperty.call(indexPobles, clau)) {
+    return '';
+  }
+  return indexPobles[clau];
+}
+
+// Diu si dos noms de municipi són el mateix poble: pel codi si l'índex
+// coneix tots dos noms («VILLENEUVE-LA-RIVIERE» és Vilanova de la Ribera),
+// si no pel nom normalitzat. Un nom buit no és mai cap poble.
+function mateixPoble(nomA, nomB, indexPobles) {
+  var codiA = codiDePoble(nomA, indexPobles);
+  var codiB = codiDePoble(nomB, indexPobles);
+  if (codiA !== '' && codiB !== '') {
+    return codiA === codiB;
+  }
+  var clauA = normalitzaPoble(nomA);
+  return clauA !== '' && clauA === normalitzaPoble(nomB);
+}
+
 // ------------------------------------------------------ filtres a l'adreça
 
-// Els quatre paràmetres de filtre de l'adreça, en l'ordre en què s'escriuen.
-var PARAMETRES_FILTRE = ['comarca', 'categoria', 'des', 'fins'];
+// Els cinc paràmetres de filtre de l'adreça, en l'ordre en què s'escriuen.
+var PARAMETRES_FILTRE = ['comarca', 'municipi', 'categoria', 'des', 'fins'];
+
+// Un nom de municipi més llarg que això a l'adreça no és cap poble.
+var MAX_LLARGADA_MUNICIPI = 80;
+
+// L'estat sense cap filtre: '' a cadascun dels cinc.
+function filtresBuits() {
+  return { comarca: '', municipi: '', categoria: '', des: '', fins: '' };
+}
 
 // Diu si un text és una data real 'AAAA-MM-DD' (rebutja 2026-13-99, que
 // analitzaData() deixaria desbordar i que un camp de data no acceptaria).
@@ -172,16 +225,21 @@ function esDataDeFiltre(text) {
 }
 
 // Llegeix els filtres de la cadena de cerca ('?comarca=Vallespir&…') i torna
-// { comarca, categoria, des, fins }. Un valor que no és a la llista permesa,
-// o una data que no és real, s'ignora i queda '': mai un error.
+// { comarca, municipi, categoria, des, fins }. Un valor que no és a la llista
+// permesa, un poble que l'índex de mapa.js no coneix, o una data que no és
+// real, s'ignora i queda '': mai un error.
 // Les llistes arriben com a argument perquè viuen a app.js (verifica-enum.js).
-function llegeixFiltresDeLURL(cadena, comarques, categories) {
+function llegeixFiltresDeLURL(cadena, comarques, categories, indexPobles) {
   var params = new URLSearchParams(cadena);
-  var filtres = { comarca: '', categoria: '', des: '', fins: '' };
+  var filtres = filtresBuits();
 
   var comarca = params.get('comarca');
   if (comarques.indexOf(comarca) !== -1) {
     filtres.comarca = comarca;
+  }
+  var municipi = params.get('municipi');
+  if (municipi !== null && municipi.length <= MAX_LLARGADA_MUNICIPI && codiDePoble(municipi, indexPobles) !== '') {
+    filtres.municipi = municipi;
   }
   var categoria = params.get('categoria');
   if (categories.indexOf(categoria) !== -1) {
@@ -387,16 +445,19 @@ function nomActes(nombre, llengua) {
   return 'actes';
 }
 
-// Diu si hi ha algun filtre actiu a l'estat ({ comarca, categoria, des, fins }).
+// Diu si hi ha algun filtre actiu a l'estat ({ comarca, municipi, categoria, des, fins }).
 function hiHaFiltres(estat) {
-  return estat.comarca !== '' || estat.categoria !== '' || estat.des !== '' || estat.fins !== '';
+  return nombreFiltresActius(estat) > 0;
 }
 
 // Quants filtres hi ha actius, per al botó del mòbil «Filtres (N)»: comarca,
-// categoria i l'interval de dates (que compta per un).
+// poble, categoria i l'interval de dates (que compta per un).
 function nombreFiltresActius(estat) {
   var nombre = 0;
   if (estat.comarca !== '') {
+    nombre = nombre + 1;
+  }
+  if (estat.municipi !== '') {
     nombre = nombre + 1;
   }
   if (estat.categoria !== '') {
@@ -468,13 +529,16 @@ function esDreceraActiva(nom, estat, avui) {
 }
 
 // Compta quants actes hi ha per a cada valor d'una faceta ('comarca' o
-// 'categoria') amb els ALTRES filtres actius. Torna { valor: nombre }, amb
-// la clau '' per al total («Totes»).
-function comptaPerFaceta(esdeveniments, estat, faceta) {
-  var altres = { comarca: estat.comarca, categoria: estat.categoria, des: estat.des, fins: estat.fins };
+// 'categoria') amb els ALTRES filtres actius (el poble inclòs, amb el seu
+// índex). Torna { valor: nombre }, amb la clau '' per al total («Totes»).
+function comptaPerFaceta(esdeveniments, estat, faceta, indexPobles) {
+  var altres = {
+    comarca: estat.comarca, municipi: estat.municipi, categoria: estat.categoria,
+    des: estat.des, fins: estat.fins
+  };
   altres[faceta] = '';
   var recomptes = { '': 0 };
-  esdevenimentsFiltrats(esdeveniments, altres).forEach(function (e) {
+  esdevenimentsFiltrats(esdeveniments, altres, indexPobles).forEach(function (e) {
     var valor = e[faceta];
     recomptes[''] = recomptes[''] + 1;
     if (valor === '') {
@@ -580,7 +644,12 @@ if (typeof module !== 'undefined' && module.exports) {
     esLlargaDurada: esLlargaDurada,
     esdevenimentsFiltrats: esdevenimentsFiltrats,
     passaFiltreDates: passaFiltreDates,
+    normalitzaPoble: normalitzaPoble,
+    codiDePoble: codiDePoble,
+    mateixPoble: mateixPoble,
     PARAMETRES_FILTRE: PARAMETRES_FILTRE,
+    MAX_LLARGADA_MUNICIPI: MAX_LLARGADA_MUNICIPI,
+    filtresBuits: filtresBuits,
     esDataDeFiltre: esDataDeFiltre,
     llegeixFiltresDeLURL: llegeixFiltresDeLURL,
     escriuFiltresALURL: escriuFiltresALURL,

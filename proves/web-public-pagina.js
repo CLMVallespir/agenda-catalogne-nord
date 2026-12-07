@@ -39,7 +39,8 @@ var IDS_PINTATS = [
   'filtre-comarques', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
   'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
   'llista-esdeveniments', 'boto-mes-actes', 'franja-llarga-durada', 'llista-llarga-durada',
-  'boto-mostra-actes', 'seleccio-setmana', 'llista-seleccio'
+  'boto-mostra-actes', 'seleccio-setmana', 'llista-seleccio',
+  'mapa', 'mapa-nombre-pobles', 'mapa-pobles', 'boto-tots-pobles', 'mapa-sense-lloc'
 ];
 
 
