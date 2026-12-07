@@ -3772,5 +3772,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.649Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-cinemaginaire-wicker-de",
+    "titol": "Cinémaginaire - Wicker de Alex Huston Fischer",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "21:00",
+    "lloc": "Côte de la place",
+    "municipi": "La Roca d'Albera",
+    "comarca": "Rosselló",
+    "categoria": "Cinema",
+    "descripcio_ca": "La pel·lícula Wicker, d'Alex Huston Fischer, segueix una pescadora solitària que, marginada pel seu poble, encarrega al vanaire local un marit de vimet. Aquest marit inesperat resulta tenir una sensibilitat i uns talents que superen totes les expectatives, i la protagonista acaba enamorant-se'n de veritat. Però el seu estrany marit desperta la cobdícia, la gelosia i les fantasies dels veïns, i fa trontollar les certeses d'una comunitat fins aleshores molt ordenada.",
+    "descripcio_fr": "Le film Wicker, d'Alex Huston Fischer, suit une pêcheuse solitaire qui, mise au ban par son village, commande au vannier local un mari en osier. Cet époux inattendu se révèle doté d'une sensibilité et de talents qui dépassent toutes ses attentes, et la protagoniste finit par tomber sincèrement amoureuse de lui. Mais son étrange mari éveille bientôt la convoitise, la jalousie et les fantasmes des villageois, et fait vaciller les certitudes d'une communauté jusque-là bien ordonnée.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677961/pexels-tima-miroshnichenko-7991489_dxfwl7.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.650Z",
+    "periodicitat": ""
   }
 ]
