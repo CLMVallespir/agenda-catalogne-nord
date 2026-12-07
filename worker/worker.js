@@ -725,8 +725,10 @@ function numeroDeCartell(text, quants) {
 // De les files d'un correu, les que s'encuen: fora les que ja han
 // passat (esCaducada()), fora les que ja són a la cua o que el mateix
 // correu repeteix (jaHiEs()), i com a molt `lloc` files, les més
-// properes en el temps. Torna { files, motiu }: `motiu` diu què
-// s'ha deixat fora, o "" si res.
+// properes en el temps. Una fila que repeteix un acte `publicat` amb
+// una altra hora, un altre lloc o una altra data de fi SÍ que entra,
+// amb un avís: és un possible canvi (canvisDUnPublicat()). Torna
+// { files, motiu }: `motiu` diu què s'ha deixat fora, o "" si res.
 // ------------------------------------------------------------
 function triaFilesDelCorreu(files, cua, lloc, avui) {
   var queden = [];
@@ -734,8 +736,14 @@ function triaFilesDelCorreu(files, cua, lloc, avui) {
   var repetides = 0;
 
   for (var i = 0; i < files.length; i++) {
+    var canvis = canvisDUnPublicat(files[i], cua);
     if (esCaducada(files[i], avui)) {
       passades++;
+    } else if (canvis !== '' && !jaHiEs(files[i], queden)) {
+      afegeixNota(files[i], 'Possible canvi d\'un acte publicat: ' + canvis + '. ' +
+        'Corregeix l\'acte publicat (els que duren, a «Publicats que duren») i ' +
+        'rebutja aquesta fila. No la publiquis: seria un duplicat.');
+      queden.push(files[i]);
     } else if (jaHiEs(files[i], cua) || jaHiEs(files[i], queden)) {
       repetides++;
     } else {
@@ -766,6 +774,31 @@ function triaFilesDelCorreu(files, cua, lloc, avui) {
     motiu = 'Del mateix correu, ' + parts.join(', ') + '.';
   }
   return { files: queden, motiu: motiu };
+}
+
+// ------------------------------------------------------------
+// Si la fila és un acte `publicat` de la cua (mateix id, títol i
+// municipi) amb una altra hora, un altre lloc o una altra data de fi,
+// torna els canvis com a text («hora: «09:00» → «10:00»»); si no, "".
+// Les descripcions no es comparen: el model les escriu diferent cada
+// cop, i un butlletí que repeteix l'acte tal qual no ha d'entrar.
+// ------------------------------------------------------------
+function canvisDUnPublicat(fila, cua) {
+  for (var i = 0; i < cua.length; i++) {
+    var altra = cua[i] || {};
+    if (altra.estat === 'publicat' && altra.id === fila.id && altra.titol === fila.titol &&
+        altra.municipi === fila.municipi && fila.id !== '') {
+      var parts = [];
+      var camps = ['hora', 'lloc', 'data_fi'];
+      for (var j = 0; j < camps.length; j++) {
+        if (fila[camps[j]] !== '' && fila[camps[j]] !== altra[camps[j]]) {
+          parts.push(camps[j] + ': «' + altra[camps[j]] + '» → «' + fila[camps[j]] + '»');
+        }
+      }
+      return parts.join('; ');
+    }
+  }
+  return '';
 }
 
 // ------------------------------------------------------------
