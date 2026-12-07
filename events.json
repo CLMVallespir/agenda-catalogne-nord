@@ -4399,5 +4399,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.656Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-17-aquagym-de-nadal",
+    "titol": "Aquagym de Nadal",
+    "data_inici": "2026-12-17",
+    "data_fi": "2026-12-17",
+    "hora": "19:00",
+    "lloc": "130 Avenue de Charlemagne",
+    "municipi": "Argelers",
+    "comarca": "Rosselló",
+    "categoria": "Esports",
+    "descripcio_ca": "La piscina Alberaquatic i l'equip del SSA organitzen la Grande Fête Aquagym de Noël. L'acte és una festa d'aquagym amb motiu de Nadal.",
+    "descripcio_fr": "La piscine Alberaquatic et l'équipe du SSA organisent la Grande Fête Aquagym de Noël. Il s'agit d'une fête d'aquagym à l'occasion de Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678493/AQUAGYM-NOEL-17-12-2026-page-0001-edited_wcnnod.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.661Z",
+    "periodicitat": ""
   }
 ]
