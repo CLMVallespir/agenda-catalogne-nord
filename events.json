@@ -4836,5 +4836,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.663Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-noel-de-la",
+    "titol": "Noël de la Distillerie - Mercat de creadors i concert rock",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "11:00",
+    "lloc": "12 Place Louis Esparre",
+    "municipi": "Toluges",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'acte inclou un mercat de creadors. També s'hi programa un concert de rock i pop rock a càrrec de Le Mojo.",
+    "descripcio_fr": "L'événement comprend un marché de créateurs. Un concert de rock et pop rock, par Le Mojo, y est aussi programmé.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678711/Toulouges-Noel-2026-2_gga08h.webp",
+    "font_url": "http://www.toulouges.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.668Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-vetllada-daperitiu-i",
+    "titol": "Vetllada d'aperitiu i jocs",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "17:00",
+    "lloc": "17 Avenue Général de Gaulle",
+    "municipi": "Vinçà",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "La Farandole de Nin's i La Ludo d'Aqui proposen un moment càlid i convivial amb el Times Up de Noël. Es tracta d'una vetllada d'aperitiu amb jocs per a petits i grans, per celebrar les vacances. Hi haurà nombrosos jocs de societat.",
+    "descripcio_fr": "La Farandole de Nin's et La Ludo d'Aqui proposent un moment chaleureux et convivial avec le Times Up de Noël. Il s'agit d'une soirée apéro avec des jeux pour petits et grands, pour fêter les vacances. De nombreux jeux de société seront proposés.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678713/image--2-_awmw8h.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.670Z",
+    "periodicitat": ""
   }
 ]
