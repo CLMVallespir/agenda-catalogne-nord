@@ -4038,5 +4038,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.638Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-15-cinema-moulin",
+    "titol": "Cinema Moulin",
+    "data_inici": "2026-12-15",
+    "data_fi": "2026-12-15",
+    "hora": "18:15",
+    "lloc": "Cinéma \"Le Casteil\"",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Cinema",
+    "descripcio_ca": "Projecció del film Karma, drama històric de László Nemes amb Gilles Lellouche. La pel·lícula segueix Jean Moulin, cap de la Resistència, detingut quan intenta reunificar les forces de l'Armée Secrète. Interrogat per Klaus Barbie, Moulin s'enfronta a una confrontació implacable, en què la manipulació i la brutalitat marquen la seva lluita final.",
+    "descripcio_fr": "Projection du film Karma, drame historique de László Nemes avec Gilles Lellouche. Le film suit Jean Moulin, chef de la Résistance, arrêté alors qu'il tente de réunifier les forces de l'Armée Secrète. Interrogé par Klaus Barbie, Moulin affronte une confrontation implacable, où la manipulation et la brutalité marquent son ultime combat.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678253/Moulin-2_okqhxf.webp",
+    "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.650Z",
+    "periodicitat": ""
   }
 ]
