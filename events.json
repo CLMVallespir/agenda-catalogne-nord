@@ -4247,5 +4247,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.672Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-17-taller-bebes-lectors",
+    "titol": "Taller bebès lectors",
+    "data_inici": "2026-12-17",
+    "data_fi": "2026-12-17",
+    "hora": "09:30",
+    "lloc": "Médiathèque Claude Blazy",
+    "municipi": "Torrelles de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "És un moment privilegiat al voltant del llibre i de la lectura, destinat a infants de 0 a 3 anys acompanyats d'un adult. Es tracta d'una animació d'uns 30 minuts. És obligatòria la inscripció.",
+    "descripcio_fr": "C'est un moment privilégié autour du livre et de la lecture, destiné aux enfants de 0 à 3 ans accompagnés d'un adulte. Il s'agit d'une animation d'environ 30 minutes. L'inscription est obligatoire.",
+    "associacio": "Contacter Madame BLASI Mathilde",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678417/flyer-bebes-lecteurs-2024-borne--1-_zqslfg.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.455Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-17-pessebre-de-pau",
+    "titol": "Pessebre de Pau Casals",
+    "data_inici": "2026-12-17",
+    "data_fi": "2026-12-17",
+    "hora": "20:00",
+    "lloc": "",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Música",
+    "descripcio_ca": "L'acte és un concert del cor Cererols. El cor hi interpretarà El Pessebre de Pau Casals.",
+    "descripcio_fr": "L'acte est un concert du chœur Cererols. Le chœur y interprétera El Pessebre de Pau Casals.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678421/Concert-17-des-2026-FR--3-_qdqae4.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.594Z",
+    "periodicitat": ""
   }
 ]
