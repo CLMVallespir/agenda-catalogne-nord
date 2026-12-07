@@ -4874,5 +4874,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.670Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-jornada-de-la",
+    "titol": "Jornada de la tòfona",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "",
+    "lloc": "Bastion du dauphin",
+    "municipi": "Vilafranca de Conflent",
+    "comarca": "Conflent",
+    "categoria": "Mercat",
+    "descripcio_ca": "Aquesta jornada inclou un mercat de tòfones i productes de la terra a Vilafranca de Conflent, amb parades de productors on es pot anar passejant i descobrir sabors locals. Els restauradors ofereixen especialitats elaborades al voltant de la tòfona. També es pot recórrer els carrers, decorats amb colors de Nadal, i trobar-hi els darrers regals als comerços de la població.",
+    "descripcio_fr": "Cette journée comprend un marché de truffes et de produits de la terre à Vilafranca de Conflent, avec des stands de producteurs où l'on peut flâner et découvrir des saveurs locales. Les restaurateurs proposent des spécialités élaborées autour de la truffe. On peut aussi parcourir les rues décorées aux couleurs de Noël et trouver les derniers cadeaux dans les commerces de la localité.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678725/IMG-7325_wmnjxl.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.458Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-mercat-de-nadal",
+    "titol": "Mercat de Nadal",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "09:00",
+    "lloc": "Place République",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Mercat",
+    "descripcio_ca": "L'ajuntament de Prada organitza un mercat de Nadal a la place de la République, amb firaires, animacions i vi calent. Tot seguit s'hi fa un concert de Les Accordés 66.",
+    "descripcio_fr": "La mairie de Prada organise un marché de Noël sur la place de la République, avec forains, animations et vin chaud. Il est suivi d'un concert de Les Accordés 66.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678726/Capture-251_lowgqp.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.554Z",
+    "periodicitat": ""
   }
 ]
