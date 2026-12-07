@@ -388,15 +388,15 @@ test('darrerDiaDelBloc: el bloc següent compta la setmana des del seu primer di
 });
 
 test('darrerDiaDelBloc: una setmana plena es talla abans, sense partir cap dia', function () {
-  assert.equal(logica.MAX_ACTES_PER_BLOC, 87);
-  var llista = actesDelDiaDonat('2026-06-01', 50)
-    .concat(actesDelDiaDonat('2026-06-02', 37))
+  assert.equal(logica.MAX_ACTES_PER_BLOC, 30);
+  var llista = actesDelDiaDonat('2026-06-01', 18)
+    .concat(actesDelDiaDonat('2026-06-02', 12))
     .concat(actesDelDiaDonat('2026-06-03', 1));
-  assert.equal(logica.darrerDiaDelBloc(llista, '', '2026-06-01'), '2026-06-02', '87 hi caben, 88 no');
+  assert.equal(logica.darrerDiaDelBloc(llista, '', '2026-06-01'), '2026-06-02', '30 hi caben, 31 no');
 });
 
 test('darrerDiaDelBloc: el primer dia hi va sempre, encara que en porti més del sostre', function () {
-  var llista = actesDelDiaDonat('2026-06-01', 120).concat(actesDelDiaDonat('2026-06-02', 1));
+  var llista = actesDelDiaDonat('2026-06-01', 45).concat(actesDelDiaDonat('2026-06-02', 1));
   assert.equal(logica.darrerDiaDelBloc(llista, '', '2026-06-01'), '2026-06-01');
 });
 

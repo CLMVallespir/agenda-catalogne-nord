@@ -490,16 +490,17 @@ function comptaPerFaceta(esdeveniments, estat, faceta) {
 
 // -------------------------------------------------- tall de la llista (D-15)
 
-// La llista per dies mostra d'entrada una setmana d'actes puntuals, i menys
-// si n'hi ha molts: el primer bloc s'acaba al darrer dia que hi cap sencer.
+// La llista per dies mostra d'entrada una setmana d'actes puntuals com a
+// màxim, i menys si n'hi ha més de MAX_ACTES_PER_BLOC: el bloc s'acaba al
+// darrer dia que hi cap sencer.
 // El botó «Mostra més actes» n'afegeix un altre amb la mateixa regla.
 // Els dies no es tallen mai pel mig.
 var DIES_PER_BLOC = 7;
 
-// La mitjana d'actes puntuals per setmana publicats del 21 de setembre al
-// 6 de desembre de 2026 (onze setmanes senceres de l'historial d'events.json:
-// 86,8). Una setmana normal hi cap sencera; una de molt plena es talla abans.
-var MAX_ACTES_PER_BLOC = 87;
+// Trenta actes, com les ~28 files que All City ensenya d'entrada: ho va triar
+// el propietari el 7 de desembre de 2026. La mitjana setmanal de l'historial
+// és de 87 actes puntuals, de manera que un bloc sol ser de dos o tres dies.
+var MAX_ACTES_PER_BLOC = 30;
 
 // Diu si la llista es pot tallar: amb un interval de dates triat, no. Qui
 // tria unes dates, o obre un enllaç que les porta, ho ha de veure tot.
