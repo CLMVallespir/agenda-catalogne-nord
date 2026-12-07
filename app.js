@@ -606,7 +606,7 @@ function mostraBlocSeguent() {
   titol.focus();
 }
 
-// Prepara els botons «Mostra més actes» i «Mostra totes les activitats»,
+// Prepara els botons «Mostra més actes» i «Veure-les totes»,
 // i l'escolta dels salts a un dia.
 function configuraBotoMesActes() {
   document.getElementById('boto-mes-actes').addEventListener('click', mostraBlocSeguent);
@@ -753,9 +753,11 @@ function creaSeccioDia(textData, avui) {
   return seccio;
 }
 
-// La franja va al davant de la llista: d'entrada, només les primeres
-// targetes (les que s'acaben abans); el botó de sota hi posa la resta.
-var MAX_FRANJA_PLEGADA = 3;
+// La franja va al davant de la llista, en files compactes (sense cartell):
+// d'entrada, només les primeres (les que s'acaben abans); el botó de sota
+// hi posa la resta. Ha d'ocupar menys que la tria de la setmana: un acte
+// recurrent es pot trobar qualsevol altre dia, un de puntual no.
+var MAX_FRANJA_PLEGADA = 4;
 
 // Les targetes de la franja d'ara, ja ordenades (per al botó de desplegar).
 var franjaOrdenada = [];
@@ -803,8 +805,8 @@ function pintaFranjaLlarga(llargs) {
     return 0;
   });
 
-  ordenats.slice(0, MAX_FRANJA_PLEGADA).forEach(function (e, index) {
-    llista.appendChild(creaTargeta(e, index));
+  ordenats.slice(0, MAX_FRANJA_PLEGADA).forEach(function (e) {
+    llista.appendChild(creaFilaRecurrent(e));
   });
   franjaOrdenada = ordenats;
   pintaBotoMesFranja(ordenats);
@@ -812,8 +814,64 @@ function pintaFranjaLlarga(llargs) {
   franja.hidden = false;
 }
 
+// Una fila compacta de la franja: un <details> natiu. Tancat, el títol i
+// una línia (municipi i «cada dissabte» o «Fins al …»); obert, les
+// descripcions, l'organitzador i l'enllaç a la font. Sense cartell.
+function creaFilaRecurrent(e) {
+  var article = document.createElement('article');
+  article.className = 'fila-recurrent';
+  var plec = document.createElement('details');
+  var resum = document.createElement('summary');
+
+  var titol = document.createElement('h3');
+  titol.className = 'titol-esdeveniment';
+  titol.textContent = e.titol;
+  resum.appendChild(titol);
+  resum.appendChild(creaMetaCompacta(e));
+  plec.appendChild(resum);
+
+  var detalls = creaDetalls(e);
+  if (detalls !== null) {
+    plec.appendChild(detalls);
+  }
+  if (esUrlSegura(e.font_url)) {
+    var font = document.createElement('a');
+    font.className = 'font-recurrent';
+    font.href = e.font_url;
+    afegeixTextBilingue(font, 'Més informació', 'Plus d’informations');
+    plec.appendChild(font);
+  }
+  article.appendChild(plec);
+  return article;
+}
+
+// La línia de sota del títol d'una fila compacta: municipi · quan.
+function creaMetaCompacta(e) {
+  var meta = document.createElement('p');
+  meta.className = 'meta meta-compacta';
+  if (e.municipi) {
+    meta.appendChild(document.createTextNode(e.municipi));
+  }
+  var quan = '';
+  if (e.periodicitat) {
+    quan = e.periodicitat;
+  } else if (e.data_fi && e.data_fi !== e.data_inici) {
+    quan = finsAl(e.data_fi);
+  }
+  if (quan) {
+    if (meta.childNodes.length > 0) {
+      meta.appendChild(document.createTextNode(' · '));
+    }
+    var span = document.createElement('span');
+    span.className = 'quan';
+    span.textContent = quan;
+    meta.appendChild(span);
+  }
+  return meta;
+}
+
 // Si la franja té més targetes de les que surten plegada, el botó
-// «Mostra totes les activitats (N)» les afegeix i desapareix.
+// «Veure-les totes (N)» les afegeix i desapareix.
 function pintaBotoMesFranja(ordenats) {
   var boto = document.getElementById('boto-mes-franja');
   var amagats = ordenats.length - MAX_FRANJA_PLEGADA;
@@ -822,15 +880,8 @@ function pintaBotoMesFranja(ordenats) {
     boto.hidden = true;
     return;
   }
-  var ca = document.createElement('span');
-  ca.className = 'boto-ca';
-  ca.textContent = 'Mostra totes les activitats (' + ordenats.length + ')';
-  boto.appendChild(ca);
-  var fr = document.createElement('span');
-  fr.className = 'boto-fr';
-  fr.lang = 'fr';
-  fr.textContent = 'Voir toutes les activités (' + ordenats.length + ')';
-  boto.appendChild(fr);
+  afegeixTextBilingue(boto, 'Veure-les totes (' + ordenats.length + ')',
+    'Les voir toutes (' + ordenats.length + ')');
   boto.hidden = false;
 }
 
@@ -840,8 +891,8 @@ function desplegaFranja() {
   var ordenats = franjaOrdenada;
   var llista = document.getElementById('llista-llarga-durada');
   var primera = null;
-  ordenats.slice(MAX_FRANJA_PLEGADA).forEach(function (e, index) {
-    var targeta = creaTargeta(e, MAX_FRANJA_PLEGADA + index);
+  ordenats.slice(MAX_FRANJA_PLEGADA).forEach(function (e) {
+    var targeta = creaFilaRecurrent(e);
     llista.appendChild(targeta);
     if (primera === null) {
       primera = targeta;

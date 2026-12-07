@@ -81,60 +81,42 @@ button.boto-mes-actes id="boto-mes-actes"
   span.boto-fr lang="fr" text="Voir plus d’événements (7)"
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment
-      button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
-      span.banderola-categoria text="Exposició"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala d'exposicions del Castellet, Ceret"
-        #text " · "
-        span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
       div.detalls
         p.descripcio-ca text="Fotografies històriques del Vallespir recollides entre les famílies de la comarca. L'exposició repassa un segle de vida quotidiana, festes i oficis. Entrada lliure cada dia excepte el dilluns."
         p.descripcio-fr lang="fr" text="Photographies historiques du Vallespir recueillies auprès des familles de la région. L'exposition retrace un siècle de vie quotidienne, de fêtes et de métiers. Entrée libre tous les jours sauf le lundi."
         p.associacio text="Organitza · Organise : Cultures, Llengües i Memòries del Vallespir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M4 8l3.5-3.5 3 3M10 4.2l3 3M16 4l3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Cinema"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Cicle de cinema en català"
-      p.comarca text="Conflent"
-      p.meta
-        span.quan text="20:30 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Cinema Lido, Vinçà"
-        #text " · "
-        span.quan text="Fins al 22 d’octubre · Jusqu’au 22 octobre"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Cicle de cinema en català"
+        p.meta.meta-compacta
+          #text "Vinçà"
+          #text " · "
+          span.quan text="Fins al 22 d’octubre · Jusqu’au 22 octobre"
       div.detalls
         p.descripcio-ca text="Quatre dijous seguits de cinema en català subtitulat en francès. Cada projecció anirà seguida d'un debat amb cafè i pastes. El programa complet es publicarà al setembre."
         p.descripcio-fr lang="fr" text="Quatre jeudis consécutifs de cinéma en catalan sous-titré en français. Chaque projection sera suivie d'un débat avec café et gâteaux. Le programme complet sera publié en septembre."
         p.associacio text="Organitza · Organise : Cinemaginaire"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 4h14v6a7 7 0 0 1-14 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><path d=\"M9 13c1.2 1.2 4.8 1.2 6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Teatre"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala polivalent, Ceret"
-        #text " · "
-        span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
       div.detalls
         p.descripcio-ca text="Esdeveniment amb una data_fi impossible. La línia meta no ha de mostrar cap «Fins al …» ni cap separador orfe al final."
         p.descripcio-fr lang="fr" text="Événement avec une date de fin impossible. La ligne meta ne doit afficher aucun « Jusqu'au … » ni séparateur orphelin."
         p.associacio text="Organitza · Organise : Associació de proves"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 11 actes"
   span.text-fr lang="fr" text=" · Voir 11 événements"
@@ -227,41 +209,30 @@ div id="llista-esdeveniments"
 button.boto-mes-actes id="boto-mes-actes" hidden
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment
-      button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
-      span.banderola-categoria text="Exposició"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala d'exposicions del Castellet, Ceret"
-        #text " · "
-        span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
       div.detalls
         p.descripcio-ca text="Fotografies històriques del Vallespir recollides entre les famílies de la comarca. L'exposició repassa un segle de vida quotidiana, festes i oficis. Entrada lliure cada dia excepte el dilluns."
         p.descripcio-fr lang="fr" text="Photographies historiques du Vallespir recueillies auprès des familles de la région. L'exposition retrace un siècle de vie quotidienne, de fêtes et de métiers. Entrée libre tous les jours sauf le lundi."
         p.associacio text="Organitza · Organise : Cultures, Llengües i Memòries del Vallespir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 4h14v6a7 7 0 0 1-14 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><path d=\"M9 13c1.2 1.2 4.8 1.2 6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Teatre"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala polivalent, Ceret"
-        #text " · "
-        span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
       div.detalls
         p.descripcio-ca text="Esdeveniment amb una data_fi impossible. La línia meta no ha de mostrar cap «Fins al …» ni cap separador orfe al final."
         p.descripcio-fr lang="fr" text="Événement avec une date de fin impossible. La ligne meta ne doit afficher aucun « Jusqu'au … » ni séparateur orphelin."
         p.associacio text="Organitza · Organise : Associació de proves"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 3 actes"
   span.text-fr lang="fr" text=" · Voir 3 événements"
@@ -515,24 +486,18 @@ div id="llista-esdeveniments"
 button.boto-mes-actes id="boto-mes-actes" hidden
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment
-      button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
-      span.banderola-categoria text="Exposició"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala d'exposicions del Castellet, Ceret"
-        #text " · "
-        span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
       div.detalls
         p.descripcio-ca text="Fotografies històriques del Vallespir recollides entre les famílies de la comarca. L'exposició repassa un segle de vida quotidiana, festes i oficis. Entrada lliure cada dia excepte el dilluns."
         p.descripcio-fr lang="fr" text="Photographies historiques du Vallespir recueillies auprès des familles de la région. L'exposition retrace un siècle de vie quotidienne, de fêtes et de métiers. Entrée libre tous les jours sauf le lundi."
         p.associacio text="Organitza · Organise : Cultures, Llengües i Memòries del Vallespir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 5 actes"
   span.text-fr lang="fr" text=" · Voir 5 événements"

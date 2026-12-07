@@ -553,7 +553,7 @@ function mostraTotaLaLlista(pagina) {
   }
 }
 
-// Pitja «Mostra totes les activitats» si hi és: la franja sencera.
+// Pitja «Veure-les totes» si hi és: la franja sencera.
 function mostraTotaLaFranja(pagina) {
   var boto = pagina.element('boto-mes-franja');
   if (boto.hidden === false) {

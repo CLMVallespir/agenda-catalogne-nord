@@ -280,7 +280,7 @@ test('pintaTot: un h2 per dia, les targetes a la llista i a la franja', async fu
   assert.deepEqual(p.peticions, ['events.json']);
   assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'h2', 'titol-dia').length, 23);
   assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'article', 'esdeveniment').length, 194);
-  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'esdeveniment').length, 42);
+  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent').length, 42);
   assert.equal(p.element('franja-llarga-durada').hidden, false);
   assert.equal(p.element('missatge-estat').hidden, true);
 });
@@ -291,7 +291,7 @@ test('pintaTot: mode de prova, events-exemple.json', async function () {
   assert.deepEqual(p.peticions, ['events-exemple.json']);
   assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'h2', 'titol-dia').length, 8);
   assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'article', 'esdeveniment').length, 8);
-  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'esdeveniment').length, 3);
+  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent').length, 3);
 });
 
 test('pintaTot: sense dades, el missatge ho diu i la franja queda amagada', async function () {
@@ -640,7 +640,7 @@ test('tall: d’entrada surt una setmana, i el botó diu quants actes queden', a
   assert.equal(boto.hidden, false);
   assert.equal(boto.textContent, 'Mostra més actes (13)Voir plus d’événements (13)');
   assert.equal(p.element('recompte').textContent, '21 actes · 21 événements', 'el recompte no canvia');
-  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'esdeveniment').length, 1, 'la franja no es talla');
+  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent').length, 1, 'la franja no es talla');
 });
 
 test('tall: «Mostra més actes» afegeix la setmana següent i hi porta el focus', async function () {
@@ -711,12 +711,18 @@ function cincExposicions() {
   return llista;
 }
 
-test('franja: d’entrada, les tres que s’acaben abans, i el botó amb el total', async function () {
+test('franja: d’entrada, en files compactes, les quatre que s’acaben abans, i el botó amb el total', async function () {
   var p = await paginaAmb(cincExposicions());
-  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'), ['Fins al 1', 'Fins al 2', 'Fins al 3']);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'), ['Fins al 1', 'Fins al 2', 'Fins al 3', 'Fins al 4']);
   var boto = p.element('boto-mes-franja');
   assert.equal(boto.hidden, false);
-  assert.equal(boto.textContent, 'Mostra totes les activitats (5)Voir toutes les activités (5)');
+  assert.equal(boto.textContent, 'Veure-les totes (5) · Les voir toutes (5)');
+  var files = pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent');
+  assert.equal(files.length, 4);
+  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'div', 'imatge-esdeveniment').length, 0, 'sense cartell');
+  assert.equal(files[0].fills[0].etiqueta, 'details', 'es desplega sense JS');
+  var meta = pagina.cerca(p, 'llista-llarga-durada', 'p', 'meta-compacta');
+  assert.equal(meta[0].textContent, 'Fins a l’1 de juliol · Jusqu’au 1er juillet');
 });
 
 test('franja: el botó hi posa la resta, hi porta el focus i desapareix', async function () {
@@ -725,17 +731,17 @@ test('franja: el botó hi posa la resta, hi porta el focus i desapareix', async 
   assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'),
     ['Fins al 1', 'Fins al 2', 'Fins al 3', 'Fins al 4', 'Fins al 5']);
   assert.equal(p.element('boto-mes-franja').hidden, true);
-  var targetes = pagina.cerca(p, 'llista-llarga-durada', 'article', 'esdeveniment');
-  assert.equal(targetes[3].enfocat, 1);
+  var targetes = pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent');
+  assert.equal(targetes[4].enfocat, 1);
 });
 
-test('franja: amb tres o menys no hi ha botó, i un filtre la torna a plegar', async function () {
-  var p = await paginaAmb(cincExposicions().slice(0, 3));
+test('franja: amb quatre o menys no hi ha botó, i un filtre la torna a plegar', async function () {
+  var p = await paginaAmb(cincExposicions().slice(0, 4));
   assert.equal(p.element('boto-mes-franja').hidden, true);
   var q = await paginaAmb(cincExposicions());
   q.element('boto-mes-franja').dispara('click');
   pagina.triaComarca(q, 'Vallespir');
-  assert.equal(pagina.titolsPintats(q, 'llista-llarga-durada').length, 3);
+  assert.equal(pagina.titolsPintats(q, 'llista-llarga-durada').length, 4);
   assert.equal(q.element('boto-mes-franja').hidden, false);
 });
 
