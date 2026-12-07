@@ -2540,7 +2540,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V525PZG] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-18-atelier-dinitiation-a",
+    "id": "2026-12-18-taller-diniciacio-a",
     "titol": "Taller d'iniciació a Lingua Libre",
     "data_inici": "2026-12-18",
     "data_fi": "2026-12-18",
@@ -2552,9 +2552,9 @@
     "descripcio_ca": "Lingua Libre és un projecte germà de Wikipédia que pretén que qualsevol persona pugui enregistrar totes les paraules de totes les llengües del planeta. L'enregistrament de paraules és molt útil per a nombrosos usos i està a l'abast de tothom. L'acte permet conèixer aquesta eina i aportar la pròpia veu al saber universal.",
     "descripcio_fr": "Lingua Libre est un projet frère de Wikipédia qui a pour ambition de permettre à chacun d'enregistrer tous les mots de toutes les langues de la planète. L'enregistrement des mots, très utile pour de nombreux usages, est à la portée de tous. L'activité permet de découvrir cet outil étonnant et d'apporter sa voix au savoir universel.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/1280px-Lingualibre-logo.svg-3.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678535/1280px-Lingualibre-logo.svg-3_xnv7vh.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.427Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52C6HH] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
