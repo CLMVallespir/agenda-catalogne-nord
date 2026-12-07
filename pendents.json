@@ -1700,7 +1700,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52AUFV] Categoria per tema infantil; RechercheTYPE deia: Mercat Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-13-marche-nordique",
+    "id": "2026-12-13-marxa-nordica",
     "titol": "Marxa nòrdica",
     "data_inici": "2026-12-13",
     "data_fi": "2026-12-13",
@@ -1712,9 +1712,9 @@
     "descripcio_ca": "L'activitat consisteix en una sortida de marxa nòrdica amb bastons per descobrir els camins dels voltants de Passà. Hi poden participar tant les persones que ja practiquen aquesta modalitat com les que hi tenen curiositat. Les places són limitades i les inscripcions estan obertes.",
     "descripcio_fr": "L'activité consiste en une sortie de marche nordique avec bâtons pour découvrir les chemins des alentours de Passà. Elle s'adresse aussi bien aux personnes qui pratiquent déjà cette discipline qu'à celles que la curiosité attire. Les places sont limitées et les inscriptions sont ouvertes.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-passa-marchenordq.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678044/Aspres-passa-marchenordq_wkiyqn.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.540Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZC1D] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
