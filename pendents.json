@@ -60,7 +60,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52XAHP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-06-rando-accompagnee-boucle",
+    "id": "2026-12-06-excursio-acompanyada-bucle",
     "titol": "Excursió acompanyada: bucle forestal cap al balcó del Cogùllo",
     "data_inici": "2026-12-06",
     "data_fi": "2026-12-06",
@@ -72,15 +72,15 @@
     "descripcio_ca": "Claire, accompanyant de muntanya, guia aquesta excursió per un circuit d'uns 6,5 km i 360 m de desnivell pels balcons del Cogùllo, per damunt del poble de Fillols. Pel recorregut es visiten sentiers i punts escollits, amb paisatges i una vegetació rica en varietats i aromes. Hi ha la possibilitat d'observar isards o algun rapinyaire, i s'hi comparteixen històries sobre el patrimoni natural i humà d'aquestes terres catalanes.",
     "descripcio_fr": "Claire, accompagnatrice en montagne, guide cette excursion sur un circuit d'environ 6,5 km et 360 m de dénivelé, par les balcons du Cogùllo, au-dessus du village de Fillols. Le parcours fait découvrir des sentiers et des sites choisis, avec des paysages et une végétation riche en variétés et en senteurs. On peut y observer des isards ou un rapace, et l'on y partage des histoires sur le patrimoine naturel et humain de ces terres catalanes.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/fillos.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677807/fillos_bmiir8.webp",
     "font_url": "https://lessentiersdeclaire.addock.co/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.491Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52XITX] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-06-marche-de-noel",
+    "id": "2026-12-06-mercat-de-nadal",
     "titol": "Mercat de Nadal - Passejada en poni",
     "data_inici": "2026-12-06",
     "data_fi": "2026-12-06",
@@ -92,9 +92,9 @@
     "descripcio_ca": "Durant el mercat de Nadal de Montesquieu-des-Alberes, els infants de fins a 7 anys fan una passejada a lloms de poni. És una activitat pensada per als més petits, que hi descobreixen el plaer de passejar en companyia d'aquests animals. Es tracta d'una primera experiència eqüestre per als petits cavallers en herba.",
     "descripcio_fr": "Pendant le marché de Noël de Montesquieu-des-Alberes, les enfants jusqu'à 7 ans font une promenade à dos de poney. L'activité s'adresse aux plus jeunes, qui y découvrent le plaisir de se promener en compagnie de ces animaux. Il s'agit d'une première expérience équestre pour les petits cavaliers en herbe.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/horse-compagnie-noel.jpeg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677809/horse-compagnie-noel_zlqezp.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.627Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZSH4] El municipi «MONTESQUIEU-DES-ALBERES» no és a la taula de pobles: el deixo tal com ve. El municipi «MONTESQUIEU-DES-ALBERES» no és a la taula de comarques: cal posar la comarca a mà, o la fila no sortirà al filtre per comarca. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
