@@ -2440,7 +2440,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZTV3] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-17-rencontre-de-lecteurs",
+    "id": "2026-12-17-trobada-de-lectors",
     "titol": "Trobada de lectors: a qui atorgar el premi Saint-André?",
     "data_inici": "2026-12-17",
     "data_fi": "2026-12-17",
@@ -2452,9 +2452,9 @@
     "descripcio_ca": "L'acte permet conèixer els dos primers candidats al premi Saint-André: à nous demain, de Francesca Giannone, i le prieur de Bethléem, de Yasmina Kha. Els participants poden compartir les seves impressions, parlar dels personatges i intercanviar opinions en un ambient distès. Entre tots triaran el seu favorit al juny.",
     "descripcio_fr": "L'acte permet de découvrir les deux premiers candidats au prix Saint-André : à nous demain, de Francesca Giannone, et le prieur de Bethléem, de Yasmina Kha. Les participants peuvent partager leurs impressions, discuter des personnages et échanger dans une ambiance détendue. Ensemble, ils choisiront leur favori en juin.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/book-1283865-1280.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678480/book-1283865-1280_fc0z5t.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.656Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZUOD] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
