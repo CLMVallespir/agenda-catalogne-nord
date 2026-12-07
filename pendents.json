@@ -2700,7 +2700,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V51V2GU] Categoria per tema infantil; RechercheTYPE deia: Música El camp descripcio_fr passava de 6000 caràcters i s'ha tallat: reviseu-ne el final. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-noel-de-kaleidoscope",
+    "id": "2026-12-19-nadal-de-kaleidoscope",
     "titol": "Nadal de Kaléidoscope",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -2712,15 +2712,15 @@
     "descripcio_ca": "L'associació Kaléidoscope organitza una jornada festiva i lúdica intergeneracional per celebrar l'arribada del Nadal. El programa detallat es pot consultar al cartell adjunt.",
     "descripcio_fr": "L'association Kaléidoscope organise une journée festive et ludique intergénérationnelle pour célébrer l'arrivée de Noël. Le programme détaillé peut être consulté sur l'affiche jointe.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/aSPRES-FORUQUES-NOELDEKALEIDOSKOPE.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678588/aSPRES-FORUQUES-NOELDEKALEIDOSKOPE_tu6kf2.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.443Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ORP4] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-chalets-de-noel",
+    "id": "2026-12-19-xalets-de-nadal",
     "titol": "Xalets de Nadal",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -2732,9 +2732,9 @@
     "descripcio_ca": "L'acte consisteix en l'obertura de quatre xalets de Nadal, on es ofereixen vi calent, crespes, gaufres, begudes, marisc, mel i artesania.",
     "descripcio_fr": "Il s'agit de l'ouverture de quatre chalets de Noël, où sont proposés vin chaud, crêpes, gaufres, boissons, fruits de mer, miel et artisanat.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/chalets-de-Noel.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678591/chalets-de-Noel_mthymp.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.465Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52UZI4] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
