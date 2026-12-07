@@ -3905,5 +3905,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.540Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-ballada-de-sardanes",
+    "titol": "Ballada de sardanes a benefici del Téléthon",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "15:00",
+    "lloc": "Carrer del Molí Nou",
+    "municipi": "El Voló",
+    "comarca": "Rosselló",
+    "categoria": "Dansa i ball",
+    "descripcio_ca": "La ballada de sardanes consta de set tirades amb la Cobla La Principal del Rosselló al Complexe des Echards. La recaptació de l'entrada es destina al Téléthon.",
+    "descripcio_fr": "La ballade de sardanes comprend sept tirades avec la Cobla La Principal del Rosselló au Complexe des Echards. Les recettes de l'entrée sont destinées au Téléthon.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678059/Ballada-de-sardanes_vk3pgk.webp",
+    "font_url": "http://www.escoladecataladelvolo.cat/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.622Z",
+    "periodicitat": ""
   }
 ]
