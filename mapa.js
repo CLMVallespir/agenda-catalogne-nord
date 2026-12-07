@@ -182,24 +182,44 @@ function escapaPerSvg(text) {
     .replace(/"/g, '&quot;');
 }
 
-// L'SVG sencer, com a text: les cinc comarques (cadascuna un botó amb el
-// seu nom; la triada, invertida) i un cercle per poble (també un botó). Els
-// cercles grans van primer perquè els petits quedin a sobre i es puguin
-// tocar. Els botons es poden fer servir amb el teclat (tabindex, Enter).
+// L'SVG sencer, com a text: una zona per comarca, amb el contorn (un botó
+// amb el nom; la triada, invertida) i a sobre un cercle per cada poble seu
+// (també un botó). La zona sencera fa el zoom (style.css). Dins de cada
+// zona els cercles grans van primer perquè els petits quedin a sobre i es
+// puguin tocar. Els botons es poden fer servir amb el teclat (tabindex,
+// Enter). Un poble sense comarca coneguda va al final, fora de les zones.
 function svgDelMapa(recompte, estat, indexPobles) {
   var parts = [];
   parts.push('<svg class="mapa-svg" viewBox="0 0 ' + MAPA_AMPLADA + ' ' + MAPA_ALCADA +
     '" role="group" aria-label="Mapa dels actes: toqueu una comarca o un poble · ' +
     'Carte des événements : touchez une région ou une commune">');
-  Object.keys(MAPA_COMARQUES).forEach(function (comarca) {
-    parts.push(svgDeComarca(comarca, comarca === estat.comarca));
-  });
   var codiTriat = codiDePoble(estat.municipi, indexPobles);
+  Object.keys(MAPA_COMARQUES).forEach(function (comarca) {
+    parts.push('<g class="mapa-zona" data-zona="' + escapaPerSvg(comarca) + '">');
+    parts.push(svgDeComarca(comarca, comarca === estat.comarca));
+    recompte.pobles.forEach(function (poble) {
+      if (comarcaDelPoble(poble.codi) === comarca) {
+        parts.push(svgDePoble(poble, poble.codi === codiTriat));
+      }
+    });
+    parts.push('</g>');
+  });
   recompte.pobles.forEach(function (poble) {
-    parts.push(svgDePoble(poble, poble.codi === codiTriat));
+    if (!MAPA_COMARQUES.hasOwnProperty(comarcaDelPoble(poble.codi))) {
+      parts.push(svgDePoble(poble, poble.codi === codiTriat));
+    }
   });
   parts.push('</svg>');
   return parts.join('');
+}
+
+// La comarca d'un poble de la taula, pel codi; "" si no hi és.
+function comarcaDelPoble(codi) {
+  var poble = pobleDelCodi(codi);
+  if (poble === null) {
+    return '';
+  }
+  return poble[1];
 }
 
 // Una comarca: el contorn i el nom dins d'un grup que fa de botó.
@@ -272,6 +292,7 @@ function configuraMapa(escoltaPoble, escoltaComarca, ambPoble) {
     }
   });
   dibuix.addEventListener('mouseover', function (esdeveniment) {
+    portaZonaAlDavant(esdeveniment.target);
     mostraGlobus(esdeveniment.target);
   });
   dibuix.addEventListener('focusin', function (esdeveniment) {
@@ -292,6 +313,24 @@ function triaDelDibuix(element) {
   if (comarca) {
     enTriarComarca(comarca.getAttribute('data-comarca'));
   }
+}
+
+// La comarca que té el ratolí a sobre es dibuixa l'última, perquè el zoom
+// (style.css) la posi damunt de les veïnes sense amagar-les: només en tapa
+// la vora. No es mou si dins hi ha el focus del teclat, que es perdria.
+function portaZonaAlDavant(element) {
+  var zona = element.closest('.mapa-zona');
+  if (!zona) {
+    return;
+  }
+  var svg = zona.parentNode;
+  if (svg.lastElementChild === zona) {
+    return;
+  }
+  if (zona.contains(document.activeElement)) {
+    return;
+  }
+  svg.appendChild(zona);
 }
 
 // El globus sobre el poble que té el ratolí o el focus: nom i actes.

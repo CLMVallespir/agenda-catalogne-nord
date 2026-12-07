@@ -235,8 +235,15 @@ test('svg: les cinc comarques són botons, la triada invertida, i el poble triat
   assert.match(svg, /<g class="mapa-poble" data-municipi="Perpinyà" data-nombre="1"[^>]*aria-pressed="false" aria-label="Perpinyà · 1 acte · 1 événement">/);
   assert.match(svg, />5<\/text>/, 'un cercle gran porta la xifra');
   assert.doesNotMatch(svg, />1<\/text>/, 'un cercle petit no');
-  assert.ok(svg.indexOf('data-comarca="Cerdanya"') < svg.indexOf('data-municipi="Ceret"'),
-    'els pobles van després de les comarques, a sobre');
+  var zonaVallespir = svg.indexOf('data-zona="Vallespir"');
+  var zonaRossello = svg.indexOf('data-zona="Rosselló"');
+  var ceret = svg.indexOf('data-municipi="Ceret"');
+  var perpinya = svg.indexOf('data-municipi="Perpinyà"');
+  assert.ok(svg.indexOf('data-comarca="Vallespir"') < ceret, 'el poble va després del contorn, a sobre');
+  assert.ok(zonaVallespir < ceret && ceret < svg.indexOf('data-zona="Capcir"'),
+    'cada poble va dins la zona de la seva comarca, que fa el zoom amb ell');
+  assert.ok(zonaRossello < perpinya && perpinya < svg.indexOf('data-zona="Conflent"'));
+  assert.equal((svg.match(/<g class="mapa-zona" data-zona="/g) || []).length, 5);
 });
 
 test('svg: el nom d’un poble s’escapa', function () {
@@ -244,4 +251,6 @@ test('svg: el nom d’un poble s’escapa', function () {
   var svg = mapa.svgDelMapa(recompte, logica.filtresBuits(), INDEX);
   assert.match(svg, /data-municipi="A&quot;&lt;b&gt;&amp;"/);
   assert.doesNotMatch(svg, /<b>/);
+  assert.ok(svg.indexOf('data-municipi=') > svg.lastIndexOf('data-zona='),
+    'un poble sense comarca coneguda no es perd: va al final');
 });

@@ -775,7 +775,9 @@ var ACTES_MAPA = [
   acte({ titol: 'Enlloc', municipi: 'Poble inventat', data_inici: '2026-06-15', data_fi: '2026-06-15' })
 ];
 
-// Els pobles del dibuix, com a «nom nombre» (i [triat]), en l'ordre pintat.
+// Els pobles del dibuix, com a «nom nombre» (i [triat]), de més a menys
+// actes (i per nom si empaten). El dibuix els pinta dins la zona de la seva comarca (D-18, zoom),
+// i dins de cada zona, de més a menys.
 function poblesDelMapa(p) {
   var svg = p.element('mapa-dibuix').innerHTML;
   var cerca = /<g class="mapa-poble[^"]*" data-municipi="([^"]*)" data-nombre="(\d+)"[^>]*aria-pressed="(true|false)"/g;
@@ -786,9 +788,17 @@ function poblesDelMapa(p) {
     if (trobat[3] === 'true') {
       text = text + ' [triat]';
     }
-    pobles.push(text);
+    pobles.push({ text: text, nombre: Number(trobat[2]) });
   }
-  return pobles;
+  pobles.sort(function (a, b) {
+    if (b.nombre !== a.nombre) {
+      return b.nombre - a.nombre;
+    }
+    return a.text.localeCompare(b.text, 'ca');
+  });
+  return pobles.map(function (poble) {
+    return poble.text;
+  });
 }
 
 // Les comarques del dibuix que surten triades (invertides).

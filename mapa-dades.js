@@ -14,7 +14,8 @@
 //   - els noms catalans i la comarca de cada poble, d'eines/pobles-alies.js
 //     i eines/comarca-per-poble.js. Les 25 comunes que aquesta no porta
 //     (sobretot la Fenolleda, que el criteri editorial posa a Rosselló) s'hi
-//     van assignar a mà; cap no té actes avui.
+//     van assignar a mà; cap no té actes avui. Montalbà del Castell (Fenolleda)
+//     i Montesquiu d'Albera (Albera) són a Rosselló, comprovat el 7/12/2026.
 // Projecció: equirectangular, amb la longitud multiplicada pel cosinus de
 // 42,62° (prou exacta per a un departament), en unitats de l'SVG.
 //

@@ -592,9 +592,10 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 
 /* --------------------------------------------------------------------
    Mapa dels actes (D-18): un plec amb el títol com els dels dies, i a dins
-   un SVG fet a mapa.js. Les comarques en el gris de les vores, separades
-   pel color del fons; els cercles en el color d'accent (vermell en clar,
-   or en fosc), com la data i l'hora. Cap color nou.
+   un SVG fet a mapa.js. Les comarques en blanc i negre, com la resta del
+   web: el contorn en el color de la tinta sobre el fons, sense cap gris de
+   farciment; els cercles en el color d'accent (vermell en clar, or en
+   fosc), com la data i l'hora. Cap color nou.
 -------------------------------------------------------------------- */
 .mapa { margin: 1.25rem 0 1rem; }
 .mapa-resum { cursor: pointer; list-style: none; }
@@ -610,25 +611,30 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 .mapa[open] .mapa-resum .titol-mapa::after { content: "−"; }
 .mapa-nombre-pobles { font-family: var(--tipo-ui); font-weight: 400; font-size: 0.75rem; color: var(--tinta-suau); }
 .mapa-marc { position: relative; margin-top: 0.75rem; }
-.mapa-svg { display: block; width: 100%; height: auto; }
+.mapa-svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-/* Cada comarca és un botó: en passar-hi per sobre (o amb el focus del
-   teclat) s'inverteix, i la triada es queda invertida. */
+/* Cada comarca és un botó. Amb el ratolí a sobre (també sobre un dels seus
+   pobles) s'inverteix i s'acosta una mica: mapa.js la dibuixa l'última
+   (portaZonaAlDavant), i el zoom és prou petit perquè només tapi la vora de
+   les veïnes, que es poden continuar tocant. La triada es queda invertida,
+   sense zoom. */
+.mapa-zona { transform-box: fill-box; transform-origin: center; transition: transform 0.2s ease; }
+.mapa-zona:hover { transform: scale(1.06); }
 .mapa-comarca { cursor: pointer; outline: none; }
-.mapa-comarca path { fill: var(--vora); stroke: var(--fons); stroke-width: 1.5; stroke-linejoin: round; transition: fill 0.15s ease; }
-.mapa-comarca:hover path,
+.mapa-comarca path { fill: var(--fons); stroke: var(--tinta); stroke-width: 1.25; stroke-linejoin: round; transition: fill 0.15s ease; }
+.mapa-zona:hover .mapa-comarca path,
 .mapa-comarca:focus-visible path,
 .mapa-comarca.triada path { fill: var(--tinta); }
 .mapa-nom-comarca {
   font-family: var(--tipo-titol);
   font-weight: 700;
   font-size: 13px;
-  fill: var(--tinta-suau);
+  fill: var(--tinta);
   text-anchor: middle;
   pointer-events: none;
   transition: fill 0.15s ease;
 }
-.mapa-comarca:hover .mapa-nom-comarca,
+.mapa-zona:hover .mapa-nom-comarca,
 .mapa-comarca:focus-visible .mapa-nom-comarca,
 .mapa-comarca.triada .mapa-nom-comarca { fill: var(--fons); }
 
@@ -666,7 +672,7 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 .mapa-globus strong { display: block; font-weight: 600; }
 .mapa-globus[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .mapa-poble, .mapa-comarca path, .mapa-nom-comarca { transition: none; }
+  .mapa-zona, .mapa-poble, .mapa-comarca path, .mapa-nom-comarca { transition: none; }
 }
 .mapa-llegenda { margin: 0.5rem 0; font-size: 0.78rem; color: var(--tinta-suau); }
 .mapa-llegenda .text-fr { display: block; }

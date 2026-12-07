@@ -282,8 +282,12 @@ protocol de coordinació.
   el visitant l'obre o el plega,
   amb un SVG de les cinc comarques i un cercle per poble, d'àrea proporcional
   al nombre d'actes amb els filtres d'ara menys el del poble. Cada comarca
-  i cada cercle és un botó (també amb el teclat): la comarca s'inverteix en
-  passar-hi per sobre i la triada es queda invertida; el cercle creix i
+  i cada cercle és un botó (també amb el teclat). El dibuix és en blanc i
+  negre, sense farciment gris (decisió del propietari del 7 de desembre):
+  contorn de tinta sobre el fons; la comarca que té el ratolí a sobre
+  s'inverteix i s'acosta (zoom de 1,06 amb els seus pobles), i es dibuixa
+  l'última perquè només tapi la vora de les veïnes, que es poden continuar
+  tocant; la triada es queda invertida. El cercle creix i
   mostra un globus amb el nom i els actes. Tocar una comarca filtra per
   comarca (i treu el poble); tocar un cercle filtra per poble: un cinquè
   filtre, `municipi`, a l'adreça (`?municipi=Ceret`), amb xip actiu
