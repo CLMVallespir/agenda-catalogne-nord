@@ -3867,5 +3867,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.661Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-noel-de-la",
+    "titol": "Noël de la Distillerie - Mercat de creadors i concert",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "11:00",
+    "lloc": "12 Place Louis Esparre",
+    "municipi": "Toluges",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Durant la jornada es fa un mercat de creadors. Al vespre, Julio Leñone ofereix un concert de versions de cançons catalanes.",
+    "descripcio_fr": "Une journée est consacrée à un marché de créateurs. En soirée, Julio Leñone donne un concert de reprises de chansons catalanes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678022/Toulouges-Noel-2026-2_lbqvsd.webp",
+    "font_url": "http://www.toulouges.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.665Z",
+    "periodicitat": ""
   }
 ]
