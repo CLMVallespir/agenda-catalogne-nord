@@ -217,7 +217,7 @@ test('obert d’entrada: amb poble sempre; si no, el desat; si no, segons l’am
 
 // --- L'SVG ----------------------------------------------------------------------
 
-test('svg: les cinc comarques, la triada marcada, i el poble triat marcat', function () {
+test('svg: les cinc comarques són botons, la triada invertida, i el poble triat marcat', function () {
   var estat = logica.filtresBuits();
   estat.comarca = 'Vallespir';
   estat.municipi = 'Céret';
@@ -229,12 +229,14 @@ test('svg: les cinc comarques, la triada marcada, i el poble triat marcat', func
     senseLloc: 0
   };
   var svg = mapa.svgDelMapa(recompte, estat, INDEX);
-  assert.equal((svg.match(/class="mapa-comarca/g) || []).length, 5);
-  assert.equal((svg.match(/mapa-comarca triada/g) || []).length, 1);
-  assert.match(svg, /<g class="mapa-poble triat" data-municipi="Ceret">/);
-  assert.match(svg, /<g class="mapa-poble" data-municipi="Perpinyà">/);
+  assert.equal((svg.match(/<g class="mapa-comarca[^"]*" data-comarca="[^"]+" role="button" tabindex="0"/g) || []).length, 5);
+  assert.match(svg, /<g class="mapa-comarca triada" data-comarca="Vallespir" role="button" tabindex="0" aria-pressed="true"/);
+  assert.match(svg, /<g class="mapa-poble triat" data-municipi="Ceret" data-nombre="5" role="button" tabindex="0" aria-pressed="true" aria-label="Ceret · 5 actes · 5 événements">/);
+  assert.match(svg, /<g class="mapa-poble" data-municipi="Perpinyà" data-nombre="1"[^>]*aria-pressed="false" aria-label="Perpinyà · 1 acte · 1 événement">/);
   assert.match(svg, />5<\/text>/, 'un cercle gran porta la xifra');
   assert.doesNotMatch(svg, />1<\/text>/, 'un cercle petit no');
+  assert.ok(svg.indexOf('data-comarca="Cerdanya"') < svg.indexOf('data-municipi="Ceret"'),
+    'els pobles van després de les comarques, a sobre');
 });
 
 test('svg: el nom d’un poble s’escapa', function () {

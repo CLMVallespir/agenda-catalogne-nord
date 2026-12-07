@@ -428,7 +428,6 @@ body {
    «Esborra · Effacer»; la que coincideix amb l'interval va plena. */
 .dreceres-dates { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .boto-drecera,
-.boto-poble,
 .xip-actiu,
 .boto-esborra-tot {
   font-family: var(--tipo-ui);
@@ -442,11 +441,9 @@ body {
   cursor: pointer;
 }
 .boto-drecera:hover,
-.boto-poble:hover,
 .xip-actiu:hover,
 .boto-esborra-tot:hover { background: var(--vora); }
-.boto-drecera[aria-pressed="true"],
-.boto-poble[aria-pressed="true"] { background: var(--tinta); color: var(--fons); border-color: var(--tinta); }
+.boto-drecera[aria-pressed="true"] { background: var(--tinta); color: var(--fons); border-color: var(--tinta); }
 .text-fr { font-family: var(--tipo-serif); font-style: italic; font-weight: normal; }
 
 /* Filtres actius, sota la barra (fora de la part enganxada): un xip per
@@ -456,7 +453,6 @@ body {
 .creu-xip { margin-left: 0.4rem; font-weight: 700; }
 .boto-esborra-tot { border-color: transparent; padding-left: 0.3rem; color: var(--tinta-suau); text-decoration: underline; }
 .boto-drecera:focus-visible,
-.boto-poble:focus-visible,
 .xip-actiu:focus-visible,
 .boto-esborra-tot:focus-visible,
 .boto-comarca:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -613,10 +609,16 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 }
 .mapa[open] .mapa-resum .titol-mapa::after { content: "−"; }
 .mapa-nombre-pobles { font-family: var(--tipo-ui); font-weight: 400; font-size: 0.75rem; color: var(--tinta-suau); }
-.mapa-dibuix { margin-top: 0.75rem; }
+.mapa-marc { position: relative; margin-top: 0.75rem; }
 .mapa-svg { display: block; width: 100%; height: auto; }
-.mapa-comarca { fill: var(--vora); stroke: var(--fons); stroke-width: 1.5; stroke-linejoin: round; }
-.mapa-comarca.triada { fill: var(--tinta-suau); fill-opacity: 0.45; }
+
+/* Cada comarca és un botó: en passar-hi per sobre (o amb el focus del
+   teclat) s'inverteix, i la triada es queda invertida. */
+.mapa-comarca { cursor: pointer; outline: none; }
+.mapa-comarca path { fill: var(--vora); stroke: var(--fons); stroke-width: 1.5; stroke-linejoin: round; transition: fill 0.15s ease; }
+.mapa-comarca:hover path,
+.mapa-comarca:focus-visible path,
+.mapa-comarca.triada path { fill: var(--tinta); }
 .mapa-nom-comarca {
   font-family: var(--tipo-titol);
   font-weight: 700;
@@ -624,10 +626,20 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
   fill: var(--tinta-suau);
   text-anchor: middle;
   pointer-events: none;
+  transition: fill 0.15s ease;
 }
-.mapa-poble { cursor: pointer; }
-.mapa-poble circle { fill: var(--accent); fill-opacity: 0.82; stroke: var(--fons); stroke-width: 1.5; }
-.mapa-poble:hover circle { fill-opacity: 1; }
+.mapa-comarca:hover .mapa-nom-comarca,
+.mapa-comarca:focus-visible .mapa-nom-comarca,
+.mapa-comarca.triada .mapa-nom-comarca { fill: var(--fons); }
+
+/* Cada poble és un botó: en passar-hi per sobre el cercle creix una mica i
+   surt el globus amb el nom. */
+.mapa-poble { cursor: pointer; outline: none; transform-box: fill-box; transform-origin: center; transition: transform 0.15s ease; }
+.mapa-poble:hover,
+.mapa-poble:focus-visible { transform: scale(1.3); }
+.mapa-poble circle { fill: var(--accent); fill-opacity: 0.85; stroke: var(--fons); stroke-width: 1.5; }
+.mapa-poble:hover circle,
+.mapa-poble:focus-visible circle { fill-opacity: 1; stroke: var(--tinta); }
 .mapa-poble.triat circle { fill-opacity: 1; stroke: var(--tinta); stroke-width: 3; }
 .mapa-xifra {
   font-family: var(--tipo-ui);
@@ -638,10 +650,33 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
   dominant-baseline: central;
   pointer-events: none;
 }
+.mapa-globus {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 6px));
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: var(--fons);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+.mapa-globus strong { display: block; font-weight: 600; }
+.mapa-globus[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mapa-poble, .mapa-comarca path, .mapa-nom-comarca { transition: none; }
+}
 .mapa-llegenda { margin: 0.5rem 0; font-size: 0.78rem; color: var(--tinta-suau); }
 .mapa-llegenda .text-fr { display: block; }
-.mapa-pobles { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.mapa-pobles .boto-poble[hidden] { display: none; }
+
+/* En pantalla ampla, amb el mapa obert, les comarques es trien al mapa i els
+   botons de comarca de la barra s'amaguen. Si el visitant plega el mapa, o
+   al mòbil (on els filtres van al full), hi tornen. */
+@media (min-width: 48rem) {
+  body:has(#mapa[open]:not([hidden])) .filtre-comarques { display: none; }
+}
 .mapa-nota { margin: 0.5rem 0 0; font-size: 0.7rem; color: var(--tinta-suau); }
 
 /* --------------------------------------------------------------------

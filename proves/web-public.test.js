@@ -775,63 +775,91 @@ var ACTES_MAPA = [
   acte({ titol: 'Enlloc', municipi: 'Poble inventat', data_inici: '2026-06-15', data_fi: '2026-06-15' })
 ];
 
-// Els botons de poble de sota el mapa, com a «nom nombre» (i [triat]).
-function botonsDePoble(p) {
-  return p.element('mapa-pobles').fills.map(function (boto) {
-    var text = boto.textContent;
-    if (boto.getAttribute('aria-pressed') === 'true') {
+// Els pobles del dibuix, com a «nom nombre» (i [triat]), en l'ordre pintat.
+function poblesDelMapa(p) {
+  var svg = p.element('mapa-dibuix').innerHTML;
+  var cerca = /<g class="mapa-poble[^"]*" data-municipi="([^"]*)" data-nombre="(\d+)"[^>]*aria-pressed="(true|false)"/g;
+  var pobles = [];
+  var trobat;
+  while ((trobat = cerca.exec(svg)) !== null) {
+    var text = trobat[1] + ' ' + trobat[2];
+    if (trobat[3] === 'true') {
       text = text + ' [triat]';
     }
-    return text;
-  });
+    pobles.push(text);
+  }
+  return pobles;
 }
 
-test('mapa: plegat d’entrada, un botó per poble de més a menys actes, i la nota dels sense poble', async function () {
+// Les comarques del dibuix que surten triades (invertides).
+function comarquesTriadesDelMapa(p) {
+  var svg = p.element('mapa-dibuix').innerHTML;
+  var cerca = /<g class="mapa-comarca triada" data-comarca="([^"]*)"/g;
+  var noms = [];
+  var trobat;
+  while ((trobat = cerca.exec(svg)) !== null) {
+    noms.push(trobat[1]);
+  }
+  return noms;
+}
+
+test('mapa: plegat d’entrada en mòbil, un cercle per poble de més a menys actes, i la nota dels sense poble', async function () {
   var p = await paginaAmb(ACTES_MAPA);
   assert.equal(p.element('mapa').hidden, false);
   assert.equal(p.element('mapa').open, false);
-  assert.deepEqual(botonsDePoble(p), ['Ceret 3', 'Perpinyà 2', 'Prada 1']);
+  assert.deepEqual(poblesDelMapa(p), ['Ceret 3', 'Perpinyà 2', 'Prada 1']);
+  assert.equal((p.element('mapa-dibuix').innerHTML.match(/class="mapa-comarca/g) || []).length, 5);
   assert.equal(p.element('mapa-nombre-pobles').textContent, '(3 pobles · 3 communes)');
   assert.equal(p.element('mapa-sense-lloc').hidden, false);
   assert.equal(p.element('mapa-sense-lloc').textContent,
     '1 acte sense poble al mapa · 1 événement sans commune sur la carte');
-  assert.match(p.element('mapa-dibuix').innerHTML, /data-municipi="Ceret"/);
   assert.deepEqual(p.errors, []);
 });
 
 test('mapa: tocar un poble filtra la llista, ho escriu a l’adreça, i tornar-lo a tocar ho treu', async function () {
   var p = await paginaAmb(ACTES_MAPA);
-  p.element('mapa-pobles').fills[1].dispara('click');
+  p.ctx.triaPoble('Perpinyà');
   assert.equal(p.cercaActual(), '?municipi=Perpiny%C3%A0');
   assert.deepEqual(titolsDeTotaLaLlista(p), ['Perpinyà 1', 'Perpinyà 2']);
-  assert.deepEqual(botonsDePoble(p), ['Ceret 3', 'Perpinyà 2 [triat]', 'Prada 1'],
+  assert.deepEqual(poblesDelMapa(p), ['Ceret 3', 'Perpinyà 2 [triat]', 'Prada 1'],
     'els altres pobles no desapareixen');
   assert.equal(pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu').length, 1);
   assert.equal(p.element('boto-obre-filtres').textContent.indexOf('(1)') !== -1, true);
 
-  p.element('mapa-pobles').fills[1].dispara('click');
-  assert.equal(p.cercaActual(), '');
+  p.ctx.triaPoble('Perpignan');
+  assert.equal(p.cercaActual(), '', 'l’altra grafia del mateix poble també el treu');
   assert.equal(titolsDeTotaLaLlista(p).length, 7);
+});
+
+test('mapa: tocar una comarca la filtra, la inverteix, treu el poble, i tornar-la a tocar ho treu', async function () {
+  var p = await paginaAmb(ACTES_MAPA);
+  p.ctx.triaPoble('Ceret');
+  p.ctx.triaComarcaDelMapa('Rosselló');
+  assert.equal(p.cercaActual(), '?comarca=Rossell%C3%B3');
+  assert.deepEqual(comarquesTriadesDelMapa(p), ['Rosselló']);
+  assert.deepEqual(poblesDelMapa(p), ['Perpinyà 2']);
+  assert.deepEqual(titolsDeTotaLaLlista(p), ['Perpinyà 1', 'Perpinyà 2']);
+  var actiu = p.document.querySelectorAll('.boto-comarca').filter(function (boto) {
+    return boto.classList.contains('actiu');
+  });
+  assert.equal(actiu[0].dataset.comarca, 'Rosselló', 'el botó de la barra (mòbil) la marca també');
+  assert.equal(p.element('mapa-sense-lloc').hidden, true);
+
+  p.ctx.triaComarcaDelMapa('Rosselló');
+  assert.equal(p.cercaActual(), '');
+  assert.deepEqual(comarquesTriadesDelMapa(p), []);
 });
 
 test('mapa: el poble de l’adreça obre el mapa i filtra; el xip el treu', async function () {
   var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_MAPA, cerca: '?municipi=Ceret&categoria=M%C3%BAsica' });
   assert.equal(p.element('mapa').open, true);
   assert.deepEqual(titolsDeTotaLaLlista(p), ['Ceret 1', 'Ceret 2']);
-  assert.deepEqual(botonsDePoble(p), ['Ceret 2 [triat]', 'Perpinyà 2', 'Prada 1']);
+  assert.deepEqual(poblesDelMapa(p), ['Ceret 2 [triat]', 'Perpinyà 2', 'Prada 1']);
   var xips = pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu');
   assert.match(xips[0].textContent, /^Ceret/);
   xips[0].dispara('click');
   assert.equal(p.cercaActual(), '?categoria=M%C3%BAsica');
   assert.deepEqual(titolsDeTotaLaLlista(p), ['Ceret 1', 'Perpinyà 1', 'Ceret 2', 'Perpinyà 2', 'Prada 1', 'Enlloc']);
-});
-
-test('mapa: amb la comarca triada, només hi surten els seus pobles', async function () {
-  var p = await paginaAmb(ACTES_MAPA);
-  pagina.triaComarca(p, 'Rosselló');
-  assert.deepEqual(botonsDePoble(p), ['Perpinyà 2']);
-  assert.equal(p.element('mapa-sense-lloc').hidden, true);
-  assert.match(p.element('mapa-dibuix').innerHTML, /mapa-comarca triada/);
 });
 
 test('mapa: en pantalla ampla surt obert d’entrada', async function () {

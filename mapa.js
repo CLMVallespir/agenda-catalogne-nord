@@ -3,9 +3,10 @@
 //
 // Un cercle per poble, amb la mida segons el nombre d'actes que hi ha amb
 // els filtres d'ara (tots menys el del poble mateix, perquè els altres
-// pobles no desapareguin quan se'n tria un). Tocar un cercle, o un dels
-// botons de poble de sota, filtra la llista per aquell poble
-// (`?municipi=…` a l'adreça, com la resta de filtres).
+// pobles no desapareguin quan se'n tria un). Tocar un cercle filtra la
+// llista per aquell poble (`?municipi=…` a l'adreça, com la resta de
+// filtres); tocar una comarca, per la comarca (i treu el poble). En passar
+// per sobre, la comarca s'inverteix i el poble mostra un globus.
 //
 // Sense coordenades a l'acte: el poble es busca pel camp `municipi` a la
 // taula fixa de mapa-dades.js (226 comunes, català i francès). L'esquema no
@@ -57,9 +58,6 @@ var RADI_PER_ARREL = 2.6;
 
 // Un cercle més petit que això no porta la xifra a dins (no hi cap).
 var RADI_AMB_XIFRA = 9;
-
-// Botons de poble que es veuen sota el mapa abans de «Tots els pobles».
-var MAX_POBLES_PLEGATS = 12;
 
 // On es recorda si el visitant ha obert o plegat el mapa (com el tema, a tema.js).
 var CLAU_MAPA_OBERT = 'mapa-obert';
@@ -184,83 +182,149 @@ function escapaPerSvg(text) {
     .replace(/"/g, '&quot;');
 }
 
-// L'SVG sencer, com a text: les comarques (la triada, marcada), els seus
-// noms i un cercle per poble. Els cercles grans van primer perquè els
-// petits quedin a sobre i es puguin tocar.
+// L'SVG sencer, com a text: les cinc comarques (cadascuna un botó amb el
+// seu nom; la triada, invertida) i un cercle per poble (també un botó). Els
+// cercles grans van primer perquè els petits quedin a sobre i es puguin
+// tocar. Els botons es poden fer servir amb el teclat (tabindex, Enter).
 function svgDelMapa(recompte, estat, indexPobles) {
-  var codiTriat = codiDePoble(estat.municipi, indexPobles);
   var parts = [];
   parts.push('<svg class="mapa-svg" viewBox="0 0 ' + MAPA_AMPLADA + ' ' + MAPA_ALCADA +
-    '" role="img" aria-labelledby="mapa-titol-svg">');
-  parts.push('<title id="mapa-titol-svg">Mapa dels actes per poble · Carte des événements par commune</title>');
-
+    '" role="group" aria-label="Mapa dels actes: toqueu una comarca o un poble · ' +
+    'Carte des événements : touchez une région ou une commune">');
   Object.keys(MAPA_COMARQUES).forEach(function (comarca) {
-    var classe = 'mapa-comarca';
-    if (comarca === estat.comarca) {
-      classe = classe + ' triada';
-    }
-    parts.push('<path class="' + classe + '" d="' + MAPA_COMARQUES[comarca] + '"></path>');
+    parts.push(svgDeComarca(comarca, comarca === estat.comarca));
   });
-  Object.keys(MAPA_ETIQUETES).forEach(function (comarca) {
-    var punt = MAPA_ETIQUETES[comarca];
-    parts.push('<text class="mapa-nom-comarca" x="' + punt[0] + '" y="' + punt[1] + '">' +
-      escapaPerSvg(comarca) + '</text>');
-  });
-
+  var codiTriat = codiDePoble(estat.municipi, indexPobles);
   recompte.pobles.forEach(function (poble) {
-    var radi = radiDeCercle(poble.nombre);
-    var classe = 'mapa-poble';
-    if (poble.codi === codiTriat) {
-      classe = classe + ' triat';
-    }
-    var etiqueta = poble.nom + ' · ' + poble.nombre + ' ' + nomActes(poble.nombre, 'ca') +
-      ' · ' + poble.nombre + ' ' + nomActes(poble.nombre, 'fr');
-    parts.push('<g class="' + classe + '" data-municipi="' + escapaPerSvg(poble.nom) + '">');
-    parts.push('<title>' + escapaPerSvg(etiqueta) + '</title>');
-    parts.push('<circle cx="' + poble.x + '" cy="' + poble.y + '" r="' + radi + '"></circle>');
-    if (radi >= RADI_AMB_XIFRA) {
-      parts.push('<text class="mapa-xifra" x="' + poble.x + '" y="' + poble.y + '">' + poble.nombre + '</text>');
-    }
-    parts.push('</g>');
+    parts.push(svgDePoble(poble, poble.codi === codiTriat));
   });
-
   parts.push('</svg>');
   return parts.join('');
+}
+
+// Una comarca: el contorn i el nom dins d'un grup que fa de botó.
+function svgDeComarca(comarca, triada) {
+  var classe = 'mapa-comarca';
+  if (triada) {
+    classe = classe + ' triada';
+  }
+  var punt = MAPA_ETIQUETES[comarca];
+  var nom = escapaPerSvg(comarca);
+  return '<g class="' + classe + '" data-comarca="' + nom + '" role="button" tabindex="0"' +
+    ' aria-pressed="' + triada + '" aria-label="' + nom + '">' +
+    '<path d="' + MAPA_COMARQUES[comarca] + '"></path>' +
+    '<text class="mapa-nom-comarca" x="' + punt[0] + '" y="' + punt[1] + '">' + nom + '</text>' +
+    '</g>';
+}
+
+// Un poble: el cercle (i la xifra, si hi cap) dins d'un grup que fa de botó.
+// `data-nombre` és el que el globus diu en passar-hi per sobre.
+function svgDePoble(poble, triat) {
+  var radi = radiDeCercle(poble.nombre);
+  var classe = 'mapa-poble';
+  if (triat) {
+    classe = classe + ' triat';
+  }
+  var etiqueta = poble.nom + ' · ' + textActes(poble.nombre);
+  var parts = [];
+  parts.push('<g class="' + classe + '" data-municipi="' + escapaPerSvg(poble.nom) + '"' +
+    ' data-nombre="' + poble.nombre + '" role="button" tabindex="0"' +
+    ' aria-pressed="' + triat + '" aria-label="' + escapaPerSvg(etiqueta) + '">');
+  parts.push('<circle cx="' + poble.x + '" cy="' + poble.y + '" r="' + radi + '"></circle>');
+  if (radi >= RADI_AMB_XIFRA) {
+    parts.push('<text class="mapa-xifra" x="' + poble.x + '" y="' + poble.y + '">' + poble.nombre + '</text>');
+  }
+  parts.push('</g>');
+  return parts.join('');
+}
+
+// «5 actes · 5 événements».
+function textActes(nombre) {
+  return nombre + ' ' + nomActes(nombre, 'ca') + ' · ' + nombre + ' ' + nomActes(nombre, 'fr');
 }
 
 
 // ------------------------------------------------------------------ pintat
 
-// Qui escolta quan es tria un poble (app.js, a configuraMapa).
+// Qui escolta quan es tria un poble o una comarca (app.js, a configuraMapa).
 var enTriarPoble = null;
-
-// Si el visitant vol veure tots els botons de poble, no només els primers.
-var poblesDesplegats = false;
+var enTriarComarca = null;
 
 // Prepara el mapa: recorda qui escolta les tries, decideix si el plec surt
-// obert (mapaObertDEntrada) i escolta els tocs als cercles (un sol
-// escoltador per a tot el dibuix).
-function configuraMapa(escoltador, ambPoble) {
-  enTriarPoble = escoltador;
+// obert (mapaObertDEntrada) i escolta el dibuix sencer amb un sol
+// escoltador per a cada cosa: tocs, tecles i el globus dels pobles.
+function configuraMapa(escoltaPoble, escoltaComarca, ambPoble) {
+  enTriarPoble = escoltaPoble;
+  enTriarComarca = escoltaComarca;
   var plec = document.getElementById('mapa');
   plec.open = mapaObertDEntrada(ambPoble, mapaDesat(), esPantallaAmpla());
   plec.addEventListener('toggle', function () {
     desaMapaObert(plec.open);
   });
-  document.getElementById('mapa-dibuix').addEventListener('click', function (esdeveniment) {
-    var cercle = esdeveniment.target.closest('[data-municipi]');
-    if (cercle) {
-      enTriarPoble(cercle.getAttribute('data-municipi'));
+  var dibuix = document.getElementById('mapa-dibuix');
+  dibuix.addEventListener('click', function (esdeveniment) {
+    triaDelDibuix(esdeveniment.target);
+  });
+  dibuix.addEventListener('keydown', function (esdeveniment) {
+    if (esdeveniment.key === 'Enter' || esdeveniment.key === ' ') {
+      esdeveniment.preventDefault();
+      triaDelDibuix(esdeveniment.target);
     }
   });
-  var botoTots = document.getElementById('boto-tots-pobles');
-  botoTots.addEventListener('click', function () {
-    poblesDesplegats = true;
-    document.querySelectorAll('.boto-poble').forEach(function (boto) {
-      boto.hidden = false;
-    });
-    botoTots.hidden = true;
+  dibuix.addEventListener('mouseover', function (esdeveniment) {
+    mostraGlobus(esdeveniment.target);
   });
+  dibuix.addEventListener('focusin', function (esdeveniment) {
+    mostraGlobus(esdeveniment.target);
+  });
+  dibuix.addEventListener('mouseout', amagaGlobus);
+  dibuix.addEventListener('focusout', amagaGlobus);
+}
+
+// Un toc (o Enter) dins del dibuix: un poble mana sobre la comarca de sota.
+function triaDelDibuix(element) {
+  var poble = element.closest('[data-municipi]');
+  if (poble) {
+    enTriarPoble(poble.getAttribute('data-municipi'));
+    return;
+  }
+  var comarca = element.closest('[data-comarca]');
+  if (comarca) {
+    enTriarComarca(comarca.getAttribute('data-comarca'));
+  }
+}
+
+// El globus sobre el poble que té el ratolí o el focus: nom i actes.
+function mostraGlobus(element) {
+  var poble = element.closest('[data-municipi]');
+  if (!poble) {
+    amagaGlobus();
+    return;
+  }
+  var globus = document.getElementById('mapa-globus');
+  var nombre = Number(poble.getAttribute('data-nombre'));
+  globus.textContent = '';
+  var nom = document.createElement('strong');
+  nom.textContent = poble.getAttribute('data-municipi');
+  globus.appendChild(nom);
+  var actes = document.createElement('span');
+  actes.textContent = nombre + ' ' + nomActes(nombre, 'ca');
+  globus.appendChild(actes);
+  var actesFr = document.createElement('span');
+  actesFr.className = 'text-fr';
+  actesFr.lang = 'fr';
+  actesFr.textContent = ' · ' + nombre + ' ' + nomActes(nombre, 'fr');
+  globus.appendChild(actesFr);
+  var marc = document.getElementById('mapa-marc').getBoundingClientRect();
+  var cercle = poble.getBoundingClientRect();
+  globus.style.left = (cercle.left + cercle.width / 2 - marc.left) + 'px';
+  globus.style.top = (cercle.top - marc.top) + 'px';
+  globus.hidden = false;
+}
+
+// Amaga el globus del poble.
+function amagaGlobus() {
+  document.getElementById('mapa-globus').hidden = true;
 }
 
 // Diu si el mapa surt obert: sempre si l'adreça porta un poble; si no, el
@@ -307,8 +371,8 @@ function desaMapaObert(obert) {
   } catch (e) { /* sense localStorage: no es desa, però funciona igual */ }
 }
 
-// Pinta el mapa, els botons de poble i la nota dels actes sense lloc.
-// Sense cap acte publicat, el mapa s'amaga sencer.
+// Pinta el mapa i la nota dels actes sense lloc. Sense cap acte publicat,
+// el mapa s'amaga sencer.
 function pintaMapa(esdeveniments, estat, indexPobles) {
   var plec = document.getElementById('mapa');
   if (esdeveniments.length === 0) {
@@ -319,7 +383,7 @@ function pintaMapa(esdeveniments, estat, indexPobles) {
   var recompte = comptaPerPoble(esdeveniments, estat, indexPobles);
   document.getElementById('mapa-nombre-pobles').textContent = textNombrePobles(recompte.pobles.length);
   document.getElementById('mapa-dibuix').innerHTML = svgDelMapa(recompte, estat, indexPobles);
-  pintaBotonsPobles(recompte.pobles, estat, indexPobles);
+  amagaGlobus();
   pintaNotaSenseLloc(recompte.senseLloc);
 }
 
@@ -329,38 +393,6 @@ function textNombrePobles(nombre) {
     return '(1 poble · 1 commune)';
   }
   return '(' + nombre + ' pobles · ' + nombre + ' communes)';
-}
-
-// Un botó per poble, de més a menys actes: el que es toca amb el teclat
-// i el que es llegeix amb un lector de pantalla. Plegats a MAX_POBLES_PLEGATS
-// (el triat es veu sempre).
-function pintaBotonsPobles(pobles, estat, indexPobles) {
-  var bloc = document.getElementById('mapa-pobles');
-  bloc.textContent = '';
-  var codiTriat = codiDePoble(estat.municipi, indexPobles);
-  pobles.forEach(function (poble, posicio) {
-    var boto = document.createElement('button');
-    boto.type = 'button';
-    boto.className = 'boto-poble';
-    var triat = poble.codi === codiTriat;
-    boto.classList.toggle('actiu', triat);
-    boto.setAttribute('aria-pressed', triat ? 'true' : 'false');
-    boto.textContent = poble.nom;
-    var comptador = document.createElement('span');
-    comptador.className = 'comptador-faceta';
-    comptador.textContent = ' ' + poble.nombre;
-    boto.appendChild(comptador);
-    boto.hidden = !poblesDesplegats && posicio >= MAX_POBLES_PLEGATS && !triat;
-    boto.addEventListener('click', function () {
-      enTriarPoble(poble.nom);
-    });
-    bloc.appendChild(boto);
-  });
-
-  var botoTots = document.getElementById('boto-tots-pobles');
-  var amagats = pobles.length - MAX_POBLES_PLEGATS;
-  botoTots.hidden = poblesDesplegats || amagats <= 0;
-  botoTots.textContent = 'Tots els pobles (' + pobles.length + ') · Toutes les communes';
 }
 
 // La nota del peu del mapa quan hi ha actes que no s'hi poden situar.
@@ -382,7 +414,6 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     RADI_MINIM: RADI_MINIM,
     RADI_AMB_XIFRA: RADI_AMB_XIFRA,
-    MAX_POBLES_PLEGATS: MAX_POBLES_PLEGATS,
     mapaObertDEntrada: mapaObertDEntrada,
     creaIndexPobles: creaIndexPobles,
     INDEX_POBLES: INDEX_POBLES,
@@ -392,6 +423,7 @@ if (typeof module !== 'undefined' && module.exports) {
     radiDeCercle: radiDeCercle,
     escapaPerSvg: escapaPerSvg,
     svgDelMapa: svgDelMapa,
+    textActes: textActes,
     textNombrePobles: textNombrePobles
   };
 }
