@@ -5140,5 +5140,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.616Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-echo-en-mouvement",
+    "titol": "Echo en mouvement",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "19:00",
+    "lloc": "4 rue des écoles",
+    "municipi": "Marqueixanes",
+    "comarca": "Conflent",
+    "categoria": "Música",
+    "descripcio_ca": "La vila de Marqueixanes proposa aquest acte en col·laboració amb Sensations Musique. Es tracta d'una corala itinerant per celebrar el Nadal amb cançons.",
+    "descripcio_fr": "La commune de Marqueixanes propose cet acte en partenariat avec Sensations Musique. Il s'agit d'une chorale itinérante pour fêter Noël en chansons.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678895/marquixanes-3_uatimi.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.641Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-ride-de-noel",
+    "titol": "Ride de Noël",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "",
+    "lloc": "",
+    "municipi": "Rodès",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "El Ride de Noël 2026, organitzat per La Garoutade, té el punt de trobada a Rodès. Les inscripcions són obertes.",
+    "descripcio_fr": "Le Ride de Noël 2026, organisé par La Garoutade, a son point de rendez-vous à Rodès. Les inscriptions sont ouvertes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678898/20-12-garoutade_oa9cfs.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.641Z",
+    "periodicitat": ""
   }
 ]
