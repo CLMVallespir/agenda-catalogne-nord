@@ -3981,5 +3981,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.665Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-cinema-camembert",
+    "titol": "Cinema Camembert",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-15",
+    "hora": "17:30",
+    "lloc": "1 Avenue du Puigmal",
+    "municipi": "Osseja",
+    "comarca": "Cerdanya",
+    "categoria": "Cinema",
+    "descripcio_ca": "La comèdia Camembert, dirigida per Matthieu Rumani i Nicolas Slomka, reuneix Kristin Scott Thomas, Alex Lutz i Pascale Arbillot. Stan, un home de trenta anys d'origen modest, coneix per primera vegada la família de la seva xicota Cléo. Descobreix que, a cada aniversari de France, l'impressionant amfitriona de la casa organitza una partida de Trivial Pursuit, a la qual tothom ha de participar sense excepció. És per a tots els públics.",
+    "descripcio_fr": "La comédie Camembert, réalisée par Matthieu Rumani et Nicolas Slomka, réunit Kristin Scott Thomas, Alex Lutz et Pascale Arbillot. Stan, trentenaire d'origine modeste, rencontre pour la première fois la famille de sa petite amie Cléo. Il découvre qu'à chaque anniversaire de France, l'impressionnante maîtresse de maison organise une partie de Trivial Pursuit, à laquelle tout le monde doit participer sans exception. Le film est tout public.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678147/CAMEMBERT-2_x5fzoc.webp",
+    "font_url": "https://www.pyrenees-cerdagne.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.671Z",
+    "periodicitat": ""
   }
 ]
