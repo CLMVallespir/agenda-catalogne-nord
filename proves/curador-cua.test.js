@@ -916,3 +916,20 @@ test('publicats: mentre la cua d’escriptura desa, la correcció espera; i la c
   assert.deepEqual(p.diposit.commits, ['Corregeix Expo corregida']);
   assert.equal(p.pag.ctx.DESANT, false);
 });
+
+test('publicats: «+3 mesos» omple les dates de la fitxa, la marca com a editada i no escriu res', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.expo]);
+  var fitxa = pagina.creaFitxaFalsa(campsDe(d.expo, { data_fi: '2027-01-15' }));
+  p.pag.ctx.allargaFitxa(fitxa, '2026-12-07');
+  var camps = fitxa.querySelectorAll('[data-camp]');
+  var valors = {};
+  for (var i = 0; i < camps.length; i++) {
+    valors[camps[i].getAttribute('data-camp')] = camps[i].value;
+  }
+  assert.equal(valors.data_inici, '2026-11-01');
+  assert.equal(valors.data_fi, '2027-04-15');
+  assert.notEqual(fitxa.getAttribute('data-editada'), null);
+  assert.match(fitxa.avis.textContent, /Encara no s’ha desat res/);
+  assert.deepEqual(p.diposit.registre, []);
+});

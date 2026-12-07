@@ -43,12 +43,12 @@ test('el mòdul exporta exactament el que la pàgina veu com a globals', async f
   assert.equal(pag.ctx.JA_NO_HI_ES, cua.JA_NO_HI_ES);
   assert.equal(pag.ctx.JA_PUBLICAT, cua.JA_PUBLICAT);
   assert.deepEqual(Object.keys(cua).sort(), [
-    'DIES_QUE_DUREN', 'JA_NO_ES_PUBLICAT', 'JA_NO_HI_ES', 'JA_PUBLICAT', 'actesQueDuren',
-    'afegeixAPublicats', 'combinaTransformacions',
-    'creaFilaPublicada', 'darrerDiaDeLActe', 'errorDeDates', 'esActeQueDura', 'esCaducada',
-    'esData', 'esDelNostreCloudinary',
+    'DIES_AVIS_FI', 'DIES_QUE_DUREN', 'JA_NO_ES_PUBLICAT', 'JA_NO_HI_ES', 'JA_PUBLICAT',
+    'MESOS_ALLARGADA', 'actesQueDuren', 'afegeixAPublicats', 'avisDeFinal', 'combinaTransformacions',
+    'creaFilaPublicada', 'darrerDiaDeLActe', 'datesAllargades', 'diesFinsAlFinal', 'errorDeDates',
+    'esActeQueDura', 'esCaducada', 'esData', 'esDelNostreCloudinary', 'esRecurrentSenseDates',
     'filesPendents', 'idJaPublicat', 'marcaRebutjadaALaCua', 'missatgeDeLot',
-    'podaEventsPassats', 'substitueixPerPublicada', 'substitueixPublicat', 'treuDeLaCua',
+    'podaEventsPassats', 'substitueixPerPublicada', 'substitueixPublicat', 'sumaMesos', 'treuDeLaCua',
     'treuPublicat', 'trobaIndex', 'variantsDeCartell'
   ]);
 });
@@ -228,4 +228,42 @@ test('substitueixPublicat i treuPublicat: al seu lloc, llista nova, i peten si l
   var bCanviat = filaEvent({ titol: 'B', hora: '23:00' });
   assert.throws(function () { cua.substitueixPublicat(events, bCanviat, bCorregit); }, { message: cua.JA_NO_ES_PUBLICAT });
   assert.throws(function () { cua.treuPublicat(events, bCanviat); }, { message: cua.JA_NO_ES_PUBLICAT });
+});
+
+test('sumaMesos: suma mesos i, si el dia no existeix, es queda a l’últim del mes', function () {
+  assert.equal(cua.sumaMesos('2026-12-07', 3), '2027-03-07');
+  assert.equal(cua.sumaMesos('2026-11-30', 3), '2027-02-28');
+  assert.equal(cua.sumaMesos('2027-11-30', 3), '2028-02-29');
+  assert.equal(cua.sumaMesos('2026-10-31', 2), '2026-12-31');
+});
+
+test('avisDeFinal: avisa de 0 a 14 dies abans del final, i res fora d’aquí', function () {
+  var avui = '2026-12-07';
+  assert.equal(cua.avisDeFinal(filaEvent({ data_inici: '2026-11-01', data_fi: '2026-12-07' }), avui),
+    'S’acaba avui. Si continua, allarga’n la data de fi.');
+  assert.equal(cua.avisDeFinal(filaEvent({ data_inici: '2026-11-01', data_fi: '2026-12-08' }), avui),
+    'S’acaba demà. Si continua, allarga’n la data de fi.');
+  assert.match(cua.avisDeFinal(filaEvent({ data_inici: '2026-11-01', data_fi: '2026-12-21' }), avui),
+    /^S’acaba d’aquí a 14 dies \(2026-12-21\)/);
+  assert.equal(cua.avisDeFinal(filaEvent({ data_inici: '2026-11-01', data_fi: '2026-12-22' }), avui), '');
+  assert.equal(cua.avisDeFinal(filaEvent({ data_inici: '', data_fi: '' }), avui), '');
+  assert.equal(cua.diesFinsAlFinal(filaEvent({ data_inici: '', data_fi: '' }), avui), null);
+});
+
+test('datesAllargades: la fi més 3 mesos; si ha passat o no n’hi ha, avui més 3 mesos', function () {
+  var avui = '2026-12-07';
+  assert.deepEqual(cua.datesAllargades({ data_inici: '2026-10-01', data_fi: '2027-01-15' }, avui),
+    { data_inici: '2026-10-01', data_fi: '2027-04-15' });
+  assert.deepEqual(cua.datesAllargades({ data_inici: '2026-10-01', data_fi: '2026-11-30' }, avui),
+    { data_inici: '2026-10-01', data_fi: '2027-03-07' });
+  assert.deepEqual(cua.datesAllargades({ data_inici: '', data_fi: '' }, avui),
+    { data_inici: '2026-12-07', data_fi: '2027-03-07' });
+});
+
+test('esRecurrentSenseDates: només amb periodicitat i alguna data que falta', function () {
+  assert.equal(cua.esRecurrentSenseDates(filaEvent({ periodicitat: 'cada dissabte', data_inici: '', data_fi: '' })), true);
+  assert.equal(cua.esRecurrentSenseDates(filaEvent({ periodicitat: 'cada dissabte', data_inici: '2026-12-01', data_fi: '' })), true);
+  assert.equal(cua.esRecurrentSenseDates(filaEvent({ periodicitat: 'cada dissabte', data_inici: '2026-12-01', data_fi: '2027-03-01' })), false);
+  assert.equal(cua.esRecurrentSenseDates(filaEvent({ periodicitat: '', data_inici: '', data_fi: '' })), false);
+  assert.equal(cua.esRecurrentSenseDates({ data_inici: '', data_fi: '' }), false);
 });

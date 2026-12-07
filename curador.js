@@ -517,6 +517,12 @@ function creaFitxa(esdeveniment) {
     cos.appendChild(notaCurador);
   }
 
+  var recurrentSenseDates = esRecurrentSenseDates(esdeveniment);
+  if (recurrentSenseDates) {
+    cos.appendChild(creaAvisDeFitxa('Activitat recurrent sense dates: si es publica així, no surt al web. ' +
+      'Posa-hi una data d’inici i una de fi, o fes servir «+3 mesos».'));
+  }
+
   var graella = creaGraella(esdeveniment);
   cos.appendChild(graella);
 
@@ -548,6 +554,10 @@ function creaFitxa(esdeveniment) {
     rebutja(fitxa, esdeveniment);
   });
   accions.appendChild(botoRebutja);
+
+  if (recurrentSenseDates) {
+    accions.appendChild(creaBotoAllarga(fitxa));
+  }
 
   var avisFitxa = document.createElement('span');
   avisFitxa.className = 'avis';
@@ -1248,6 +1258,57 @@ function mostraPestanya(nom) {
   }
 }
 
+// ------------------------------------------------------------
+// Un avís groc dins d'una fitxa, com el de nota_curador, amb `text`.
+// ------------------------------------------------------------
+function creaAvisDeFitxa(text) {
+  var avis = document.createElement('div');
+  avis.className = 'nota-curador';
+  avis.setAttribute('role', 'note');
+  avis.textContent = text;
+  return avis;
+}
+
+// ------------------------------------------------------------
+// El botó «+3 mesos» d'una activitat recurrent: omple les dates de la fitxa
+// (allargaFitxa) i no desa res; desar o publicar és cosa del curador.
+// ------------------------------------------------------------
+function creaBotoAllarga(fitxa) {
+  var boto = document.createElement('button');
+  boto.type = 'button';
+  boto.className = 'boto boto-allarga';
+  boto.textContent = '+' + MESOS_ALLARGADA + ' mesos';
+  boto.disabled = !potEscriure();
+  boto.addEventListener('click', function () {
+    allargaFitxa(fitxa, avuiLocal());
+  });
+  return boto;
+}
+
+// ------------------------------------------------------------
+// Posa a la fitxa les dates de datesAllargades() (curador-cua.js), a partir
+// del que hi ha escrit ara als camps, i la marca com a editada.
+// ------------------------------------------------------------
+function allargaFitxa(fitxa, avui) {
+  var entrades = fitxa.querySelectorAll('[data-camp]');
+  var inici = null;
+  var fi = null;
+  for (var i = 0; i < entrades.length; i++) {
+    if (entrades[i].getAttribute('data-camp') === 'data_inici') {
+      inici = entrades[i];
+    }
+    if (entrades[i].getAttribute('data-camp') === 'data_fi') {
+      fi = entrades[i];
+    }
+  }
+  var dates = datesAllargades({ data_inici: inici.value.trim(), data_fi: fi.value.trim() }, avui);
+  inici.value = dates.data_inici;
+  fi.value = dates.data_fi;
+  marcaEditada(fitxa);
+  avisaFitxa(fitxa, 'Dates proposades: del ' + dates.data_inici + ' al ' + dates.data_fi + '. Encara no s’ha desat res.', '', false);
+}
+
+
 // Si la pestanya dels publicats ja s'ha carregat un cop.
 var PUBLICATS_CARREGATS = false;
 
@@ -1296,10 +1357,11 @@ function creaFitxaPublicat(esdeveniment) {
 
   var problema = errorDeDates(esdeveniment);
   if (problema !== '') {
-    var avisDates = document.createElement('div');
-    avisDates.className = 'nota-curador';
-    avisDates.textContent = 'Ara mateix: ' + problema;
-    cos.appendChild(avisDates);
+    cos.appendChild(creaAvisDeFitxa('Ara mateix: ' + problema));
+  }
+  var final = avisDeFinal(esdeveniment, avuiLocal());
+  if (final !== '') {
+    cos.appendChild(creaAvisDeFitxa(final));
   }
 
   cos.appendChild(creaGraella(esdeveniment));
@@ -1329,6 +1391,10 @@ function creaFitxaPublicat(esdeveniment) {
     despublica(fitxa, actual);
   });
   accions.appendChild(botoDespublica);
+
+  if (typeof esdeveniment.periodicitat === 'string' && esdeveniment.periodicitat.trim() !== '') {
+    accions.appendChild(creaBotoAllarga(fitxa));
+  }
 
   var avisFitxa = document.createElement('span');
   avisFitxa.className = 'avis';

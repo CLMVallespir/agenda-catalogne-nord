@@ -264,7 +264,14 @@ protocol de coordinació.
   torni a oferir un acte despublicat. No desa dates dolentes
   (`errorDeDates()`) ni un cartell nou de fora del Cloudinary de l'agenda
   (D-07). Ho va demanar el propietari: no hi havia cap manera d'arreglar un
-  acte publicat sense editar el JSON a mà.
+  acte publicat sense editar el JSON a mà. Ajudes perquè no caduquin sense
+  voler (7 de desembre, també del propietari): la fitxa avisa quan s'acaba
+  d'aquí a 14 dies o menys (`avisDeFinal()`); les recurrents porten un botó
+  «+3 mesos» que **proposa** les dates (`datesAllargades()`: la fi actual,
+  o avui si ja ha passat, més tres mesos) i no desa res; i a la cua, una
+  recurrent sense dates porta un avís i el mateix botó
+  (`esRecurrentSenseDates()`). Cap motor no genera dates (§3): el curador
+  decideix cada allargada.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
