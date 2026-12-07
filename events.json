@@ -4627,5 +4627,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.465Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-pessebre",
+    "titol": "Pessebre",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "18:00",
+    "lloc": "Place Général de Gaulle",
+    "municipi": "Baixàs",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Es tracta d'un pessebre vivent en llengua catalana. L'acte és presentat per l'Estudiantina d'Illa.",
+    "descripcio_fr": "Il s'agit d'une crèche vivante en langue catalane. Elle est présentée par l'Estudiantina d'Illa.",
+    "associacio": "Contacter Madame BORDES Brigitte",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678602/pexels-casa-de-spider-753077571-34682267_p831pn.webp",
+    "font_url": "https://www.baixas.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.609Z",
+    "periodicitat": ""
   }
 ]
