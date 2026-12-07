@@ -3962,5 +3962,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.658Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-noel-de-la",
+    "titol": "Noël de la Distillerie - Mercat de creadors i espectacle de dansa",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "11:00",
+    "lloc": "12 Place Louis Esparre",
+    "municipi": "Toluges",
+    "comarca": "Rosselló",
+    "categoria": "Mercat",
+    "descripcio_ca": "El Noël de la Distillerie inclou un mercat de creadors i un espectacle de dansa. L'espectacle és una representació a càrrec d'una associació de dansa.",
+    "descripcio_fr": "Le Noël de la Distillerie comprend un marché de créateurs et un spectacle de danse. Le spectacle est une représentation proposée par une association de danse.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678116/Toulouges-Noel-2026-2_nzvivm.webp",
+    "font_url": "http://www.toulouges.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.665Z",
+    "periodicitat": ""
   }
 ]
