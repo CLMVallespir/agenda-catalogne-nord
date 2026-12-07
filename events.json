@@ -4817,5 +4817,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.653Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-lheure-de-marie",
+    "titol": "L'heure de Marie",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "20:30",
+    "lloc": "14 Rue du Mas de la Grèle",
+    "municipi": "El Barcarès",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Espectacle de dansa contemporània presentat per la companyia The Blue Swan Guild. Es tracta d'una creació artística que explora la dansa a través del moviment, l'emoció i l'expressió dels cossos. L'obra proposa un univers coreogràfic i poètic, i es presenta com un moment de compartició i descoberta artística.",
+    "descripcio_fr": "Spectacle de danse contemporaine présenté par la compagnie The Blue Swan Guild. Il s'agit d'une création artistique qui explore la danse à travers le mouvement, l'émotion et l'expression des corps. L'œuvre propose un univers chorégraphique et poétique, et se présente comme un moment de partage et de découverte artistique.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678697/heure-marie-une_zjc9zd.webp",
+    "font_url": "https://www.lebarcares.fr/activites-et-loisirs/mediatheque/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.663Z",
+    "periodicitat": ""
   }
 ]
