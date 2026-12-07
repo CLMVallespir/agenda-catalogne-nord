@@ -4912,5 +4912,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.554Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-jocs-de-fusta",
+    "titol": "Jocs de fusta",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "14:00",
+    "lloc": "2 Promenade de la Côte Vermeille",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Petits i grans poden compartir un moment lúdic i distès amb La Case du Jeu, que proposa jocs de fusta tradicionals per descobrir o tornar a descobrir. Els jocs posen a prova la destresa, estimulen l'esperit i permeten als participants desafiar-se entre ells, en família o entre amics. També hi ha una part de competició, en què guanyen els millors.",
+    "descripcio_fr": "Petits et grands peuvent partager un moment ludique et détendu avec La Case du Jeu, qui propose des jeux en bois traditionnels à découvrir ou redécouvrir. Les jeux mettent à l'épreuve l'adresse, stimulent l'esprit et permettent aux participants de se défier entre eux, en famille ou entre amis. Il y a aussi une part de compétition, où les meilleurs l'emportent.",
+    "associacio": "Contacter Monsieur CANERIE CYRIL",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678751/jeux-picard-1_j2skns.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.555Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-concert-al-chemist",
+    "titol": "Concert al Chemist",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "19:30",
+    "lloc": "Ave dde la Méditerranée (Ramblas)",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Al Chemist ofereix un concert festiu a les Ramblas de Canet de Rosselló, al cor de les cabanyes de Nadal. Hi haurà música i ritmes animats, en un ambient distès per gaudir de la màgia de les festes.",
+    "descripcio_fr": "Al Chemist propose un concert festif sur les Ramblas de Canet de Rosselló, au cœur des chalets de Noël. Il y aura de la musique et des rythmes entraînants, dans une ambiance conviviale pour profiter de la magie des fêtes.",
+    "associacio": "Contacter Monsieur CANERIE CYRIL",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678754/Affiche-Avis-de-passage-2026_z4zz3t.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.560Z",
+    "periodicitat": ""
   }
 ]
