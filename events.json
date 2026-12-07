@@ -3734,5 +3734,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.645Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-nit-dinvestigacio-paranormal",
+    "titol": "Nit d'investigació paranormal",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "18:00",
+    "lloc": "2 Rue Saint-Jean",
+    "municipi": "Vilafranca de Conflent",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "L'associació E.R.P.66 proposa una nit misteriosa als remparts de Vilafranca de Conflent. Els participants fan investigacions paranormals sobre el terreny, acompanyats d'investigadors apassionats i amb material professional. L'experiència combina història, misteris i emocions fortes, i està reservada al públic adult. Les places són limitades.",
+    "descripcio_fr": "L'association E.R.P.66 propose une soirée mystérieuse sur les remparts de Vilafranca de Conflent. Les participants réalisent des enquêtes paranormales sur le terrain, accompagnés d'enquêteurs passionnés et équipés de matériel professionnel. L'expérience allie histoire, mystères et frissons, et est réservée au public adulte. Les places sont limitées.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677929/Capture-d-ecran--61--29_ngyz5k.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.648Z",
+    "periodicitat": ""
   }
 ]
