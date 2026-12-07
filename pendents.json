@@ -920,7 +920,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52X2BL] L'acte es fa 37 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Visita comentada (R4): es queda perquè el text esmenta el català. Comprova que la visita es faci de debò en català. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-10-ecole-de-musique",
+    "id": "2026-12-10-espectacles-de-nadal",
     "titol": "Espectacles de Nadal de l'École de musique de la Côte Vermeille",
     "data_inici": "2026-12-10",
     "data_fi": "2026-12-10",
@@ -932,9 +932,9 @@
     "descripcio_ca": "Es tracta d'un espectacle de Nadal de l'escola de música. Es presenta com una vetllada musical i festiva sota el signe de la màgia de Nadal.",
     "descripcio_fr": "Il s'agit d'un spectacle de Noël de l'école de musique. Il est présenté comme une soirée musicale et festive placée sous le signe de la magie de Noël.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Affiche-SPECTACLES-NOEL-2024-BANYULS-COLLIOURE-PORT-VENDRES-web.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677865/Affiche-SPECTACLES-NOEL-2024-BANYULS-COLLIOURE-PORT-VENDRES-web_ucpppc.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.648Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTKA] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -1032,9 +1032,9 @@
     "descripcio_ca": "El Marché des Embruns reuneix comerciants i venedors al barri de Las Cobas, a l'est de la ciutat. Hi ofereixen flors i plantes, verdures i fruita ecològica, embotits, mel i melmelades, sucs de fruita, creacions artesanals i plats cuinats. L'acte permet crear vincles en un ambient cordial, amb la possibilitat de fer una pausa per prendre un cafè.",
     "descripcio_fr": "Le Marché des Embruns réunit commerçants et marchands dans le quartier de Las Cobas, à l'est de la ville. On y propose des fleurs et plantes, des légumes et fruits bio, de la charcuterie, du miel et des confitures, des jus de fruits, des créations artisanales et des plats cuisinés. L'événement permet de créer du lien dans une ambiance conviviale, avec la possibilité de faire une pause café.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/marche-des-embruns-2-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677867/marche-des-embruns-2-2_stazoi.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.422Z",
     "periodicitat": "cada setmana",
     "nota_curador": "[ADT66 id: FMALAR066V520Y2J] L'acte es fa 14 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
