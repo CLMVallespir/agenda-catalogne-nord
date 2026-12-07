@@ -2652,9 +2652,9 @@
     "descripcio_ca": "Hi ha previst un mercat de creadors. La part musical és a càrrec del DJ Olivier de San Nicolas.",
     "descripcio_fr": "Un marché de créateurs est prévu. La partie musicale est assurée par le DJ Olivier de San Nicolas.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Toulouges-Noel-2026-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678566/Toulouges-Noel-2026-2_krr1h0.webp",
     "font_url": "http://www.toulouges.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.668Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWJE] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
