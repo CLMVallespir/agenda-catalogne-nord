@@ -252,9 +252,12 @@ protocol de coordinació.
   recurrent es pot trobar un altre dia i un de puntual no. Títol nou,
   «Exposicions i activitats que duren · Expositions et activités au long
   cours»: el vell («Activitats recurrents… cursos, tallers i mercats») no
-  deia el que hi ha, que són sobretot exposicions.
+  deia el que hi ha, que són sobretot exposicions. El mateix 7 de desembre
+  el propietari el va canviar per «Expos i activitats recurrents · Expos et
+  activités récurrentes», encara que n'hi hagi amb data de fi, i la pestanya
+  del curador per «Activitats recurrents»: és el nom que tria, no el reobris.
 - **D-16 · 7 de desembre.** `curador.html` té una segona pestanya,
-  «Publicats que duren», per corregir o despublicar els actes d'`events.json`
+  «Activitats recurrents» (abans «Publicats que duren»), per corregir o despublicar els actes d'`events.json`
   que van a la caixa del web (`esActeQueDura()` a `curador-cua.js`:
   `periodicitat` o més de 5 dies, també sense dates). Només aquests: els
   puntuals passen pel web pocs dies i no ho necessiten. Escriu **només**
