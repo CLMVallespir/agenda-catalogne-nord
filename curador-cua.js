@@ -509,6 +509,95 @@ function treuPublicat(events, original) {
   return copia;
 }
 
+// ------------------------------------------------------------
+// AVÍS DE FINAL I «+3 MESOS» (D-16, punt 2)
+//
+// Cap motor genera dates (NOTES.md §3): el curador allarga a mà la vigència
+// d'una activitat recurrent, amb un botó que li proposa les dates i que ell
+// desa o no. L'avís de final li diu quines caduquen aviat.
+// ------------------------------------------------------------
+
+// Quants dies abans del final una fitxa avisa que s'acaba.
+var DIES_AVIS_FI = 14;
+
+// Quants mesos allarga el botó «+3 mesos».
+var MESOS_ALLARGADA = 3;
+
+// ------------------------------------------------------------
+// Dies que falten d'`avui` a l'últim dia de l'acte (0 = s'acaba avui), o
+// null si l'acte no té cap data utilitzable.
+// ------------------------------------------------------------
+function diesFinsAlFinal(fila, avui) {
+  var darrer = darrerDiaDeLActe(fila);
+  if (darrer === '' || !esData(avui)) {
+    return null;
+  }
+  return Math.round((Date.parse(darrer) - Date.parse(avui)) / 86400000);
+}
+
+// ------------------------------------------------------------
+// El text de l'avís d'una fitxa que s'acaba d'aquí a DIES_AVIS_FI dies o
+// menys, o '' si no toca avisar.
+// ------------------------------------------------------------
+function avisDeFinal(fila, avui) {
+  var dies = diesFinsAlFinal(fila, avui);
+  if (dies === null || dies < 0 || dies > DIES_AVIS_FI) {
+    return '';
+  }
+  if (dies === 0) {
+    return 'S’acaba avui. Si continua, allarga’n la data de fi.';
+  }
+  if (dies === 1) {
+    return 'S’acaba demà. Si continua, allarga’n la data de fi.';
+  }
+  return 'S’acaba d’aquí a ' + dies + ' dies (' + darrerDiaDeLActe(fila) + '). Si continua, allarga’n la data de fi.';
+}
+
+// ------------------------------------------------------------
+// Suma `mesos` a una data AAAA-MM-DD. Si el dia no existeix al mes d'arribada
+// (31 de gener + 1 mes), es queda a l'últim dia d'aquell mes.
+// ------------------------------------------------------------
+function sumaMesos(data, mesos) {
+  var any = Number(data.slice(0, 4));
+  var mes = Number(data.slice(5, 7)) - 1 + mesos;
+  var dia = Number(data.slice(8, 10));
+  any = any + Math.floor(mes / 12);
+  mes = mes % 12;
+  var diesDelMes = new Date(Date.UTC(any, mes + 1, 0)).getUTCDate();
+  if (dia > diesDelMes) {
+    dia = diesDelMes;
+  }
+  return any + '-' + String(mes + 1).padStart(2, '0') + '-' + String(dia).padStart(2, '0');
+}
+
+// ------------------------------------------------------------
+// Les dates que proposa el botó «+3 mesos», com a { data_inici, data_fi }.
+// L'inici es queda com era, o és avui si no n'hi ha. La fi és la fi actual
+// més MESOS_ALLARGADA mesos; si ja ha passat o no n'hi ha, avui més.
+// ------------------------------------------------------------
+function datesAllargades(fila, avui) {
+  var inici = fila.data_inici;
+  if (!esData(inici)) {
+    inici = avui;
+  }
+  var base = fila.data_fi;
+  if (!esData(base) || base < avui) {
+    base = avui;
+  }
+  return { data_inici: inici, data_fi: sumaMesos(base, MESOS_ALLARGADA) };
+}
+
+// ------------------------------------------------------------
+// Diu si una fila és una activitat recurrent (periodicitat plena) sense
+// les dues dates: a la cua, si es publica així, no surt al web.
+// ------------------------------------------------------------
+function esRecurrentSenseDates(fila) {
+  if (typeof fila.periodicitat !== 'string' || fila.periodicitat.trim() === '') {
+    return false;
+  }
+  return !esData(fila.data_inici) || !esData(fila.data_fi);
+}
+
 
 // --- Per a Node -------------------------------------------------------------
 
@@ -536,6 +625,13 @@ if (typeof module !== 'undefined' && module.exports) {
     esData: esData,
     podaEventsPassats: podaEventsPassats,
     DIES_QUE_DUREN: DIES_QUE_DUREN,
+    DIES_AVIS_FI: DIES_AVIS_FI,
+    MESOS_ALLARGADA: MESOS_ALLARGADA,
+    diesFinsAlFinal: diesFinsAlFinal,
+    avisDeFinal: avisDeFinal,
+    sumaMesos: sumaMesos,
+    datesAllargades: datesAllargades,
+    esRecurrentSenseDates: esRecurrentSenseDates,
     JA_NO_ES_PUBLICAT: JA_NO_ES_PUBLICAT,
     esActeQueDura: esActeQueDura,
     actesQueDuren: actesQueDuren,
