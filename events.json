@@ -4095,5 +4095,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.668Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-espectacle-nous-sommes",
+    "titol": "Espectacle «Nous sommes des animaux humains» - Compagnie Ijika",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "16:00",
+    "lloc": "3 Rue du Docteur Charles Bolte",
+    "municipi": "Elna",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Espectacle de dansa, marionetes i música adreçat a tots els públics a partir de 3 anys. Fa un viatge a l'albada de la humanitat per explorar els vincles que ens uneixen amb els nostres llunyans avantpassats: el gest, el so, el ritme i el moviment. Amb un univers visual i musical accessible als més petits, l'espectacle combina la dansa, la marioneta i la música per explicar l'evolució de l'ésser humà des de les seves arrels animals fins a les primeres formes de cultura.",
+    "descripcio_fr": "Spectacle de danse, de marionnettes et de musique destiné à tous les publics à partir de 3 ans. Il propose un voyage aux origines de l'humanité pour explorer les liens qui nous unissent à nos lointains ancêtres : le geste, le son, le rythme et le mouvement. Dans un univers visuel et musical accessible aux plus jeunes, le spectacle associe la danse, la marionnette et la musique pour raconter l'évolution de l'être humain depuis ses racines animales jusqu'à ses premières formes de culture.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678291/Spectacle.png_jz6udj.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.639Z",
+    "periodicitat": ""
   }
 ]
