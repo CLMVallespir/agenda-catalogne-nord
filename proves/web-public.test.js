@@ -873,6 +873,49 @@ test('mapa: sense cap acte publicat, el mapa no surt', async function () {
 });
 
 
+// --- La fila d'icones de categoria (ENC-018) ----------------------------------
+
+// El botó de la fila d'icones d'aquesta categoria.
+function botoIcona(p, nom) {
+  return p.document.querySelectorAll('.boto-icona-categoria').filter(function (b) {
+    return b.dataset.categoria === nom;
+  })[0];
+}
+
+test('icones: hi ha un botó per categoria, amb l’etiqueta curta i el nom sencer al rètol', async function () {
+  var p = await paginaAmbCerca('');
+  var botons = p.document.querySelectorAll('.boto-icona-categoria');
+  assert.equal(botons.length, 13);
+  var dansa = botoIcona(p, 'Dansa i ball');
+  assert.equal(dansa.atributs.title, 'Dansa i ball · Danse et bal');
+  assert.equal(dansa.querySelector('.etiqueta-curta-ca').textContent, 'Dansa');
+  assert.equal(dansa.querySelector('.etiqueta-curta-fr').textContent, 'Danse');
+  assert.equal(botoIcona(p, 'Música').atributs['aria-label'], 'Música · Musique (3)');
+  assert.equal(dansa.classList.contains('sense-actes'), true);
+});
+
+test('icones: pitjar-ne una filtra i ho escriu a l’adreça; tornar-hi la treu', async function () {
+  var p = await paginaAmbCerca('');
+  botoIcona(p, 'Teatre').dispara('click');
+  assert.equal(p.cercaActual(), '?categoria=Teatre');
+  assert.equal(botoIcona(p, 'Teatre').atributs['aria-pressed'], 'true');
+  assert.equal(p.element('selector-categoria').value, 'Teatre');
+  assert.deepEqual(titolsDeTotaLaLlista(p), ['Teatre al Vallespir']);
+  botoIcona(p, 'Teatre').dispara('click');
+  assert.equal(p.cercaActual(), '');
+  assert.equal(botoIcona(p, 'Teatre').atributs['aria-pressed'], 'false');
+  assert.equal(p.element('selector-categoria').value, '');
+});
+
+test('icones: la categoria de l’adreça o del selector queda marcada a la fila', async function () {
+  var p = await paginaAmbCerca('?categoria=M%C3%BAsica');
+  assert.equal(botoIcona(p, 'Música').atributs['aria-pressed'], 'true');
+  pagina.triaCategoria(p, 'Teatre');
+  assert.equal(botoIcona(p, 'Música').atributs['aria-pressed'], 'false');
+  assert.equal(botoIcona(p, 'Teatre').atributs['aria-pressed'], 'true');
+});
+
+
 // --- La fotografia del DOM --------------------------------------------------
 
 test('el DOM pintat és idèntic a la fotografia (proves/dades/web-public-dom.txt)', async function () {

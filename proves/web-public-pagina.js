@@ -36,7 +36,7 @@ var PAGINA = path.join(ARREL, 'index.html');
 
 // Els contenidors que la pàgina omple, en l'ordre en què se serialitzen.
 var IDS_PINTATS = [
-  'filtre-comarques', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
+  'filtre-comarques', 'filtre-icones-categoria', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
   'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
   'llista-esdeveniments', 'boto-mes-actes', 'franja-llarga-durada', 'llista-llarga-durada',
   'boto-mostra-actes', 'seleccio-setmana', 'llista-seleccio',

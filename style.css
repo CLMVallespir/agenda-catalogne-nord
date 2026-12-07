@@ -324,6 +324,57 @@ body {
   text-overflow: ellipsis;
 }
 
+/* Fila d'icones de categoria (ENC-018): només en pantalla ampla, on
+   substitueix el selector (vegeu el @media de 48rem del full de filtres).
+   Tretze botons en una sola fila: icona, etiqueta curta en català i, a
+   sota, la francesa en Georgia itàlica. El triat va ple, com els xips. */
+.filtre-icones-categoria {
+  display: none;
+  flex: 1 1 100%;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 0.1rem;
+}
+.boto-icona-categoria {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.3rem 0 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+  line-height: 1.15;
+}
+.boto-icona-categoria:hover { background: var(--vora); }
+.boto-icona-categoria[aria-pressed="true"] { background: var(--tinta); color: var(--fons); border-color: var(--tinta); }
+.boto-icona-categoria[aria-pressed="true"] .etiqueta-curta-fr { color: inherit; }
+.boto-icona-categoria.sense-actes { opacity: 0.4; }
+.boto-icona-categoria:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icona-filtre svg { display: block; width: 22px; height: 22px; }
+.etiqueta-curta-ca {
+  font-family: var(--tipo-ui);
+  font-weight: 600;
+  font-size: 0.64rem;
+  letter-spacing: -0.01em;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.etiqueta-curta-fr {
+  font-family: var(--tipo-serif);
+  font-style: italic;
+  font-size: 0.64rem;
+  color: var(--tinta-suau);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Filtre per dates: dos camps natius de data i un botó per esborrar-los.
    El calendari desplegable és el del navegador (cap giny propi);
    color-scheme li fa seguir el tema clar o fosc. */
@@ -1082,6 +1133,8 @@ body.visor-obert { overflow: hidden; }
 }
 @media (min-width: 48rem) {
   .fila-mobil { display: none; }
+  .filtre-icones-categoria { display: grid; }
+  .filtre-categoria { display: none; }
 }
 
 .full-filtres {
