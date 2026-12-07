@@ -2280,7 +2280,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZWS8] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-17-atelier-bebes-lecteurs",
+    "id": "2026-12-17-taller-bebes-lectors",
     "titol": "Taller bebès lectors",
     "data_inici": "2026-12-17",
     "data_fi": "2026-12-17",
@@ -2292,9 +2292,9 @@
     "descripcio_ca": "És un moment privilegiat al voltant del llibre i de la lectura, destinat a infants de 0 a 3 anys acompanyats d'un adult. Es tracta d'una animació d'uns 30 minuts. És obligatòria la inscripció.",
     "descripcio_fr": "C'est un moment privilégié autour du livre et de la lecture, destiné aux enfants de 0 à 3 ans accompagnés d'un adulte. Il s'agit d'une animation d'environ 30 minutes. L'inscription est obligatoire.",
     "associacio": "Contacter Madame BLASI Mathilde",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/flyer-bebes-lecteurs-2024-borne--1-.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678417/flyer-bebes-lecteurs-2024-borne--1-_zqslfg.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.455Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52TZ3B] L'acte es fa 20 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Categoria per tema infantil; RechercheTYPE deia: Taller Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -2312,9 +2312,9 @@
     "descripcio_ca": "L'acte és un concert del cor Cererols. El cor hi interpretarà El Pessebre de Pau Casals.",
     "descripcio_fr": "L'acte est un concert du chœur Cererols. Le chœur y interprétera El Pessebre de Pau Casals.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Concert-17-des-2026-FR--3-.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678421/Concert-17-des-2026-FR--3-_qdqae4.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.594Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQT6] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
