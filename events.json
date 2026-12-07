@@ -3810,5 +3810,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.651Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-cinema-camembert",
+    "titol": "Cinema «Camembert»",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "21:15",
+    "lloc": "Cinéma \"Le Casteil\"",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Cinema",
+    "descripcio_ca": "Projecció de la comèdia «Camembert», de Matthieu Rumani i Nicolas Slomka, amb Kristin Scott Thomas, Alex Lutz i Pascale Arbillo. Stan, d'origen humil, està a punt de conèixer la família burgesa i culta de la seva xicota. Durant un aniversari s'hi juga una partida de Trivial Pursuit, tradició ineludible a cada aniversari de França, en què ell corre el risc de provocar més d'una tensió.",
+    "descripcio_fr": "Projection de la comédie «Camembert», de Matthieu Rumani et Nicolas Slomka, avec Kristin Scott Thomas, Alex Lutz et Pascale Arbillo. Stan, issu d'un milieu modeste, s'apprête à rencontrer la famille bourgeoise et cultivée de sa petite amie. Lors d'un anniversaire, on joue une partie de Trivial Pursuit, tradition incontournable à chaque anniversaire de France, où il risque de provoquer bien des tensions.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677983/Camembert_b3n5yx.webp",
+    "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.652Z",
+    "periodicitat": ""
   }
 ]
