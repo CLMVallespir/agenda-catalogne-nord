@@ -2180,7 +2180,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZTVL] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Categoria per tema infantil; RechercheTYPE deia: Teatre Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-16-pessebre-vivent-creche",
+    "id": "2026-12-16-pessebre-vivent",
     "titol": "Pessebre vivent",
     "data_inici": "2026-12-16",
     "data_fi": "2026-12-16",
@@ -2192,15 +2192,15 @@
     "descripcio_ca": "El grup Cantarelles de Saint André hi actua a la catedral d'Elna. La participació és lliure i es destina al manteniment de l'orgue de la catedral.",
     "descripcio_fr": "Le groupe Cantarelles de Saint André s'y produit à la cathédrale d'Elna. La participation est libre et sert à l'entretien de l'orgue de la cathédrale.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/el-pessebre-internet-free-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678368/el-pessebre-internet-free-2_rqkft7.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.661Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZW2Q] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-16-atelier-de-cuisine",
+    "id": "2026-12-16-taller-de-cuina",
     "titol": "Taller de cuina Julien Blaya",
     "data_inici": "2026-12-16",
     "data_fi": "2026-12-16",
@@ -2212,9 +2212,9 @@
     "descripcio_ca": "L'acte consisteix en un taller de cuina en què els participants preparen el menú d'un sopar de Nadal amb l'ajut del xef Julien Blaya, del restaurant La Senyera. El menú inclou carpaccio de gambes, canelons d'ànec confitat amb làmines de tòfona, punta de brie amb tòfona i una bola de Nadal lluent de xocolat i pera. El taller es fa al mas Fabre, a Illa, un mas tradicional català envoltat d'oliveres.",
     "descripcio_fr": "L'activité consiste en un atelier de cuisine au cours duquel les participants préparent le menu d'un dîner de Noël avec l'aide du chef Julien Blaya, du restaurant La Senyera. Le menu comprend un carpaccio de gambas, des cannelloni de canard confit aux éclats de truffe, une pointe de brie à la truffe et une boule de Noël scintillante au chocolat et à la poire. L'atelier se déroule au mas Fabre, à Illa, un mas traditionnel catalan entouré d'oliviers.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/16-12-.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678370/16-12-_qi5ats.webp",
     "font_url": "https://huiledesorgues.com/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.664Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWBE] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
