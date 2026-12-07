@@ -4114,5 +4114,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.639Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-les-mercredis-des",
+    "titol": "Les mercredis des niños Les Griolos - L'Oasis de l'Olive Bleue",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "17:00",
+    "lloc": "Côte de la place",
+    "municipi": "La Roca d'Albera",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Espectacle per a públic infantil i familiar que segueix les aventures de Blablâ, un dromedari golafre, en un univers de palaus i oasis de l'Orient. Hi apareixen un desert, una caravana de mercaders, un soc, un palau i un concurs de dromedaris, a més de la princesa Abajul. Blablâ, que s'ha perdut al desert, arriba a l'Oasis de l'Olive Bleue, on es celebra un campionat llegendari, i acaba guanyant-lo sense voler-ho; el seu amo, el pare Dereban, inventa el famós blau dels tuaregs. La durada és de 45 minuts.",
+    "descripcio_fr": "Spectacle destiné au jeune public et au public familial qui suit les aventures de Blablâ, un dromadaire gourmand, dans un univers de palais et d'oasis de l'Orient. On y trouve un désert, une caravane de marchands, un souk, un palais et un concours de dromadaires, ainsi que la princesse Abajul. Blablâ, perdu dans le désert, arrive à l'Oasis de l'Olive Bleue, où se tient un championnat légendaire, et finit par en remporter la victoire malgré lui ; son maître, le père Dereban, invente le fameux bleu des touaregs. La durée est de 45 minutes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678334/cinema-enfants-canva_ykfiah.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.650Z",
+    "periodicitat": ""
   }
 ]
