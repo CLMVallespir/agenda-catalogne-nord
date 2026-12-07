@@ -3943,5 +3943,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.631Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-mathieu-stepson-un",
+    "titol": "Mathieu Stepson, un homme ordinaire au destin extraordinaire",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "16:30",
+    "lloc": "6 Allée des Arts et des Lettres",
+    "municipi": "Sant Esteve del Monestir",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Mathieu Stepson, gran vencedor de la 19a temporada de La France a un Incroyable Talent, presenta un espectacle que combina il·lusió, ficció i mentalisme. Mitjançant imatges del mateix matí, el públic descobreix que Mathieu té la sensació d'haver somiat l'espectacle que es representa aquella nit. Un element inquietant fa dubtar que allò fos realment un somni, i ell decideix jugar amb allò imprevisible per comprovar els seus records.",
+    "descripcio_fr": "Mathieu Stepson, grand vainqueur de la 19e saison de La France a un Incroyable Talent, présente un spectacle qui mêle illusion, fiction et mentalisme. À travers des images du matin même, le public découvre que Mathieu a la sensation d'avoir rêvé le spectacle de ce soir. Un élément troublant fait toutefois douter qu'il s'agisse vraiment d'un rêve, et il décide de jouer avec l'imprévisible pour vérifier ses souvenirs.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678093/Mathieu-STEPSON_gwr67j.webp",
+    "font_url": "https://theatre-de-letang.fr",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.658Z",
+    "periodicitat": ""
   }
 ]
