@@ -4323,5 +4323,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.645Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-17-festinadal-amb-dj",
+    "titol": "Festinadal amb DJ Noa",
+    "data_inici": "2026-12-17",
+    "data_fi": "2026-12-17",
+    "hora": "21:00",
+    "lloc": "Place Louis Blasi",
+    "municipi": "Torrelles de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'acte és una trobada on la música, la convivència i el bon humor en són el fil conductor. Prolonga la vetllada d'inauguració i celebra el Nadal.",
+    "descripcio_fr": "Il s'agit d'une rencontre placée sous le signe de la musique, du partage et de la bonne humeur. Elle prolonge la soirée d'ouverture et célèbre Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678455/DJ-Boa-Boa_rf2m8u.webp",
+    "font_url": "https://www.torreilles-tourisme.com/lagenda/les-temps-forts/festinadal/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.645Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-17-festinadal-avec-les",
+    "titol": "Festinadal avec les voix de Noël",
+    "data_inici": "2026-12-17",
+    "data_fi": "2026-12-17",
+    "hora": "18:30",
+    "lloc": "Place Louis Blasi",
+    "municipi": "Torrelles de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "El cor del Conservatori ofereix un moment musical de temàtica nadalenca. Després, la cantant Enola Doberva interpreta els cants de Nadal més coneguts i prolonga aquesta estona musical en un ambient de dolçor i convivència. L'acte vol donar el tret de sortida a les festivitats de Nadal.",
+    "descripcio_fr": "Le chœur du Conservatoire propose un moment musical aux couleurs de Noël. Ensuite, la chanteuse Enola Doberva interprète les incontournables chants de Noël et prolonge ce moment musical dans une ambiance pleine de douceur et de convivialité. L'acte vise à donner le coup d'envoi des festivités de Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678456/christmas-rose-7598401-1280--1-_d8e07c.webp",
+    "font_url": "https://www.torreilles-tourisme.com/lagenda/les-temps-forts/festinadal/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.645Z",
+    "periodicitat": ""
   }
 ]
