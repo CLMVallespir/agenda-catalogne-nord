@@ -1752,9 +1752,9 @@
     "descripcio_ca": "La ballada de sardanes consta de set tirades amb la Cobla La Principal del Rosselló al Complexe des Echards. La recaptació de l'entrada es destina al Téléthon.",
     "descripcio_fr": "La ballade de sardanes comprend sept tirades avec la Cobla La Principal del Rosselló au Complexe des Echards. Les recettes de l'entrée sont destinées au Téléthon.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Ballada-de-sardanes.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678059/Ballada-de-sardanes_vk3pgk.webp",
     "font_url": "http://www.escoladecataladelvolo.cat/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.622Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS4R] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
