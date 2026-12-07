@@ -2580,7 +2580,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZSHD] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. El municipi «SALEILLES» no és a la taula de pobles: el deixo tal com ve. El municipi «SALEILLES» no és a la taula de comarques: cal posar la comarca a mà, o la fila no sortirà al filtre per comarca. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-18-rencontre-avec-laetitia",
+    "id": "2026-12-18-trobada-amb-laetitia",
     "titol": "Trobada amb Laëtitia Grün",
     "data_inici": "2026-12-18",
     "data_fi": "2026-12-18",
@@ -2592,9 +2592,9 @@
     "descripcio_ca": "L'acte s'emmarca en l'exposició 42°N 3°E i consisteix a trobar-se amb l'artista Laëtitia Grün. És un moment d'intercanvi i de descoberta entorn del seu univers artístic. Permet conèixer millor la seva manera de fer, les seves inspiracions i el seu treball.",
     "descripcio_fr": "La rencontre s'inscrit dans le cadre de l'exposition 42°N 3°E et réunit l'artiste Laëtitia Grün. Il s'agit d'un moment d'échange et de découverte autour de son univers artistique. Elle permet de mieux connaître sa démarche, ses inspirations et son travail.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Rencontre-artistique.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678552/Rencontre-artistique_c8u6q1.webp",
     "font_url": "https://museecollioure.com/event/atelier-broderie/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.639Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZSZU] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -2612,9 +2612,9 @@
     "descripcio_ca": "Projecció del film «Les Misérables», drama històric dirigit per Fred Cavayé i interpretat per Vincent Lindon, Tahar Rahim i Camille Cottin. Després de dinou anys de presidi, Jean Valjean només aspira a una vida nova. Però el seu passat li dona alcance i l'inspector Javert el persegueix sense descans. Dins d'un París en plena revolució, haurà d'arriscar-ho tot per protegir Cosette i aconseguir la redempció.",
     "descripcio_fr": "Projection du film « Les Misérables », drame historique réalisé par Fred Cavayé et interprété par Vincent Lindon, Tahar Rahim et Camille Cottin. Après dix-neuf ans de bagne, Jean Valjean n'aspire qu'à une vie nouvelle. Mais son passé le rattrape et l'inspecteur Javert le traque sans relâche. Dans un Paris en pleine révolution, il devra tout risquer pour protéger Cosette et conquérir sa rédemption.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/les-miserables.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678553/les-miserables_t9eeyj.webp",
     "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.649Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTS9] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
