@@ -3280,7 +3280,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQ7R] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-20-foire-au-gras",
+    "id": "2026-12-20-fira-del-gras",
     "titol": "Fira del gras",
     "data_inici": "2026-12-20",
     "data_fi": "2026-12-20",
@@ -3292,15 +3292,15 @@
     "descripcio_ca": "A més de les animacions previstes al llarg de la jornada, la fira ofereix productes de gastronomia: ànec en totes les seves formes (fetge gras, rillets, confits, plats cuinats, terrines, magret), oca sencera o trinxada, i altres aus i ous, com ara estruços, capons, dindis, gallines de Guinea, pollastres i coloms. També hi ha mel, pa d'espècies, confitures, pomes i fruita de temporada, sucs, caragols, altres carns, formatges, olives, oli d'oliva, ametlles, vins, rancio, moscatell de Nadal, xampany, cerveses artesanals, vinagres i xocolata. A més, hi ha artesania d'art amb joies, ceràmica, mohair i cuir, i creacions originals per als regals de Nadal.",
     "descripcio_fr": "En plus des animations prévues tout au long de la journée, la foire propose des produits de gastronomie : canard sous toutes ses formes (foie gras, rillettes, confits, plats cuisinés, terrines, magrets), oie entière ou découpée, et d'autres volailles et œufs, comme des autruches, des chapons, des dindes, des pintades, des poulets et des pigeons. Il y a aussi du miel, du pain d'épices, des confitures, des pommes et des fruits de saison, des jus de fruits, des escargots, d'autres viandes, des fromages, des olives, de l'huile d'olive, des amandes, des vins, du rancio, du muscat de Noël, du champagne, des bières artisanales, des vinaigres et du chocolat. S'y ajoute de l'artisanat d'art, avec des bijoux, des poteries, du mohair et du cuir, ainsi que des créations originales pour les cadeaux de Noël.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Ville-de-Ceret-107.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678779/Ville-de-Ceret-107_znhuzv.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.594Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQPM] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-20-retransmission-de-lopera",
+    "id": "2026-12-20-retransmissio-de-lopera",
     "titol": "Retransmissió de l'òpera Carmen",
     "data_inici": "2026-12-20",
     "data_fi": "2026-12-20",
@@ -3312,9 +3312,9 @@
     "descripcio_ca": "Aquest acte retransmet l'òpera Carmen, enregistrada al Royal Opera House de Londres. Té lloc al Lido.",
     "descripcio_fr": "Cet acte retransmet l'opéra Carmen, enregistré au Royal Opera House de Londres. Il a lieu au Lido.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Cinema-retransmisson.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678781/Cinema-retransmisson_rp1ojt.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.595Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQTE] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
