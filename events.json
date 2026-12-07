@@ -3658,5 +3658,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.422Z",
     "periodicitat": "cada setmana"
+  },
+  {
+    "id": "2026-12-12-portes-obertes-de",
+    "titol": "Portes obertes de l'atelier Urban Céramique",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "14:00",
+    "lloc": "20 rue des Pervenches",
+    "municipi": "Vilallonga de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Amb motiu de les festes de final d'any, Urban Céramique obre de manera excepcional les portes del seu taller per mostrar el seu univers i les seves creacions artesanals. S'hi presenten peces úniques fetes a mà: objectes decoratius, escultures de gres i de faiança, així com idees de regal per a Nadal.",
+    "descripcio_fr": "À l'occasion des fêtes de fin d'année, Urban Céramique ouvre exceptionnellement les portes de son atelier pour présenter son univers et ses créations artisanales. Des pièces uniques façonnées à la main y sont présentées : objets décoratifs, sculptures en grès et en faïence, ainsi que des idées cadeaux pour Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677878/sculptures_atmy0w.webp",
+    "font_url": "https://www.claudeurban.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.634Z",
+    "periodicitat": ""
   }
 ]
