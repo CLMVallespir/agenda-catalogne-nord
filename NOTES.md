@@ -297,6 +297,17 @@ protocol de coordinació.
   assignar a mà, i cap no té actes avui. Fora d'abast, a posta: zoom i
   desplaçament, un punt per local i la columna lateral d'escriptori d'All
   City.
+- **D-19 · 7 de desembre.** En pantalla ampla (≥ 48rem) la categoria es tria
+  amb una fila de tretze icones, les mateixes que substitueixen el cartell
+  (`CATEGORIA_ICONES`), en lloc del selector, que el propietari trobava lleig
+  (ENC-018). Cada botó porta una etiqueta d'una paraula en català i, a sota,
+  en francès (`curtCa`, `curtFr` a `CATEGORIES` d'`app.js`); el nom sencer va
+  al rètol i, amb el recompte, a l'`aria-label`. Tornar a pitjar la triada la
+  treu; una categoria sense actes queda apagada, no s'amaga (D-14). En mòbil
+  no canvia res: el full de filtres (ENC-012) continua amb el selector,
+  perquè tretze icones no hi caben en una fila. El filtre continua sent
+  `?categoria=` amb el nom català sencer. La barra d'escriptori passa de 163
+  a 192 px.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -1008,7 +1019,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-018 (el 016 es va fondre amb el 015).
+següent és l'ENC-019 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1029,6 +1040,7 @@ següent és l'ENC-018 (el 016 es va fondre amb el 015).
 | 014 | 2026-12-06 | L'organitzador de l'ADT66 sense noms privats | `organitzadorDeContacte()` a `mapeja-adt66.js`; 39 files d'`events.json` i 112 de `pendents.json` netejades amb la mateixa regla (28 i 84 buides); 4 casos nous a la bateria; esperat de la passada regenerat (només `associacio`) |
 | 015 | 2026-12-06 | La llista tallada a una setmana (D-15) | `darrerDiaDelBloc()` a `agenda-logica.js`: set dies o 30 actes, dies sencers; botó «Mostra més actes (N)»; sense tall amb interval de dates; `#d-…` desplega fins al dia; la franja, al davant, en files compactes amb miniatura i plegada a tres; 81 proves al web públic i la lògica |
 | 017 | 2026-12-07 | El mapa dels actes (D-18) | `mapa.js` + `mapa-dades.js`: SVG de comarques, un cercle per poble, filtre `municipi` a l'adreça; 227 punts, els 92 municipis d'`events.json` i `pendents.json` hi troben poble; 14 proves noves a `proves/mapa-pobles.test.js` i 5 a la pàgina |
+| 018 | 2026-12-07 | La categoria amb icones en pantalla ampla (D-19) | fila de tretze botons amb icona i etiqueta curta ca/fr en lloc del selector a partir de 48rem; el mòbil, igual; 3 proves noves a la pàgina, fotografia del DOM regenerada |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

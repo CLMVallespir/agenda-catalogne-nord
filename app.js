@@ -20,21 +20,22 @@
 var COMARQUES = ['Rosselló', 'Conflent', 'Vallespir', 'Capcir', 'Cerdanya'];
 
 // Categoria en català (la llista canònica del §4 de CLAUDE.md) i traducció
-// francesa per al selector.
+// francesa per al selector. curtCa i curtFr són l'etiqueta d'una paraula de
+// la fila d'icones de pantalla ampla (ENC-018); el nom sencer va al rètol.
 var CATEGORIES = [
-  { ca: 'Música', fr: 'Musique' },
-  { ca: 'Teatre', fr: 'Théâtre' },
-  { ca: 'Dansa i ball', fr: 'Danse et bal' },
-  { ca: 'Conferència', fr: 'Conférence' },
-  { ca: 'Exposició', fr: 'Exposition' },
-  { ca: 'Mercat', fr: 'Marché' },
-  { ca: 'Cinema', fr: 'Cinéma' },
-  { ca: 'Taller', fr: 'Atelier' },
-  { ca: 'Activitat infantil', fr: 'Jeune public' },
-  { ca: 'Patrimoni i tradicions', fr: 'Patrimoine et traditions' },
-  { ca: 'Concentració', fr: 'Rassemblement' },
-  { ca: 'Esports', fr: 'Sports' },
-  { ca: 'Vida associativa', fr: 'Vie associative' }
+  { ca: 'Música', fr: 'Musique', curtCa: 'Música', curtFr: 'Musique' },
+  { ca: 'Teatre', fr: 'Théâtre', curtCa: 'Teatre', curtFr: 'Théâtre' },
+  { ca: 'Dansa i ball', fr: 'Danse et bal', curtCa: 'Dansa', curtFr: 'Danse' },
+  { ca: 'Conferència', fr: 'Conférence', curtCa: 'Xerrada', curtFr: 'Conférence' },
+  { ca: 'Exposició', fr: 'Exposition', curtCa: 'Expo', curtFr: 'Expo' },
+  { ca: 'Mercat', fr: 'Marché', curtCa: 'Mercat', curtFr: 'Marché' },
+  { ca: 'Cinema', fr: 'Cinéma', curtCa: 'Cinema', curtFr: 'Cinéma' },
+  { ca: 'Taller', fr: 'Atelier', curtCa: 'Taller', curtFr: 'Atelier' },
+  { ca: 'Activitat infantil', fr: 'Jeune public', curtCa: 'Infantil', curtFr: 'Enfants' },
+  { ca: 'Patrimoni i tradicions', fr: 'Patrimoine et traditions', curtCa: 'Patrimoni', curtFr: 'Patrimoine' },
+  { ca: 'Concentració', fr: 'Rassemblement', curtCa: 'Trobada', curtFr: 'Rencontre' },
+  { ca: 'Esports', fr: 'Sports', curtCa: 'Esports', curtFr: 'Sports' },
+  { ca: 'Vida associativa', fr: 'Vie associative', curtCa: 'Entitats', curtFr: 'Associations' }
 ];
 
 // Les dreceres de dates (els noms són DRECERES, a agenda-logica.js).
@@ -268,6 +269,66 @@ function construeixFiltreDates() {
   });
 }
 
+// Construeix la fila d'icones de categoria de pantalla ampla (ENC-018): un
+// botó per categoria, amb la icona i l'etiqueta curta en les dues llengües.
+// Fa la mateixa feina que el selector, que és el que es veu en mòbil.
+// Tornar a pitjar la categoria triada la treu.
+function construeixIconesCategoria() {
+  var grup = document.getElementById('filtre-icones-categoria');
+  CATEGORIES.forEach(function (cat) {
+    var boto = document.createElement('button');
+    boto.type = 'button';
+    boto.className = 'boto-icona-categoria';
+    boto.dataset.categoria = cat.ca;
+    boto.setAttribute('title', cat.ca + ' · ' + cat.fr);
+    boto.setAttribute('aria-pressed', 'false');
+    var icona = document.createElement('span');
+    icona.className = 'icona-filtre';
+    icona.setAttribute('aria-hidden', 'true');
+    icona.innerHTML = iconaCategoria(cat.ca);
+    boto.appendChild(icona);
+    var ca = document.createElement('span');
+    ca.className = 'etiqueta-curta-ca';
+    ca.textContent = cat.curtCa;
+    boto.appendChild(ca);
+    var fr = document.createElement('span');
+    fr.className = 'etiqueta-curta-fr';
+    fr.lang = 'fr';
+    fr.textContent = cat.curtFr;
+    boto.appendChild(fr);
+    boto.addEventListener('click', function () {
+      triaCategoriaDIcona(cat.ca);
+    });
+    grup.appendChild(boto);
+  });
+}
+
+// S'ha pitjat una icona de categoria: la filtra, o treu el filtre si ja era
+// la triada.
+function triaCategoriaDIcona(nom) {
+  if (estatFiltres.categoria === nom) {
+    estatFiltres.categoria = '';
+  } else {
+    estatFiltres.categoria = nom;
+  }
+  sincronitzaControls();
+  aplicaCanviDeFiltre();
+}
+
+// Marca la icona de la categoria triada i posa a cada botó el seu recompte
+// (al rètol per a lectors de pantalla; un botó sense actes queda apagat).
+function pintaIconesCategoria(perCategoria) {
+  document.querySelectorAll('.boto-icona-categoria').forEach(function (boto) {
+    var nom = boto.dataset.categoria;
+    var cat = categoriaPerNom(nom);
+    var nombre = perCategoria[nom] || 0;
+    var triada = estatFiltres.categoria === nom;
+    boto.setAttribute('aria-pressed', triada ? 'true' : 'false');
+    boto.setAttribute('aria-label', textOpcioCategoria(cat, nombre));
+    boto.classList.toggle('sense-actes', nombre === 0);
+  });
+}
+
 // Text d'una opció de categoria, amb el recompte entre parèntesis si n'hi ha.
 function textOpcioCategoria(cat, nombre) {
   var text = cat.ca + ' · ' + cat.fr;
@@ -362,6 +423,7 @@ function pintaComptadors() {
     }
     opcio.classList.toggle('sense-actes', nombre === 0);
   }
+  pintaIconesCategoria(perCategoria);
 }
 
 // La categoria { ca, fr } de CATEGORIES que porta aquest nom català.
@@ -1343,6 +1405,7 @@ configuraVisor();
 carregaFiltresDeLURL();
 configuraMapa(triaPoble, estatFiltres.municipi !== '');
 construeixFiltres();
+construeixIconesCategoria();
 construeixDreceres();
 construeixFiltreDates();
 configuraBotoEsborraFiltres();
