@@ -70,6 +70,8 @@ fitxer, i `git show <commit>^:<ruta>` el torna a ensenyar.*
 - **11 de novembre.** Comptador de visites al web públic (D-11).
 - **23 de novembre.** El Worker tradueix la descripció del formulari (D-12).
   Un correu pot donar diversos actes, i el model en veu els cartells (D-13).
+- **7 de desembre.** La pestanya «Publicats que duren» del curador (D-16) i
+  els avisos de l'ADT66 sobre els actes que duren (D-17).
 
 ---
 
@@ -273,6 +275,30 @@ protocol de coordinació.
   (`esRecurrentSenseDates()`). Cap motor no genera dates (§3): el curador
   decideix cada allargada.
 
+- **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
+  d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
+  res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.
+  `avisosDePublicats()` (`eines/avisos-de-publicats.js`) mira cada fila
+  `publicat` de `pendents.json` amb tag, en troba l'acte d'`events.json` per
+  `id` + `titol` + `municipi`, i només si dura (`esActeQueDura()`) i no ha
+  passat. Compara amb el flux `data_inici`, `data_fi`, `hora`, `lloc` i
+  `municipi` (en una recurrent, només els tres últims: el flux en dona la
+  propera ocurrència); un valor buit al flux no és cap canvi. Un tag que ja no
+  és al flux és una retirada (amb el flux buit, cap). L'avís és una fila
+  `pendent`: còpia de l'acte publicat amb els valors nous, el tag i una nota
+  `ACTUALITZACIÓ ADT66` o `RETIRADA ADT66`; cap crida a Claude. Un avís no es
+  repeteix mentre a la cua n'hi hagi un amb el mateix tag, marca i valors, en
+  qualsevol estat: rebutjar-lo és el «no» que no torna. **El fre:** més de
+  `MAX_AVISOS_PER_PASSADA` = 5 avisos en una passada és soroll, no se n'encua
+  cap i el run surt en vermell; el propietari el va voler en lloc d'una
+  passada en sec a mà. Acceptat pel propietari: si a D-16 es canvia el títol,
+  la data d'inici o el municipi d'un acte, la parella es perd i aquell acte ja
+  no rep avisos (la pestanya no toca la fila `publicat`). Els actes puntuals
+  no en reben: no tenen on corregir-se. Les excepcions d'una sola data
+  (anul·lació o canvi d'hora d'una setmana) no tenen camp: van escrites a les
+  dues descripcions, i si cal, una fila puntual per al dia. El correu no hi
+  entra: les demandes de canvi per correu les aplica el curador a mà.
+
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
 
@@ -404,8 +430,10 @@ i el 4 de setembre de 2026 sobre el flux sencer (1 463–1 543 ofertes).
   només per al domini de l'ADT66. `curador.html` en fa el mateix en publicar
   (D-07).
 - **Retirades.** `detectaRetirades()` sap dir quines ofertes han caigut del
-  flux entre dos instantanis, però no és connectada a res i no s'ha decidit on
-  es desaria l'instantani anterior. Una anul·lació no es caça.
+  flux entre dos instantanis, però no és connectada a res i no cal: des de
+  D-17, una retirada d'un acte publicat que dura es veu perquè el seu tag ja
+  no és al flux, que arriba sencer en un sol GET. La d'un acte puntual o d'una
+  oferta que encara no s'ha publicat no es caça.
 - **La regla que l'Action no ha de trencar mai: no reescriure una fila que ja és
   a la cua.** `curador-cua.js` troba la fila comparant-la sencera amb
   `JSON.stringify`; si l'Action la canviés mentre el curador la té oberta, el
@@ -940,7 +968,8 @@ no la línia.
 - El recompte «lot després de fusionar-los» no resta les excloses per criteri.
 - `require('./deteccio-retirades.js')` es carrega a cada run des de la secció de
   proves d'`adt66-identificador.js`.
-- La detecció de retirades no és connectada (§4), i on viu la `metadadades` del
+- `detectaRetirades()` no és connectada (§4; D-17 caça les dels actes que
+  duren sense ella), i on viu la `metadadades` del
   mapeig no és decidit (la recomanació és «enlloc»).
 - Fusionar contra `events.json` (no només etiquetar) encara no es fa.
 - Q5 de `periodicitat` (§3).

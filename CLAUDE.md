@@ -462,6 +462,12 @@ lloc.
   s'encua el que Claude ha traduït. La baixada del flux té un minut i 20 MB
   (`textAmbSostre()`), i cada crida a Claude, dos minuts.
 
+**Avisos de publicats (D-17):** l'Action encua també una fila d'avís
+(`ACTUALITZACIÓ ADT66` o `RETIRADA ADT66` a `nota_curador`) quan el flux
+canvia o retira un acte que dura i ja és publicat (`avisosDePublicats()`,
+`eines/avisos-de-publicats.js`). No aplica res i no crida Claude; més de cinc
+avisos en una passada és soroll, no se n'encua cap i el run surt en vermell.
+
 **Què entra a la cua des de l'ADT66 (D-10):** dues portes, `filtraCandidats()` abans de gastar
 cap crida (títol i 9 paraules de descripció com a mínim, `MIN_PARAULES_DESCRIPCIO`) i
 `tradueixLot()` després (només files amb títol, `descripcio_ca` i `descripcio_fr` del model).
