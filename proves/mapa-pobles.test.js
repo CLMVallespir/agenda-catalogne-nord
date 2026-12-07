@@ -204,6 +204,17 @@ test('radi: creix amb els actes, i un acte sol ja es pot tocar', function () {
 });
 
 
+// --- Obert o plegat d'entrada ---------------------------------------------------
+
+test('obert d’entrada: amb poble sempre; si no, el desat; si no, segons l’amplada', function () {
+  assert.equal(mapa.mapaObertDEntrada(true, 'no', false), true);
+  assert.equal(mapa.mapaObertDEntrada(false, 'si', false), true);
+  assert.equal(mapa.mapaObertDEntrada(false, 'no', true), false);
+  assert.equal(mapa.mapaObertDEntrada(false, '', true), true);
+  assert.equal(mapa.mapaObertDEntrada(false, '', false), false);
+});
+
+
 // --- L'SVG ----------------------------------------------------------------------
 
 test('svg: les cinc comarques, la triada marcada, i el poble triat marcat', function () {

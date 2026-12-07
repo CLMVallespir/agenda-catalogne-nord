@@ -834,6 +834,11 @@ test('mapa: amb la comarca triada, només hi surten els seus pobles', async func
   assert.match(p.element('mapa-dibuix').innerHTML, /mapa-comarca triada/);
 });
 
+test('mapa: en pantalla ampla surt obert d’entrada', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_MAPA, pantallaAmpla: true });
+  assert.equal(p.element('mapa').open, true);
+});
+
 test('mapa: sense cap acte publicat, el mapa no surt', async function () {
   var p = await paginaAmb([]);
   assert.equal(p.element('mapa').hidden, true);

@@ -460,7 +460,7 @@ async function carregaWebPublic(opcions) {
       }
     },
     matchMedia: function () {
-      return { matches: false };
+      return { matches: opcions.pantallaAmpla === true };
     },
     escoltes: {},
     addEventListener: ElementFals.prototype.addEventListener
