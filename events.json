@@ -3677,5 +3677,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.634Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-taller-de-fermentacio",
+    "titol": "Taller de fermentació",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "",
+    "lloc": "Rue de la Neige",
+    "municipi": "Illa",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'acte és un taller de fermentació a la Fabrica Vélo, a Illa, que, després de les bases de la lactofermentació, s'ocupa de tres preparacions vingudes de la Xina, Corea i el Japó: kimchi, koso i kombucha. Tot el material, els recipients, els ingredients i la part teòrica estan inclosos, i les persones assistents se n'emporten les bases per poder-ho tornar a fer a casa.",
+    "descripcio_fr": "L'atelier a lieu à la Fabrica Vélo, à Illa, et, après les bases de la lactofermentation, porte sur trois préparations venant de Chine, de Corée et du Japon : kimchi, koso et kombucha. Tout le matériel, les contenants, les ingrédients et la partie théorique sont fournis, afin que les participants puissent refaire ces préparations à la maison.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677893/12-12-fabrica_v0gieu.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.642Z",
+    "periodicitat": ""
   }
 ]
