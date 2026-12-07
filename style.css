@@ -249,7 +249,28 @@ body {
 .boto-hero:hover { background: transparent; color: var(--tinta); }
 
 /* Anell d'accent quan s'hi arriba amb el teclat (accessibilitat). */
+/* «Mostra més actes» al peu de la llista tallada (D-15): la mateixa peça
+   que el botó de subscripció, però buida, perquè no li faci competència. */
+.boto-mes-actes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.75rem auto 0.5rem;
+  text-align: center;
+  line-height: 1.3;
+  padding: 0.65rem 1.7rem 0.75rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.boto-mes-actes:hover { background: var(--tinta); color: var(--fons); }
+.boto-mes-actes[hidden] { display: none; }
+
 .boto-hero:focus-visible,
+.boto-mes-actes:focus-visible,
 .boto-peu:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -447,53 +468,55 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 }
 
 /* --------------------------------------------------------------------
-   Franja de llarga durada: els actes de més de 5 dies (exposicions)
-   surten de la llista cronològica i es recullen aquí, al peu. Es
-   distingeix de la llista amb el mateix marge que separa un dia del
-   següent — el bloc invers de la capçalera ja és prou separació.
+   Franja de llarga durada: els actes de més de 5 dies (exposicions) i els
+   recurrents surten de la llista cronològica i es recullen aquí, al
+   davant de la llista (D-15). Una caixa amb vora i files compactes sense
+   cartell: es veu d'entrada, però pesa menys que la tria de la setmana.
 -------------------------------------------------------------------- */
 .franja-llarga {
-  margin-top: 1.85rem;
+  margin: 1.25rem 0 1rem;
+  padding: 0.75rem 1rem 0.85rem;
+  border: 1px solid var(--vora);
+  border-radius: 10px;
 }
 
-/* Capçalera de la franja: bloc de colors invertits a tota l'amplada de la
-   finestra (fons/tinta bescanviats), amb el text alineat a l'amplada del
-   contingut. El bloc ell mateix és la separació visual de la secció. */
-.franja-capcalera-inversa {
-  background: var(--tinta);
-  box-shadow: 0 0 0 100vmax var(--tinta);
-  clip-path: inset(0 -100vmax);
-  padding: 1.75rem 0 1.6rem;
-}
-.franja-capcalera-inversa .titol-dia {
-  color: var(--fons);
-  border-bottom: none;
+.franja-capcalera { margin-bottom: 0.35rem; }
+.franja-capcalera .titol-dia {
   margin-top: 0;
+  border-bottom: none;
+  padding-bottom: 0;
 }
-.franja-capcalera-inversa .titol-dia::before { background: var(--fons); }
-.franja-capcalera-inversa .titol-dia .dia-fr { color: var(--fons); opacity: 0.75; }
 
-/* La capçalera de la franja reutilitza .titol-dia (mateixa tipografia,
-   mateix punt d'accent), però es llegeix com un títol de secció: mida
-   clarament superior i més aire a sobre. */
+/* El títol de la franja reutilitza .titol-dia (mateixa tipografia, mateix
+   punt d'accent), una mica més petit que el d'un dia. */
 .titol-franja {
-  font-size: 1.55rem;
+  font-size: 1.05rem;
 }
 
-/* Subtítol de la franja: una línia petita sota el títol de secció, dins
-   del mateix bloc invertit. */
-.subtitol-franja {
-  margin: 0;
-  font-family: var(--tipo-ui);
-  font-size: 0.85rem;
-  color: var(--fons);
-  opacity: 0.75;
+/* Files compactes: el cos d'una targeta, sense cartell ni inclinació,
+   separades per una línia fina. A partir de 48rem, en dues columnes. */
+#llista-llarga-durada {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 1.5rem;
 }
-.subtitol-franja .dia-fr {
-  font-family: var(--tipo-serif);
-  font-style: italic;
-  font-size: 0.95em;
+@media (min-width: 48rem) {
+  #llista-llarga-durada { grid-template-columns: 1fr 1fr; }
 }
+.fila-recurrent { border-top: 1px solid var(--vora); }
+.fila-recurrent summary {
+  cursor: pointer;
+  padding: 0.4rem 0;
+  list-style: none;
+}
+.fila-recurrent summary::-webkit-details-marker { display: none; }
+.fila-recurrent summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fila-recurrent .titol-esdeveniment { font-size: 0.92rem; margin: 0; }
+.fila-recurrent summary:hover .titol-esdeveniment { text-decoration: underline; }
+.fila-recurrent .meta-compacta { margin: 0.05rem 0 0; font-size: 0.74rem; }
+.fila-recurrent .detalls { display: block; margin: 0 0 0.6rem; }
+.font-recurrent { display: inline-block; margin-bottom: 0.6rem; font-size: 0.8rem; color: var(--tinta); }
+.boto-mes-franja { margin-top: 0.75rem; }
 
 /* --------------------------------------------------------------------
    Targeta: cartell a l'esquerra (amb banderola de categoria), cos a la dreta.

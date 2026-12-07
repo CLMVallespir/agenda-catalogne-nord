@@ -76,215 +76,47 @@ div id="llista-esdeveniments"
           p.descripcio-fr lang="fr" text="Concerts gratuits au cœur de Perpignan avec des groupes du pays. La place de la République accueille des scènes ouvertes du soir jusqu'à minuit. Food trucks et espace de danse sur place."
           p.associacio text="Organitza · Organise : Casa de la Música del Rosselló"
         button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  section.dia id="d-2026-07-04"
-    h2.titol-dia
-      span.dia-ca text="4 Juliol, Dissabte"
-      span.dia-fr lang="fr" text="· 4 Juillet, Samedi"
-    article.esdeveniment.gir-dreta
-      div.imatge-esdeveniment.sense-imatge
-        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M14 6l4 4M16 4l4 4-2 2-4-4zM14 8l-9 9 1.5 1.5 9-9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>"
-        span.banderola-categoria text="Taller"
-      div.cos-esdeveniment
-        h3.titol-esdeveniment text="Taller de ceràmica catalana"
-        p.visualment-amagat text="Dissabte 4 de juliol de 2026 · Samedi 4 juillet 2026"
-        p.comarca text="Conflent"
-        p.meta
-          span.quan text="10:00 h"
-          #text " · "
-          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-          span text="Casa de la Vila, Prada"
-        div.detalls
-          p.descripcio-ca text="Taller d'iniciació a la ceràmica tradicional catalana per a adults i joves a partir de 12 anys. El material va inclòs i cada participant s'endú la seva peça. Cal inscripció prèvia."
-          p.descripcio-fr lang="fr" text="Atelier d'initiation à la céramique traditionnelle catalane pour adultes et jeunes à partir de 12 ans. Le matériel est inclus et chaque participant repart avec sa pièce. Inscription préalable obligatoire."
-          p.associacio text="Organitza · Organise : Terres del Conflent"
-        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  section.dia id="d-2026-08-01"
-    h2.titol-dia
-      span.dia-ca text="1 Agost, Dissabte"
-      span.dia-fr lang="fr" text="· 1er Août, Samedi"
-    article.esdeveniment.gir-esquerra
-      div.imatge-esdeveniment.sense-imatge
-        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 8h16l-1.5 11.5H5.5L4 8z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M8.5 8l3-4.5M15.5 8l-3-4.5M9 12v4M15 12v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-        span.banderola-categoria text="Mercat"
-      div.cos-esdeveniment
-        h3.titol-esdeveniment text="Mercat nocturn d'artesania"
-        p.visualment-amagat text="Dissabte 1 d’agost de 2026 · Samedi 1er août 2026"
-        p.comarca text="Capcir"
-        p.meta
-          span.quan text="18:30 h"
-          #text " · "
-          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-          span text="Carrer Major, Formiguera"
-        div.detalls
-          p.descripcio-ca text="Mercat nocturn amb artesans i productors del Capcir. Es podran tastar formatges, mels i embotits de muntanya mentre els tallers mostren els seus oficis. Animació musical durant tota la vetllada."
-          p.descripcio-fr lang="fr" text="Marché nocturne avec artisans et producteurs du Capcir. Dégustation de fromages, miels et charcuteries de montagne pendant que les ateliers présentent leurs métiers. Animation musicale toute la soirée."
-          p.associacio text="Organitza · Organise : Fira del Capcir"
-        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  section.dia id="d-2026-08-15"
-    h2.titol-dia
-      span.dia-ca text="15 Agost, Dissabte"
-      span.dia-fr lang="fr" text="· 15 Août, Samedi"
-    article.esdeveniment.gir-dreta
-      div.imatge-esdeveniment.sense-imatge
-        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16M5 17h14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
-        span.banderola-categoria text="Patrimoni i tradicions"
-      div.cos-esdeveniment
-        h3.titol-esdeveniment text="Aplec de Sant Martí d'Envalls"
-        p.visualment-amagat text="Dissabte 15 d’agost de 2026 · Samedi 15 août 2026"
-        p.comarca text="Cerdanya"
-        p.meta
-          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-          span text="Ermita de Sant Martí d'Envalls, Angostrina"
-        div.detalls
-          p.descripcio-ca text="Aplec tradicional a l'ermita de Sant Martí d'Envalls amb missa, dinar popular i havaneres a la tarda. Cal portar el dinar; l'organització ofereix la beguda i el cafè. Caminada des del poble a les nou del matí."
-          p.descripcio-fr lang="fr" text="Aplec traditionnel à l'ermitage de Sant Martí d'Envalls avec messe, repas populaire et havaneres l'après-midi. Repas tiré du sac ; l'organisation offre la boisson et le café. Marche depuis le village à neuf heures du matin."
-          p.associacio text="Organitza · Organise : Amics de Sant Martí"
-        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  section.dia id="d-2026-09-14"
-    h2.titol-dia
-      span.dia-ca text="14 Setembre, Dilluns"
-      span.dia-fr lang="fr" text="· 14 Septembre, Lundi"
-    article.esdeveniment.gir-esquerra
-      div.imatge-esdeveniment.sense-imatge
-        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><circle cx=\"14\" cy=\"4.5\" r=\"2\" fill=\"currentColor\"/><path d=\"M14 6.5l-2.5 5.5 3.5 2.5-2 5.5M11.5 12L6 9.5M14 8.5l5 1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
-        span.banderola-categoria text="Dansa i ball"
-      div.cos-esdeveniment
-        h3.titol-esdeveniment
-          a href="https://example.org/festa-major-prats" text="Ball de la festa major"
-        p.visualment-amagat text="Dilluns 14 de setembre de 2026 · Lundi 14 septembre 2026"
-        p.comarca text="Vallespir"
-        p.meta
-          span.quan text="18:30 h"
-          #text " · "
-          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-          span text="Plaça del Firal, Prats de Molló"
-        div.detalls
-          p.descripcio-ca text="La festa major de Prats de Molló es tanca amb un ball obert a tothom a la plaça del Firal. L'orquestra local farà ballar petits i grans fins a mitjanit. L'entrada és gratuïta."
-          p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
-          p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
-        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  section.dia id="d-2026-09-26"
-    h2.titol-dia
-      span.dia-ca text="26 Setembre, Dissabte"
-      span.dia-fr lang="fr" text="· 26 Septembre, Samedi"
-    article.esdeveniment.gir-dreta
-      div.imatge-esdeveniment.sense-imatge
-        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-        span.banderola-categoria text="Conferència"
-      div.cos-esdeveniment
-        h3.titol-esdeveniment text="Conferència: els trobadors del Rosselló"
-        p.visualment-amagat text="Dissabte 26 de setembre de 2026 · Samedi 26 septembre 2026"
-        p.comarca text="Rosselló"
-        p.meta
-          span.quan text="17:00 h"
-          #text " · "
-          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-          span text="Biblioteca municipal, Illa"
-        div.detalls
-          p.descripcio-ca text="Xerrada sobre la poesia trobadoresca a la Catalunya Nord medieval, amb lectura de textos originals. L'acte es clourà amb un petit refrigeri. Entrada lliure fins a omplir l'aforament."
-          p.descripcio-fr lang="fr" text="Conférence sur la poésie des troubadours dans la Catalogne Nord médiévale, avec lecture de textes originaux. La séance se terminera par un petit rafraîchissement. Entrée libre dans la limite des places disponibles."
-          p.associacio text="Organitza · Organise : Cercle d'Estudis Nord-Catalans"
-        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  section.dia id="d-2026-10-11"
-    h2.titol-dia
-      span.dia-ca text="11 Octubre, Diumenge"
-      span.dia-fr lang="fr" text="· 11 Octobre, Dimanche"
-    article.esdeveniment.gir-esquerra
-      div.imatge-esdeveniment.sense-imatge
-        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M12 3c3 0 5 2.5 5 6s-2 6-5 6-5-2.5-5-6 2-6 5-6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M12 15v3M10.5 21c0-1.5 3-1.5 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-        span.banderola-categoria text="Activitat infantil"
-      div.cos-esdeveniment
-        h3.titol-esdeveniment text="Titelles per als menuts: «El drac de Sant Jordi»"
-        p.visualment-amagat text="Diumenge 11 d’octubre de 2026 · Dimanche 11 octobre 2026"
-        p.comarca text="Rosselló"
-        p.meta
-          span.quan text="16:00 h"
-          #text " · "
-          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-          span text="Teatre municipal, Elna"
-        div.detalls
-          p.descripcio-ca text="Espectacle de titelles en català per a infants a partir de 3 anys. La companyia adapta la llegenda de Sant Jordi amb música en directe. Després de la funció, els infants podran conèixer els titelles de prop."
-          p.descripcio-fr lang="fr" text="Spectacle de marionnettes en catalan pour les enfants à partir de 3 ans. La compagnie adapte la légende de Sant Jordi avec musique en direct. Après la représentation, les enfants pourront découvrir les marionnettes de près."
-          p.associacio text="Organitza · Organise : Titelles del Nord"
-        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  section.dia id="d-2026-11-07"
-    h2.titol-dia
-      span.dia-ca text="7 Novembre, Dissabte"
-      span.dia-fr lang="fr" text="· 7 Novembre, Samedi"
-    article.esdeveniment.gir-dreta
-      div.imatge-esdeveniment.sense-imatge
-        span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M4 9h16M8.5 3v4M15.5 3v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-        span.banderola-categoria text="Circ"
-      div.cos-esdeveniment
-        h3.titol-esdeveniment text="Prova hostil: comarca i categoria fora d'enum"
-        p.visualment-amagat text="Dissabte 7 de novembre de 2026 · Samedi 7 novembre 2026"
-        p.comarca text="Occitània"
-        p.meta
-          span.quan text="20:00 h"
-          #text " · "
-          span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-          span text="Lloc de proves, Cotlliure"
-        div.detalls
-          p.descripcio-ca text="Esdeveniment amb una comarca i una categoria que NO són a les llistes permeses. Ha de renderitzar-se sense trencar els filtres i només ha de sortir a «Totes»."
-          p.descripcio-fr lang="fr" text="Événement avec une comarca et une catégorie hors des listes autorisées. Il doit s'afficher sans casser les filtres et n'apparaître que dans « Toutes »."
-          p.associacio text="Organitza · Organise : Associació de proves"
-        button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+button.boto-mes-actes id="boto-mes-actes"
+  span.boto-ca text="Mostra més actes (7)"
+  span.boto-fr lang="fr" text="Voir plus d’événements (7)"
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment
-      button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
-      span.banderola-categoria text="Exposició"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala d'exposicions del Castellet, Ceret"
-        #text " · "
-        span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
       div.detalls
         p.descripcio-ca text="Fotografies històriques del Vallespir recollides entre les famílies de la comarca. L'exposició repassa un segle de vida quotidiana, festes i oficis. Entrada lliure cada dia excepte el dilluns."
         p.descripcio-fr lang="fr" text="Photographies historiques du Vallespir recueillies auprès des familles de la région. L'exposition retrace un siècle de vie quotidienne, de fêtes et de métiers. Entrée libre tous les jours sauf le lundi."
         p.associacio text="Organitza · Organise : Cultures, Llengües i Memòries del Vallespir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"12\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M4 8l3.5-3.5 3 3M10 4.2l3 3M16 4l3 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/></svg>"
-      span.banderola-categoria text="Cinema"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Cicle de cinema en català"
-      p.comarca text="Conflent"
-      p.meta
-        span.quan text="20:30 h"
-        #text " · "
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Cinema Lido, Vinçà"
-        #text " · "
-        span.quan text="Fins al 22 d’octubre · Jusqu’au 22 octobre"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Cicle de cinema en català"
+        p.meta.meta-compacta
+          #text "Vinçà"
+          #text " · "
+          span.quan text="Fins al 22 d’octubre · Jusqu’au 22 octobre"
       div.detalls
         p.descripcio-ca text="Quatre dijous seguits de cinema en català subtitulat en francès. Cada projecció anirà seguida d'un debat amb cafè i pastes. El programa complet es publicarà al setembre."
         p.descripcio-fr lang="fr" text="Quatre jeudis consécutifs de cinéma en catalan sous-titré en français. Chaque projection sera suivie d'un débat avec café et gâteaux. Le programme complet sera publié en septembre."
         p.associacio text="Organitza · Organise : Cinemaginaire"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 4h14v6a7 7 0 0 1-14 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><path d=\"M9 13c1.2 1.2 4.8 1.2 6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Teatre"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala polivalent, Ceret"
-        #text " · "
-        span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
       div.detalls
         p.descripcio-ca text="Esdeveniment amb una data_fi impossible. La línia meta no ha de mostrar cap «Fins al …» ni cap separador orfe al final."
         p.descripcio-fr lang="fr" text="Événement avec une date de fin impossible. La ligne meta ne doit afficher aucun « Jusqu'au … » ni séparateur orphelin."
         p.associacio text="Organitza · Organise : Associació de proves"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 11 actes"
   span.text-fr lang="fr" text=" · Voir 11 événements"
@@ -374,43 +206,33 @@ div id="llista-esdeveniments"
           p.descripcio-fr lang="fr" text="La fête patronale de Prats-de-Mollo se termine par un bal ouvert à tous sur la place du Firal. L'orchestre local fera danser petits et grands jusqu'à minuit. L'entrée est gratuite."
           p.associacio text="Organitza · Organise : Comitè de festes de Prats de Molló"
         button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+button.boto-mes-actes id="boto-mes-actes" hidden
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment
-      button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
-      span.banderola-categoria text="Exposició"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala d'exposicions del Castellet, Ceret"
-        #text " · "
-        span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
       div.detalls
         p.descripcio-ca text="Fotografies històriques del Vallespir recollides entre les famílies de la comarca. L'exposició repassa un segle de vida quotidiana, festes i oficis. Entrada lliure cada dia excepte el dilluns."
         p.descripcio-fr lang="fr" text="Photographies historiques du Vallespir recueillies auprès des familles de la région. L'exposition retrace un siècle de vie quotidienne, de fêtes et de métiers. Entrée libre tous les jours sauf le lundi."
         p.associacio text="Organitza · Organise : Cultures, Llengües i Memòries del Vallespir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
-  article.esdeveniment.gir-dreta
-    div.imatge-esdeveniment.sense-imatge
-      span.icona-categoria aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 4h14v6a7 7 0 0 1-14 0z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"9.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"14.5\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><path d=\"M9 13c1.2 1.2 4.8 1.2 6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>"
-      span.banderola-categoria text="Teatre"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala polivalent, Ceret"
-        #text " · "
-        span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Prova hostil: data_fi malformada"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 9 d’abril · Jusqu’au 9 avril"
       div.detalls
         p.descripcio-ca text="Esdeveniment amb una data_fi impossible. La línia meta no ha de mostrar cap «Fins al …» ni cap separador orfe al final."
         p.descripcio-fr lang="fr" text="Événement avec une date de fin impossible. La ligne meta ne doit afficher aucun « Jusqu'au … » ni séparateur orphelin."
         p.associacio text="Organitza · Organise : Associació de proves"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 3 actes"
   span.text-fr lang="fr" text=" · Voir 3 événements"
@@ -503,6 +325,7 @@ div id="llista-esdeveniments"
           p.descripcio-fr lang="fr" text="Concerts gratuits au cœur de Perpignan avec des groupes du pays. La place de la République accueille des scènes ouvertes du soir jusqu'à minuit. Food trucks et espace de danse sur place."
           p.associacio text="Organitza · Organise : Casa de la Música del Rosselló"
         button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+button.boto-mes-actes id="boto-mes-actes" hidden
 section.franja-llarga id="franja-llarga-durada" hidden
 div id="llista-llarga-durada"
 button.boto-mostra-actes id="boto-mostra-actes"
@@ -660,26 +483,21 @@ div id="llista-esdeveniments"
           p.descripcio-fr lang="fr" text="Conférence sur la poésie des troubadours dans la Catalogne Nord médiévale, avec lecture de textes originaux. La séance se terminera par un petit rafraîchissement. Entrée libre dans la limite des places disponibles."
           p.associacio text="Organitza · Organise : Cercle d'Estudis Nord-Catalans"
         button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
+button.boto-mes-actes id="boto-mes-actes" hidden
 section.franja-llarga id="franja-llarga-durada"
 div id="llista-llarga-durada"
-  article.esdeveniment.gir-esquerra
-    div.imatge-esdeveniment
-      button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
-      span.banderola-categoria text="Exposició"
-    div.cos-esdeveniment
-      h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
-      p.comarca text="Vallespir"
-      p.meta
-        span.icona-pin aria-hidden="true" html="<svg viewBox=\"0 0 24 24\" width=\"13\" height=\"13\" focusable=\"false\"><path d=\"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z\" fill=\"currentColor\"/></svg>"
-        span text="Sala d'exposicions del Castellet, Ceret"
-        #text " · "
-        span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
+  article.fila-recurrent
+    details
+      summary
+        h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
+        p.meta.meta-compacta
+          #text "Ceret"
+          #text " · "
+          span.quan text="Fins al 30 d’agost · Jusqu’au 30 août"
       div.detalls
         p.descripcio-ca text="Fotografies històriques del Vallespir recollides entre les famílies de la comarca. L'exposició repassa un segle de vida quotidiana, festes i oficis. Entrada lliure cada dia excepte el dilluns."
         p.descripcio-fr lang="fr" text="Photographies historiques du Vallespir recueillies auprès des familles de la région. L'exposition retrace un siècle de vie quotidienne, de fêtes et de métiers. Entrée libre tous les jours sauf le lundi."
         p.associacio text="Organitza · Organise : Cultures, Llengües i Memòries del Vallespir"
-      button.boto-mes type="button" aria-expanded="false" text="Veure més · Voir plus"
 button.boto-mostra-actes id="boto-mostra-actes"
   span.text-ca text="Mostra 5 actes"
   span.text-fr lang="fr" text=" · Voir 5 événements"

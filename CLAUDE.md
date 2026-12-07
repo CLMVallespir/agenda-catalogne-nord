@@ -491,7 +491,7 @@ Tot el que és al repositori (web públic, curador, Worker, prompts, `docs/`) é
 `ls` és la llista; no ho refacis. Regles que no es dedueixen del `ls`:
 
 - **No toquis el disseny** del web públic (blanc-i-negre, dos temes). Excepció acotada: les
-  peces que llista D-14 (`NOTES.md` §2), i cap altra.
+  peces que llisten D-14 i D-15 (`NOTES.md` §2), i cap altra.
 - **`index.html` i `curador.html` porten una CSP en `<meta>`** (`script-src 'self'` més Cloudflare
   Web Analytics, D-11): **cap codi en línia** ni cap atribut `on…=`; el codi va a un `.js`. La del
   curador només deixa parlar amb `api.github.com` i `api.cloudinary.com`, i la pàgina no arrenca

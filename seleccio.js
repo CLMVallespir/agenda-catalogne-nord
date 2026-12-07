@@ -326,6 +326,7 @@ function creaTargetaSeleccio(e) {
 // Busca la targeta de l'acte dins la secció del seu dia i, si és plegada,
 // en desplega els detalls (el mateix botó «Veure més» que l'usuari pitjaria).
 function desplegaActeDeLaLlista(e) {
+  revelaFinsAlDia(e.data_inici); // app.js: el dia pot ser darrere del tall (D-15)
   var seccio = document.getElementById('d-' + e.data_inici);
   if (seccio === null) {
     return;

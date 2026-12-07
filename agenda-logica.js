@@ -488,6 +488,81 @@ function comptaPerFaceta(esdeveniments, estat, faceta) {
   return recomptes;
 }
 
+// -------------------------------------------------- tall de la llista (D-15)
+
+// La llista per dies mostra d'entrada una setmana d'actes puntuals com a
+// màxim, i menys si n'hi ha més de MAX_ACTES_PER_BLOC: el bloc s'acaba al
+// darrer dia que hi cap sencer.
+// El botó «Mostra més actes» n'afegeix un altre amb la mateixa regla.
+// Els dies no es tallen mai pel mig.
+var DIES_PER_BLOC = 7;
+
+// Trenta actes, com les ~28 files que All City ensenya d'entrada: ho va triar
+// el propietari el 7 de desembre de 2026. La mitjana setmanal de l'historial
+// és de 87 actes puntuals, de manera que un bloc sol ser de dos o tres dies.
+var MAX_ACTES_PER_BLOC = 30;
+
+// Diu si la llista es pot tallar: amb un interval de dates triat, no. Qui
+// tria unes dates, o obre un enllaç que les porta, ho ha de veure tot.
+function esPotTallarLaLlista(estat) {
+  return estat.des === '' && estat.fins === '';
+}
+
+// Torna el darrer dia ('AAAA-MM-DD') del bloc següent de la llista: els dies
+// després de `desDe` ('' = des del principi) que caben en DIES_PER_BLOC dies
+// comptats des del primer (o des d'avui, si el primer ja ha passat) i en
+// MAX_ACTES_PER_BLOC actes. El primer dia hi va sempre, encara que en porti
+// més. Si no queda cap dia, torna `desDe`. `llista` ve ordenada per data.
+function darrerDiaDelBloc(llista, desDe, avuiText) {
+  var restants = llista.filter(function (e) {
+    return e.data_inici > desDe;
+  });
+  if (restants.length === 0) {
+    return desDe;
+  }
+
+  var inici = restants[0].data_inici;
+  if (inici < avuiText) {
+    inici = avuiText; // un acte començat abans d'avui no avança la finestra
+  }
+  var finsA = textDeData(sumaDies(analitzaData(inici), DIES_PER_BLOC - 1));
+
+  var darrer = restants[0].data_inici;
+  var total = 0;
+  for (var i = 0; i < restants.length; i++) {
+    var dia = restants[i].data_inici;
+    if (dia !== darrer && dia > finsA) {
+      break;
+    }
+    if (dia !== darrer && total + actesDelDia(restants, dia) > MAX_ACTES_PER_BLOC) {
+      break;
+    }
+    darrer = dia;
+    total = total + 1;
+  }
+  return darrer;
+}
+
+// Quants actes de la llista comencen aquest dia.
+function actesDelDia(llista, dia) {
+  return llista.filter(function (e) {
+    return e.data_inici === dia;
+  }).length;
+}
+
+// Quants actes de la llista queden amagats després del dia del tall.
+function nombreDespresDelTall(llista, diaTall) {
+  return llista.filter(function (e) {
+    return e.data_inici > diaTall;
+  }).length;
+}
+
+// Text del botó del peu de la llista, { ca, fr }:
+// «Mostra més actes (67)» / «Voir plus d’événements (67)».
+function textBotoMesActes(nombre) {
+  return { ca: 'Mostra més actes (' + nombre + ')', fr: 'Voir plus d’événements (' + nombre + ')' };
+}
+
 // ---------------------------------------------------------------- per a Node
 
 // Al navegador `module` no existeix i tot el de dalt ja és global; a Node,
@@ -529,6 +604,13 @@ if (typeof module !== 'undefined' && module.exports) {
     nombreFiltresActius: nombreFiltresActius,
     textBotoMostra: textBotoMostra,
     comencaAmbVocal: comencaAmbVocal,
-    majuscula: majuscula
+    majuscula: majuscula,
+    DIES_PER_BLOC: DIES_PER_BLOC,
+    MAX_ACTES_PER_BLOC: MAX_ACTES_PER_BLOC,
+    esPotTallarLaLlista: esPotTallarLaLlista,
+    darrerDiaDelBloc: darrerDiaDelBloc,
+    actesDelDia: actesDelDia,
+    nombreDespresDelTall: nombreDespresDelTall,
+    textBotoMesActes: textBotoMesActes
   };
 }

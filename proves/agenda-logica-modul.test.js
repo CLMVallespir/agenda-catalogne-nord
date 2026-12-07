@@ -65,7 +65,7 @@ test('el mòdul exporta exactament les funcions i constants que la pàgina veu c
       assert.equal(String(p.ctx[nom]), String(logica[nom]), nom);
     }
   });
-  assert.equal(Object.keys(logica).length, 36);
+  assert.equal(Object.keys(logica).length, 43);
 });
 
 
@@ -350,4 +350,75 @@ test('textBotoMostra: 0, 1 i n', function () {
   assert.deepEqual(logica.textBotoMostra(0), { ca: 'Mostra 0 actes', fr: 'Voir 0 événement' });
   assert.deepEqual(logica.textBotoMostra(1), { ca: 'Mostra 1 acte', fr: 'Voir 1 événement' });
   assert.deepEqual(logica.textBotoMostra(24), { ca: 'Mostra 24 actes', fr: 'Voir 24 événements' });
+});
+
+
+// --- El tall de la llista (D-15) ----------------------------------------------
+
+// `n` actes puntuals que comencen el dia donat.
+function actesDelDiaDonat(dia, n) {
+  var llista = [];
+  for (var i = 0; i < n; i++) {
+    llista.push(acte({ titol: dia + ' ' + i, data_inici: dia, data_fi: dia }));
+  }
+  return llista;
+}
+
+// Un acte cada dia, de l'1 al 20 de juny.
+function unActeCadaDia() {
+  var llista = [];
+  for (var d = 1; d <= 20; d++) {
+    var dia = '2026-06-' + String(d).padStart(2, '0');
+    llista = llista.concat(actesDelDiaDonat(dia, 1));
+  }
+  return llista;
+}
+
+test('darrerDiaDelBloc: una setmana, d’avui a avui + 6', function () {
+  assert.equal(logica.DIES_PER_BLOC, 7);
+  assert.equal(logica.darrerDiaDelBloc(unActeCadaDia(), '', '2026-06-01'), '2026-06-07');
+});
+
+test('darrerDiaDelBloc: el bloc següent compta la setmana des del seu primer dia', function () {
+  var llista = unActeCadaDia();
+  assert.equal(logica.darrerDiaDelBloc(llista, '2026-06-07', '2026-06-01'), '2026-06-14');
+  assert.equal(logica.darrerDiaDelBloc(llista, '2026-06-14', '2026-06-01'), '2026-06-20');
+  assert.equal(logica.darrerDiaDelBloc(llista, '2026-06-20', '2026-06-01'), '2026-06-20', 'no queda res');
+  assert.equal(logica.darrerDiaDelBloc([], '', '2026-06-01'), '');
+});
+
+test('darrerDiaDelBloc: una setmana plena es talla abans, sense partir cap dia', function () {
+  assert.equal(logica.MAX_ACTES_PER_BLOC, 30);
+  var llista = actesDelDiaDonat('2026-06-01', 18)
+    .concat(actesDelDiaDonat('2026-06-02', 12))
+    .concat(actesDelDiaDonat('2026-06-03', 1));
+  assert.equal(logica.darrerDiaDelBloc(llista, '', '2026-06-01'), '2026-06-02', '30 hi caben, 31 no');
+});
+
+test('darrerDiaDelBloc: el primer dia hi va sempre, encara que en porti més del sostre', function () {
+  var llista = actesDelDiaDonat('2026-06-01', 45).concat(actesDelDiaDonat('2026-06-02', 1));
+  assert.equal(logica.darrerDiaDelBloc(llista, '', '2026-06-01'), '2026-06-01');
+});
+
+test('darrerDiaDelBloc: un acte començat abans d’avui no avança la finestra', function () {
+  var llista = actesDelDiaDonat('2026-05-29', 1).concat(unActeCadaDia());
+  assert.equal(logica.darrerDiaDelBloc(llista, '', '2026-06-01'), '2026-06-07');
+});
+
+test('darrerDiaDelBloc: si la primera setmana és buida, el bloc comença al primer acte', function () {
+  var llista = actesDelDiaDonat('2026-06-20', 1).concat(actesDelDiaDonat('2026-06-26', 1))
+    .concat(actesDelDiaDonat('2026-06-27', 1));
+  assert.equal(logica.darrerDiaDelBloc(llista, '', '2026-06-01'), '2026-06-26');
+});
+
+test('esPotTallarLaLlista: només sense interval de dates', function () {
+  assert.equal(logica.esPotTallarLaLlista(SENSE_FILTRES), true);
+  assert.equal(logica.esPotTallarLaLlista({ comarca: 'Capcir', categoria: 'Música', des: '', fins: '' }), true);
+  assert.equal(logica.esPotTallarLaLlista({ comarca: '', categoria: '', des: '2026-06-01', fins: '' }), false);
+  assert.equal(logica.esPotTallarLaLlista({ comarca: '', categoria: '', des: '', fins: '2026-06-01' }), false);
+});
+
+test('nombreDespresDelTall i textBotoMesActes', function () {
+  assert.equal(logica.nombreDespresDelTall(unActeCadaDia(), '2026-06-07'), 13);
+  assert.deepEqual(logica.textBotoMesActes(13), { ca: 'Mostra més actes (13)', fr: 'Voir plus d’événements (13)' });
 });

@@ -122,32 +122,35 @@
     <p id="recompte" class="recompte" aria-live="polite" hidden></p>
     <p id="missatge-estat" class="missatge-estat" hidden></p>
     <button type="button" id="boto-esborra-filtres" class="boto-esborra-dates" hidden>Esborra els filtres · Effacer les filtres</button>
-    <div id="llista-esdeveniments">
-      <!-- Els esdeveniments es generen a app.js -->
-    </div>
-
     <!-- Franja de llarga durada: els actes que duren més de 5 dies
          (típicament exposicions) o que tenen `periodicitat` no buida
-         surten de la llista cronològica i es mostren aquí, al peu. Si no,
+         surten de la llista cronològica i es mostren aquí. Si no,
          una exposició de dos mesos encalla la llista sota la capçalera
          del dia en què va començar, que al cap d'unes setmanes ja és una
-         data passada. -->
+         data passada. Va al davant de la llista, en files compactes sense
+         cartell i plegada a quatre (app.js, MAX_FRANJA_PLEGADA): es veu
+         d'entrada, però ocupa menys que la tria de la setmana. -->
     <section id="franja-llarga-durada" class="franja-llarga"
              aria-labelledby="titol-llarga-durada" hidden>
-      <div class="franja-capcalera-inversa">
+      <div class="franja-capcalera">
         <h2 id="titol-llarga-durada" class="titol-dia titol-franja">
-          <span class="dia-ca">Activitats recurrents</span>
-          <span class="dia-fr" lang="fr">· Activités récurrentes</span>
+          <span class="dia-ca">Exposicions i activitats que duren</span>
+          <span class="dia-fr" lang="fr">· Expositions et activités au long cours</span>
         </h2>
-        <p class="subtitol-franja">
-          <span class="dia-ca">Cursos, tallers i mercats que es repeteixen</span>
-          <span class="dia-fr" lang="fr">· Cours, ateliers et marchés qui se répètent</span>
-        </p>
       </div>
       <div id="llista-llarga-durada">
         <!-- Les targetes es generen a app.js -->
       </div>
+      <button type="button" id="boto-mes-franja" class="boto-mes boto-mes-franja" hidden></button>
     </section>
+    <div id="llista-esdeveniments">
+      <!-- Els esdeveniments es generen a app.js -->
+    </div>
+    <!-- La llista surt tallada a una setmana d'actes, o menys si n'hi ha molts
+         (D-15); aquest botó n'afegeix el bloc següent (app.js, mostraBlocSeguent).
+         Amb un interval de dates triat no es talla res i el botó no surt. -->
+    <button type="button" id="boto-mes-actes" class="boto-mes-actes" hidden></button>
+
   </main>
 
   <footer class="peu">

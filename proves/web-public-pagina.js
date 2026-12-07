@@ -38,7 +38,7 @@ var PAGINA = path.join(ARREL, 'index.html');
 var IDS_PINTATS = [
   'filtre-comarques', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
   'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
-  'llista-esdeveniments', 'franja-llarga-durada', 'llista-llarga-durada',
+  'llista-esdeveniments', 'boto-mes-actes', 'franja-llarga-durada', 'llista-llarga-durada',
   'boto-mostra-actes', 'seleccio-setmana', 'llista-seleccio'
 ];
 
@@ -214,6 +214,9 @@ ElementFals.prototype.click = function () {
 };
 ElementFals.prototype.focus = function () {
   this.enfocat++;
+};
+ElementFals.prototype.scrollIntoView = function () {
+  this.desplacat = (this.desplacat || 0) + 1;
 };
 
 // Crida les funcions que escolten un tipus d'esdeveniment, com si passés.
@@ -426,7 +429,7 @@ async function esperaPromeses() {
 }
 
 // Carrega index.html a un context nou i espera la primera càrrega de dades.
-// Opcions: avui ('AAAA-MM-DD', obligatori), cerca ('?prova=1&comarca=…'), dades (llista),
+// Opcions: avui ('AAAA-MM-DD', obligatori), cerca ('?prova=1&comarca=…'), marca ('#d-…'), dades (llista),
 // fallaCarrega (cert per fer fallar la càrrega). Torna:
 //   ctx          el món de la pàgina (funcions i variables globals)
 //   element(id)  l'element fals d'aquell id
@@ -443,7 +446,7 @@ async function carregaWebPublic(opcions) {
 
   var adreces = [];
   var window = {
-    location: { pathname: '/', search: opcions.cerca || '', hash: '' },
+    location: { pathname: '/', search: opcions.cerca || '', hash: opcions.marca || '' },
     history: {
       replaceState: function (estat, titol, adreca) {
         adreces.push(adreca);
@@ -538,6 +541,24 @@ function triaDates(pagina, des, fins) {
   campDes.dispara('change');
   campFins.value = fins;
   campFins.dispara('change');
+}
+
+
+// Pitja «Mostra més actes» fins que no queda res amagat (D-15): per a les
+// proves que miren la llista sencera, no el tall.
+function mostraTotaLaLlista(pagina) {
+  var boto = pagina.element('boto-mes-actes');
+  for (var i = 0; i < 100 && boto.hidden === false; i++) {
+    boto.dispara('click');
+  }
+}
+
+// Pitja «Veure-les totes» si hi és: la franja sencera.
+function mostraTotaLaFranja(pagina) {
+  var boto = pagina.element('boto-mes-franja');
+  if (boto.hidden === false) {
+    boto.dispara('click');
+  }
 }
 
 
@@ -646,6 +667,8 @@ module.exports = {
   triaComarca: triaComarca,
   triaCategoria: triaCategoria,
   triaDates: triaDates,
+  mostraTotaLaLlista: mostraTotaLaLlista,
+  mostraTotaLaFranja: mostraTotaLaFranja,
   cerca: cerca,
   titolsPintats: titolsPintats,
   serialitzaPagina: serialitzaPagina
