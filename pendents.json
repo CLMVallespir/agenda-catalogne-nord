@@ -1400,7 +1400,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZT3K] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-atelier-fermentation",
+    "id": "2026-12-12-taller-de-fermentacio",
     "titol": "Taller de fermentació",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -1412,9 +1412,9 @@
     "descripcio_ca": "L'acte és un taller de fermentació a la Fabrica Vélo, a Illa, que, després de les bases de la lactofermentació, s'ocupa de tres preparacions vingudes de la Xina, Corea i el Japó: kimchi, koso i kombucha. Tot el material, els recipients, els ingredients i la part teòrica estan inclosos, i les persones assistents se n'emporten les bases per poder-ho tornar a fer a casa.",
     "descripcio_fr": "L'atelier a lieu à la Fabrica Vélo, à Illa, et, après les bases de la lactofermentation, porte sur trois préparations venant de Chine, de Corée et du Japon : kimchi, koso et kombucha. Tout le matériel, les contenants, les ingrédients et la partie théorique sont fournis, afin que les participants puissent refaire ces préparations à la maison.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/12-12-fabrica.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677893/12-12-fabrica_v0gieu.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.642Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZT68] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
