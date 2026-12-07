@@ -147,14 +147,26 @@ function sincronitzaControls() {
   actualitzaBotoEsborraDates();
 }
 
-// S'ha tocat un poble al mapa (o el seu botó): el filtra, o treu el filtre
-// si ja era el triat.
+// S'ha tocat un poble al mapa: el filtra, o treu el filtre si ja era el triat.
 function triaPoble(nom) {
   if (mateixPoble(nom, estatFiltres.municipi, INDEX_POBLES)) {
     estatFiltres.municipi = '';
   } else {
     estatFiltres.municipi = nom;
   }
+  aplicaCanviDeFiltre();
+}
+
+// S'ha tocat una comarca al mapa: la filtra (i treu el poble, perquè la
+// tria es fa més ampla), o treu el filtre si ja era la triada.
+function triaComarcaDelMapa(nom) {
+  if (estatFiltres.comarca === nom) {
+    estatFiltres.comarca = '';
+  } else {
+    estatFiltres.comarca = nom;
+  }
+  estatFiltres.municipi = '';
+  marcaBotoActiu();
   aplicaCanviDeFiltre();
 }
 
@@ -1341,7 +1353,7 @@ function configuraVisor() {
 configuraTema();
 configuraVisor();
 carregaFiltresDeLURL();
-configuraMapa(triaPoble, estatFiltres.municipi !== '');
+configuraMapa(triaPoble, triaComarcaDelMapa, estatFiltres.municipi !== '');
 construeixFiltres();
 construeixDreceres();
 construeixFiltreDates();

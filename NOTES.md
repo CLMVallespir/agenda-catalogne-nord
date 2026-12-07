@@ -281,10 +281,17 @@ protocol de coordinació.
   propietari el 7 de desembre) i plegat en mòbil; `localStorage` recorda si
   el visitant l'obre o el plega,
   amb un SVG de les cinc comarques i un cercle per poble, d'àrea proporcional
-  al nombre d'actes amb els filtres d'ara menys el del poble. Tocar un cercle,
-  o un dels botons de poble de sota (plegats a 12), filtra per aquell poble:
-  un cinquè filtre, `municipi`, a l'adreça (`?municipi=Ceret`), amb xip actiu
-  com els altres. **L'esquema no creix:** l'acte no porta coordenades; el
+  al nombre d'actes amb els filtres d'ara menys el del poble. Cada comarca
+  i cada cercle és un botó (també amb el teclat): la comarca s'inverteix en
+  passar-hi per sobre i la triada es queda invertida; el cercle creix i
+  mostra un globus amb el nom i els actes. Tocar una comarca filtra per
+  comarca (i treu el poble); tocar un cercle filtra per poble: un cinquè
+  filtre, `municipi`, a l'adreça (`?municipi=Ceret`), amb xip actiu
+  com els altres. En pantalla ampla, amb el mapa obert, els botons de
+  comarca de la barra s'amaguen (el mapa els fa redundants, decisió del
+  propietari del 7 de desembre); al mòbil i amb el mapa plegat hi
+  tornen. Sense llista de pobles sota el mapa, a posta: qui hi entra sap
+  més o menys on és el seu poble. **L'esquema no creix:** l'acte no porta coordenades; el
   poble es busca pel camp `municipi` a una taula fixa, `mapa-dades.js` (les
   226 comunes i Llívia, codi INSEE, noms català i francès, punt dins el
   dibuix), i dues grafies del mateix poble són el mateix filtre

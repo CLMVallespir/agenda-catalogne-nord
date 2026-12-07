@@ -134,13 +134,15 @@
           <span id="mapa-nombre-pobles" class="mapa-nombre-pobles"></span>
         </span>
       </summary>
-      <div id="mapa-dibuix" class="mapa-dibuix"></div>
+      <!-- El marc situa el globus del poble sobre el dibuix (mapa.js, mostraGlobus). -->
+      <div id="mapa-marc" class="mapa-marc">
+        <div id="mapa-dibuix" class="mapa-dibuix"></div>
+        <div id="mapa-globus" class="mapa-globus" aria-hidden="true" hidden></div>
+      </div>
       <p class="mapa-llegenda">
-        <span class="text-ca">Cada cercle és un poble, més gran com més actes hi ha. Toqueu-lo per veure’n els actes.</span>
-        <span class="text-fr" lang="fr">Chaque cercle est une commune, plus grand s’il y a plus d’événements. Touchez-le pour les voir.</span>
+        <span class="text-ca">Toqueu una comarca, o un poble: cada cercle és més gran com més actes hi ha.</span>
+        <span class="text-fr" lang="fr">Touchez une région, ou une commune : chaque cercle est plus grand s’il y a plus d’événements.</span>
       </p>
-      <div id="mapa-pobles" class="mapa-pobles" role="group" aria-label="Filtra per poble / Filtrer par commune"></div>
-      <button type="button" id="boto-tots-pobles" class="boto-esborra-tot" hidden></button>
       <p id="mapa-sense-lloc" class="mapa-nota" hidden></p>
       <p class="mapa-nota">Contorns · Contours&nbsp;: IGN Admin Express, Licence Ouverte Etalab</p>
     </details>
