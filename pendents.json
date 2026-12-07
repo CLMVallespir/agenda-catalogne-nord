@@ -540,7 +540,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZT7I] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-08-revision-du-plan",
+    "id": "2026-12-08-revisio-del-pla",
     "titol": "Revisió del pla local d'urbanisme: 1a reunió pública",
     "data_inici": "2026-12-08",
     "data_fi": "2026-12-08",
@@ -552,9 +552,9 @@
     "descripcio_ca": "La revisió general del pla local d'urbanisme (PLU) de Banyuls de la Marenda comença amb aquesta primera reunió pública, oberta a tothom i inscrita en el marc de la concertació. Es presentarà el diagnòstic territorial i es debatrà el projecte d'ordenació i desenvolupament sostenibles (PADD), amb un temps d'intercanvi i de preguntes i respostes. L'objectiu és fer conjuntament un estat de la qüestió per definir millor els futurs eixos de desenvolupament del municipi. L'acte s'adreça als habitants, als comerciants i a les associacions.",
     "descripcio_fr": "La révision générale du Plan local d'urbanisme (PLU) de Banyuls de la Marenda commence par cette première réunion publique, ouverte à tous et inscrite dans le cadre de la concertation. Seront présentés le diagnostic territorial et débattu le projet d'aménagement et de développement durables (PADD), avec un temps d'échange et de questions-réponses. L'objectif est de dresser ensemble un état des lieux afin de mieux définir les futurs axes de développement de la commune. L'acte s'adresse aux habitants, aux commerçants et aux associations.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/08-12--REUNION-PLU.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677841/08-12--REUNION-PLU_dkt3jy.webp",
     "font_url": "http://www.banyuls-sur-mer.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.647Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTFK] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -652,9 +652,9 @@
     "descripcio_ca": "Joël Ferrer i els seus joves ofereixen un concert. També s'hi proposa un taller de percussions.",
     "descripcio_fr": "Joël Ferrer et ses jeunes proposent un concert. Un atelier de percussions est également proposé.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Toulouges-Noel-2026-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677841/Toulouges-Noel-2026-2_kvb0gg.webp",
     "font_url": "http://www.toulouges.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.664Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWCW] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
