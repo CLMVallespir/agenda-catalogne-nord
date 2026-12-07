@@ -4456,5 +4456,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.417Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-18-un-nadal-de",
+    "titol": "Un Nadal de llums - Gran desfilada de Nadal",
+    "data_inici": "2026-12-18",
+    "data_fi": "2026-12-18",
+    "hora": "17:30",
+    "lloc": "",
+    "municipi": "Tuïr",
+    "comarca": "Rosselló",
+    "categoria": "Patrimoni i tradicions",
+    "descripcio_ca": "El programa de Nadal ofereix festivitats per a tothom en un ambient càlid, amb una pista de patinatge i un carrusel. La desfilada és una rua lluminosa que recorre els carrers de Tuïr, amb concerts, animacions i cants tradicionals. Hi ha també un espectacle de xanquers, una animació musical amb la Jazz in street band i, segons es diu, un personatge vestit de vermell que hi participarà.",
+    "descripcio_fr": "Le programme de Noël propose des festivités pour tous dans une ambiance chaleureuse, avec une patinoire et un manège. La parade est une déambulation lumineuse qui traverse les rues de Tuïr, avec des concerts, des animations et des chants traditionnels. Il y a aussi un spectacle d'échassiers, une animation musicale avec la Jazz in street band et, selon ce qu'on dit, un personnage vêtu de rouge qui y participera.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678522/Aspres-thuir-grandeparadeluum26_wtik6o.webp",
+    "font_url": "https://thuir.fr/actualites/programme-de-noel-un-nadal-de-llums-2026/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.424Z",
+    "periodicitat": ""
   }
 ]
