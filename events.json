@@ -4228,5 +4228,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.672Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-merci-detre-venu",
+    "titol": "Merci d'être venu",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "20:30",
+    "lloc": "1 Avenue du Puigmal",
+    "municipi": "Osseja",
+    "comarca": "Cerdanya",
+    "categoria": "Cinema",
+    "descripcio_ca": "Documental dirigit per Alain Cavalier, que narra la història d'un cineasta, el mateix Cavalier. Sempre acompanyat de la seva càmera, continua filmant la vida amb passió i descobreix encara coses de si mateix i dels altres. A mesura que es fa gran, nota que perd velocitat, frescor, audàcia i lleugeresa, i porta un diari filmat dels seus adéus al cinema. Aquesta serà la seva darrera pel·lícula.",
+    "descripcio_fr": "Documentaire réalisé par Alain Cavalier, qui raconte l'histoire d'un cinéaste, Cavalier lui-même. Toujours accompagné de sa caméra, il continue de filmer la vie avec passion et découvre encore des choses sur lui-même et sur les autres. En vieillissant, il sent sa vitesse, sa fraîcheur, son audace et sa légèreté diminuer, et tient un journal filmé de ses adieux au cinéma. Ce sera son dernier film.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678401/MERCI_lnnrwp.webp",
+    "font_url": "https://www.pyrenees-cerdagne.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.672Z",
+    "periodicitat": ""
   }
 ]
