@@ -1560,7 +1560,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZTSM] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-cinema-laffaire-marie",
+    "id": "2026-12-12-laffaire-marie-claire",
     "titol": "L'affaire Marie-Claire",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -1572,9 +1572,9 @@
     "descripcio_ca": "La pel·lícula «L'affaire Marie-Claire» és un film històric, judicial i thriller dirigit per Lauriane Escaffre i Yvo Muller, amb Charlotte Gainsbourg, Cécile de France i Grégory Gadebois. Ambientada el novembre del 1972, narra el cas d'una adolescent jutjada per haver avortat il·legalment. Al seu costat hi són la seva mare, un grup de dones solidàries i la seva advocada, Gisèle Halimi, que decideix canviar els papers: en lloc de defensar-se, atacaran una llei que podria canviar-ho tot.",
     "descripcio_fr": "Le film « L'affaire Marie-Claire » est un film historique, judiciaire et thriller réalisé par Lauriane Escaffre et Yvo Muller, avec Charlotte Gainsbourg, Cécile de France et Grégory Gadebois. Se déroulant en novembre 1972, il raconte le procès d'une adolescente jugée pour avoir avorté illégalement. À ses côtés se trouvent sa mère, un groupe de femmes solidaires et son avocate, Gisèle Halimi, qui décide de renverser les rôles : au lieu de se défendre, elles vont attaquer une loi qui pourrait tout changer.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/laffairemarieclaire.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677971/laffairemarieclaire_rygpek.webp",
     "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.651Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTT2] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
