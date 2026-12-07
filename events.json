@@ -3886,5 +3886,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.665Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-13-marxa-nordica",
+    "titol": "Marxa nòrdica",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "10:00",
+    "lloc": "",
+    "municipi": "Passà",
+    "comarca": "Rosselló",
+    "categoria": "Esports",
+    "descripcio_ca": "L'activitat consisteix en una sortida de marxa nòrdica amb bastons per descobrir els camins dels voltants de Passà. Hi poden participar tant les persones que ja practiquen aquesta modalitat com les que hi tenen curiositat. Les places són limitades i les inscripcions estan obertes.",
+    "descripcio_fr": "L'activité consiste en une sortie de marche nordique avec bâtons pour découvrir les chemins des alentours de Passà. Elle s'adresse aussi bien aux personnes qui pratiquent déjà cette discipline qu'à celles que la curiosité attire. Les places sont limitées et les inscriptions sont ouvertes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678044/Aspres-passa-marchenordq_wkiyqn.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.540Z",
+    "periodicitat": ""
   }
 ]
