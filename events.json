@@ -4589,5 +4589,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.420Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-nadal-de-kaleidoscope",
+    "titol": "Nadal de Kaléidoscope",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "10:00",
+    "lloc": "2 rue du Dr Massina",
+    "municipi": "Forques",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'associació Kaléidoscope organitza una jornada festiva i lúdica intergeneracional per celebrar l'arribada del Nadal. El programa detallat es pot consultar al cartell adjunt.",
+    "descripcio_fr": "L'association Kaléidoscope organise une journée festive et ludique intergénérationnelle pour célébrer l'arrivée de Noël. Le programme détaillé peut être consulté sur l'affiche jointe.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678588/aSPRES-FORUQUES-NOELDEKALEIDOSKOPE_tu6kf2.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.443Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-xalets-de-nadal",
+    "titol": "Xalets de Nadal",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "16:00",
+    "lloc": "place de l'église",
+    "municipi": "Formiguera",
+    "comarca": "Capcir",
+    "categoria": "Música",
+    "descripcio_ca": "L'acte consisteix en l'obertura de quatre xalets de Nadal, on es ofereixen vi calent, crespes, gaufres, begudes, marisc, mel i artesania.",
+    "descripcio_fr": "Il s'agit de l'ouverture de quatre chalets de Noël, où sont proposés vin chaud, crêpes, gaufres, boissons, fruits de mer, miel et artisanat.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678591/chalets-de-Noel_mthymp.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.465Z",
+    "periodicitat": ""
   }
 ]
