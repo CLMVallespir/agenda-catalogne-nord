@@ -2660,7 +2660,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZWJE] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-18-cinema-osseja-cycle",
+    "id": "2026-12-18-cinema-cicle-vostf",
     "titol": "Cinema - cicle VOSTF: Paper Tiger",
     "data_inici": "2026-12-18",
     "data_fi": "2026-12-18",
@@ -2672,9 +2672,9 @@
     "descripcio_ca": "La projecció forma part d'un cicle en versió original subtitulada en francès i presenta la pel·lícula Paper Tiger, dirigida per James Gray. Hi actuen Adam Driver, Scarlett Johansson i Miles Teller, i es tracta d'un drama policíac i thriller nord-americà. Dos germans que no tenen res en comú s'uneixen per a un afer dubtós relacionat amb la mafia russa, i allò que havia de ser una oportunitat es converteix en un malson que posa en perill la família, la integritat i el lligam fraternal. És una pel·lícula per a tot públic amb advertiment.",
     "descripcio_fr": "La projection fait partie d'un cycle en version originale sous-titrée en français et présente le film Paper Tiger, réalisé par James Gray. Adam Driver, Scarlett Johansson et Miles Teller en sont les interprètes, et il s'agit d'un drame policier et thriller nord-américain. Deux frères que tout oppose s'unissent pour une affaire douteuse liée à la mafia russe, et ce qui devait être une opportunité devient un cauchemar qui met en péril leur famille, leur intégrité et leur lien fraternel. Le film est destiné à tout public, avec avertissement.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/PAPER.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678577/PAPER_qp23f9.webp",
     "font_url": "https://www.pyrenees-cerdagne.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.672Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWTZ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -2692,9 +2692,9 @@
     "descripcio_ca": "El poble gastronòmic Noël sur Mer i la pista de patinatge són a l'esplanada del front de mar de Banyuls de la Marenda, en col·laboració amb l'ajuntament, i estan pensats per a petits i grans. Les parades són gestionades per diverses associacions locals, entre elles Ascension Flamenca, Banyuls Handball Côte Vermeille i L'Ouranole. La pista de patinatge és gestionada per l'associació Banyuls Handball Côte Vermeille; els guants són obligatoris per a tothom i el casc per als menors de 12 anys.",
     "descripcio_fr": "Le village gastronomique Noël sur Mer et la patinoire se trouvent sur l'esplanade du front de mer de Banyuls de la Marenda, en collaboration avec la mairie, et s'adressent aux petits comme aux grands. Les stands sont tenus par plusieurs associations locales, parmi lesquelles Ascension Flamenca, Banyuls Handball Côte Vermeille et L'Ouranole. La patinoire est gérée par l'association Banyuls Handball Côte Vermeille ; les gants sont obligatoires pour tous et le casque pour les moins de 12 ans.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/NSM-2026-LOUPIOTE-WEB.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678578/NSM-2026-LOUPIOTE-WEB_xquyoo.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.420Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V51V2GU] Categoria per tema infantil; RechercheTYPE deia: Música El camp descripcio_fr passava de 6000 caràcters i s'ha tallat: reviseu-ne el final. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
