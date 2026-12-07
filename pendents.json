@@ -1520,7 +1520,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZTOL] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-festival-de-courts",
+    "id": "2026-12-12-festival-de-curtmetratges",
     "titol": "Festival de curtmetratges L'Hiver sera court - Aux Films de l'Erdre",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -1532,9 +1532,9 @@
     "descripcio_ca": "L'associació Aux Films de l'Erdre, amb seu a Sucé-sur-Erdre, es dedica des del 2007 a la creació i la difusió de curtmetratges, i acompanya realitzadors amateurs. El festival L'Hiver sera court n'és el moment culminant i arriba aquest any a la seva 10a edició. La vetllada posa en relleu el format curt i fomenta els intercanvis entre el públic, els realitzadors i els membres del jurat. El públic pot descobrir els films de la selecció i decidir-ne el preferit amb el premi dels Rocatins.",
     "descripcio_fr": "L'association Aux Films de l'Erdre, dont le siège est à Sucé-sur-Erdre, se consacre depuis 2007 à la création et à la diffusion de courts-métrages, et accompagne des réalisateurs amateurs. Le festival L'Hiver sera court en est le moment culminant et atteint cette année sa 10e édition. La soirée met en lumière le format court et favorise les échanges entre le public, les réalisateurs et les membres du jury. Le public peut découvrir les films de la sélection et désigner son préféré avec le prix des Rocatins.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/pexels-tima-miroshnichenko-7991489.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796677944/pexels-tima-miroshnichenko-7991489_fr1flu.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.649Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTSI] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
