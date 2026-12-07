@@ -4133,5 +4133,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.650Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-cinema-billie-a",
+    "titol": "Cinema: Billie à la croisée des mondes",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "18:15",
+    "lloc": "Cinéma \"Le Casteil\"",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Cinema",
+    "descripcio_ca": "Es projecta la pel·lícula d'animació Billie à la croisée des mondes, una obra d'aventura, comèdia, família i fantàstica dirigida per Fawn Veerasunthorn. Billie descobreix accidentalment els seus poders màgics i es troba transportada al misteriós regne d'Hexe. Al llarg d'una aventura plena de màgia i de girs argumentals, revela greus secrets familiars capaços de trasbalsar el món de les bruixes.",
+    "descripcio_fr": "Le film d'animation Billie à la croisée des mondes, une œuvre d'aventure, de comédie, familiale et fantastique réalisée par Fawn Veerasunthorn, est projeté. Billie découvre accidentellement ses pouvoirs magiques et se retrouve transportée dans le mystérieux royaume d'Hexe. Au fil d'une aventure pleine de magie et de rebondissements, elle révèle de lourds secrets familiaux capables de bouleverser le monde des sorcières.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678351/bilie-croiseedesmondes_adrn8z.webp",
+    "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.651Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-histories-i-creacions",
+    "titol": "Històries i creacions de Nadal",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "10:00",
+    "lloc": "",
+    "municipi": "Palau del Vidre",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'animació combina relats sobre les festes de fi d'any amb un taller manual. Els infants hi poden fer una creació personalitzada que s'emporten a casa com a record, per penjar entre les garlandes i les boles de Nadal. L'activitat s'adreça als joves participants i té com a objectiu despertar-ne la curiositat i la creativitat, mentre s'espera l'arribada del Pare Noel.",
+    "descripcio_fr": "L'animation associe des récits sur les fêtes de fin d'année à un atelier manuel. Les enfants peuvent y réaliser une création personnalisée qu'ils emportent chez eux en souvenir, pour l'accrocher parmi les guirlandes et les boules de Noël. L'activité s'adresse aux jeunes participants et vise à éveiller leur curiosité et leur créativité, en attendant l'arrivée du Père Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678353/noel-CANVA_ea8pdv.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.653Z",
+    "periodicitat": ""
   }
 ]
