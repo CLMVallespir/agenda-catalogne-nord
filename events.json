@@ -5045,5 +5045,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.595Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-chez-maerlle-cap",
+    "titol": "Chez Maërlle - Cap de setmana de portes obertes",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "10:00",
+    "lloc": "Village",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La botiga Chez Maërlle proposa diversos actes festius durant el desembre, en el marc de l'Apéro Givré organitzat per l'ajuntament. Hi ha un cap de setmana de portes obertes i unes obertures nocturnes. L'acte permet conèixer la botiga i gaudir de les animacions del poble durant les festes de final d'any.",
+    "descripcio_fr": "La boutique Chez Maërlle propose plusieurs rendez-vous festifs en décembre, dans le cadre de l'Apéro Givré organisé par la mairie. Il y a un week-end portes ouvertes et des ouvertures nocturnes. L'événement permet de découvrir la boutique et de profiter des animations du village pendant les fêtes de fin d'année.",
+    "associacio": "Contacter CHEZ MAERLLE",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678793/event-FMALAR066V52ZR7N-1794905659338_gtejra.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.599Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-borsa-de-joguines",
+    "titol": "Borsa de joguines i de roba",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "08:00",
+    "lloc": "",
+    "municipi": "Vinçà",
+    "comarca": "Conflent",
+    "categoria": "Mercat",
+    "descripcio_ca": "El FC Vinçà organitza una borsa de joguines i de roba. Al lloc hi haurà una barra de begudes i un petit servei de restauració.",
+    "descripcio_fr": "Le FC Vinçà organise une bourse aux jouets et aux vêtements. Sur place, il y aura une buvette et une petite restauration.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678795/49ece6811d9212e0b4aa6a6bf8664aa2_e5b5ch.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.607Z",
+    "periodicitat": ""
   }
 ]
