@@ -4019,5 +4019,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.633Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-14-targeta-de-felicitacio",
+    "titol": "Targeta de felicitació per a adults",
+    "data_inici": "2026-12-14",
+    "data_fi": "2026-12-14",
+    "hora": "14:00",
+    "lloc": "Avenue Léon-Jean Grégory",
+    "municipi": "El Voló",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "El taller introdueix l'art de la cal·ligrafia il·lustrada i consisteix a fer una targeta de felicitació original i personalitzada. Els participants hi treballen les lletres, les formes, els colors i els motius per compondre una creació única, plena de poesia i fantasia. L'activitat l'anima Monique Fradier, artista pintora, i està limitada a 10 persones.",
+    "descripcio_fr": "L'atelier initie à l'art de la calligraphie illustrée et consiste à réaliser une carte de vœux originale et personnalisée. Les participants travaillent les lettres, les formes, les couleurs et les motifs pour composer une création unique, empreinte de poésie et de fantaisie. L'activité est animée par Monique Fradier, artiste peintre, et limitée à 10 personnes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678187/at-adlt-14-12_amhrx2.webp",
+    "font_url": "http://www.mediatheque-leboulou.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.638Z",
+    "periodicitat": ""
   }
 ]
