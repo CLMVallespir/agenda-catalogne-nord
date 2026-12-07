@@ -61,8 +61,12 @@ var RADI_AMB_XIFRA = 9;
 // Botons de poble que es veuen sota el mapa abans de «Tots els pobles».
 var MAX_POBLES_PLEGATS = 12;
 
-// On es recorda si el visitant ha obert el mapa (com el tema, a tema.js).
+// On es recorda si el visitant ha obert o plegat el mapa (com el tema, a tema.js).
 var CLAU_MAPA_OBERT = 'mapa-obert';
+
+// A partir d'aquesta amplada (la de la barra de filtres sencera, ENC-012) el
+// mapa surt obert d'entrada; per sota, plegat, perquè no empenyi la llista.
+var AMPLADA_ESCRIPTORI = '(min-width: 48rem)';
 
 
 // ----------------------------------------------------------------- índex
@@ -233,13 +237,13 @@ var enTriarPoble = null;
 // Si el visitant vol veure tots els botons de poble, no només els primers.
 var poblesDesplegats = false;
 
-// Prepara el mapa: recorda qui escolta les tries, obre el plec si el
-// visitant l'havia deixat obert (o si l'adreça porta un poble) i escolta
-// els tocs als cercles (un sol escoltador per a tot el dibuix).
+// Prepara el mapa: recorda qui escolta les tries, decideix si el plec surt
+// obert (mapaObertDEntrada) i escolta els tocs als cercles (un sol
+// escoltador per a tot el dibuix).
 function configuraMapa(escoltador, ambPoble) {
   enTriarPoble = escoltador;
   var plec = document.getElementById('mapa');
-  plec.open = ambPoble || mapaEstavaObert();
+  plec.open = mapaObertDEntrada(ambPoble, mapaDesat(), esPantallaAmpla());
   plec.addEventListener('toggle', function () {
     desaMapaObert(plec.open);
   });
@@ -259,13 +263,41 @@ function configuraMapa(escoltador, ambPoble) {
   });
 }
 
-// Diu si el visitant havia deixat el mapa obert.
-function mapaEstavaObert() {
-  try {
-    return localStorage.getItem(CLAU_MAPA_OBERT) === 'si';
-  } catch (e) {
-    return false; // sense localStorage, el mapa comença plegat
+// Diu si el mapa surt obert: sempre si l'adreça porta un poble; si no, el
+// que el visitant va deixar la darrera vegada ('si' o 'no'); i si no n'hi
+// ha res desat, obert en pantalla ampla i plegat en mòbil.
+function mapaObertDEntrada(ambPoble, desat, pantallaAmpla) {
+  if (ambPoble) {
+    return true;
   }
+  if (desat === 'si') {
+    return true;
+  }
+  if (desat === 'no') {
+    return false;
+  }
+  return pantallaAmpla;
+}
+
+// El que el visitant va deixar la darrera vegada: 'si', 'no' o '' (res).
+function mapaDesat() {
+  try {
+    var valor = localStorage.getItem(CLAU_MAPA_OBERT);
+    if (valor === 'si' || valor === 'no') {
+      return valor;
+    }
+    return '';
+  } catch (e) {
+    return ''; // sense localStorage, mana l'amplada
+  }
+}
+
+// Diu si la pantalla és prou ampla per obrir el mapa d'entrada.
+function esPantallaAmpla() {
+  if (typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia(AMPLADA_ESCRIPTORI).matches;
 }
 
 // Recorda si el mapa és obert o plegat, per a la visita següent.
@@ -351,6 +383,7 @@ if (typeof module !== 'undefined' && module.exports) {
     RADI_MINIM: RADI_MINIM,
     RADI_AMB_XIFRA: RADI_AMB_XIFRA,
     MAX_POBLES_PLEGATS: MAX_POBLES_PLEGATS,
+    mapaObertDEntrada: mapaObertDEntrada,
     creaIndexPobles: creaIndexPobles,
     INDEX_POBLES: INDEX_POBLES,
     pobleDelCodi: pobleDelCodi,

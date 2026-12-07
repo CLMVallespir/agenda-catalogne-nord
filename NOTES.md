@@ -277,7 +277,9 @@ protocol de coordinació.
   decideix cada allargada.
 - **D-18 · 7 de desembre.** El web públic té un mapa dels actes, com el d'All
   City (ENC-017): un plec «Mapa dels actes · Carte des événements» davant de
-  la franja, plegat d'entrada (`localStorage` recorda si el visitant l'obre),
+  la franja, obert d'entrada en pantalla ampla (≥ 48rem, triat pel
+  propietari el 7 de desembre) i plegat en mòbil; `localStorage` recorda si
+  el visitant l'obre o el plega,
   amb un SVG de les cinc comarques i un cercle per poble, d'àrea proporcional
   al nombre d'actes amb els filtres d'ara menys el del poble. Tocar un cercle,
   o un dels botons de poble de sota (plegats a 12), filtra per aquell poble:
