@@ -4741,5 +4741,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.642Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-nadal-dels-petits",
+    "titol": "Nadal dels petits i grans",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "13:45",
+    "lloc": "",
+    "municipi": "Clarà i Vilarach",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "L'acte celebra el Nadal a Clarà i Vilarach amb animacions a càrrec de la Ludo d'Aqui. Després de les animacions hi haurà la visita del pare Noel, un berenar i una nova animació.",
+    "descripcio_fr": "L'événement célèbre Noël à Clarà i Vilarach avec des animations proposées par la Ludo d'Aqui. Après les animations, il y aura la visite du père Noël, un goûter et une nouvelle animation.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678668/928339447-1206106542079259-8015240724093082660-n_bptdku.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.643Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-concert-de-cor",
+    "titol": "Concert de cor de Nadal",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "16:30",
+    "lloc": "",
+    "municipi": "Rià i Cirac",
+    "comarca": "Conflent",
+    "categoria": "Música",
+    "descripcio_ca": "L'associació Els cantaires de Ria Cirac presenta un concert de cor de Nadal. Hi participa la coral de Vernet-les-Bains.",
+    "descripcio_fr": "L'association Els cantaires de Ria Cirac présente un concert de chorale de Noël. La chorale de Vernet-les-Bains y participe.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678670/43c45a83dbed04e01d4ba31c06f742c6_snhnf4.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.647Z",
+    "periodicitat": ""
   }
 ]
