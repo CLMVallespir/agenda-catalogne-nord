@@ -4209,5 +4209,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.664Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-un-bon-patron",
+    "titol": "Un bon patron",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "17:30",
+    "lloc": "1 Avenue du Puigmal",
+    "municipi": "Osseja",
+    "comarca": "Cerdanya",
+    "categoria": "Cinema",
+    "descripcio_ca": "La comèdia Un bon patron, de Philippe de Chauveron, dirigida per Guy Laurent i Philippe de Chauveron, reuneix Didier Bourdon, Catherine Frot i Jean-François Cayrey. Antoine Blanchet, hereu de la fàbrica familiar de balances, veu com en pocs dies tot se li complica: un antic empleat acomiadat protesta i acampa davant de la fàbrica, un contramestre posa en perill la producció i una becària irresistible en fa girar els caps. Just abans de rebre un premi d'excel·lència destinat a honorar la seva empresa, ha de salvar-la d'urgència i mantenir la calma en el seu petit univers ben organitzat. Hi fa front a la seva manera, paternalista i autoritària, i el títol mateix posa en dubte si és, realment, un bon patró.",
+    "descripcio_fr": "La comédie Un bon patron, de Philippe de Chauveron, réalisée par Guy Laurent et Philippe de Chauveron, réunit Didier Bourdon, Catherine Frot et Jean-François Cayrey. Antoine Blanchet, héritier de la fabrique familiale de balances, voit en quelques jours tout tourner à la catastrophe : un ancien employé licencié proteste et campe devant l'usine, un contremaître met en péril la production et une stagiaire irrésistible fait tourner les têtes. Juste avant de recevoir un prix d'excellence destiné à honorer son entreprise, il doit la sauver en urgence et maintenir le calme dans son petit univers bien organisé. Il y fait face à sa manière, paternaliste et autoritaire, et le titre pose la question de savoir s'il est vraiment un bon patron.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678386/PATRON_tosgwf.webp",
+    "font_url": "https://www.pyrenees-cerdagne.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.672Z",
+    "periodicitat": ""
   }
 ]
