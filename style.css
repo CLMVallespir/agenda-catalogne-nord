@@ -377,6 +377,7 @@ body {
    «Esborra · Effacer»; la que coincideix amb l'interval va plena. */
 .dreceres-dates { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .boto-drecera,
+.boto-poble,
 .xip-actiu,
 .boto-esborra-tot {
   font-family: var(--tipo-ui);
@@ -390,9 +391,11 @@ body {
   cursor: pointer;
 }
 .boto-drecera:hover,
+.boto-poble:hover,
 .xip-actiu:hover,
 .boto-esborra-tot:hover { background: var(--vora); }
-.boto-drecera[aria-pressed="true"] { background: var(--tinta); color: var(--fons); border-color: var(--tinta); }
+.boto-drecera[aria-pressed="true"],
+.boto-poble[aria-pressed="true"] { background: var(--tinta); color: var(--fons); border-color: var(--tinta); }
 .text-fr { font-family: var(--tipo-serif); font-style: italic; font-weight: normal; }
 
 /* Filtres actius, sota la barra (fora de la part enganxada): un xip per
@@ -402,6 +405,7 @@ body {
 .creu-xip { margin-left: 0.4rem; font-weight: 700; }
 .boto-esborra-tot { border-color: transparent; padding-left: 0.3rem; color: var(--tinta-suau); text-decoration: underline; }
 .boto-drecera:focus-visible,
+.boto-poble:focus-visible,
 .xip-actiu:focus-visible,
 .boto-esborra-tot:focus-visible,
 .boto-comarca:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -538,6 +542,56 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 .fila-recurrent .detalls { display: block; margin: 0 0 0.6rem; }
 .font-recurrent { display: inline-block; margin-bottom: 0.6rem; font-size: 0.8rem; color: var(--tinta); }
 .boto-mes-franja { margin-top: 0.75rem; }
+
+/* --------------------------------------------------------------------
+   Mapa dels actes (D-18): un plec amb el títol com els dels dies, i a dins
+   un SVG fet a mapa.js. Les comarques en el gris de les vores, separades
+   pel color del fons; els cercles en el color d'accent (vermell en clar,
+   or en fosc), com la data i l'hora. Cap color nou.
+-------------------------------------------------------------------- */
+.mapa { margin: 1.25rem 0 1rem; }
+.mapa-resum { cursor: pointer; list-style: none; }
+.mapa-resum::-webkit-details-marker { display: none; }
+.mapa-resum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mapa-resum .titol-mapa { margin: 0; }
+.mapa-resum .titol-mapa::after {
+  content: "+";
+  margin-left: auto;
+  font-family: var(--tipo-ui);
+  font-weight: 600;
+}
+.mapa[open] .mapa-resum .titol-mapa::after { content: "−"; }
+.mapa-nombre-pobles { font-family: var(--tipo-ui); font-weight: 400; font-size: 0.75rem; color: var(--tinta-suau); }
+.mapa-dibuix { margin-top: 0.75rem; }
+.mapa-svg { display: block; width: 100%; height: auto; }
+.mapa-comarca { fill: var(--vora); stroke: var(--fons); stroke-width: 1.5; stroke-linejoin: round; }
+.mapa-comarca.triada { fill: var(--tinta-suau); fill-opacity: 0.45; }
+.mapa-nom-comarca {
+  font-family: var(--tipo-titol);
+  font-weight: 700;
+  font-size: 13px;
+  fill: var(--tinta-suau);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.mapa-poble { cursor: pointer; }
+.mapa-poble circle { fill: var(--accent); fill-opacity: 0.82; stroke: var(--fons); stroke-width: 1.5; }
+.mapa-poble:hover circle { fill-opacity: 1; }
+.mapa-poble.triat circle { fill-opacity: 1; stroke: var(--tinta); stroke-width: 3; }
+.mapa-xifra {
+  font-family: var(--tipo-ui);
+  font-weight: 600;
+  font-size: 10px;
+  fill: var(--fons);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.mapa-llegenda { margin: 0.5rem 0; font-size: 0.78rem; color: var(--tinta-suau); }
+.mapa-llegenda .text-fr { display: block; }
+.mapa-pobles { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.mapa-pobles .boto-poble[hidden] { display: none; }
+.mapa-nota { margin: 0.5rem 0 0; font-size: 0.7rem; color: var(--tinta-suau); }
 
 /* --------------------------------------------------------------------
    Targeta: cartell a l'esquerra (amb banderola de categoria), cos a la dreta.

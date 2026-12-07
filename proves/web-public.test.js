@@ -762,6 +762,84 @@ test('franja: cada fila porta una miniatura que obre el cartell; sense cartell, 
 });
 
 
+// --- El mapa (D-18, ENC-017) ------------------------------------------------
+
+// Actes en quatre pobles (un amb la grafia francesa) i un sense poble conegut.
+var ACTES_MAPA = [
+  acte({ titol: 'Ceret 1', municipi: 'Ceret', data_inici: '2026-06-10', data_fi: '2026-06-10' }),
+  acte({ titol: 'Ceret 2', municipi: 'Céret', data_inici: '2026-06-11', data_fi: '2026-06-11' }),
+  acte({ titol: 'Ceret 3', municipi: 'Ceret', data_inici: '2026-06-12', data_fi: '2026-06-12', categoria: 'Teatre' }),
+  acte({ titol: 'Perpinyà 1', municipi: 'Perpinyà', comarca: 'Rosselló', data_inici: '2026-06-10', data_fi: '2026-06-10' }),
+  acte({ titol: 'Perpinyà 2', municipi: 'Perpignan', comarca: 'Rosselló', data_inici: '2026-06-13', data_fi: '2026-06-13' }),
+  acte({ titol: 'Prada 1', municipi: 'Prada', comarca: 'Conflent', data_inici: '2026-06-14', data_fi: '2026-06-14' }),
+  acte({ titol: 'Enlloc', municipi: 'Poble inventat', data_inici: '2026-06-15', data_fi: '2026-06-15' })
+];
+
+// Els botons de poble de sota el mapa, com a «nom nombre» (i [triat]).
+function botonsDePoble(p) {
+  return p.element('mapa-pobles').fills.map(function (boto) {
+    var text = boto.textContent;
+    if (boto.getAttribute('aria-pressed') === 'true') {
+      text = text + ' [triat]';
+    }
+    return text;
+  });
+}
+
+test('mapa: plegat d’entrada, un botó per poble de més a menys actes, i la nota dels sense poble', async function () {
+  var p = await paginaAmb(ACTES_MAPA);
+  assert.equal(p.element('mapa').hidden, false);
+  assert.equal(p.element('mapa').open, false);
+  assert.deepEqual(botonsDePoble(p), ['Ceret 3', 'Perpinyà 2', 'Prada 1']);
+  assert.equal(p.element('mapa-nombre-pobles').textContent, '(3 pobles · 3 communes)');
+  assert.equal(p.element('mapa-sense-lloc').hidden, false);
+  assert.equal(p.element('mapa-sense-lloc').textContent,
+    '1 acte sense poble al mapa · 1 événement sans commune sur la carte');
+  assert.match(p.element('mapa-dibuix').innerHTML, /data-municipi="Ceret"/);
+  assert.deepEqual(p.errors, []);
+});
+
+test('mapa: tocar un poble filtra la llista, ho escriu a l’adreça, i tornar-lo a tocar ho treu', async function () {
+  var p = await paginaAmb(ACTES_MAPA);
+  p.element('mapa-pobles').fills[1].dispara('click');
+  assert.equal(p.cercaActual(), '?municipi=Perpiny%C3%A0');
+  assert.deepEqual(titolsDeTotaLaLlista(p), ['Perpinyà 1', 'Perpinyà 2']);
+  assert.deepEqual(botonsDePoble(p), ['Ceret 3', 'Perpinyà 2 [triat]', 'Prada 1'],
+    'els altres pobles no desapareixen');
+  assert.equal(pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu').length, 1);
+  assert.equal(p.element('boto-obre-filtres').textContent.indexOf('(1)') !== -1, true);
+
+  p.element('mapa-pobles').fills[1].dispara('click');
+  assert.equal(p.cercaActual(), '');
+  assert.equal(titolsDeTotaLaLlista(p).length, 7);
+});
+
+test('mapa: el poble de l’adreça obre el mapa i filtra; el xip el treu', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_MAPA, cerca: '?municipi=Ceret&categoria=M%C3%BAsica' });
+  assert.equal(p.element('mapa').open, true);
+  assert.deepEqual(titolsDeTotaLaLlista(p), ['Ceret 1', 'Ceret 2']);
+  assert.deepEqual(botonsDePoble(p), ['Ceret 2 [triat]', 'Perpinyà 2', 'Prada 1']);
+  var xips = pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu');
+  assert.match(xips[0].textContent, /^Ceret/);
+  xips[0].dispara('click');
+  assert.equal(p.cercaActual(), '?categoria=M%C3%BAsica');
+  assert.deepEqual(titolsDeTotaLaLlista(p), ['Ceret 1', 'Perpinyà 1', 'Ceret 2', 'Perpinyà 2', 'Prada 1', 'Enlloc']);
+});
+
+test('mapa: amb la comarca triada, només hi surten els seus pobles', async function () {
+  var p = await paginaAmb(ACTES_MAPA);
+  pagina.triaComarca(p, 'Rosselló');
+  assert.deepEqual(botonsDePoble(p), ['Perpinyà 2']);
+  assert.equal(p.element('mapa-sense-lloc').hidden, true);
+  assert.match(p.element('mapa-dibuix').innerHTML, /mapa-comarca triada/);
+});
+
+test('mapa: sense cap acte publicat, el mapa no surt', async function () {
+  var p = await paginaAmb([]);
+  assert.equal(p.element('mapa').hidden, true);
+});
+
+
 // --- La fotografia del DOM --------------------------------------------------
 
 test('el DOM pintat és idèntic a la fotografia (proves/dades/web-public-dom.txt)', async function () {

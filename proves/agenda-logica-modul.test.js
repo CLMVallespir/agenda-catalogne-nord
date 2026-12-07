@@ -52,7 +52,7 @@ function titols(llista) {
 }
 
 // Sense cap filtre: '' a tot arreu (el sentinella des de l'ENC-009).
-var SENSE_FILTRES = { comarca: '', categoria: '', des: '', fins: '' };
+var SENSE_FILTRES = { comarca: '', municipi: '', categoria: '', des: '', fins: '' };
 
 
 // --- El mòdul ---------------------------------------------------------------
@@ -65,7 +65,7 @@ test('el mòdul exporta exactament les funcions i constants que la pàgina veu c
       assert.equal(String(p.ctx[nom]), String(logica[nom]), nom);
     }
   });
-  assert.equal(Object.keys(logica).length, 43);
+  assert.equal(Object.keys(logica).length, 48);
 });
 
 
@@ -112,16 +112,16 @@ test('esdevenimentsFiltrats combina comarca, categoria i dates, i no toca la lli
 
   assert.equal(logica.esdevenimentsFiltrats(llista, SENSE_FILTRES).length, 4);
   assert.deepEqual(titols(logica.esdevenimentsFiltrats(llista,
-    { comarca: 'Vallespir', categoria: '', des: '', fins: '' })),
+    { comarca: 'Vallespir', municipi: '', categoria: '', des: '', fins: '' })),
   ['Música V', 'Teatre V', 'Música V juliol']);
   assert.deepEqual(titols(logica.esdevenimentsFiltrats(llista,
-    { comarca: 'Vallespir', categoria: 'Música', des: '', fins: '' })),
+    { comarca: 'Vallespir', municipi: '', categoria: 'Música', des: '', fins: '' })),
   ['Música V', 'Música V juliol']);
   assert.deepEqual(titols(logica.esdevenimentsFiltrats(llista,
-    { comarca: '', categoria: 'Música', des: '2026-06-01', fins: '2026-06-30' })),
+    { comarca: '', municipi: '', categoria: 'Música', des: '2026-06-01', fins: '2026-06-30' })),
   ['Música V', 'Música R']);
   assert.deepEqual(titols(logica.esdevenimentsFiltrats(llista,
-    { comarca: 'Capcir', categoria: '', des: '', fins: '' })), []);
+    { comarca: 'Capcir', municipi: '', categoria: '', des: '', fins: '' })), []);
   assert.equal(JSON.stringify(llista), copia);
 });
 
@@ -179,14 +179,14 @@ function llegeix(cadena) {
 }
 
 test('filtres a l’adreça: ida i tornada de tots quatre', function () {
-  var estat = { comarca: 'Vallespir', categoria: 'Dansa i ball', des: '2026-12-12', fins: '2026-12-13' };
+  var estat = { comarca: 'Vallespir', municipi: '', categoria: 'Dansa i ball', des: '2026-12-12', fins: '2026-12-13' };
   var cadena = logica.escriuFiltresALURL(estat, '');
   assert.equal(cadena, '?comarca=Vallespir&categoria=Dansa+i+ball&des=2026-12-12&fins=2026-12-13');
   assert.deepEqual(llegeix(cadena), estat);
 });
 
 test('filtres a l’adreça: accents i espais (Rosselló, Patrimoni i tradicions)', function () {
-  var estat = { comarca: 'Rosselló', categoria: 'Patrimoni i tradicions', des: '', fins: '' };
+  var estat = { comarca: 'Rosselló', municipi: '', categoria: 'Patrimoni i tradicions', des: '', fins: '' };
   var cadena = logica.escriuFiltresALURL(estat, '');
   assert.equal(cadena, '?comarca=Rossell%C3%B3&categoria=Patrimoni+i+tradicions');
   assert.deepEqual(llegeix(cadena), estat);
@@ -194,15 +194,15 @@ test('filtres a l’adreça: accents i espais (Rosselló, Patrimoni i tradicions
 });
 
 test('filtres a l’adreça: només surt el paràmetre que té valor; sense cap, cadena buida', function () {
-  assert.equal(logica.escriuFiltresALURL({ comarca: '', categoria: 'Música', des: '', fins: '' }, ''),
+  assert.equal(logica.escriuFiltresALURL({ comarca: '', municipi: '', categoria: 'Música', des: '', fins: '' }, ''),
     '?categoria=M%C3%BAsica');
-  assert.equal(logica.escriuFiltresALURL({ comarca: '', categoria: '', des: '', fins: '' }, ''), '');
-  assert.equal(logica.escriuFiltresALURL({ comarca: '', categoria: '', des: '', fins: '' },
+  assert.equal(logica.escriuFiltresALURL({ comarca: '', municipi: '', categoria: '', des: '', fins: '' }, ''), '');
+  assert.equal(logica.escriuFiltresALURL({ comarca: '', municipi: '', categoria: '', des: '', fins: '' },
     '?comarca=Vallespir&des=2026-12-12'), '');
 });
 
 test('filtres a l’adreça: valors desconeguts o mal formats s’ignoren, mai un error', function () {
-  var buit = { comarca: '', categoria: '', des: '', fins: '' };
+  var buit = { comarca: '', municipi: '', categoria: '', des: '', fins: '' };
   assert.deepEqual(llegeix(''), buit);
   assert.deepEqual(llegeix('?comarca=Andorra&categoria=Opera'), buit);
   assert.deepEqual(llegeix('?comarca=vallespir&categoria=m%C3%BAsica'), buit);
@@ -211,28 +211,28 @@ test('filtres a l’adreça: valors desconeguts o mal formats s’ignoren, mai u
   assert.deepEqual(llegeix('?des=2026-13-99&fins=2026-02-30'), buit);
   assert.deepEqual(llegeix('?comarca=&categoria=&des=&fins='), buit);
   assert.deepEqual(llegeix('?comarca=Capcir&des=dema'),
-    { comarca: 'Capcir', categoria: '', des: '', fins: '' });
+    { comarca: 'Capcir', municipi: '', categoria: '', des: '', fins: '' });
   assert.equal(logica.esDataDeFiltre('2028-02-29'), true);
   assert.equal(logica.esDataDeFiltre('2027-02-29'), false);
   assert.equal(logica.esDataDeFiltre(null), false);
 });
 
 test('filtres a l’adreça: prova=1 i els altres paràmetres es conserven', function () {
-  var estat = { comarca: 'Vallespir', categoria: '', des: '', fins: '' };
+  var estat = { comarca: 'Vallespir', municipi: '', categoria: '', des: '', fins: '' };
   assert.equal(logica.escriuFiltresALURL(estat, '?prova=1'), '?prova=1&comarca=Vallespir');
   assert.equal(logica.escriuFiltresALURL(estat, '?prova=1&comarca=Capcir'), '?prova=1&comarca=Vallespir');
-  assert.equal(logica.escriuFiltresALURL({ comarca: '', categoria: '', des: '', fins: '' }, '?prova=1&des=2026-12-12'),
+  assert.equal(logica.escriuFiltresALURL({ comarca: '', municipi: '', categoria: '', des: '', fins: '' }, '?prova=1&des=2026-12-12'),
     '?prova=1');
   assert.equal(logica.escriuFiltresALURL(estat, '?utm_source=correu'), '?utm_source=correu&comarca=Vallespir');
 });
 
 test('filtres a l’adreça: l’ordre dels paràmetres és sempre el mateix', function () {
-  var estat = { comarca: 'Cerdanya', categoria: 'Música', des: '2026-12-01', fins: '2026-12-31' };
+  var estat = { comarca: 'Cerdanya', municipi: '', categoria: 'Música', des: '2026-12-01', fins: '2026-12-31' };
   var esperat = '?comarca=Cerdanya&categoria=M%C3%BAsica&des=2026-12-01&fins=2026-12-31';
   assert.equal(logica.escriuFiltresALURL(estat, '?fins=2026-01-01&des=2026-01-01&categoria=Dansa+i+ball&comarca=Capcir'),
     esperat);
   assert.equal(logica.escriuFiltresALURL(llegeix(esperat), ''), esperat);
-  assert.deepEqual(logica.PARAMETRES_FILTRE, ['comarca', 'categoria', 'des', 'fins']);
+  assert.deepEqual(logica.PARAMETRES_FILTRE, ['comarca', 'municipi', 'categoria', 'des', 'fins']);
 });
 
 
@@ -266,8 +266,8 @@ test('textRecompte: 0, 1, n i amb filtres', function () {
 
 test('hiHaFiltres: qualsevol dels quatre', function () {
   assert.equal(logica.hiHaFiltres(SENSE_FILTRES), false);
-  assert.equal(logica.hiHaFiltres({ comarca: '', categoria: '', des: '', fins: '2026-06-01' }), true);
-  assert.equal(logica.hiHaFiltres({ comarca: 'Capcir', categoria: '', des: '', fins: '' }), true);
+  assert.equal(logica.hiHaFiltres({ comarca: '', municipi: '', categoria: '', des: '', fins: '2026-06-01' }), true);
+  assert.equal(logica.hiHaFiltres({ comarca: 'Capcir', municipi: '', categoria: '', des: '', fins: '' }), true);
 });
 
 
@@ -299,13 +299,13 @@ test('intervalDeDrecera: cada dia de la setmana com a «avui»', function () {
 
 test('esDreceraActiva: només quan l’interval coincideix exactament', function () {
   var avui = data('2026-12-09');
-  var cap = { comarca: '', categoria: '', des: '2026-12-12', fins: '2026-12-13' };
+  var cap = { comarca: '', municipi: '', categoria: '', des: '2026-12-12', fins: '2026-12-13' };
   assert.equal(logica.esDreceraActiva('cap-de-setmana', cap, avui), true);
   assert.equal(logica.esDreceraActiva('setmana', cap, avui), false);
-  assert.equal(logica.esDreceraActiva('cap-de-setmana', { comarca: '', categoria: '', des: '2026-12-12', fins: '' }, avui), false);
+  assert.equal(logica.esDreceraActiva('cap-de-setmana', { comarca: '', municipi: '', categoria: '', des: '2026-12-12', fins: '' }, avui), false);
   // diumenge: avui, cap de setmana i aquesta setmana són el mateix dia
   var diumenge = data('2026-12-13');
-  var nomesAvui = { comarca: '', categoria: '', des: '2026-12-13', fins: '2026-12-13' };
+  var nomesAvui = { comarca: '', municipi: '', categoria: '', des: '2026-12-13', fins: '2026-12-13' };
   assert.deepEqual(logica.DRECERES.filter(function (nom) {
     return logica.esDreceraActiva(nom, nomesAvui, diumenge);
   }), ['avui', 'cap-de-setmana', 'setmana']);
@@ -318,7 +318,7 @@ test('comptaPerFaceta: cada faceta compta amb els altres filtres, no amb el seu'
     acte({ titol: 'c', comarca: 'Rosselló', categoria: 'Música', data_inici: '2026-06-12', data_fi: '2026-06-12' }),
     acte({ titol: 'd', comarca: 'Rosselló', categoria: 'Música', data_inici: '2026-07-12', data_fi: '2026-07-12' })
   ];
-  var estat = { comarca: 'Vallespir', categoria: 'Música', des: '2026-06-01', fins: '2026-06-30' };
+  var estat = { comarca: 'Vallespir', municipi: '', categoria: 'Música', des: '2026-06-01', fins: '2026-06-30' };
   assert.deepEqual(logica.comptaPerFaceta(llista, estat, 'comarca'), { '': 2, 'Vallespir': 1, 'Rosselló': 1 });
   assert.deepEqual(logica.comptaPerFaceta(llista, estat, 'categoria'), { '': 2, 'Música': 1, 'Teatre': 1 });
   assert.deepEqual(logica.comptaPerFaceta(llista, SENSE_FILTRES, 'comarca'), { '': 4, 'Vallespir': 2, 'Rosselló': 2 });
@@ -341,9 +341,9 @@ test('textIntervalDates: interval, només des, només fins', function () {
 
 test('nombreFiltresActius: l’interval de dates compta per un', function () {
   assert.equal(logica.nombreFiltresActius(SENSE_FILTRES), 0);
-  assert.equal(logica.nombreFiltresActius({ comarca: 'Capcir', categoria: '', des: '', fins: '' }), 1);
-  assert.equal(logica.nombreFiltresActius({ comarca: '', categoria: '', des: '2026-06-01', fins: '2026-06-02' }), 1);
-  assert.equal(logica.nombreFiltresActius({ comarca: 'Capcir', categoria: 'Música', des: '', fins: '2026-06-02' }), 3);
+  assert.equal(logica.nombreFiltresActius({ comarca: 'Capcir', municipi: '', categoria: '', des: '', fins: '' }), 1);
+  assert.equal(logica.nombreFiltresActius({ comarca: '', municipi: '', categoria: '', des: '2026-06-01', fins: '2026-06-02' }), 1);
+  assert.equal(logica.nombreFiltresActius({ comarca: 'Capcir', municipi: '', categoria: 'Música', des: '', fins: '2026-06-02' }), 3);
 });
 
 test('textBotoMostra: 0, 1 i n', function () {
@@ -413,9 +413,9 @@ test('darrerDiaDelBloc: si la primera setmana és buida, el bloc comença al pri
 
 test('esPotTallarLaLlista: només sense interval de dates', function () {
   assert.equal(logica.esPotTallarLaLlista(SENSE_FILTRES), true);
-  assert.equal(logica.esPotTallarLaLlista({ comarca: 'Capcir', categoria: 'Música', des: '', fins: '' }), true);
-  assert.equal(logica.esPotTallarLaLlista({ comarca: '', categoria: '', des: '2026-06-01', fins: '' }), false);
-  assert.equal(logica.esPotTallarLaLlista({ comarca: '', categoria: '', des: '', fins: '2026-06-01' }), false);
+  assert.equal(logica.esPotTallarLaLlista({ comarca: 'Capcir', municipi: '', categoria: 'Música', des: '', fins: '' }), true);
+  assert.equal(logica.esPotTallarLaLlista({ comarca: '', municipi: '', categoria: '', des: '2026-06-01', fins: '' }), false);
+  assert.equal(logica.esPotTallarLaLlista({ comarca: '', municipi: '', categoria: '', des: '', fins: '2026-06-01' }), false);
 });
 
 test('nombreDespresDelTall i textBotoMesActes', function () {

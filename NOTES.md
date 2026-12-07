@@ -272,6 +272,26 @@ protocol de coordinació.
   recurrent sense dates porta un avís i el mateix botó
   (`esRecurrentSenseDates()`). Cap motor no genera dates (§3): el curador
   decideix cada allargada.
+- **D-18 · 7 de desembre.** El web públic té un mapa dels actes, com el d'All
+  City (ENC-017): un plec «Mapa dels actes · Carte des événements» davant de
+  la franja, plegat d'entrada (`localStorage` recorda si el visitant l'obre),
+  amb un SVG de les cinc comarques i un cercle per poble, d'àrea proporcional
+  al nombre d'actes amb els filtres d'ara menys el del poble. Tocar un cercle,
+  o un dels botons de poble de sota (plegats a 12), filtra per aquell poble:
+  un cinquè filtre, `municipi`, a l'adreça (`?municipi=Ceret`), amb xip actiu
+  com els altres. **L'esquema no creix:** l'acte no porta coordenades; el
+  poble es busca pel camp `municipi` a una taula fixa, `mapa-dades.js` (les
+  226 comunes i Llívia, codi INSEE, noms català i francès, punt dins el
+  dibuix), i dues grafies del mateix poble són el mateix filtre
+  (`mateixPoble()`). Un acte amb un municipi que no hi és surt a la llista i
+  no al mapa, i el peu del mapa ho compta: s'arregla afegint la grafia a la
+  taula. Cap tesel·la, cap biblioteca, cap crida a fora, cap canvi de CSP.
+  Contorns d'IGN Admin Express 2018 (Licence Ouverte, citada al peu), noms
+  de `@etalab/decoupage-administratif`; 25 comunes sense comarca a
+  `eines/comarca-per-poble.js` (Fenolleda i alguna de l'Albera) es van
+  assignar a mà, i cap no té actes avui. Fora d'abast, a posta: zoom i
+  desplaçament, un punt per local i la columna lateral d'escriptori d'All
+  City.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -983,7 +1003,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-016.
+següent és l'ENC-018 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1003,6 +1023,7 @@ següent és l'ENC-016.
 | 013 | 2026-12-06 | Selecció de la setmana, pas 1 | `seleccio.js`: fins a sis actes amb cartell dels set dies que venen, per nivells (organització, categoria) i 2 per comarca, només sense filtres; 16 organitzacions preferides del propietari, i una plaça que els nivells 1 i 2 no omplen queda buida; 80 proves |
 | 014 | 2026-12-06 | L'organitzador de l'ADT66 sense noms privats | `organitzadorDeContacte()` a `mapeja-adt66.js`; 39 files d'`events.json` i 112 de `pendents.json` netejades amb la mateixa regla (28 i 84 buides); 4 casos nous a la bateria; esperat de la passada regenerat (només `associacio`) |
 | 015 | 2026-12-06 | La llista tallada a una setmana (D-15) | `darrerDiaDelBloc()` a `agenda-logica.js`: set dies o 30 actes, dies sencers; botó «Mostra més actes (N)»; sense tall amb interval de dates; `#d-…` desplega fins al dia; la franja, al davant, en files compactes amb miniatura i plegada a tres; 81 proves al web públic i la lògica |
+| 017 | 2026-12-07 | El mapa dels actes (D-18) | `mapa.js` + `mapa-dades.js`: SVG de comarques, un cercle per poble, filtre `municipi` a l'adreça; 227 punts, els 92 municipis d'`events.json` i `pendents.json` hi troben poble; 14 proves noves a `proves/mapa-pobles.test.js` i 5 a la pàgina |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
