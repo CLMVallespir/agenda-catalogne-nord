@@ -253,6 +253,18 @@ protocol de coordinació.
   «Exposicions i activitats que duren · Expositions et activités au long
   cours»: el vell («Activitats recurrents… cursos, tallers i mercats») no
   deia el que hi ha, que són sobretot exposicions.
+- **D-16 · 7 de desembre.** `curador.html` té una segona pestanya,
+  «Publicats que duren», per corregir o despublicar els actes d'`events.json`
+  que van a la caixa del web (`esActeQueDura()` a `curador-cua.js`:
+  `periodicitat` o més de 5 dies, també sense dates). Només aquests: els
+  puntuals passen pel web pocs dies i no ho necessiten. Escriu **només**
+  `events.json`, al mateix lloc (`substitueixPublicat()`) o traient l'acte
+  (`treuPublicat()`), d'una en una i mai alhora que la cua d'escriptura. La
+  fila `publicat` de `pendents.json` no es toca: és la que evita que l'ADT66
+  torni a oferir un acte despublicat. No desa dates dolentes
+  (`errorDeDates()`) ni un cartell nou de fora del Cloudinary de l'agenda
+  (D-07). Ho va demanar el propietari: no hi havia cap manera d'arreglar un
+  acte publicat sense editar el JSON a mà.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):

@@ -300,6 +300,10 @@
      l'esquerra perquè no es pugui confondre mai amb una casella
      editable, que aquí totes són blanques i amb vora grisa.
   --------------------------------------------------------------------- */
+  .pestanyes { display: flex; gap: 0.5rem; margin: 1rem 0; }
+  .pestanya[aria-pressed="true"] { background: var(--tinta); color: var(--fons); }
+  .explica-publicats { color: var(--tinta-suau); font-size: 0.9rem; }
+
   .nota-curador {
     margin: 0 0 0.7rem;
     padding: 0.45rem 0.7rem;
@@ -374,9 +378,24 @@
   </section>
 
   <main class="contingut">
-    <p id="recompte" class="recompte" hidden></p>
-    <p id="missatge-estat" class="missatge-estat">Carregant la cua…</p>
-    <div id="llista-pendents"></div>
+    <!-- Dues pestanyes: la cua (pendents.json) i els publicats que duren
+         (events.json, curador.js: carregaPublicats). -->
+    <nav class="pestanyes" aria-label="Pestanyes">
+      <button type="button" id="pestanya-cua" class="boto pestanya" aria-pressed="true">Cua</button>
+      <button type="button" id="pestanya-publicats" class="boto pestanya" aria-pressed="false">Publicats que duren</button>
+    </nav>
+
+    <section id="seccio-cua">
+      <p id="recompte" class="recompte" hidden></p>
+      <p id="missatge-estat" class="missatge-estat">Carregant la cua…</p>
+      <div id="llista-pendents"></div>
+    </section>
+
+    <section id="seccio-publicats" hidden>
+      <p class="explica-publicats">Les exposicions i activitats que duren, ja publicades: corregeix-les o despublica-les. Els canvis van directament al web.</p>
+      <p id="missatge-publicats" class="missatge-estat"></p>
+      <div id="llista-publicats"></div>
+    </section>
   </main>
 
 <script src="curador-cua.js"></script>
