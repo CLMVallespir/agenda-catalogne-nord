@@ -5083,5 +5083,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.607Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-concert-de-nadal",
+    "titol": "Concert de Nadal",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "17:00",
+    "lloc": "EGLISE SAINT-JACQUESRue de l'église",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Es tracta d'un concert solidari amb motiu de les festes de Nadal. Al final del concert es proposa una participació lliure, en forma de col·lecta, i la totalitat dels donatius recollits es destinarà a les associacions locals Canet Sourire i La Rose Canétoise.",
+    "descripcio_fr": "Il s'agit d'un concert solidaire à l'occasion des fêtes de Noël. À l'issue du concert, une participation libre, sous forme de quête, est proposée, et l'intégralité des dons récoltés sera reversée aux associations locales Canet Sourire et La Rose Canétoise.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678806/AFFICHE-CONCERT-DE-NOEL_fpb6ed.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.609Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-rifle-cerbere-festivites",
+    "titol": "Rifle Cerbère Festivités",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "15:00",
+    "lloc": "Route d'Espagne",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L'associació Cerbère Festivités proposa reviure l'ambient de les tradicionals rifles catalanes. A mesura que es van traient els números, creix l'expectació, s'omplen els cartrons i cadascú espera aconseguir la combinació guanyadora. L'activitat és oberta tant a jugadors experimentats com a persones curioses per conèixer aquesta tradició popular, i reuneix totes les generacions. Es tracta d'un moment per divertir-se, animar els participants i compartir una estona de complicitat en l'esperit de la festa.",
+    "descripcio_fr": "L'association Cerbère Festivités propose de faire revivre l'ambiance des traditionnelles rifles catalanes. À mesure que les numéros sortent, l'attente grandit, les cartons se remplissent et chacun espère obtenir la combinaison gagnante. L'activité est ouverte aussi bien aux joueurs expérimentés qu'aux personnes curieuses de découvrir cette tradition populaire, et réunit toutes les générations. C'est un moment pour se divertir, encourager les participants et partager une parenthèse de complicité dans l'esprit de la fête.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796678807/rifle-84_favsob.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.615Z",
+    "periodicitat": ""
   }
 ]
