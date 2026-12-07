@@ -402,6 +402,114 @@ function podaEventsPassats(events, avui) {
 }
 
 
+// --- Els publicats que duren (pestanya «Publicats que duren») ---------------
+// Les exposicions i activitats que duren són a events.json setmanes o mesos,
+// i un error de dades s'hi veu cada dia. Aquesta pestanya les deixa corregir
+// o despublicar sense passar per la cua. Treballa NOMÉS amb events.json:
+// la fila «publicat» de pendents.json no es toca (fa de memòria perquè
+// l'ADT66 no la torni a oferir, també si l'acte es despublica).
+
+// Bessó de DIES_LLARGA_DURADA a agenda-logica.js: un acte de més d'aquests
+// dies surt a la caixa «Exposicions i activitats que duren» del web.
+var DIES_QUE_DUREN = 5;
+
+// El text exacte de l'error quan l'acte ja no és a events.json tal com
+// s'havia llegit (algú l'ha canviat o tret mentrestant).
+var JA_NO_ES_PUBLICAT = 'L’acte ja no era a events.json tal com l’havies obert: torna a carregar la pestanya.';
+
+// ------------------------------------------------------------
+// Diu si un acte publicat va a la caixa dels que duren: té periodicitat,
+// o dura més de DIES_QUE_DUREN dies. Un acte amb periodicitat i sense
+// dates també hi compta: és a events.json però no surt enlloc, i és
+// justament el que s'ha d'arreglar.
+// ------------------------------------------------------------
+function esActeQueDura(fila) {
+  if (typeof fila.periodicitat === 'string' && fila.periodicitat.trim() !== '') {
+    return true;
+  }
+  if (!esData(fila.data_inici) || !esData(fila.data_fi)) {
+    return false;
+  }
+  var dies = (Date.parse(fila.data_fi) - Date.parse(fila.data_inici)) / 86400000;
+  return dies > DIES_QUE_DUREN;
+}
+
+// ------------------------------------------------------------
+// Els actes d'events.json que duren, en una llista nova: primer els que
+// no tenen data d'inici (no surten al web), després pel que s'acaba abans.
+// ------------------------------------------------------------
+function actesQueDuren(events) {
+  var triats = events.filter(esActeQueDura);
+  triats.sort(function (a, b) {
+    var aSenseData = !esData(a.data_inici);
+    var bSenseData = !esData(b.data_inici);
+    if (aSenseData !== bSenseData) {
+      if (aSenseData) {
+        return -1;
+      }
+      return 1;
+    }
+    var fiA = darrerDiaDeLActe(a);
+    var fiB = darrerDiaDeLActe(b);
+    if (fiA < fiB) {
+      return -1;
+    }
+    if (fiA > fiB) {
+      return 1;
+    }
+    return 0;
+  });
+  return triats;
+}
+
+// ------------------------------------------------------------
+// Diu què falla a les dates d'un acte corregit, o '' si són bones: totes
+// dues AAAA-MM-DD i la fi no abans de l'inici. Sense data d'inici, l'acte
+// no surt al web; sense data de fi, no caduca mai.
+// ------------------------------------------------------------
+function errorDeDates(fila) {
+  if (!esData(fila.data_inici)) {
+    return 'Falta la data d’inici (AAAA-MM-DD): sense, l’acte no surt al web.';
+  }
+  if (!esData(fila.data_fi)) {
+    return 'Falta la data de fi (AAAA-MM-DD): sense, l’acte no s’acaba mai.';
+  }
+  if (fila.data_fi < fila.data_inici) {
+    return 'La data de fi és anterior a la d’inici.';
+  }
+  return '';
+}
+
+// ------------------------------------------------------------
+// Torna events.json amb l'acte `original` substituït per `corregit`, a la
+// mateixa posició. Llista nova; la d'entrada no es toca. Si l'acte ja no
+// hi és tal com era, peta amb JA_NO_ES_PUBLICAT.
+// ------------------------------------------------------------
+function substitueixPublicat(events, original, corregit) {
+  var index = trobaIndex(events, original);
+  if (index === -1) {
+    throw new Error(JA_NO_ES_PUBLICAT);
+  }
+  var copia = events.slice();
+  copia[index] = corregit;
+  return copia;
+}
+
+// ------------------------------------------------------------
+// Torna events.json sense l'acte `original`. Llista nova; si l'acte ja no
+// hi és tal com era, peta amb JA_NO_ES_PUBLICAT.
+// ------------------------------------------------------------
+function treuPublicat(events, original) {
+  var index = trobaIndex(events, original);
+  if (index === -1) {
+    throw new Error(JA_NO_ES_PUBLICAT);
+  }
+  var copia = events.slice();
+  copia.splice(index, 1);
+  return copia;
+}
+
+
 // --- Per a Node -------------------------------------------------------------
 
 // Al navegador `module` no existeix i les funcions de dalt ja són globals;
@@ -426,6 +534,13 @@ if (typeof module !== 'undefined' && module.exports) {
     esCaducada: esCaducada,
     darrerDiaDeLActe: darrerDiaDeLActe,
     esData: esData,
-    podaEventsPassats: podaEventsPassats
+    podaEventsPassats: podaEventsPassats,
+    DIES_QUE_DUREN: DIES_QUE_DUREN,
+    JA_NO_ES_PUBLICAT: JA_NO_ES_PUBLICAT,
+    esActeQueDura: esActeQueDura,
+    actesQueDuren: actesQueDuren,
+    errorDeDates: errorDeDates,
+    substitueixPublicat: substitueixPublicat,
+    treuPublicat: treuPublicat
   };
 }

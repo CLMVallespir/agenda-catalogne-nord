@@ -795,3 +795,124 @@ test('marcaRebutjadaALaCua: si la fila ja no hi és, peta amb el text de sempre'
     p.pag.ctx.marcaRebutjadaALaCua(f.mig)([f.abans, f.despres]);
   }, { message: JA_NO_HI_ES });
 });
+
+
+// --- Pestanya «Publicats que duren» --------------------------------------------
+
+// Una exposició llarga a events.json i un acte puntual.
+function dosPublicats() {
+  return {
+    expo: filaEvent({
+      id: '2026-11-01-expo-a-ceret', titol: 'Expo a Ceret', data_inici: '2026-11-01',
+      data_fi: '2027-02-28', categoria: 'Exposició'
+    }),
+    puntual: filaEvent({ id: '2026-11-20-ball', titol: 'Ball', data_inici: '2026-11-20', data_fi: '2026-11-20' })
+  };
+}
+
+// Els camps editables d'un acte d'events.json, amb `canvis` al damunt.
+function campsDe(acte, canvis) {
+  var camps = pagina.campsEditables(acte);
+  Object.keys(canvis || {}).forEach(function (nom) {
+    camps[nom] = canvis[nom];
+  });
+  return camps;
+}
+
+test('publicats: la pestanya pinta només els actes que duren', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.puntual, d.expo]);
+  await p.pag.ctx.carregaPublicats();
+  assert.equal(p.pag.element('llista-publicats').fills.length, 1);
+  assert.equal(p.pag.element('missatge-publicats').textContent, '1 exposicions i activitats que duren, publicades.');
+  assert.deepEqual(p.diposit.registre, ['GET events.json']);
+});
+
+test('publicats: «Desa els canvis» substitueix l’acte al seu lloc, en un sol commit, i pendents.json no es toca', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.puntual, d.expo]);
+  var fitxa = pagina.creaFitxaFalsa(campsDe(d.expo, { titol: 'Exposició a Ceret', data_fi: '2027-03-31' }));
+
+  var desat = pla(await p.pag.ctx.desaPublicat(fitxa, d.expo));
+
+  assert.deepEqual(p.diposit.registre, ['GET events.json', 'PUT events.json']);
+  assert.deepEqual(p.diposit.commits, ['Corregeix Exposició a Ceret']);
+  var esperat = filaEvent({
+    id: '2026-11-01-exposicio-a-ceret', titol: 'Exposició a Ceret', data_inici: '2026-11-01',
+    data_fi: '2027-03-31', categoria: 'Exposició'
+  });
+  assert.equal(p.diposit.text('events.json'), textDe([d.puntual, esperat]));
+  assert.deepEqual(desat, esperat);
+  assert.equal(fitxa.avis.textContent, 'Desat.');
+});
+
+test('publicats: unes dates dolentes no s’escriuen', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.expo]);
+  var fitxa = pagina.creaFitxaFalsa(campsDe(d.expo, { data_inici: '' }));
+  assert.equal(await p.pag.ctx.desaPublicat(fitxa, d.expo), null);
+  assert.deepEqual(p.diposit.registre, []);
+  assert.match(fitxa.avis.textContent, /data d’inici/);
+});
+
+test('publicats: un cartell nou de fora del Cloudinary de l’agenda no s’escriu (D-07)', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.expo]);
+  var fitxa = pagina.creaFitxaFalsa(campsDe(d.expo, { imatge_url: 'https://exemple.com/cartell.jpg' }));
+  assert.equal(await p.pag.ctx.desaPublicat(fitxa, d.expo), null);
+  assert.deepEqual(p.diposit.registre, []);
+  assert.match(fitxa.avis.textContent, /Cloudinary de l’agenda/);
+});
+
+test('publicats: si algú ha canviat l’acte mentrestant, no s’escriu res', async function () {
+  var d = dosPublicats();
+  var canviat = filaEvent({
+    id: '2026-11-01-expo-a-ceret', titol: 'Expo a Ceret', data_inici: '2026-11-01',
+    data_fi: '2027-02-28', categoria: 'Exposició', hora: '10:00'
+  });
+  var p = await preparaPagina([], [canviat]);
+  var fitxa = pagina.creaFitxaFalsa(campsDe(d.expo, { titol: 'Nou' }));
+  assert.equal(await p.pag.ctx.desaPublicat(fitxa, d.expo), null);
+  assert.deepEqual(p.diposit.registre, ['GET events.json']);
+  assert.match(fitxa.avis.textContent, /ja no era a events.json/);
+});
+
+test('publicats: «Despublica» treu l’acte d’events.json i deixa pendents.json com era', async function () {
+  var d = dosPublicats();
+  var filaDeLaCua = filaPendent({ titol: 'Expo a Ceret', estat: 'publicat', nota_curador: '[ADT66 id: 7]' });
+  var p = await preparaPagina([filaDeLaCua], [d.puntual, d.expo]);
+  var fitxa = pagina.creaFitxaFalsa(campsDe(d.expo));
+
+  await p.pag.ctx.despublica(fitxa, d.expo);
+
+  assert.match(p.pag.confirmacions[0], /Despublicar «Expo a Ceret»/);
+  assert.deepEqual(p.diposit.registre, ['GET events.json', 'PUT events.json']);
+  assert.deepEqual(p.diposit.commits, ['Despublica Expo a Ceret']);
+  assert.equal(p.diposit.text('events.json'), textDe([d.puntual]));
+  assert.equal(p.diposit.text('pendents.json'), textDe([filaDeLaCua]));
+  assert.equal(fitxa.retirat, true);
+});
+
+test('publicats: sense confirmació o sense testimoni, no s’escriu res', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.expo]);
+  p.pag.respostaConfirm = false;
+  await p.pag.ctx.despublica(pagina.creaFitxaFalsa(campsDe(d.expo)), d.expo);
+  p.pag.ctx.TESTIMONI = '';
+  await p.pag.ctx.desaPublicat(pagina.creaFitxaFalsa(campsDe(d.expo, { titol: 'X' })), d.expo);
+  assert.deepEqual(p.diposit.registre, []);
+});
+
+test('publicats: mentre la cua d’escriptura desa, la correcció espera; i la cua no s’encalla', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.expo]);
+  p.pag.ctx.DESANT = true;
+  var fitxa = pagina.creaFitxaFalsa(campsDe(d.expo, { titol: 'Expo corregida' }));
+  var promesa = p.pag.ctx.desaPublicat(fitxa, d.expo);
+  await new Promise(function (resolt) { setImmediate(resolt); });
+  assert.deepEqual(p.diposit.registre, [], 'espera que acabi la cua');
+  p.pag.ctx.DESANT = false;
+  await promesa;
+  assert.deepEqual(p.diposit.commits, ['Corregeix Expo corregida']);
+  assert.equal(p.pag.ctx.DESANT, false);
+});

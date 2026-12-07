@@ -43,11 +43,13 @@ test('el mòdul exporta exactament el que la pàgina veu com a globals', async f
   assert.equal(pag.ctx.JA_NO_HI_ES, cua.JA_NO_HI_ES);
   assert.equal(pag.ctx.JA_PUBLICAT, cua.JA_PUBLICAT);
   assert.deepEqual(Object.keys(cua).sort(), [
-    'JA_NO_HI_ES', 'JA_PUBLICAT', 'afegeixAPublicats', 'combinaTransformacions',
-    'creaFilaPublicada', 'darrerDiaDeLActe', 'esCaducada', 'esData', 'esDelNostreCloudinary',
+    'DIES_QUE_DUREN', 'JA_NO_ES_PUBLICAT', 'JA_NO_HI_ES', 'JA_PUBLICAT', 'actesQueDuren',
+    'afegeixAPublicats', 'combinaTransformacions',
+    'creaFilaPublicada', 'darrerDiaDeLActe', 'errorDeDates', 'esActeQueDura', 'esCaducada',
+    'esData', 'esDelNostreCloudinary',
     'filesPendents', 'idJaPublicat', 'marcaRebutjadaALaCua', 'missatgeDeLot',
-    'podaEventsPassats', 'substitueixPerPublicada', 'treuDeLaCua', 'trobaIndex',
-    'variantsDeCartell'
+    'podaEventsPassats', 'substitueixPerPublicada', 'substitueixPublicat', 'treuDeLaCua',
+    'treuPublicat', 'trobaIndex', 'variantsDeCartell'
   ]);
 });
 
@@ -179,4 +181,51 @@ test('afegeixAPublicats: un id que ja hi és peta amb el text i l’id; un id bu
   var sensePata = filaEvent({ id: '', data_inici: '', data_fi: '' });
   var altreSensePata = [filaEvent({ id: '', titol: 'Un altre', data_inici: '', data_fi: '' })];
   assert.equal(cua.afegeixAPublicats(sensePata)(altreSensePata).length, 2);
+});
+
+
+// --- Els publicats que duren ----------------------------------------------------
+
+test('esActeQueDura: periodicitat, o més de cinc dies; amb periodicitat i sense dates, també', function () {
+  assert.equal(cua.DIES_QUE_DUREN, 5);
+  assert.equal(cua.esActeQueDura(filaEvent({ data_inici: '2026-11-01', data_fi: '2026-11-06' })), false, 'cinc dies');
+  assert.equal(cua.esActeQueDura(filaEvent({ data_inici: '2026-11-01', data_fi: '2026-11-07' })), true, 'sis dies');
+  assert.equal(cua.esActeQueDura(filaEvent({ periodicitat: 'cada setmana' })), true);
+  assert.equal(cua.esActeQueDura(filaEvent({ data_inici: '', data_fi: '', periodicitat: 'cada setmana' })), true);
+  assert.equal(cua.esActeQueDura(filaEvent({ data_inici: '', data_fi: '' })), false);
+});
+
+test('actesQueDuren: primer els que no tenen data, després pel que s’acaba abans', function () {
+  var events = [
+    filaEvent({ titol: 'Fins al març', data_inici: '2026-11-01', data_fi: '2027-03-01' }),
+    filaEvent({ titol: 'Puntual' }),
+    filaEvent({ titol: 'Sense dates', data_inici: '', data_fi: '', periodicitat: 'cada setmana' }),
+    filaEvent({ titol: 'Fins al gener', data_inici: '2026-11-01', data_fi: '2027-01-10' })
+  ];
+  assert.deepEqual(cua.actesQueDuren(events).map(function (e) { return e.titol; }),
+    ['Sense dates', 'Fins al gener', 'Fins al març']);
+  assert.equal(events[0].titol, 'Fins al març', 'la llista d’entrada no es toca');
+});
+
+test('errorDeDates: inici, fi i ordre', function () {
+  assert.equal(cua.errorDeDates(filaEvent({ data_inici: '2026-12-07', data_fi: '2027-06-30' })), '');
+  assert.match(cua.errorDeDates(filaEvent({ data_inici: '', data_fi: '2027-06-30' })), /data d’inici/);
+  assert.match(cua.errorDeDates(filaEvent({ data_inici: '2026-12-07', data_fi: '' })), /data de fi/);
+  assert.match(cua.errorDeDates(filaEvent({ data_inici: '2026-12-07', data_fi: '2026-12-01' })), /anterior/);
+});
+
+test('substitueixPublicat i treuPublicat: al seu lloc, llista nova, i peten si l’acte ha canviat', function () {
+  var a = filaEvent({ titol: 'A' });
+  var b = filaEvent({ titol: 'B' });
+  var c = filaEvent({ titol: 'C' });
+  var events = [a, b, c];
+  var bCorregit = filaEvent({ titol: 'B corregit' });
+
+  assert.deepEqual(cua.substitueixPublicat(events, b, bCorregit), [a, bCorregit, c]);
+  assert.deepEqual(cua.treuPublicat(events, b), [a, c]);
+  assert.deepEqual(events, [a, b, c]);
+
+  var bCanviat = filaEvent({ titol: 'B', hora: '23:00' });
+  assert.throws(function () { cua.substitueixPublicat(events, bCanviat, bCorregit); }, { message: cua.JA_NO_ES_PUBLICAT });
+  assert.throws(function () { cua.treuPublicat(events, bCanviat); }, { message: cua.JA_NO_ES_PUBLICAT });
 });

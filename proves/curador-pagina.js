@@ -151,6 +151,9 @@ ElementFals.prototype.getAttribute = function (nom) {
   }
   return null;
 };
+ElementFals.prototype.removeAttribute = function (nom) {
+  delete this.atributs[nom];
+};
 ElementFals.prototype.addEventListener = function () {};
 ElementFals.prototype.remove = function () {
   this.retirat = true;
