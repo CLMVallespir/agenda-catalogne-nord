@@ -757,7 +757,7 @@ function creaSeccioDia(textData, avui) {
 // d'entrada, només les primeres (les que s'acaben abans); el botó de sota
 // hi posa la resta. Ha d'ocupar menys que la tria de la setmana: un acte
 // recurrent es pot trobar qualsevol altre dia, un de puntual no.
-var MAX_FRANJA_PLEGADA = 4;
+var MAX_FRANJA_PLEGADA = 3;
 
 // Les targetes de la franja d'ara, ja ordenades (per al botó de desplegar).
 var franjaOrdenada = [];
@@ -814,12 +814,13 @@ function pintaFranjaLlarga(llargs) {
   franja.hidden = false;
 }
 
-// Una fila compacta de la franja: un <details> natiu. Tancat, el títol i
-// una línia (municipi i «cada dissabte» o «Fins al …»); obert, les
-// descripcions, l'organitzador i l'enllaç a la font. Sense cartell.
+// Una fila compacta de la franja: una miniatura petita del cartell i un
+// <details> natiu. Tancat, el títol i una línia (municipi i «cada dissabte»
+// o «Fins al …»); obert, les descripcions, l'organitzador i la font.
 function creaFilaRecurrent(e) {
   var article = document.createElement('article');
   article.className = 'fila-recurrent';
+  article.appendChild(creaMiniCartell(e));
   var plec = document.createElement('details');
   var resum = document.createElement('summary');
 
@@ -843,6 +844,24 @@ function creaFilaRecurrent(e) {
   }
   article.appendChild(plec);
   return article;
+}
+
+// La miniatura d'una fila compacta: el mateix botó que obre el visor que a
+// les targetes, en petit; sense cartell, la icona de la categoria.
+function creaMiniCartell(e) {
+  var marc = document.createElement('div');
+  marc.className = 'mini-cartell';
+  if (e.imatge_url) {
+    marc.appendChild(creaBotoCartell(e));
+    return marc;
+  }
+  marc.classList.add('sense-imatge');
+  var icona = document.createElement('span');
+  icona.className = 'icona-categoria';
+  icona.setAttribute('aria-hidden', 'true');
+  icona.innerHTML = iconaCategoria(e.categoria);
+  marc.appendChild(icona);
+  return marc;
 }
 
 // La línia de sota del títol d'una fila compacta: municipi · quan.

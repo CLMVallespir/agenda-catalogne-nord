@@ -711,16 +711,16 @@ function cincExposicions() {
   return llista;
 }
 
-test('franja: d’entrada, en files compactes, les quatre que s’acaben abans, i el botó amb el total', async function () {
+test('franja: d’entrada, en files compactes, les tres que s’acaben abans, i el botó amb el total', async function () {
   var p = await paginaAmb(cincExposicions());
-  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'), ['Fins al 1', 'Fins al 2', 'Fins al 3', 'Fins al 4']);
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'), ['Fins al 1', 'Fins al 2', 'Fins al 3']);
   var boto = p.element('boto-mes-franja');
   assert.equal(boto.hidden, false);
   assert.equal(boto.textContent, 'Veure-les totes (5) · Les voir toutes (5)');
   var files = pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent');
-  assert.equal(files.length, 4);
-  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'div', 'imatge-esdeveniment').length, 0, 'sense cartell');
-  assert.equal(files[0].fills[0].etiqueta, 'details', 'es desplega sense JS');
+  assert.equal(files.length, 3);
+  assert.equal(pagina.cerca(p, 'llista-llarga-durada', 'div', 'imatge-esdeveniment').length, 0, 'cap cartell gran');
+  assert.equal(files[0].fills[1].etiqueta, 'details', 'es desplega sense JS');
   var meta = pagina.cerca(p, 'llista-llarga-durada', 'p', 'meta-compacta');
   assert.equal(meta[0].textContent, 'Fins a l’1 de juliol · Jusqu’au 1er juillet');
 });
@@ -732,17 +732,33 @@ test('franja: el botó hi posa la resta, hi porta el focus i desapareix', async 
     ['Fins al 1', 'Fins al 2', 'Fins al 3', 'Fins al 4', 'Fins al 5']);
   assert.equal(p.element('boto-mes-franja').hidden, true);
   var targetes = pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent');
-  assert.equal(targetes[4].enfocat, 1);
+  assert.equal(targetes[3].enfocat, 1);
 });
 
-test('franja: amb quatre o menys no hi ha botó, i un filtre la torna a plegar', async function () {
-  var p = await paginaAmb(cincExposicions().slice(0, 4));
+test('franja: amb tres o menys no hi ha botó, i un filtre la torna a plegar', async function () {
+  var p = await paginaAmb(cincExposicions().slice(0, 3));
   assert.equal(p.element('boto-mes-franja').hidden, true);
   var q = await paginaAmb(cincExposicions());
   q.element('boto-mes-franja').dispara('click');
   pagina.triaComarca(q, 'Vallespir');
-  assert.equal(pagina.titolsPintats(q, 'llista-llarga-durada').length, 4);
+  assert.equal(pagina.titolsPintats(q, 'llista-llarga-durada').length, 3);
   assert.equal(q.element('boto-mes-franja').hidden, false);
+});
+
+
+test('franja: cada fila porta una miniatura que obre el cartell; sense cartell, la icona', async function () {
+  var p = await paginaAmb([
+    acte({ titol: 'Amb cartell', data_inici: '2026-05-01', data_fi: '2026-07-01', imatge_url: 'https://res.cloudinary.com/clm-agenda/image/upload/a.webp' }),
+    acte({ titol: 'Sense cartell', data_inici: '2026-05-01', data_fi: '2026-07-02', categoria: 'Exposició' })
+  ]);
+  var minis = pagina.cerca(p, 'llista-llarga-durada', 'div', 'mini-cartell');
+  assert.equal(minis.length, 2);
+  var boto = minis[0].fills[0];
+  assert.equal(boto.classList.contains('obre-cartell'), true);
+  boto.dispara('click');
+  assert.equal(p.element('visor-cartell').hidden, false);
+  assert.equal(p.element('visor-imatge').src, 'https://res.cloudinary.com/clm-agenda/image/upload/a.webp');
+  assert.equal(minis[1].classList.contains('sense-imatge'), true);
 });
 
 
