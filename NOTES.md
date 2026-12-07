@@ -204,7 +204,8 @@ protocol de coordinació.
   `filaSegura()`; `triaFilesDelCorreu()` en treu les que ja han passat
   (`esCaducada()`, en còpia literal) i les que ja són a la cua amb el mateix
   `id` + `titol` + `municipi`, sigui quin sigui l'estat (un acte rebutjat no
-  torna amb el butlletí següent; la resta s'encua, si dubtes, encua), i les
+  torna amb el butlletí següent; la resta s'encua, si dubtes, encua; des de
+  D-17, un `publicat` amb una altra hora, lloc o data de fi entra), i les
   que sobren del sostre de D-09, començant per les més llunyanes. Totes les
   files d'un correu entren en un sol commit. Les notes diuen «Correu amb N
   actes», quin cartell ha triat el model quan n'hi havia per triar, i l'URL
@@ -296,8 +297,14 @@ protocol de coordinació.
   no rep avisos (la pestanya no toca la fila `publicat`). Els actes puntuals
   no en reben: no tenen on corregir-se. Les excepcions d'una sola data
   (anul·lació o canvi d'hora d'una setmana) no tenen camp: van escrites a les
-  dues descripcions, i si cal, una fila puntual per al dia. El correu no hi
-  entra: les demandes de canvi per correu les aplica el curador a mà.
+  dues descripcions, i si cal, una fila puntual per al dia. **Pel correu**, el
+  Worker ja no llença com a repetit un acte `publicat` que torna amb una altra
+  `hora`, un altre `lloc` o una altra `data_fi`: l'encua amb l'avís «Possible
+  canvi d'un acte publicat» (`canvisDUnPublicat()` dins
+  `triaFilesDelCorreu()`), i el curador l'aplica a mà. Les descripcions no es
+  comparen, perquè el model les escriu diferent cada cop i un butlletí que
+  repeteix l'acte no ha d'entrar. Una anul·lació d'un acte sencer no es caça:
+  el curador la llegeix a l'arxiu.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -991,6 +998,9 @@ no la línia.
   es munta sobre `CAMPS`.
 
 **Fora del repositori (Miquel)**
+
+- Enganxar el Worker al tauler de Cloudflare amb el canvi del correu de D-17
+  (`canvisDUnPublicat()`): és al repositori des del 7 de desembre de 2026.
 
 - Revocar la clau de Gemini i treure qualsevol `GEMINI_API_KEY` dels Secrets de
   Cloudflare i dels d'Actions.
