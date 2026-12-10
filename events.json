@@ -4399,5 +4399,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.650Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-animacions-de-nadal",
+    "titol": "Animacions de Nadal",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "10:00",
+    "lloc": "Place de la République",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "El Mercat de Nadal de Prada reuneix artesans, creadors, productors i expositors d'aquí i d'altres llocs, amb productes de proximitat per fer regals i preparar els àpats de festa. Durant tota la jornada hi ha també una fira amb nombroses atraccions, una visita del Pare Noel per trobar-se amb els infants i estands de begudes i menjar de les associacions. Hi ha jocs de fusta de La CASE du JEU, una passejada en poni per als més petits i un concert del grup Les Accordés. Les animacions es fan a la plaça de la République i, en cas de mal temps, es traslladen a la Halle des Sports, a la Plaine Saint-Martin.",
+    "descripcio_fr": "Le Marché de Noël de Prada réunit artisans, créateurs, producteurs et exposants d'ici et d'ailleurs, avec des produits de proximité pour offrir des cadeaux et préparer les repas de fête. Toute la journée, une fête foraine avec de nombreuses attractions, une visite du Père Noël pour rencontrer les enfants et des buvettes associatives pour se restaurer. Des jeux en bois de La CASE du JEU, une balade à poney pour les tout-petits et un concert du groupe Les Accordés sont également proposés. Les animations se déroulent sur la place de la République et, en cas d'intempéries, sont déplacées à la Halle des Sports, à la Plaine Saint-Martin.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940065/Noel-2_yrm7r5.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.669Z",
+    "periodicitat": ""
   }
 ]
