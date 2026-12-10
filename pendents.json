@@ -3792,9 +3792,9 @@
     "descripcio_ca": "El Coin des Curieux és un espai on es poden expressar les opinions i les preferències sobre CD, llibres, còmics o pel·lícules, i intercanviar-les amb altres persones. L'activitat permet prolongar el plaer de descobrir noves obres.",
     "descripcio_fr": "Le Coin des Curieux est un espace où l'on peut exprimer ses avis et ses préférences sur des CD, des livres, des bandes dessinées ou des films, et les échanger avec d'autres personnes. L'activité permet de prolonger le plaisir de découvrir de nouvelles œuvres.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Le-coin-des-curieux.png.webp?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940102/Le-coin-des-curieux.png_fhckji.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.565Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZNCX] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -3814,7 +3814,7 @@
     "associacio": "",
     "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Vignobles-et-Fetes-de-Noel--Pixabay---Olebertelsen.jpg?width=150&height=120",
     "font_url": "https://www.lescavesduroussillon.com/",
-    "estat": "pendent",
+    "estat": "rebutjat",
     "data_entrada": "2026-12-06T19:03:32.567Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZNWY] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
