@@ -4060,7 +4060,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52OHQS] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-atelier-les-animaux",
+    "id": "2026-12-22-taller-els-animals",
     "titol": "Taller: els animals dels Pirineus i les seves petjades",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4072,15 +4072,15 @@
     "descripcio_ca": "L'activitat permet als infants descobrir la fauna de muntanya a través de diversos tallers: fer motlles de petjades en argila, dibuixar animals amb plantilla i personalitzar un animal dels Pirineus en fusta. Es presenta com un moment convivial i creatiu per aprendre jugant, en plena natura pirinenca.",
     "descripcio_fr": "L'activité permet aux enfants de découvrir la faune de montagne à travers plusieurs ateliers : moulage de traces dans l'argile, dessin d'animaux au pochoir et personnalisation d'un animal des Pyrénées en bois. Elle se présente comme un moment convivial et créatif pour apprendre en s'amusant, au cœur de la nature pyrénéenne.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Traces-ANIMAUX-DES-PYREnees-decembre.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940344/Traces-ANIMAUX-DES-PYREnees-decembre_ixnmzq.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.469Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52V6ZD] Categoria per tema infantil; RechercheTYPE deia: Taller Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-sortie-decouverte-faune",
+    "id": "2026-12-22-sortida-de-descoberta",
     "titol": "Sortida de descoberta de la fauna i la flora",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4092,9 +4092,9 @@
     "descripcio_ca": "Es tracta d'una passejada familiar i lúdica per descobrir la natura. Durant la sortida es fa un recorregut per observar les petjades dels animals i la vegetació, per conèixer la vida de la muntanya. L'activitat està adreçada a famílies, a partir de 3 anys, i s'hi proposen sorpreses tant per als petits com per als grans.",
     "descripcio_fr": "Il s'agit d'une balade familiale et ludique pour découvrir la nature. Pendant la sortie, on observe les traces des animaux et la végétation, afin de découvrir la vie de la montagne. L'activité s'adresse aux familles, à partir de 3 ans, et réserve des surprises aux petits comme aux grands.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Balade-familiale-et-ludique.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940346/Balade-familiale-et-ludique_yqpogf.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.469Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52V728] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
