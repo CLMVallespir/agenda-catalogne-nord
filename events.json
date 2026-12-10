@@ -4665,5 +4665,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.651Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-21-cinema-camembert",
+    "titol": "Cinema «Camembert»",
+    "data_inici": "2026-12-21",
+    "data_fi": "2026-12-21",
+    "hora": "21:15",
+    "lloc": "Cinéma \"Le Casteil\"",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Cinema",
+    "descripcio_ca": "Es projecta la comèdia Camembert, de Matthieu Rumani i Nicolas Slomka, amb Kristin Scott Thomas, Alex Lutz i Pascale Arbillo. Stan, procedent d'un entorn modest, s'ha de trobar amb la família burgesa i culta de la seva xicota. Al programa hi ha una partida de Trivial Pursuit, tradició ineludible a cada aniversari de France, on corre el risc de fer força guspires. Es tracta d'un aniversari que es presenta alhora còmic i implacable.",
+    "descripcio_fr": "Est projetée la comédie Camembert, de Matthieu Rumani et Nicolas Slomka, avec Kristin Scott Thomas, Alex Lutz et Pascale Arbillo. Stan, issu d'un milieu modeste, doit rencontrer la famille bourgeoise et cultivée de sa petite amie. Au programme, une partie de Trivial Pursuit, tradition incontournable à chaque anniversaire de France, où il risque de faire bien des étincelles. Il s'agit d'un anniversaire qui se présente à la fois comique et impitoyable.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940326/Camembert_fzo3jj.webp",
+    "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.652Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-21-sortida-de-construccio",
+    "titol": "Sortida de construcció d'un iglú",
+    "data_inici": "2026-12-21",
+    "data_fi": "2026-12-21",
+    "hora": "09:00",
+    "lloc": "1 Place de l'Église",
+    "municipi": "Formiguera",
+    "comarca": "Capcir",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "Es tracta d'una sortida per construir un iglú, adreçada a infants a partir de 5 anys. Les inscripcions es fan al Point Info Tourisme.",
+    "descripcio_fr": "Il s'agit d'une sortie pour construire un igloo, destinée aux enfants à partir de 5 ans. Les inscriptions se font auprès du Point Info Tourisme.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940327/igloo_hztdwo.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.656Z",
+    "periodicitat": ""
   }
 ]
