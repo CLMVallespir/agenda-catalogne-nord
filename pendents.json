@@ -4280,7 +4280,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZS09] Categoria per tema infantil; RechercheTYPE deia: Patrimoni i tradicions Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-seances-publiques-de",
+    "id": "2026-12-22-sessions-publiques-de",
     "titol": "Sessions públiques de patinatge",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4292,9 +4292,9 @@
     "descripcio_ca": "Són sessions públiques de patinatge sobre gel, obertes a famílies i a grups d'amics, tant a qui s'hi inicia com a qui ja se sent a gust damunt del gel. La sessió es fa al vespre i permet conèixer la pista de patinatge.",
     "descripcio_fr": "Ce sont des séances publiques de patinage sur glace, ouvertes aux familles et aux groupes d'amis, aussi bien à ceux qui débutent qu'à ceux qui sont déjà à l'aise sur la glace. La séance a lieu en soirée et permet de découvrir la patinoire.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Base-animation-inscription-Christmas-Family-Weeks--7--2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940394/Base-animation-inscription-Christmas-Family-Weeks--7--2_y0wbzn.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.619Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS0K] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -4312,9 +4312,9 @@
     "descripcio_ca": "El joc consisteix en un conjunt d'enigmes que es poden compartir en família o entre amics. Aborda la biodiversitat, l'aigua, els paisatges i l'energia, i permet explorar el territori i els seus secrets d'una manera lúdica. També s'hi presenten els bons gestos per preservar la muntanya, amb el distintiu Flocon Vert.",
     "descripcio_fr": "Le jeu consiste en une série d'énigmes à partager en famille ou entre amis. Il aborde la biodiversité, l'eau, les paysages et l'énergie, et permet d'explorer le territoire et ses secrets de manière ludique. Les bons gestes pour préserver la montagne y sont aussi présentés, avec le label Flocon Vert.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Base-animation-inscription--2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940395/Base-animation-inscription--2_m5neal.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.620Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS0U] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
