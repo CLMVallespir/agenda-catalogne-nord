@@ -4320,7 +4320,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZS0U] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-atelier-linquistique-les",
+    "id": "2026-12-22-taller-linguistic-les",
     "titol": "Taller lingüístic Les Petits Débrouillards",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4328,13 +4328,13 @@
     "lloc": "84 Avenue Emmanuel Brousse",
     "municipi": "Font-romeu",
     "comarca": "Cerdanya",
-    "categoria": "",
+    "categoria": "Activitat infantil",
     "descripcio_ca": "L'acte es fa durant el mercat de Nadal i proposa una itinerància lingüística, una animació científica i lúdica al voltant de les llengües del nostre territori. Es tracta d'una activitat que combina la ciència i el joc.",
     "descripcio_fr": "L'événement a lieu pendant le marché de Noël et propose une itinérance linguistique, une animation scientifique et ludique autour des langues du territoire. Il s'agit d'une activité qui associe science et jeu.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Base-animation-inscription---2--2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940401/Base-animation-inscription---2--2_s9je30.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.621Z",
     "periodicitat": "cada setmana",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS1V] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
