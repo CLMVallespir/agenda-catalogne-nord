@@ -3840,7 +3840,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQ7V] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-21-marche-de-noel",
+    "id": "2026-12-21-mercat-de-nadal",
     "titol": "Mercat de Nadal So Nadal: tallers i jocs",
     "data_inici": "2026-12-21",
     "data_fi": "2026-12-21",
@@ -3852,9 +3852,9 @@
     "descripcio_ca": "Es proposa un taller de bolles de Nadal a la mediateca. També s'hi organitza un joc d'escapada.",
     "descripcio_fr": "Un atelier de boules de Noël est proposé à la médiathèque. Un escape game est également organisé dans le même lieu.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/pexels-patrick-nizan-115343504-35316352.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940112/pexels-patrick-nizan-115343504-35316352_bwr4n3.webp",
     "font_url": "http://www.lesoler.com/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.605Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRHP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
