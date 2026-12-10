@@ -4240,7 +4240,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRXZ] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. [ADT66 id: FMALAR066V52ZRZX] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-village-enchante-du",
+    "id": "2026-12-22-village-enchante",
     "titol": "Village enchanté",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4252,15 +4252,15 @@
     "descripcio_ca": "El Village enchanté ofereix animacions per a infants a la Place Gambetta, com cavalls de pedals, cotxes teleguiats, passejades en poni i cabanes de llaminadures. Hi ha també una desfilada pel centre de la població, per l'Avenue de la Libération, i un recorregut de jocs de fusta. A la Place Saint Côme et Saint Damien, la Bodega de Noël inclou cabanes de picoteig d'aperitiu i sopar i un concert acústic del trio Arnaud Demoulin, i a la Salle Salengro es fan tallers creatius. Incipit i Florever proposen activitats amb inscripció prèvia.",
     "descripcio_fr": "Le Village enchanté propose des animations pour les enfants à la Place Gambetta, comme des chevaux à pédales, des voitures télécommandées, des balades à poney et des chalets de gourmandises. Il y a aussi un défilé dans le centre de la localité, par l'Avenue de la Libération, et un parcours de jeux en bois. À la Place Saint Côme et Saint Damien, la Bodega de Noël comprend des chalets de bouchées apéritives et dînatoires et un concert acoustique du trio Arnaud Demoulin, et à la Salle Salengro se déroulent des ateliers créatifs. Incipit et Florever proposent des activités sur inscription préalable.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/A3-generique-fetes-inouies-2026-13.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940385/A3-generique-fetes-inouies-2026-13_dc4fdz.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.617Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRYB] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-boom-des-enfants",
+    "id": "2026-12-22-festa-dels-infants",
     "titol": "Festa dels infants amb Chocolat & Noisette",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4272,9 +4272,9 @@
     "descripcio_ca": "Chocolat & Noisette conviden els infants a ballar i a cantar al cor del Marché d'Hiver. Hi ha una pista de ball després dels tallers.",
     "descripcio_fr": "Chocolat & Noisette invitent les enfants à danser et à chanter au cœur du Marché d'Hiver. Une piste de danse est prévue après les ateliers.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Base-animation-classique-Christmas-Family-Weeks--5--2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940387/Base-animation-classique-Christmas-Family-Weeks--5--2_aa2l3z.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.619Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS09] Categoria per tema infantil; RechercheTYPE deia: Patrimoni i tradicions Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
