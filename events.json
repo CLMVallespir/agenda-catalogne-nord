@@ -4855,5 +4855,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.599Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-22-animacions-de-nadal",
+    "titol": "Animacions de Nadal - dia 2",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "17:00",
+    "lloc": "",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Mercat",
+    "descripcio_ca": "A Ceret es proposen diverses animacions de Nadal. Hi ha jocs de fusta, una rua de Nadal i un concert de la banda Els Tiron's.",
+    "descripcio_fr": "À Ceret, plusieurs animations de Noël sont proposées. Au programme figurent des jeux en bois, une parade de Noël et un concert de la banda Els Tiron's.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940372/Ville-de-Ceret-107_u81taf.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.612Z",
+    "periodicitat": ""
   }
 ]
