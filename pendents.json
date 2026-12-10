@@ -4414,7 +4414,7 @@
     "associacio": "",
     "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Le-Noel-de-Perlimpinpin-2026.jpg?width=150&height=120",
     "font_url": "https://www.perpignantourisme.com",
-    "estat": "pendent",
+    "estat": "rebutjat",
     "data_entrada": "2026-12-06T19:03:32.647Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTEU] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Categoria per tema infantil; RechercheTYPE deia: Teatre Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
@@ -4432,9 +4432,9 @@
     "descripcio_ca": "Es projecta la pel·lícula Karma, un drama i thriller de Guillaume Canet. Hi actuen Marion Cotillard i Denis Ménochet.",
     "descripcio_fr": "Le film Karma, drame et thriller de Guillaume Canet, est projeté. Marion Cotillard et Denis Ménochet y jouent.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/karma-affiche.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940415/karma-affiche_zrfjnt.webp",
     "font_url": "https://www.ticketingcine.com/cine/PN1TSCJT.html",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.650Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTSN] Possible nova era o guia espiritual («karma»): comproveu de qui és l'acte i si hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
