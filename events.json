@@ -4779,5 +4779,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.525Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-22-le-chateau-mysterieux",
+    "titol": "Le chateau mysterieux",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "16:00",
+    "lloc": "Place Méditerranée",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'espectacle és una comèdia musical plena de colors amb peluixos gegants, i inclou jocs i sorpreses en què els infants hi participen activament. També hi ha un número de màgia i grans il·lusions, i el Pare Noel hi serà present. Es presenta com un moment de riures i sorpreses per compartir en família.",
+    "descripcio_fr": "Le spectacle est une comédie musicale haute en couleurs avec des peluches géantes, et comprend des jeux et des surprises auxquels les enfants participent activement. Il propose aussi un numéro de magie et de grandes illusions, et le Père Noël y sera présent. Il se présente comme un moment de rires et de surprises à partager en famille.",
+    "associacio": "Contacter Monsieur CANERIE cyril",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940356/Chateau-Mysterieux-PHOTO-PUB_jtwrih.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.555Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2026-12-22-concert-chispa-latina",
+    "titol": "Concert Chispa Latina",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "19:30",
+    "lloc": "Ave de la Méditerranée (Ramblas)",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "El grup Chispa Latina ofereix un concert a les Ramblas de Canet de Rosselló, entre les casetes de Nadal. La vetllada té aires de rumba gitana, amb guitarres envoltants i ritmes animats. El text destaca una atmosfera càlida i l'energia festiva del grup.",
+    "descripcio_fr": "Le groupe Chispa Latina donne un concert sur les Ramblas de Canet de Rosselló, parmi les chalets de Noël. La soirée se déroule sous le signe de la rumba gitane, avec des guitares envoûtantes et des rythmes entraînants. Le texte souligne une ambiance chaleureuse et l'énergie festive du groupe.",
+    "associacio": "Contacter Monsieur CANERIE CYRIL",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940357/Chalets-Noel-Canet-2026-11_rddl5v.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.560Z",
+    "periodicitat": ""
   }
 ]
