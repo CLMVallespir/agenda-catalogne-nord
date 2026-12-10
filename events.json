@@ -4456,5 +4456,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.465Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-21-operacio-el-rondinaire",
+    "titol": "Operació: el rondinaire de pèls verds de Nadal",
+    "data_inici": "2026-12-21",
+    "data_fi": "2026-12-21",
+    "hora": "14:00",
+    "lloc": "2 Promenade de la Côte Vermeille",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "El rondinaire de pèls verds de Nadal arriba a Canet de Rosselló amb la intenció de desbaratar les festes. L'activitat s'adreça a petits follets, famílies i aventurers, que hauran de superar nombrosos reptes, resoldre missions i desfer-ne les jugades. Entre riures, creacions i girs inesperats, es tracta de salvar la màgia del Nadal. Pare Noel també hi participa i hi aporta una nota de màgia.",
+    "descripcio_fr": "Le râleur à poils verts de Noël arrive à Canet de Rosselló avec l'intention de semer la pagaille et de gâcher Noël. L'activité s'adresse aux petits lutins, aux familles et aux aventuriers, qui devront relever de nombreux défis, résoudre des missions et déjouer ses mauvais coups. Entre rires, créations et rebondissements, il s'agit de sauver la magie de Noël. Le Père Noël participe également à l'aventure et y apporte une touche de magie.",
+    "associacio": "Contacter Monsieur CANERIE CYRIL",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940082/The-Grinch-Stealing-Christmas-Presents-48655710-1_ncf9nn.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.555Z",
+    "periodicitat": ""
   }
 ]
