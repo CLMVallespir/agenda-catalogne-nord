@@ -4988,5 +4988,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.621Z",
     "periodicitat": "cada setmana"
+  },
+  {
+    "id": "2026-12-22-dibuix-de-natura",
+    "titol": "Dibuix de natura morta",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "10:00",
+    "lloc": "2 Rue Antonio Machado",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "Taller de dibuix amb Lisa, obert tant a aficionats com a dibuixants amb experiència. S'hi introdueix l'exercici de la natura morta en un ambient propici a l'intercanvi i a la creativitat. Els participants han de portar el seu material de dibuix.",
+    "descripcio_fr": "Atelier de dessin animé par Lisa, ouvert aussi bien aux amateurs qu'aux dessinateurs confirmés. On y initie à l'exercice de la nature morte dans une ambiance propice à l'échange et à la créativité. Les participants doivent apporter leur matériel de dessin.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940408/Balade-dessinee---dessin-de-nature-morte_csthyd.webp",
+    "font_url": "https://museecollioure.com/event/balade-dessinee-dessin-de-nature-morte/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.638Z",
+    "periodicitat": ""
   }
 ]
