@@ -2780,7 +2780,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52UZI4] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-19-le-village-de",
+    "id": "2026-12-19-el-poble-de",
     "titol": "El poble de Nadal",
     "data_inici": "2026-12-19",
     "data_fi": "2026-12-19",
@@ -2792,9 +2792,9 @@
     "descripcio_ca": "Els Angles presenta la segona edició del seu poble de Nadal, una experiència immersiva instal·lada al cor del nucli antic. Hi conviuen tradicions de muntanya, decorats immersius i animacions de Nadal, adreçats a famílies, parelles i visitants de totes les edats. El recorregut inclou la casa del Pare Noel, la fàbrica dels follets, la guingueta del Pare Noel, el bosc encantat i l'oficina de correus dels follets.",
     "descripcio_fr": "Els Angles présente la deuxième édition de son village de Noël, une expérience immersive installée au cœur du vieux village. Y cohabitent traditions montagnardes, décors immersifs et animations de fêtes de fin d'année, destinés aux familles, aux couples et aux visiteurs de tous âges. Le parcours comprend la maison du Père Noël, la fabrique des lutins, la guinguette du Père Noël, la forêt enchantée et la poste des lutins.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/village-de-noel-3.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940000/village-de-noel-3_xgalwv.webp",
     "font_url": "https://lesangles.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.597Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQVF] Categoria per tema infantil; RechercheTYPE deia: Patrimoni i tradicions Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
