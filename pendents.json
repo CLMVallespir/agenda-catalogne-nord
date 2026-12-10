@@ -4380,7 +4380,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZS39] La categoria queda buida a posta: «Concours» no s'autoclassifica i l'ha de decidir el curador. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-dessin-de-nature",
+    "id": "2026-12-22-dibuix-de-natura",
     "titol": "Dibuix de natura morta",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4392,9 +4392,9 @@
     "descripcio_ca": "Taller de dibuix amb Lisa, obert tant a aficionats com a dibuixants amb experiència. S'hi introdueix l'exercici de la natura morta en un ambient propici a l'intercanvi i a la creativitat. Els participants han de portar el seu material de dibuix.",
     "descripcio_fr": "Atelier de dessin animé par Lisa, ouvert aussi bien aux amateurs qu'aux dessinateurs confirmés. On y initie à l'exercice de la nature morte dans une ambiance propice à l'échange et à la créativité. Les participants doivent apporter leur matériel de dessin.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Balade-dessinee---dessin-de-nature-morte.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940408/Balade-dessinee---dessin-de-nature-morte_csthyd.webp",
     "font_url": "https://museecollioure.com/event/balade-dessinee-dessin-de-nature-morte/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.638Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZSZP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
