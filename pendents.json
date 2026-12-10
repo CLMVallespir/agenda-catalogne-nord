@@ -4040,7 +4040,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V51VXO9] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-22-spectacle-le-chapelier",
+    "id": "2026-12-22-espectacle-le-chapelier",
     "titol": "Espectacle: Le Chapelier Fou",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -4052,9 +4052,9 @@
     "descripcio_ca": "Amadora és la guardiana dels contes i, cada any, ha de complir una missió: tornar a les seves històries els objectes que s'hi han perdut. Per ajudar-la, demana al seu aprenent, el Chapelier Fou, que faci la gira en el seu lloc. Però el Chapelier Fou fa el que li passa pel cap, i quan tot queda a les seves mans, les fronteres entre el món feèric i el dels superherois desapareixen i tot es converteix en un gran garbuix. Els infants seran de gran ajuda per posar ordre.",
     "descripcio_fr": "Amadora est la gardienne des contes et, chaque année, elle doit accomplir une mission : rapporter dans leurs histoires les objets qui s'y sont égarés. Pour l'aider, elle demande à son apprenti, le Chapelier Fou, de faire la tournée à sa place. Mais le Chapelier Fou n'en fait qu'à sa tête, et quand tout est entre ses mains, les frontières entre le monde féerique et celui des super-héros disparaissent, et tout tourne au grand bazar. Les enfants seront d'une grande aide pour remettre de l'ordre.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Affiche-Spectacle-Chapelier-Fou.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796940338/Affiche-Spectacle-Chapelier-Fou_eybowd.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-06T19:03:32.442Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52OHQS] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
