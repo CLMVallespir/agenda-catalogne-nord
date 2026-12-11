@@ -341,6 +341,18 @@ protocol de coordinació.
   dins la finestra, a canvi de no omplir la cua de files buides. En sec també
   crida Claude, per veure les files al registre abans del primer run de debò.
   Decisió del propietari del 10 de desembre.
+- **D-21 · 11 de desembre.** Cinc exclusions editorials noves a l'ADT66 i el
+  «Tast comercial» eixamplat (ENC-021), totes deterministes, a
+  `EXCLUSIONS_EDITORIALS`: guia de muntanya de pagament, escape game, concurs de
+  bellesa, Le Noël de Perlimpinpin i les gires comercials del Palais des Congrès
+  (detall i contraexemples a `docs/CRITERI-EDITORIAL.md`). El Tast agafa ara
+  l'aperitiu vinyater i deixa passar els mercats, que decideix el curador. El
+  que es mesura és la **proporció de rebutjades** (el 29 % de les files de
+  l'ADT66 decidides, 104 de 363, l'11 de desembre), no la mida de la cua: el
+  pressupost de 300 crides no es toca. Les grans institucions de Perpinyà no
+  s'exclouen per lloc, perquè el curador hi publica tant com hi rebutja. Cap
+  filtre per model (la tria automàtica es va tancar al novembre). Decisió del
+  propietari de l'11 de desembre.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -1053,7 +1065,7 @@ no la línia.
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
 següent és l'ENC-019, reservat per a la càrrega única d'Òmnium i d'Aire Nou, i
-després l'ENC-021 (el 016 es va fondre amb el 015).
+després l'ENC-022 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1076,6 +1088,7 @@ després l'ENC-021 (el 016 es va fondre amb el 015).
 | 017 | 2026-12-07 | El mapa dels actes (D-18) | `mapa.js` + `mapa-dades.js`: SVG de comarques, un cercle per poble, filtre `municipi` a l'adreça; 227 punts, els 92 municipis d'`events.json` i `pendents.json` hi troben poble; 14 proves noves a `proves/mapa-pobles.test.js` i 5 a la pàgina |
 | 018 | 2026-12-07 | La categoria amb icones en pantalla ampla (D-19) | fila de tretze botons amb icona i etiqueta curta ca/fr en lloc del selector a partir de 48rem; el mòbil, igual; 3 proves noves a la pàgina, fotografia del DOM regenerada |
 | 020 | 2026-12-10 | Els canals RSS de les entitats (D-20) | `eines/fonts-entitats.js`, segon pas de l'Action; memòria per `font_url`; prompt d'extracció sense tocar, imatges per URL; 22 proves a `proves/lector-rss.test.js` amb un tros del canal d'Aire Nou; cap canvi al Worker |
+| 021 | 2026-12-11 | Exclusions editorials noves de l'ADT66 (D-21) | cinc entrades noves a `EXCLUSIONS_EDITORIALS` i el Tast eixamplat; 18 proves a `proves/criteri-editorial.test.js`; esperat de la passada regenerat a posta: hi cauen el Mas Gregori i l'escape game de les Caves Byrrh, i res més |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

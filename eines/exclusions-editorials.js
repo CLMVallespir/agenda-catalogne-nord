@@ -76,13 +76,50 @@ var dedup = require('./dedup-esdeveniments.js');
 // --- Constants: les paraules del tast comercial -----------------------------
 
 // Fragments que diuen «tast» o «visita de celler» (subcadena, ja normalitzats).
-var PARAULES_TAST = ['degust', 'visite de cave', 'visite de la cave', 'visite des caves', 'visite du domaine', 'caveau'];
+// Des de l'11 de desembre de 2026 també l'aperitiu i la trobada vinyatera, que
+// no diuen «dégustation» enlloc (el Mas Gregori, les «Instants vignerons»).
+var PARAULES_TAST = [
+  'degust', 'visite de cave', 'visite de la cave', 'visite des caves', 'visite du domaine', 'caveau',
+  'aperitif vigneron', 'aperitifs vignerons', 'apero vigneron', 'instants vignerons',
+  'rendez vous vigneron', 'accord mets', 'accords mets'
+];
 
 // Llocs vinícoles, com a paraula sencera en singular o plural (ja normalitzats).
 var PARAULES_LLOC_VINICOLA = ['domaine', 'cave', 'caveau', 'chateau', 'vignoble', 'cellier', 'vigneron'];
 
 // Paraules de festa o d'espectacle al títol, com a paraula sencera en singular o plural (ja normalitzades): si n'hi ha una, l'oferta no s'exclou.
-var PARAULES_FESTA = ['fete', 'festa', 'foire', 'fira', 'vendange', 'verema', 'festival', 'spectacle', 'theatre', 'scene', 'concert', 'conte'];
+// «marche» i «mercat» des de l'11 de desembre de 2026: un mercat en un domini el decideix el curador, cas per cas (R6).
+var PARAULES_FESTA = ['fete', 'festa', 'foire', 'fira', 'vendange', 'verema', 'festival', 'spectacle', 'theatre', 'scene', 'concert', 'conte', 'marche', 'mercat'];
+
+// «Les fêtes» de fi d'any no és cap festa: «Spécial fêtes» vol dir «per a Nadal». Aquestes expressions es treuen del títol abans de buscar-hi una paraula de festa.
+var EXPRESSIONS_FESTES_DE_FI_DANY = ['special fetes', 'speciale fetes', 'pour les fetes', 'de fin d annee'];
+
+
+// --- Constants: les exclusions de l'11 de desembre de 2026 ------------------
+
+// L'acompanyant de muntanya que ven la sortida (subcadena, ja normalitzat).
+var PARAULES_GUIA_MUNTANYA = [
+  'accompagnateur en montagne', 'accompagnatrice en montagne', 'accompagnateurs en montagne',
+  'accompagnateur de moyenne montagne', 'accompagnatrice de moyenne montagne',
+  'guide de montagne', 'guide de haute montagne', 'guides de haute montagne'
+];
+
+// Qui fa que una sortida guiada sigui associativa o pública, i per tant es quedi.
+var PARAULES_SORTIDA_ASSOCIATIVA = [
+  'association', 'parc naturel', 'reserve naturelle', 'office national des forets', 'club alpin', 'federation'
+];
+
+// L'escape game, al títol (subcadena, ja normalitzat).
+var PARAULES_ESCAPE_GAME = ['escape game', 'escape room', 'jeu d evasion'];
+
+// Si el títol és el d'un programa (un mercat, una festa), l'escape game n'és un tros i l'oferta no s'exclou.
+var PARAULES_PROGRAMA = ['marche', 'mercat', 'fete', 'festa', 'festival'];
+
+// El concurs de bellesa: «miss» al títol i alguna d'aquestes al títol o a la descripció.
+var PARAULES_CONCURS_BELLESA = ['gala', 'election', 'concours', 'couronnement', 'ambassadrice', 'beaute'];
+
+// Les produccions comercials de gira al Palais des Congrès de Perpinyà, al títol.
+var PARAULES_GIRA_COMERCIAL = ['candlelight', 'disney'];
 
 
 // --- Constants: la visita comentada (R4) ------------------------------------
@@ -133,7 +170,8 @@ var EXCLUSIONS_EDITORIALS = [
   },
   {
     // Tast comercial: parla de tast o de visita de cel·ler (A), hi surt un lloc
-    // vinícola com a paraula sencera (B) i el títol no és de festa (C).
+    // vinícola com a paraula sencera (B) i el títol no és de festa ni de mercat (C).
+    // «Spécial fêtes» no compta com a festa (11 de desembre de 2026).
     nom: 'Tast comercial',
     motiu: 'criteri editorial: activitat comercial, tastos i visites de caves (CRITERI-EDITORIAL.md)',
     data: '2026-10-01',
@@ -148,7 +186,84 @@ var EXCLUSIONS_EDITORIALS = [
       if (!conteAlgunaParaulaSencera(tot, PARAULES_LLOC_VINICOLA)) {
         return false;
       }
-      return !conteAlgunaParaulaDeLlista(titol, PARAULES_FESTA);
+      return !conteAlgunaParaulaDeLlista(treuExpressions(titol, EXPRESSIONS_FESTES_DE_FI_DANY), PARAULES_FESTA);
+    }
+  },
+  {
+    // Guia de muntanya de pagament: la descripció diu que la porta un
+    // acompanyant de muntanya i enlloc no hi surt una associació ni un parc.
+    // La sortida de Vall'respir als Banys passa (decisió de Miquel, 11 de desembre de 2026).
+    nom: 'Guia de muntanya de pagament',
+    motiu: 'criteri editorial: sortida guiada venuda per un professional privat, R3 (CRITERI-EDITORIAL.md)',
+    data: '2026-12-11',
+    coincideix: function (oferta) {
+      var titol = normalitzaPerExclusio(valorDelFlux(oferta, 'SyndicObjectName'));
+      var descripcio = normalitzaPerExclusio(valorDelFlux(oferta, 'DETAILDESCRIPTIF'));
+
+      if (!conteAlgunaSubcadena(descripcio, PARAULES_GUIA_MUNTANYA)) {
+        return false;
+      }
+      return !conteAlgunaSubcadena(titol + ' ' + descripcio, PARAULES_SORTIDA_ASSOCIATIVA);
+    }
+  },
+  {
+    // Escape game estàndard: el títol és l'escape game i no un programa que
+    // en porta un (els de «So Nadal» al Soler passen).
+    nom: 'Escape game',
+    motiu: 'criteri editorial: producte comercial estàndard, R3 (CRITERI-EDITORIAL.md)',
+    data: '2026-12-11',
+    coincideix: function (oferta) {
+      var titol = normalitzaPerExclusio(valorDelFlux(oferta, 'SyndicObjectName'));
+
+      if (!conteAlgunaSubcadena(titol, PARAULES_ESCAPE_GAME)) {
+        return false;
+      }
+      return !conteAlgunaParaulaDeLlista(titol, PARAULES_PROGRAMA);
+    }
+  },
+  {
+    // Concurs de bellesa: «miss» al títol, i una paraula de gala o d'elecció.
+    // Una pel·lícula que es digui «Little Miss…» no hi cau.
+    nom: 'Concurs de bellesa',
+    motiu: 'criteri editorial: reprodueix estereotips de gènere (decisió de Miquel, 11 de desembre de 2026)',
+    data: '2026-12-11',
+    coincideix: function (oferta) {
+      var titol = normalitzaPerExclusio(valorDelFlux(oferta, 'SyndicObjectName'));
+      var descripcio = normalitzaPerExclusio(valorDelFlux(oferta, 'DETAILDESCRIPTIF'));
+
+      if (!conteAlgunaParaulaDeLlista(titol, ['miss'])) {
+        return false;
+      }
+      return conteAlgunaParaulaDeLlista(titol + ' ' + descripcio, PARAULES_CONCURS_BELLESA);
+    }
+  },
+  {
+    // Le Noël de Perlimpinpin: la sèrie de Nadal de la Loge de Mer, pel títol.
+    // No per la Loge de Mer, on hi ha actes que sí que es publiquen.
+    nom: 'Le Noël de Perlimpinpin',
+    motiu: 'criteri editorial: programa comercial de Nadal repetit, sense dimensió associativa (decisió de Miquel, 11 de desembre de 2026)',
+    data: '2026-12-11',
+    coincideix: function (oferta) {
+      var titol = normalitzaPerExclusio(valorDelFlux(oferta, 'SyndicObjectName'));
+      return conteExpressio(titol, 'noel de perlimpinpin');
+    }
+  },
+  {
+    // Gira comercial al Palais des Congrès: Candlelight o Disney al títol, a
+    // Perpinyà i al Palais des Congrès. El ballet o la simfònica del mateix
+    // lloc passen (decisió de Miquel, 11 de desembre de 2026).
+    nom: 'Gira comercial al Palais des Congrès',
+    motiu: 'criteri editorial: concert de gran sala, R3 (CRITERI-EDITORIAL.md)',
+    data: '2026-12-11',
+    coincideix: function (oferta) {
+      if (normalitzaPerExclusio(valorDelFlux(oferta, 'Commune')) !== 'perpignan') {
+        return false;
+      }
+      if (!esAlPalauDeCongressos(oferta)) {
+        return false;
+      }
+      var titol = normalitzaPerExclusio(valorDelFlux(oferta, 'SyndicObjectName'));
+      return conteAlgunaParaulaDeLlista(titol, PARAULES_GIRA_COMERCIAL);
     }
   }
 ];
@@ -431,6 +546,19 @@ function adrecaDelCinemaDElna(oferta) {
 }
 
 
+// --- La peça del Palais des Congrès -----------------------------------------
+
+// ------------------------------------------------------------
+// Diu si l'adreça o el web de l'oferta són els del Palais des Congrès de Perpinyà.
+// ------------------------------------------------------------
+function esAlPalauDeCongressos(oferta) {
+  var adreca = normalitzaPerExclusio(valorDelFlux(oferta, 'DETAILADRESSE'));
+  var web = normalitzaPerExclusio(valorDelFlux(oferta, 'DETAILSITEWEB'));
+  // Subcadena i no expressió sencera: el flux enganxa de vegades el número del carrer («CONGRÈS1 Place…»).
+  return conteAlgunaSubcadena(adreca, ['palais des congres']) || conteAlgunaSubcadena(web, ['congres perpignan']);
+}
+
+
 // --- Les peces: neteja i comparació de text ---------------------------------
 
 // ------------------------------------------------------------
@@ -470,6 +598,17 @@ function normalitzaPerExclusio(text) {
 // ------------------------------------------------------------
 function conteExpressio(text, expressio) {
   return (' ' + text + ' ').indexOf(' ' + expressio + ' ') !== -1;
+}
+
+// ------------------------------------------------------------
+// Treu d'un text normalitzat les expressions senceres de la llista.
+// ------------------------------------------------------------
+function treuExpressions(text, llista) {
+  var net = ' ' + text + ' ';
+  for (var i = 0; i < llista.length; i++) {
+    net = net.split(' ' + llista[i] + ' ').join(' ');
+  }
+  return net.trim();
 }
 
 // ------------------------------------------------------------
