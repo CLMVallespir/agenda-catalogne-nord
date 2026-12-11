@@ -4741,5 +4741,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-10T22:10:34.375Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-12-ensenyament-de-la",
+    "titol": "Ensenyament de la sardana",
+    "data_inici": "2026-12-12",
+    "data_fi": "2026-12-12",
+    "hora": "10:15",
+    "lloc": "2 Rue de la Paix",
+    "municipi": "Santa Maria la Mar",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La mediateca, en col·laboració amb l'associació La Llevantina, organitza un ensenyament de sardana. Es tracta d'una dansa tradicional catalana que es comparteix en un ambient de convivència.",
+    "descripcio_fr": "La médiathèque, en partenariat avec l'association La Llevantina, organise un enseignement de la sardane. Il s'agit d'une danse traditionnelle catalane à partager dans une ambiance conviviale.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796976949/STE-MARIE-SARDANE_wngmsq.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-10T22:10:34.447Z",
+    "periodicitat": ""
   }
 ]
