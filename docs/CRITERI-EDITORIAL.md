@@ -190,11 +190,41 @@ sobre el títol i la descripció francesos del flux de l'ADT66:
 - **C:** i el títol no té cap paraula de festa o d'espectacle com a paraula
   sencera, en singular o plural (festa, fira, verema, festival, spectacle,
   theatre, scene, concert, conte, i les formes franceses fete, foire i
-  vendange, perquè el flux de l'ADT66 és en francès).
+  vendange, perquè el flux de l'ADT66 és en francès) ni de mercat (marché,
+  mercat). «Spécial fêtes», «pour les fêtes» i «de fin d'année» no compten com
+  a festa: volen dir Nadal.
+
+*11 de desembre de 2026.* A també diu l'aperitiu i la trobada vinyatera
+(«apéritif vigneron», «Instants vignerons», «rendez-vous vigneron», «accord
+mets et vins»): l'«Apéritif vigneron» del Mas Gregori i les «Instants
+vignerons» de Portvendres no deien «dégustation» enlloc i passaven. I els
+**mercats en un domini** no segueixen cap regla permanent: el mercat de Nadal de
+Calce i el Petit marché des créatrices havien caigut sota la regla, i hi ha
+vegades que són pertinents (R6). Arriben a la cua i els decideix el curador.
 
 En cas de dubte, l'oferta entra a la cua: una exclusió silenciosa és pitjor que una fila de més per al curador.
 
 El log de cada passada llista cada exclusió, perquè el curador la pugui auditar.
+
+---
+
+## Exclusions de l'11 de desembre de 2026
+
+Decidides per Miquel amb un exemple i un contraexemple cadascuna. Totes les
+aplica `eines/exclusions-editorials.js` sobre l'oferta crua de l'ADT66, abans de
+cap crida al model, i totes són de paraules: cap model no hi decideix res.
+
+| Regla | Fora | Es queda | Per què |
+|---|---|---|---|
+| Guia de muntanya de pagament | Un acompanyant de muntanya («accompagnateur en montagne», «guide de montagne») ven la sortida: el canal de Bohère, Racrêtes | La sortida d'una associació o d'un espai natural: Vall'respir als Banys | R3: és una experiència venuda. La sortida associativa ensenya a cuidar la natura fora del comerç |
+| Escape game | El títol és un escape game («escape game», «escape room», «jeu d'évasion»): Caves Byrrh | Un programa que en porta un (mercat, festa, festival): So Nadal al Soler | R3: producte comercial estàndard. Un escape game original o associatiu es pot enviar per les portes manuals |
+| Concurs de bellesa | «Miss» al títol amb gala, elecció, concurs, coronació, ambaixadora o bellesa: Gala Miss Excellence Roussillon | Un film que es digui «Little Miss…» | Reprodueix estereotips de gènere que no deixen créixer lliures les nenes |
+| Le Noël de Perlimpinpin | La sèrie de Nadal de la Loge de Mer, pel títol | Els altres actes de la Loge de Mer: la Festa del Tió | Programa comercial repetit, sense dimensió associativa, sempre amb el mateix cartell |
+| Gira comercial al Palais des Congrès | Candlelight o Disney al títol, a Perpinyà, al Palais des Congrès | El ballet, la simfònica, tot l'Archipel i El Médiator: Casse-Noisette, la masterclass Ableton | R3, «concerts de gran sala». L'oferta d'alt nivell que només es fa en aquests espais la decideix el curador |
+
+**Les grans institucions de Perpinyà no s'exclouen per lloc.** Entre l'Archipel,
+El Médiator i el Palais des Congrès, el curador n'havia publicat cinc i rebutjat
+sis: el lloc no diu prou. Només surten les gires comercials.
 
 ---
 
