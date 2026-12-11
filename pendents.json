@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-26-rifla-a-favor",
+    "titol": "Rifla a favor de Ràdio Arrels",
+    "data_inici": "2026-12-26",
+    "data_fi": "2026-12-26",
+    "hora": "20:30",
+    "lloc": "Sala de Festes la Vilbau",
+    "municipi": "Bao",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Aire Nou de Bao organitza una rifla el dia de Sant Esteve a la Sala de Festes la Vilbau, a Bao. Els beneficis es destinen a Ràdio Arrels, la ràdio que emet en català des del 1981 al Nord de Catalunya. La rifla inclou lots tradicionals, amb vi i cambajó a cada partida, i el triple cartró es ven a 10 euros.",
+    "descripcio_fr": "Aire Nou de Bao organise une tombola le jour de la Saint-Étienne à la salle des fêtes la Vilbau, à Bao. Les bénéfices seront reversés à Ràdio Arrels, la radio qui émet en catalan depuis 1981 dans le Nord de la Catalogne. Des lots traditionnels sont proposés, avec vin et cambajou à chaque partie, et le triple carton coûte 10 euros.",
+    "associacio": "Aire Nou de Bao",
+    "imatge_url": "https://www.airenou.cat/images/2026/rifla/rifla-1.jpg",
+    "font_url": "https://www.airenou.cat/?view=article&id=1397:rifla-a-favor-de-la-veu-de-catalunya-nord&catid=25",
+    "estat": "pendent",
+    "data_entrada": "2026-12-11T08:42:03.023Z",
+    "periodicitat": "cada any, el 26 de desembre",
+    "nota_curador": "El model hi ha posat la imatge 1 de l'article: comprova que és la d'aquest acte. Llegit per un model del web de Aire Nou de Baó («Rifla a favor de la Veu de Catalunya Nord»). Comprova-ho abans de publicar."
+  },
+  {
     "id": "2026-12-11-marche-de-noel",
     "titol": "Mercat de Nadal i ajornament dels focs artificials",
     "data_inici": "2026-12-11",
