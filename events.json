@@ -4760,5 +4760,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-10T22:10:34.447Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-24-nadal-catala",
+    "titol": "Nadal català",
+    "data_inici": "2026-12-24",
+    "data_fi": "2026-12-24",
+    "hora": "14:00",
+    "lloc": "Place Méditerranée",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "L'acte proposa un Nadal amb trets catalans, amb costums tradicionals, el Caga Tió, una iniciació a la sardana i un passeig en ase. Petits i grans podran tastar llaminadures i compartir moments en família, i hi serà present el Pare Noel.",
+    "descripcio_fr": "L'événement propose un Noël aux couleurs catalanes, avec des costumes traditionnels, le Caga Tió, une initiation à la sardane et une balade à dos d'âne. Petits et grands pourront également savourer des gourmandises et partager des moments en famille, en compagnie du Père Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1796977332/360-F-697151676-7WEboYjpTWVNAGyAtgwNNZdGrBfq2X4g_gpxvp9.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-10T22:10:34.480Z",
+    "periodicitat": ""
   }
 ]
