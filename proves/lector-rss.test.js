@@ -213,6 +213,20 @@ test('Claude amb 1 acte: la fila sencera, amb el cartell, l\'id del sistema i l\
   assert.ok(fila.nota_curador.indexOf('Llegit per un model del web d') !== -1);
 });
 
+test('una comarca buida es treu del municipi; una de plena no es toca', async function () {
+  var sensComarca = acteDeProva('Rifla', '2026-12-26', '20:30');
+  sensComarca.comarca = '';
+  sensComarca.municipi = 'Bao';
+  var ambComarca = acteDeProva('Concert', '2026-12-27', '18:00');
+  ambComarca.comarca = 'Vallespir';
+  ambComarca.municipi = 'Poble inventat';
+  var r = await passada({ resposta: { esdeveniments: [
+    { cartell: '', acte: sensComarca }, { cartell: '', acte: ambComarca }
+  ] } });
+  assert.equal(r.escrites[0][0].comarca, 'Rosselló');
+  assert.equal(r.escrites[0][1].comarca, 'Vallespir');
+});
+
 test('Claude amb 2 actes: dues files amb la mateixa adreça', async function () {
   var r = await passada({ resposta: { esdeveniments: [
     { cartell: '1', acte: acteDeProva('Rifla', '2026-12-26', '20:30') },

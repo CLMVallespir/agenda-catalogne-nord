@@ -79,6 +79,9 @@ var esCaducada = require('../curador-cua.js').esCaducada;
 // Quines adreces poden anar a un enllaç o a una imatge: http i https.
 var esUrlSegura = require('../url-segura.js').esUrlSegura;
 
+// La comarca de cada poble, la mateixa taula que fa servir el mapeig de l'ADT66.
+var obtenComarca = require('./comarca-per-poble.js').obtenComarca;
+
 
 // --- Les entitats -----------------------------------------------------------
 
@@ -825,6 +828,12 @@ function filaDeLActe(element, article, font, imatges, quantsActes) {
 
   if (typeof bruts.associacio !== 'string' || bruts.associacio.trim() === '') {
     bruts.associacio = font.associacio;
+  }
+
+  // El model sovint deixa la comarca buida (a la primera prova, «Bao» sense
+  // comarca): el municipi la determina del tot, i es treu de la taula.
+  if (typeof bruts.comarca !== 'string' || bruts.comarca.trim() === '') {
+    bruts.comarca = obtenComarca(String(bruts.municipi || ''));
   }
 
   bruts.font_url = article.link;

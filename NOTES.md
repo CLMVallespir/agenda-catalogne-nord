@@ -1075,7 +1075,7 @@ després l'ENC-021 (el 016 es va fondre amb el 015).
 | 015 | 2026-12-06 | La llista tallada a una setmana (D-15) | `darrerDiaDelBloc()` a `agenda-logica.js`: set dies o 30 actes, dies sencers; botó «Mostra més actes (N)»; sense tall amb interval de dates; `#d-…` desplega fins al dia; la franja, al davant, en files compactes amb miniatura i plegada a tres; 81 proves al web públic i la lògica |
 | 017 | 2026-12-07 | El mapa dels actes (D-18) | `mapa.js` + `mapa-dades.js`: SVG de comarques, un cercle per poble, filtre `municipi` a l'adreça; 227 punts, els 92 municipis d'`events.json` i `pendents.json` hi troben poble; 14 proves noves a `proves/mapa-pobles.test.js` i 5 a la pàgina |
 | 018 | 2026-12-07 | La categoria amb icones en pantalla ampla (D-19) | fila de tretze botons amb icona i etiqueta curta ca/fr en lloc del selector a partir de 48rem; el mòbil, igual; 3 proves noves a la pàgina, fotografia del DOM regenerada |
-| 020 | 2026-12-10 | Els canals RSS de les entitats (D-20) | `eines/fonts-entitats.js`, segon pas de l'Action; memòria per `font_url`; prompt d'extracció sense tocar, imatges per URL; 21 proves a `proves/lector-rss.test.js` amb un tros del canal d'Aire Nou; cap canvi al Worker |
+| 020 | 2026-12-10 | Els canals RSS de les entitats (D-20) | `eines/fonts-entitats.js`, segon pas de l'Action; memòria per `font_url`; prompt d'extracció sense tocar, imatges per URL; 22 proves a `proves/lector-rss.test.js` amb un tros del canal d'Aire Nou; cap canvi al Worker |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
