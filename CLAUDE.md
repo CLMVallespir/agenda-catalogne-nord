@@ -33,6 +33,8 @@ flux ADT66 ───────────────────────
                                                       sincronitza → mapeja → classifica → filtra → tradueix (Claude) → pendents.json
                                                       (Claude sí, fins a dos intents per fila; Cloudinary no;
                                                        només s'encua el que Claude ha traduït, D-10)
+webs de les entitats (RSS) ───────────────►         └─ eines/fonts-entitats.js (segon pas, D-20)
+                                                      canal → articles nous (font_url) → Claude (text i imatges) → pendents.json
                                                 │
                               curador.html (GitHub Pages) ──valida──► events.json
                                                 │
@@ -355,9 +357,10 @@ publicitària.
 
 ## 7. Mecànica dels serveis (fets, no decisions)
 
-- **Claude (Anthropic)** — **Dues constants de model, una per context, que no
-  es mouen juntes**: al Worker, `CLAUDE_MODEL` = `claude-haiku-5-5`; a l'Action,
-  `CLAUDE_MODEL_TRADUCCIO` = `claude-haiku-5-5`. Tots dos amb
+- **Claude (Anthropic)** — **Una constant de model per camí, que no es mouen
+  juntes**: al Worker, `CLAUDE_MODEL` = `claude-haiku-5-5`; a l'Action,
+  `CLAUDE_MODEL_TRADUCCIO` = `claude-haiku-5-5` (ADT66) i `CLAUDE_MODEL_FONTS` =
+  `claude-haiku-5-5` (webs de les entitats, D-20). Tots amb
   `CLAUDE_MAX_TOKENS` = 8192, perquè el pensament hi compta. Haiku i prou: el
   model següent costa vint vegades més i el pitjor mes ja no cap en el crèdit.
   Un `fetch` a `https://api.anthropic.com/v1/messages` i cap SDK (§3: cap npm).
@@ -419,10 +422,11 @@ lloc.
 |---|---|---|
 | Unitat de treball | un esdeveniment, en directe | un lot sencer, periòdicament |
 | Què el dispara | un correu, un POST del Typebot, el cron del digest | el botó «Run workflow» (el cron setmanal hi és escrit però comentat) |
-| Crida models? | **sí** — Claude i Cloudinary | **sí, Claude i prou** — fins a dos intents per fila (`INTENTS_PER_FILA`), i cada intent gasta pressupost, per traduir-la al català abans d'encuar-la (pas 7 bis); la que no es tradueix no s'encua (D-10). Cloudinary, mai |
-| Escriu | `pendents.json` | `pendents.json`, i res més |
+| Feines | tres portes: `email()`, `fetch()`, `scheduled()` | dues, en dos passos del mateix workflow: l'ADT66, i els canals RSS dels webs de les entitats (D-20) |
+| Crida models? | **sí** — Claude i Cloudinary | **sí, Claude i prou**. ADT66: fins a dos intents per fila (`INTENTS_PER_FILA`), i cada intent gasta pressupost, per traduir-la al català abans d'encuar-la (pas 7 bis); la que no es tradueix no s'encua (D-10). Entitats: una crida d'extracció per article nou, amb el prompt mestre i les imatges per URL, com a molt 20 (`PRESSUPOST_CRIDES_FONTS`). Cloudinary, mai |
+| Escriu | `pendents.json` | `pendents.json`, i res més (els dos passos) |
 | Es desplega | enganxant `worker/worker-concatenat.js` al tauler de Cloudflare | fent commit del `.yml`; no hi ha res a desplegar |
-| Fitxers | `worker/worker.js`, `worker/worker-concatenat.js` | `.github/workflows/sincronitza-adt66.yml` + `eines/sincronitza-programada.js` |
+| Fitxers | `worker/worker.js`, `worker/worker-concatenat.js` | `.github/workflows/sincronitza-adt66.yml` + `eines/sincronitza-programada.js` + `eines/fonts-entitats.js` |
 
 **On viu cada configuració — i no es comparteixen mai:**
 
@@ -460,12 +464,22 @@ lloc.
   admès és igualment a l'arxiu, el formulari respon 429.
 - **A l'Action**, el pressupost de crides és també el sostre de files: només
   s'encua el que Claude ha traduït. La baixada del flux té un minut i 20 MB
-  (`textAmbSostre()`), i cada crida a Claude, dos minuts.
+  (`textAmbSostre()`), i cada crida a Claude, dos minuts. Al pas dels webs de les
+  entitats, 20 crides per passada, cinc articles per canal i deu actes per article.
 
 **Què entra a la cua des de l'ADT66 (D-10):** dues portes, `filtraCandidats()` abans de gastar
 cap crida (títol i 9 paraules de descripció com a mínim, `MIN_PARAULES_DESCRIPCIO`) i
 `tradueixLot()` després (només files amb títol, `descripcio_ca` i `descripcio_fr` del model).
 Detall i per què l'Action no trenca el §3: `NOTES.md` §2.
+
+**Què entra a la cua des dels webs de les entitats (D-20):** `FONTS_ENTITATS` a
+`eines/fonts-entitats.js` (una línia per entitat, RSS 2.0). Els articles dels
+darrers 45 dies (`FINESTRA_DIES`), cinc per canal com a molt, que cap fila de
+`pendents.json`, de cap estat, no porti a `font_url`: aquesta és tota la memòria.
+Un acte per fila per `filaSegura(…, 'entitat')`; un article sense cap acte deixa una
+fila buida amb l'adreça, que el curador rebutja i fa de memòria; un acte passat no
+s'encua. El cartell va tal qual a `imatge_url` i el curador el copia en publicar
+(D-07). En sec també crida Claude i no escriu res.
 
 ## 8. Fora d'abast — no ho construeixis, ni si t'ho demanen de passada (confirma primer)
 

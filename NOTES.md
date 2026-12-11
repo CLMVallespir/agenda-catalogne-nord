@@ -319,6 +319,28 @@ protocol de coordinació.
   perquè tretze icones no hi caben en una fila. El filtre continua sent
   `?categoria=` amb el nom català sencer. La barra d'escriptori passa de 163
   a 192 px.
+- **D-20 · 10 de desembre.** Les entitats que publiquen els seus actes en un
+  web amb canal RSS arriben a la cua sense que ningú reenviï res (ENC-020; la
+  primera, Aire Nou de Baó). És un segon pas de l'única Action, darrere del de
+  l'ADT66 i amb el mateix `en_sec`, no una porta del Worker:
+  `eines/fonts-entitats.js`, amb la llista `FONTS_ENTITATS` (afegir una
+  entitat és afegir-hi una línia). RSS 2.0 amb expressions regulars, cap
+  biblioteca; Atom no. Articles dels darrers 45 dies, cinc per canal i passada,
+  com a molt 20 crides. **La memòria és la cua:** un article és conegut si
+  alguna fila de `pendents.json`, de qualsevol estat, en porta l'adreça a
+  `font_url`; cap fitxer d'estat ni cap tag nou, i per tant `filaSegura()` i la
+  còpia del Worker no canvien. El model és el de l'extracció, amb el prompt
+  mestre **sense tocar** (el Worker no es torna a desplegar): el títol de
+  l'article fa d'assumpte, el text va sense etiquetes, i les imatges de
+  l'article (fins a quatre) van per URL, perquè a Aire Nou l'hora i el preu
+  sovint només són al cartell. El cartell va tal qual a `imatge_url` i el
+  curador el copia en publicar (D-07). Un article sense cap acte deixa una fila
+  buida amb l'adreça: el curador la rebutja i ja no es torna a demanar. Un acte
+  que ja ha passat no s'encua; si tots els d'un article han passat, no queda
+  cap fila i l'article es torna a llegir (una crida) a cada passada mentre sigui
+  dins la finestra, a canvi de no omplir la cua de files buides. En sec també
+  crida Claude, per veure les files al registre abans del primer run de debò.
+  Decisió del propietari del 10 de desembre.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -1030,7 +1052,8 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-019 (el 016 es va fondre amb el 015).
+següent és l'ENC-019, reservat per a la càrrega única d'Òmnium i d'Aire Nou, i
+després l'ENC-021 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1052,6 +1075,7 @@ següent és l'ENC-019 (el 016 es va fondre amb el 015).
 | 015 | 2026-12-06 | La llista tallada a una setmana (D-15) | `darrerDiaDelBloc()` a `agenda-logica.js`: set dies o 30 actes, dies sencers; botó «Mostra més actes (N)»; sense tall amb interval de dates; `#d-…` desplega fins al dia; la franja, al davant, en files compactes amb miniatura i plegada a tres; 81 proves al web públic i la lògica |
 | 017 | 2026-12-07 | El mapa dels actes (D-18) | `mapa.js` + `mapa-dades.js`: SVG de comarques, un cercle per poble, filtre `municipi` a l'adreça; 227 punts, els 92 municipis d'`events.json` i `pendents.json` hi troben poble; 14 proves noves a `proves/mapa-pobles.test.js` i 5 a la pàgina |
 | 018 | 2026-12-07 | La categoria amb icones en pantalla ampla (D-19) | fila de tretze botons amb icona i etiqueta curta ca/fr en lloc del selector a partir de 48rem; el mòbil, igual; 3 proves noves a la pàgina, fotografia del DOM regenerada |
+| 020 | 2026-12-10 | Els canals RSS de les entitats (D-20) | `eines/fonts-entitats.js`, segon pas de l'Action; memòria per `font_url`; prompt d'extracció sense tocar, imatges per URL; 22 proves a `proves/lector-rss.test.js` amb un tros del canal d'Aire Nou; cap canvi al Worker |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

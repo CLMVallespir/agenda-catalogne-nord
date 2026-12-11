@@ -8,6 +8,10 @@
 # mapeja, el compara amb el que ja tenim i escriu les files noves a
 # `pendents.json` per l'API de continguts de GitHub.
 #
+# Un segon pas, «Fonts de les entitats» (D-20), fa el mateix amb els canals
+# RSS dels webs de les entitats: `eines/fonts-entitats.js`. Mateixos secrets,
+# mateix `en_sec`, i també escriu només `pendents.json`.
+#
 #   - CRIDA CLAUDE (model Claude Haiku), i li cal un
 #     secret propi. El pas 7 bis del guió tradueix cada fila al català abans
 #     d'encuar-la, i la clau surt del secret `ANTHROPIC_API_KEY` d'AQUEST
@@ -99,3 +103,21 @@ jobs:
           fi
         # En una execució programada, `inputs.en_sec` és buit i s'escriu de
         # debò, que és el que ha de fer el cron quan s'activi.
+
+      - name: Fonts de les entitats
+        # El segon pas (D-20): els canals RSS dels webs de les entitats
+        # (`FONTS_ENTITATS` a eines/fonts-entitats.js). Va encara que el pas de
+        # l'ADT66 hagi fallat: són dues fonts que no depenen l'una de l'altra.
+        # Torna a llegir `pendents.json` abans d'escriure, i com a molt fa 20
+        # crides a Claude. En sec també crida Claude (si hi ha clau), per veure
+        # les files al registre, i no escriu res.
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "${{ inputs.en_sec }}" = "true" ]; then
+            node eines/fonts-entitats.js --en-sec
+          else
+            node eines/fonts-entitats.js
+          fi
