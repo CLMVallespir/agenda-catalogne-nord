@@ -7,6 +7,7 @@
 //   sincronitzaADT66()  ->  mapejaOfertaADT66()  ->  aplicaCriteriAutomatic()
 //                                                ->  dedupDinsDelLot()
 //                                                ->  classificaContraFitxers()
+//                                                ->  avisosDePublicats()  (D-17)
 //                                                ->  filtraCandidats()
 //                                                ->  aplicaLimit()
 //                                                ->  tradueixLot()
@@ -31,7 +32,9 @@
 //
 // QUINS ESTATS TRACTA (§4 de CLAUDE.md ho exigeix declarat):
 //
-//   - Les files que ESCRIU són sempre `pendent`: surten de mapejaOfertaADT66().
+//   - Les files que ESCRIU són sempre `pendent`: surten de mapejaOfertaADT66(),
+//     o són els avisos de publicats de D-17 (eines/avisos-de-publicats.js, que
+//     llegeix les files `estat === 'publicat'` per trobar l'acte).
 //   - Les files que JA HI HA no es toquen mai, amb una excepció comptada: la
 //     poda del §«La poda» d'aquí sota, que mira `estat === 'rebutjat'`,
 //     `estat === 'pendent'` i `estat === 'publicat'` —tres comparacions
@@ -191,6 +194,7 @@ var dedup = require('./dedup-esdeveniments.js');
 var contraFitxers = require('./dedup-contra-fitxers.js');
 var filtre = require('./filtra-candidats.js');
 var exclusions = require('./exclusions-editorials.js');
+var avisos = require('./avisos-de-publicats.js');
 
 // La regla de «l'acte ja ha passat» viu a curador-cua.js: la poda de la cua
 // d'aquí i la d'events.json del curador (D-08) han de dir el mateix.
@@ -473,6 +477,8 @@ var PROMPT_TRADUCCIO = [
 //                entra», el límit diu «aquest acte hi entrarà a la propera
 //                passada»
 //   traducio     l'informe del pas 7 bis (vegeu tradueixLot())
+//   avisos       { possibles, frenat }: els avisos de publicats trobats (D-17)
+//                i si el fre ha saltat. Si no ha saltat, són també a `noves`
 //   noves        les files que s'escriuen (o s'escriurien, en sec). No és el
 //                mateix que `candidates`: el pressupost de crides n'hi pot
 //                haver deixat fora
@@ -515,6 +521,14 @@ async function sincronitzaProgramada(opcions) {
   );
   var novesDelFlux = nomesLesNoves(entrants, classificat.classificacions);
 
+  // 5 bis. Els avisos de publicats (D-17): l'ADT66 diu una altra cosa d'un
+  //        acte que dura i ja és al web, o l'ha retirat. Mira TOTES les
+  //        ofertes mapejades, abans de cap criteri: una oferta exclosa no ha
+  //        estat retirada. No crida Claude i no escriu events.json; si en surten
+  //        massa, el fre no n'encua cap (eines/avisos-de-publicats.js).
+  var avisat = avisos.avisosDePublicats(filesDeCandidats(mapejades), cua.dades,
+    publicats.dades, config.avui);
+
   // 6. El filtre previ: finestra de dates i llista negra.
   var filtrat = filtre.filtraCandidats(novesDelFlux, config.avui);
   var candidates = filesDeCandidats(filtrat.passen);
@@ -532,7 +546,7 @@ async function sincronitzaProgramada(opcions) {
   //        els tres casos —pressupost exhaurit, quota exhaurida i crida
   //        fallida— separats.
   var traduit = await tradueixLot(limitat.files, config);
-  var noves = traduit.files;
+  var noves = traduit.files.concat(avisat.files);
 
   // 8. La poda i l'escriptura, que són una sola operació sobre el fitxer.
   var podat = podaCaducades(cua.dades, config.avui);
@@ -559,6 +573,7 @@ async function sincronitzaProgramada(opcions) {
     limit: config.limit,
     retalladesPerLimit: limitat.retallades,
     traducio: traduit.informe,
+    avisos: { possibles: avisat.possibles, frenat: avisat.frenat },
     noves: noves,
     podadesRebutjades: podat.rebutjades,
     podadesPendents: podat.pendents,
@@ -2301,6 +2316,8 @@ function informe(resultat, enSec) {
   console.log('');
   informeDeTraduccio(resultat.traducio);
   console.log('');
+  informeDAvisos(resultat.avisos);
+  console.log('');
   console.log('  files noves a la cua         ' + resultat.noves.length);
   console.log('  hores de tot el dia buidades ' + comptaHoresBuidades(resultat.noves));
   informeDePoda('rebutjades caducades podades ', resultat.podadesRebutjades);
@@ -2310,6 +2327,26 @@ function informe(resultat, enSec) {
   console.log('  escrit a pendents.json       ' + (resultat.escrit ? 'sí' : 'no'));
   console.log('  reintents per conflicte sha  ' + resultat.reintents);
   console.log('');
+}
+
+// ------------------------------------------------------------
+// El bloc dels avisos de publicats (D-17): quants, quins, i si el fre ha saltat.
+// ------------------------------------------------------------
+function informeDAvisos(avisat) {
+  console.log('  avisos de publicats (D-17)   ' + avisat.possibles.length);
+  for (var i = 0; i < avisat.possibles.length; i++) {
+    var nota = avisat.possibles[i].nota_curador;
+    var finsAlPunt = nota.indexOf('. ');
+    if (finsAlPunt !== -1) {
+      nota = nota.slice(0, finsAlPunt);
+    }
+    console.log('    - ' + avisat.possibles[i].titol + '  ' + nota);
+  }
+  if (avisat.frenat) {
+    console.log('    ATENCIÓ: més de ' + avisos.MAX_AVISOS_PER_PASSADA + ' avisos en una ' +
+      'passada és soroll, no canvis de la font. No se n\'ha encuat cap. Mira la ' +
+      'llista de dalt abans de tornar a llançar el run.');
+  }
 }
 
 // ------------------------------------------------------------
@@ -2487,6 +2524,11 @@ async function principal() {
       console.error('ERROR: hi havia ' + resultat.traducio.aTraduir +
         ' files a traduir i no se n\'ha traduït cap. Mira el bloc de la ' +
         'traducció de dalt: la clau, el model o la quota.');
+      process.exitCode = 1;
+    }
+    if (!enSec && resultat.avisos.frenat) {
+      console.error('ERROR: el fre dels avisos de publicats ha saltat (D-17). ' +
+        'Mira el bloc dels avisos de dalt.');
       process.exitCode = 1;
     }
   } catch (error) {

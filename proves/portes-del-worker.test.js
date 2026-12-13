@@ -522,6 +522,47 @@ test('correu: els actes passats i els que ja són a la cua no entren, i la nota 
   assert.match(dades[0].nota_curador, /1 ja havien passat, 2 ja eren a la cua/);
 });
 
+test('correu: un acte publicat amb una altra hora entra com a possible canvi', async function (t) {
+  var data = dataDaquiA(8);
+  var registre = simulaServeis(t, {
+    cua: [{
+      id: data + '-mercat-de-nadal', titol: 'Mercat de Nadal', municipi: 'Ceret',
+      hora: '09:00', lloc: 'Sala', data_fi: data, estat: 'publicat', nota_curador: ''
+    }],
+    extraccio: esdeveniments([
+      { cartell: '', acte: acte({ titol: 'Mercat de Nadal', data_inici: data, data_fi: data, hora: '10:00' }) }
+    ])
+  });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Canvi d\'hora', 'Dissabte, a les 10.'), entorn(), {});
+
+  var dades = registre.escriptures[0].dades;
+  assert.equal(dades.length, 2);
+  assert.equal(dades[0].estat, 'pendent');
+  assert.equal(dades[0].hora, '10:00');
+  assert.match(dades[0].nota_curador, /Possible canvi d'un acte publicat: hora: «09:00» → «10:00»/);
+  assert.equal(dades[1].estat, 'publicat');
+});
+
+test('correu: un acte publicat repetit tal qual no entra', async function (t) {
+  var data = dataDaquiA(8);
+  var registre = simulaServeis(t, {
+    cua: [{
+      id: data + '-mercat-de-nadal', titol: 'Mercat de Nadal', municipi: 'Ceret',
+      hora: '18:00', lloc: 'Sala', data_fi: data, estat: 'publicat', nota_curador: ''
+    }],
+    extraccio: esdeveniments([
+      { cartell: '', acte: acte({ titol: 'Mercat de Nadal', data_inici: data, data_fi: data, descripcio_ca: 'Un altre text.' }) }
+    ])
+  });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Butlletí', 'El mercat, com sempre.'), entorn(), {});
+
+  assert.equal(registre.escriptures.length, 0);
+});
+
 test('correu: si tots els actes ja hi són, no escriu res', async function (t) {
   var registre = simulaServeis(t, {
     cua: [],
