@@ -3582,5 +3582,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.740Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-gran-mercat",
+    "titol": "Gran mercat",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "08:00",
+    "lloc": "Place de la république",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Mercat",
+    "descripcio_ca": "El mercat de Prada és un dels més grans del departament. Ofereix gastronomia, roba, idees per a regals i productes locals i de la terra. Es fa al peu de l'església Saint Pierre, amb parades riques en sabors, olors i colors.",
+    "descripcio_fr": "Le marché de Prada est l'un des plus grands du département. Il propose de la gastronomie, des vêtements, des idées cadeaux et des produits locaux et du terroir. Il se tient au pied de l'église Saint Pierre, avec des étals riches en saveurs, en odeurs et en couleurs.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229940/Marche-de-Prades_bbxlif.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.740Z",
+    "periodicitat": ""
   }
 ]
