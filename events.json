@@ -3753,5 +3753,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.569Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-09-21-classes-de-catala",
+    "titol": "Classes de català per als curistes als Banys",
+    "data_inici": "2026-09-21",
+    "data_fi": "2027-06-15",
+    "hora": "12:15",
+    "lloc": "Sala del Consell Municipal, Casa de la Vila",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Taller",
+    "descripcio_ca": "Classes de català per a principiants obertes als curistes, d'Òmnium Cultural Catalunya Nord amb la vila dels Banys. Cal venir a tres classes seguides, tres divendres un darrere l'altre, i s'hi pot portar el dinar. No hi ha classe durant les vacances escolars. Costa 10 € per persona; informació: 04 87 33 17 20.",
+    "descripcio_fr": "Cours de catalan pour débutants ouverts aux curistes, proposés par Òmnium Cultural Catalunya Nord avec la ville des Banys. Il faut s'engager à suivre trois cours, trois vendredis d'affilée, et l'on peut apporter son repas. Pas de cours pendant les vacances scolaires. 10 € par personne ; renseignements : 04 87 33 17 20.",
+    "associacio": "Òmnium Cultural Catalunya Nord",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797259050/omnium-banys-curistes_uotvh9.webp",
+    "font_url": "https://www.omniumcatalunyanord.cat/classes-de-catala-collectives-2026/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-14T15:02:28.682Z",
+    "periodicitat": "divendres, 12.15-13.45 h"
   }
 ]
