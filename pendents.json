@@ -14084,7 +14084,7 @@
     "titol": "Classes de català a Morellàs",
     "data_inici": "2026-09-21",
     "data_fi": "2027-06-15",
-    "hora": "10:30",
+    "hora": "10:00",
     "lloc": "Sala Maison pour Tous, 8 place de la République",
     "municipi": "Morellàs i les Illes",
     "comarca": "Vallespir",
@@ -14096,15 +14096,15 @@
     "font_url": "https://www.omniumcatalunyanord.cat/classes-de-catala-collectives-2026/",
     "estat": "pendent",
     "data_entrada": "2026-12-14T15:02:28.682Z",
-    "periodicitat": "dilluns, 10.30-12 h",
-    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026)."
+    "periodicitat": "dilluns, 10-11.30 h",
+    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026). Horari o sala corregits el 14-12-2026 segons el web d'Òmnium, que és més recent que el cartell: el cartell diu una altra cosa."
   },
   {
     "id": "2026-09-21-classes-de-catala",
     "titol": "Classes de català a Oceja",
     "data_inici": "2026-09-21",
     "data_fi": "2027-06-15",
-    "hora": "16:45",
+    "hora": "16:30",
     "lloc": "Sala d'exposicions del Centre Cultural",
     "municipi": "Osseja",
     "comarca": "Cerdanya",
@@ -14116,8 +14116,8 @@
     "font_url": "https://www.omniumcatalunyanord.cat/classes-de-catala-collectives-2026/",
     "estat": "pendent",
     "data_entrada": "2026-12-14T15:02:28.682Z",
-    "periodicitat": "dimarts, 16.45-18.15 h",
-    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026)."
+    "periodicitat": "dimarts, 16.30-18 h",
+    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026). Horari o sala corregits el 14-12-2026 segons el web d'Òmnium, que és més recent que el cartell: el cartell diu una altra cosa."
   },
   {
     "id": "2026-09-21-classes-de-catala",
@@ -14125,7 +14125,7 @@
     "data_inici": "2026-09-21",
     "data_fi": "2027-06-15",
     "hora": "17:30",
-    "lloc": "Sala del consell municipal",
+    "lloc": "Sala Jean Jaurès",
     "municipi": "Òpol i Perellós",
     "comarca": "Rosselló",
     "categoria": "Taller",
@@ -14137,7 +14137,7 @@
     "estat": "pendent",
     "data_entrada": "2026-12-14T15:02:28.682Z",
     "periodicitat": "divendres, 17.30-19 h",
-    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026)."
+    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026). Horari o sala corregits el 14-12-2026 segons el web d'Òmnium, que és més recent que el cartell: el cartell diu una altra cosa."
   },
   {
     "id": "2026-09-21-classes-de-catala",
@@ -14205,7 +14205,7 @@
     "data_inici": "2026-09-21",
     "data_fi": "2027-06-15",
     "hora": "18:30",
-    "lloc": "Sala Pau Berga",
+    "lloc": "Casa de la Vila",
     "municipi": "Pesillà de la Ribera",
     "comarca": "Rosselló",
     "categoria": "Taller",
@@ -14217,7 +14217,7 @@
     "estat": "pendent",
     "data_entrada": "2026-12-14T15:02:28.682Z",
     "periodicitat": "dimecres, 18.30-20 h",
-    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026)."
+    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026). Horari o sala corregits el 14-12-2026 segons el web d'Òmnium, que és més recent que el cartell: el cartell diu una altra cosa."
   },
   {
     "id": "2026-09-21-classes-de-catala",
@@ -14265,7 +14265,7 @@
     "data_inici": "2026-09-21",
     "data_fi": "2027-06-15",
     "hora": "",
-    "lloc": "Casal del Conflent, 14 carrer Aragó",
+    "lloc": "Casal del Conflent, 14 carrer dels Clavells",
     "municipi": "Prada",
     "comarca": "Conflent",
     "categoria": "Taller",
@@ -14277,7 +14277,7 @@
     "estat": "pendent",
     "data_entrada": "2026-12-14T15:02:28.682Z",
     "periodicitat": "dilluns, 18-19.30 h; dimecres i dijous, 18.15-19.45 h",
-    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026)."
+    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026). Horari o sala corregits el 14-12-2026 segons el web d'Òmnium, que és més recent que el cartell: el cartell diu una altra cosa."
   },
   {
     "id": "2026-09-21-classes-de-catala",
@@ -14424,7 +14424,7 @@
     "titol": "Classes de català a Vilallonga dels Monts",
     "data_inici": "2026-09-21",
     "data_fi": "2027-06-15",
-    "hora": "18:30",
+    "hora": "18:00",
     "lloc": "Carrer de les Escoles",
     "municipi": "Vilallonga dels Monts",
     "comarca": "Rosselló",
@@ -14436,8 +14436,8 @@
     "font_url": "https://www.omniumcatalunyanord.cat/classes-de-catala-collectives-2026/",
     "estat": "pendent",
     "data_entrada": "2026-12-14T15:02:28.682Z",
-    "periodicitat": "dijous, 18.30-20 h",
-    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026)."
+    "periodicitat": "dijous, 18-19.30 h",
+    "nota_curador": "Càrrega única de l'ENC-019 (14-12-2026): dades i cartell d'Òmnium (cartells per poble enviats per Òmnium, desembre de 2026). Horari o sala corregits el 14-12-2026 segons el web d'Òmnium, que és més recent que el cartell: el cartell diu una altra cosa."
   },
   {
     "id": "2026-09-21-classes-de-catala",
