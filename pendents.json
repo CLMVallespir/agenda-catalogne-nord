@@ -460,7 +460,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52UG4M] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Categoria per tema infantil; RechercheTYPE deia: Taller Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-24-cinema-osseja-scrooge",
+    "id": "2026-12-24-cinema-scrooge",
     "titol": "Cinema - Scrooge",
     "data_inici": "2026-12-24",
     "data_fi": "2026-12-24",
@@ -472,9 +472,9 @@
     "descripcio_ca": "Scrooge és una pel·lícula d'aventura, drama i fantàstic. Hi actuen Johnny Depp, Rupert Grint i Andrea Riseborough. Ebenezer Scrooge és un home vell, avar, garrepa i solitari, que menysprea el Nadal i tot el que porta alegria. Rep la visita del fantasma d'un antic soci i dels esperits del Nadal passat, present i futur.",
     "descripcio_fr": "Scrooge est un film d'aventure, de drame et de fantastique. Johnny Depp, Rupert Grint et Andrea Riseborough en sont les interprètes. Ebenezer Scrooge est un vieil homme avare, pingre et solitaire, qui méprise Noël et tout ce qui apporte le bonheur. Il reçoit la visite du fantôme d'un ancien associé ainsi que des esprits de Noël du passé, du présent et du futur.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/SCROOGE.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229786/SCROOGE_lyka6h.webp",
     "font_url": "https://www.pyrenees-cerdagne.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.726Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWRR] L'acte es fa 3 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
