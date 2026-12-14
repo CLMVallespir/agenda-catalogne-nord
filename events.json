@@ -3240,5 +3240,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.746Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-sil-lumina-per",
+    "titol": "S'il·lumina per la màgia de Nadal",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "14:00",
+    "lloc": "1 avenue El Crusat",
+    "municipi": "Canoes",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Mercat de Nadal a Canoes amb parades d'expositors i artesans que mostren les seves creacions, idees de regal i petits objectes nadalencs. La jornada inclou la visita del Pare Noel, el personatge Nanar le lutin, mascotes i personatges sobre xancs, maquillatge i tallers creatius gratuïts per a la mainada. Hi ha també un concert de cançons de Nadal a l'església a càrrec del grup Canticel, una rua de Nadal que surt de l'església, un cor nadalenc i un castell de focs artificials, a més d'un fotocall per guardar records de la jornada.",
+    "descripcio_fr": "Marché de Noël à Canoes avec des stands d'exposants et d'artisans qui présentent leurs créations, leurs idées cadeaux et de petits objets de Noël. La journée comprend la visite du Père Noël, le personnage Nanar le lutin, des mascottes et des personnages sur échasses, du maquillage et des ateliers créatifs gratuits pour les enfants. Il y a aussi un concert de chants de Noël à l'église par le groupe Canticel, une parade de Noël au départ de l'église, une chorale de Noël et un feu d'artifice, ainsi qu'un photobooth pour garder des souvenirs de la journée.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229773/IMG-20261209-205612-2_juqif6.webp",
+    "font_url": "https://www.canohes.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.747Z",
+    "periodicitat": ""
   }
 ]
