@@ -92,7 +92,10 @@ s'esborren: no hi ha arxiu d'encàrrecs vells.
    files a la cua, com l'ENC-019) també la fa el fil, des del 14 de desembre de
    2026, per decisió de Miquel: l'eina d'un sol ús corre al clon, el commit
    només toca `pendents.json`, només hi afegeix files al final, i va a la branca
-   del fil amb una PR que Miquel fusiona. Cap terminal ni cap Quefas2. Si `main`
+   del fil amb una PR que Miquel fusiona. Cap terminal ni cap Quefas2. La
+   mateixa via serveix per corregir, a la seva posició, files `pendent` que una
+   càrrega així hi ha posat, mentre ningú no les té obertes al curador (una fila
+   canviada fa fallar la decisió de qui la tenia oberta, `CLAUDE.md` §4). Si `main`
    canvia abans de la fusió i la PR entra en conflicte, el fil torna a fer la
    càrrega sobre el `main` nou; no resol el conflicte a mà. `events.json` no:
    només l'escriu el curador.
