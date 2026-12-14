@@ -3715,5 +3715,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.745Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-03-ballada-del-reis",
+    "titol": "Ballada del reis",
+    "data_inici": "2027-01-03",
+    "data_fi": "2027-01-03",
+    "hora": "15:00",
+    "lloc": "Place Paul Reig",
+    "municipi": "Banyuls de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Patrimoni i tradicions",
+    "descripcio_ca": "Hi haurà sardanes dels Reis i xocolata calenta. La municipalitat ofereix coques de Reis.",
+    "descripcio_fr": "Il y aura des sardanes dels Reis et du chocolat chaud. La municipalité offre des galettes des Rois.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797230009/03-01-27-BALLADA-DEL-REIS_xmwqvd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.538Z",
+    "periodicitat": ""
   }
 ]
