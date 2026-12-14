@@ -620,7 +620,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52U5V9] L'acte es fa 4 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2027-01-01-dali-au-musee",
+    "id": "2027-01-01-dali-al-musee",
     "titol": "Dalí al Musée d'art Hyacinthe Rigaud",
     "data_inici": "2027-01-01",
     "data_fi": "2027-01-01",
@@ -632,9 +632,9 @@
     "descripcio_ca": "Per primera vegada, el Musée d'art Hyacinthe Rigaud de Perpinyà inclou en el seu recorregut permanent una obra important de Salvador Dalí. Es tracta de Hallucination partielle. Six images de Lénine sur un piano (1931), un quadre cedit en préstec excepcional pel Centre Pompidou, que s'exposarà durant més d'un any a l'antic saló d'aparat de l'hotel particular de Lazerme, al cor del museu. L'exposició s'acompanya de dues obres de les col·leccions del museu: un dibuix original de Dalí que representa el campanar de Collioure i una fotografia retocada amb guaix per Dalí. El museu prepara així una gran exposició dedicada a Dalí, prevista per al 2027 a Perpinyà.",
     "descripcio_fr": "Pour la première fois, le Musée d'art Hyacinthe Rigaud de Perpinyà accueille dans son parcours permanent une œuvre importante de Salvador Dalí. Il s'agit de Hallucination partielle. Six images de Lénine sur un piano (1931), un tableau prêté exceptionnellement par le Centre Pompidou, qui sera exposé pendant plus d'un an dans l'ancien salon d'apparat de l'hôtel particulier de Lazerme, au cœur du musée. L'accrochage est complété par deux œuvres des collections du musée : un dessin original de Dalí représentant le clocher de Collioure et une photographie rehaussée de gouache par Dalí. Le musée prépare ainsi une grande exposition consacrée à Dalí, prévue pour 2027 à Perpinyà.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/EXPO---Dali-au-Musee-d-Art-Hyacinthe-Rigaud.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229835/EXPO---Dali-au-Musee-d-Art-Hyacinthe-Rigaud_phchzz.webp",
     "font_url": "https://www.musee-rigaud.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.532Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52UT7D] L'acte es fa 3 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
