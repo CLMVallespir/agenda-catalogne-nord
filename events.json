@@ -3487,5 +3487,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.641Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-taller-de-poteria",
+    "titol": "Taller de poteria",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "",
+    "lloc": "14 Rue Paul Éluard 66750 SAINT-CYPRIEN",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "És un taller de poteria de caràcter relaxant, que inclou berenar. Cal fer reserva prèvia, ja que les places són limitades. Cada participant s'emporta la seva creació, que necessita tres setmanes d'assecat després del taller.",
+    "descripcio_fr": "Il s'agit d'un atelier de poterie à caractère détente, avec goûter. La réservation est obligatoire, les places étant limitées. Chaque participant repart avec sa création, qui nécessite trois semaines de séchage après l'atelier.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229888/event-FMALAR066V52ZOJL-1793789179445_ybysfn.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.642Z",
+    "periodicitat": ""
   }
 ]
