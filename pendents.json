@@ -120,7 +120,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZXZN] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-atelier-creatif-pour",
+    "id": "2026-12-12-taller-creatiu-per",
     "titol": "Taller creatiu per a infants",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -132,9 +132,9 @@
     "descripcio_ca": "L'activitat és oberta als socis de l'associació. La inscripció és obligatòria.",
     "descripcio_fr": "L'activité est ouverte aux adhérents de l'association. L'inscription est obligatoire.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/snowman-592022-1920.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229673/snowman-592022-1920_em6e5p.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.516Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52PVM0] Categoria per tema infantil; RechercheTYPE deia: Taller Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
