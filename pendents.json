@@ -80,7 +80,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZW28] L'acte es fa 27 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-11-marche-de-noel",
+    "id": "2026-12-11-mercat-de-nadal",
     "titol": "Mercat de Nadal",
     "data_inici": "2026-12-11",
     "data_fi": "2026-12-11",
@@ -88,13 +88,13 @@
     "lloc": "",
     "municipi": "Corbera les Cabanes",
     "comarca": "Rosselló",
-    "categoria": "",
+    "categoria": "Mercat",
     "descripcio_ca": "L'acte és un mercat de Nadal que se celebra a Corbera les Cabanes. Es presenta com una vetllada marcada pel compartir, la convivialitat i la màgia del Nadal.",
     "descripcio_fr": "L'acte est un marché de Noël qui se tient à Corbera les Cabanes. Il se présente comme une soirée placée sous le signe du partage, de la convivialité et de la magie de Noël.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/11-12.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229661/11-12_dyxje4.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.742Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZXXB] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
