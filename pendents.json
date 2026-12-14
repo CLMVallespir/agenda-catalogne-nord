@@ -1120,7 +1120,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQAC] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2027-01-02-le-village-des",
+    "id": "2027-01-02-el-poble-de",
     "titol": "El poble de les revetlles",
     "data_inici": "2027-01-02",
     "data_fi": "2027-01-02",
@@ -1132,9 +1132,9 @@
     "descripcio_ca": "Els Réveillons de la plage es fan a l'Esplanade Charles-Trenet. Durant la tarda hi haurà xalets de gastronomia i animacions gratuïtes per als més petits, com jocs d'arcade, jocs inflables i jocs de cooperació. Al vespre, el públic pot compartir un aperitiu dinatori i assistir a un concert gratuït sota les estrelles, a l'abric d'una carpa transparent. El concert és a càrrec de Kitsch Band, que reprèn els èxits més kitsch dels anys 80, 90 i 2000, amb un 80% de repertori en francès i un ambient festiu i participatiu.",
     "descripcio_fr": "Les Réveillons de la plage se déroulent sur l'Esplanade Charles-Trenet. Pendant l'après-midi, il y aura des chalets gourmands et des animations gratuites pour les plus jeunes, comme des jeux d'arcade, des jeux gonflables et des jeux de coopération. Le soir, le public peut partager un apéro-dinatoire et assister à un concert gratuit sous les étoiles, à l'abri d'un chapiteau transparent. Le concert est assuré par Kitsch Band, qui reprend les succès kitsch des années 80, 90 et 2000, avec 80 % de répertoire en français et une ambiance festive et participative.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/A3-generique-fetes-inouies-2026-23.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229980/A3-generique-fetes-inouies-2026-23_odvu3l.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.677Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZRZ5] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
