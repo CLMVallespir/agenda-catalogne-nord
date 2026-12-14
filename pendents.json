@@ -1020,7 +1020,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52UP5P] Categoria per tema infantil; RechercheTYPE deia: Patrimoni i tradicions Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2027-01-02-mini-randonnee",
+    "id": "2027-01-02-mini-excursio",
     "titol": "Mini-excursió",
     "data_inici": "2027-01-02",
     "data_fi": "2027-01-02",
@@ -1032,9 +1032,9 @@
     "descripcio_ca": "Es tracta d'una excursió curta i fàcil, d'unes dues hores, per un recorregut circular amb poc desnivell. L'activitat s'adreça a persones esportistes i també a qui vulgui fer una passejada a l'aire lliure i compartir una bona estona. Es preveu una beguda i un refrigeri amb proteïnes.",
     "descripcio_fr": "Il s'agit d'une randonnée courte et facile, d'environ deux heures, sur un parcours en boucle au faible dénivelé. L'activité s'adresse aux personnes sportives ainsi qu'à celles qui souhaitent faire une promenade en plein air et partager un bon moment. Une boisson et une collation protéinée sont prévues.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-thuir-minirandojanv.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229958/Aspres-thuir-minirandojanv_q24dzk.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.552Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52WTGM] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
