@@ -1220,7 +1220,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZTVF] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2027-01-02-pessebre-vivent-laroque",
+    "id": "2027-01-02-pessebre-vivent",
     "titol": "Pessebre vivent",
     "data_inici": "2027-01-02",
     "data_fi": "2027-01-02",
@@ -1232,9 +1232,9 @@
     "descripcio_ca": "El Grup Cantarelles de Sant Andreu manté la tradició del pessebre, una representació emblemàtica de les festes de final d'any a Catalunya. L'espectacle reflecteix la riquesa dels costums del territori, entre la devoció popular, l'espiritualitat i la transmissió del patrimoni.",
     "descripcio_fr": "Le Grup Cantarelles de Sant Andreu perpétue la tradition du pessebre, une représentation emblématique des fêtes de fin d'année en Catalogne. Le spectacle témoigne de la richesse des coutumes du territoire, entre ferveur populaire, spiritualité et transmission du patrimoine.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/pexels-kifkif13-photos-3614682-6159313.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797230003/pexels-kifkif13-photos-3614682-6159313_dzxbef.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.745Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZY18] La categoria «Pèlerinage et procession» no té equivalent entre les tretze: queda buida. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
