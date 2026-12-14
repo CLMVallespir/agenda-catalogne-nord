@@ -200,7 +200,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZWRX] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-concert-de-noel",
+    "id": "2026-12-12-concert-de-nadal",
     "titol": "Concert de Nadal",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -212,9 +212,9 @@
     "descripcio_ca": "Es tracta d'un concert de Nadal a l'església de Jóc. Hi actua la coral Chante Baho.",
     "descripcio_fr": "Il s'agit d'un concert de Noël à l'église de Jóc. Il est assuré par la chorale Chante Baho.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/IMG-20261205-WA0000.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229697/IMG-20261205-WA0000_omvbs4.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.728Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZX5K] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
