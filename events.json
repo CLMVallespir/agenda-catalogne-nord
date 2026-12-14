@@ -4418,5 +4418,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-14T15:02:28.682Z",
     "periodicitat": "dimarts, 19-21 h; divendres, 20-22 h (no el primer del mes)"
+  },
+  {
+    "id": "2026-12-13-concert-de-nadal",
+    "titol": "Concert de Nadal",
+    "data_inici": "2026-12-13",
+    "data_fi": "2026-12-13",
+    "hora": "16:00",
+    "lloc": "",
+    "municipi": "Molig",
+    "comarca": "Conflent",
+    "categoria": "Música",
+    "descripcio_ca": "Es tracta d'un concert de Nadal a l'església de Molig. Hi actuen Poly-sons i Cant'Eus.",
+    "descripcio_fr": "Il s'agit d'un concert de Noël à l'église de Molig. Y participent Poly-sons et Cant'Eus.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797271136/Capture-d-ecran--94-_nmvsuv.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-06T19:03:32.671Z",
+    "periodicitat": ""
   }
 ]
