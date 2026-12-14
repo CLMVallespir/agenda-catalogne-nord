@@ -3563,5 +3563,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.660Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-mercat-dels-productors",
+    "titol": "Mercat dels productors",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "07:00",
+    "lloc": "PLACE DE LA REPUBLIQUE",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Mercat",
+    "descripcio_ca": "El mercat reuneix productes tradicionals de la terra, com embotits, formatges, fruita i verdura, que es poden degustar. Hi ha tots els productes necessaris per cuinar amb productes locals.",
+    "descripcio_fr": "Le marché réunit des produits traditionnels de la terre, comme la charcuterie, les fromages, les fruits et les légumes, qui peuvent être dégustés. Il y a tous les produits nécessaires pour cuisiner avec des produits locaux.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229933/Marche-des-producteurs-Prdes_r8cm43.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.740Z",
+    "periodicitat": ""
   }
 ]
