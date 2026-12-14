@@ -3145,5 +3145,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.741Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-taller-del-plaer",
+    "titol": "Taller del plaer d'escriure",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "14:00",
+    "lloc": "",
+    "municipi": "Vilallonga dels Monts",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "L'activitat, animada per Pascale Garreau i que es fa a la mediateca, té per objectiu que els participants descobreixin el plaer d'escriure. S'hi juga amb les paraules, s'improvisa, es llegeix en veu alta, es narra i s'intercanvien impressions, deixant volar la imaginació. S'hi exploren totes les formes d'expressió.",
+    "descripcio_fr": "L'atelier, animé par Pascale Garreau et qui se tient à la médiathèque, a pour objectif de faire découvrir le plaisir d'écrire. On y joue avec les mots, on improvise, on lit à haute voix, on raconte et on échange, en laissant libre cours à l'imagination. Toutes les formes d'expression y sont explorées.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229742/Atelier-d-ecriture-3_dcp69f.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.747Z",
+    "periodicitat": ""
   }
 ]
