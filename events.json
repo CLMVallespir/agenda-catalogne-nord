@@ -3183,5 +3183,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.716Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-festinadal-avec-los",
+    "titol": "Festinadal avec Los Carajillos",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "13:30",
+    "lloc": "Place Louis Blasi",
+    "municipi": "Torrelles de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'acte és una proposta musical amb un caràcter festiu i aires del Sud. Les melodies porten a batre de mans i es presenta com un moment de convivència musical.",
+    "descripcio_fr": "L'événement est une proposition musicale à caractère festif et aux airs du Sud. Les mélodies donnent envie de battre des mains et l'événement se présente comme un moment de convivialité musicale.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229754/los-carajillos--1-_hbiwbm.webp",
+    "font_url": "https://www.torreilles-tourisme.com/lagenda/les-temps-forts/festinadal/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.745Z",
+    "periodicitat": ""
   }
 ]
