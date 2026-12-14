@@ -800,7 +800,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZOJI] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2027-01-01-atelier-poterie",
+    "id": "2027-01-01-taller-de-poteria",
     "titol": "Taller de poteria",
     "data_inici": "2027-01-01",
     "data_fi": "2027-01-01",
@@ -812,9 +812,9 @@
     "descripcio_ca": "És un taller de poteria de caràcter relaxant, que inclou berenar. Cal fer reserva prèvia, ja que les places són limitades. Cada participant s'emporta la seva creació, que necessita tres setmanes d'assecat després del taller.",
     "descripcio_fr": "Il s'agit d'un atelier de poterie à caractère détente, avec goûter. La réservation est obligatoire, les places étant limitées. Chaque participant repart avec sa création, qui nécessite trois semaines de séchage après l'atelier.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/event-FMALAR066V52ZOJL-1793789179445.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229888/event-FMALAR066V52ZOJL-1793789179445_ybysfn.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.642Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZOJL] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
