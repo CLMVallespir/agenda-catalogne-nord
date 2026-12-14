@@ -3506,5 +3506,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.642Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-exposicio-dessiner-cest",
+    "titol": "Exposició «Dessiner, c'est combattre» al Château royal",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "05:00",
+    "lloc": "Quai de l'Amirauté",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "L'exposició del Château royal de Cotlliure està dedicada a l'artista Josep Bartolí i al dibuix com a forma d'expressió, de resistència i de transmissió de la memòria. Bartolí, artista i testimoni de l'exili republicà espanyol, va fer servir el llapis per denunciar el franquisme i per deixar constància de la realitat de la seva època. Els seus dibuixos recorden la violència de la guerra, la repressió, l'experiència dels camps i de l'exili. L'exposició és produïda pel Mémorial du camp de Rivesaltes en el marc del projecte europeu «Exilis 1936-1946».",
+    "descripcio_fr": "L'exposition du Château royal de Cotlliure est consacrée à l'artiste Josep Bartolí et au dessin comme forme d'expression, de résistance et de transmission de la mémoire. Bartolí, artiste et témoin de l'exil républicain espagnol, a utilisé son crayon pour dénoncer le franquisme et témoigner de la réalité de son époque. Ses dessins évoquent la violence de la guerre, la répression, l'expérience des camps et de l'exil. L'exposition est produite par le Mémorial du camp de Rivesaltes dans le cadre du projet européen «Exilis 1936-1946».",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229899/2026-11-7-dessiner-c-est-combattre-vf_qrqpkx.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.645Z",
+    "periodicitat": ""
   }
 ]
