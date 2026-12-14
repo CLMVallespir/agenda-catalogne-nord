@@ -3525,5 +3525,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.645Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-bany-de-cap",
+    "titol": "Bany de Cap d'Any",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "12:00",
+    "lloc": "Avenue Gén de Gaulle",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Cervera de la Marenda organitza el tradicional bany de Cap d'Any, en què els més atrevits es banyen a la Mediterrània amb els ànims dels espectadors. Després del bany, es comparteix un vi calent i la Boutifanfare hi toca música animada amb sonoritats de bandes. La cita reuneix totes les generacions en un ambient de festa i de compartició.",
+    "descripcio_fr": "Cervera de la Marenda organise le traditionnel bain du Nouvel An, au cours duquel les plus audacieux se baignent dans la Méditerranée sous les encouragements des spectateurs. Après le bain, un vin chaud est partagé et la Boutifanfare joue une musique animée aux sonorités de bandes. La rencontre réunit toutes les générations dans un esprit de fête et de partage.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229906/Bain-du-Nouvel-An--Pexels-DonScrr-2088494034-29970739_yd5xfd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.648Z",
+    "periodicitat": ""
   }
 ]
