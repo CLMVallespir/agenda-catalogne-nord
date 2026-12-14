@@ -3354,5 +3354,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.742Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-29-taller-descriptura-nostalgies",
+    "titol": "Taller d'escriptura: nostàlgies espanyoles",
+    "data_inici": "2026-12-29",
+    "data_fi": "2026-12-29",
+    "hora": "14:45",
+    "lloc": "LIBRAIRIE TORCATIS10 Rue Mailly",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "Al taller, cadascú pot descobrir la seva part poètica, l'espai de construcció i les emocions amagades, sense judicis ni objectius a assolir. El grup es guia amb miniconferències, debats, textos llegits i compartits, imatges i una escolta respectuosa, i el que hi predomina és el plaer d'estar junts. S'hi explora la poesia femenina espanyola dels segles XX i XXI, marcada per la nostàlgia i un lirisme heretat, i es parla de l'escriptura compromesa de María Sanchez, del seu vincle amb la terra i els paisatges i de les seves preocupacions ecològiques.",
+    "descripcio_fr": "Dans l'atelier, chacun peut découvrir sa part poétique, l'espace de construction et les émotions enfouies, sans jugement ni objectif à atteindre. Le groupe est guidé par des mini-conférences, des discussions, des textes lus et partagés, des images et une écoute respectueuse, et ce qui prime est le plaisir d'être ensemble. L'atelier explore la poésie féminine espagnole des XXe et XXIe siècles, marquée par la nostalgie et un lyrisme hérité, et aborde l'écriture engagée de María Sanchez, son attachement à la terre et aux paysages et ses préoccupations écologiques.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229822/Blandine-Margoux---Librairie-Torcatis-1_bxi5ca.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.691Z",
+    "periodicitat": ""
   }
 ]
