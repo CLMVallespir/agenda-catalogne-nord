@@ -3221,5 +3221,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.745Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-6e-mercat-dhivern",
+    "titol": "6è mercat d'hivern a Cal Mateu",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "10:30",
+    "lloc": "1 Avenue Cal Mateu",
+    "municipi": "Santa Llocaia",
+    "comarca": "Cerdanya",
+    "categoria": "Mercat",
+    "descripcio_ca": "Es tracta de la cinquena edició del mercat d'hivern que se celebra a Cal Mateu. Hi participen productors i artesans locals, i s'hi serveix menjar calent. L'acte inclou l'animació musical del duo Paulette.",
+    "descripcio_fr": "Il s'agit de la cinquième édition du marché d'hiver qui se tient à Cal Mateu. Y participent des producteurs et artisans locaux, et on y sert des plats chauds sur place. L'acte comprend une animation musicale assurée par le duo Paulette.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229766/20-dec-Musee-de-Cerdagne_r2wosd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.746Z",
+    "periodicitat": ""
   }
 ]
