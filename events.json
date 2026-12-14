@@ -4380,5 +4380,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-14T15:02:28.682Z",
     "periodicitat": "dimecres, 18.30-20 h"
+  },
+  {
+    "id": "2027-01-12-assajos-de-gralles",
+    "titol": "Assajos de gralles, sacs de gemecs i percussió d'Aire Nou de Baó",
+    "data_inici": "2027-01-12",
+    "data_fi": "2027-06-30",
+    "hora": "18:30",
+    "lloc": "La Vilbau, seu d'Aire Nou",
+    "municipi": "Baó",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Els músics d'Aire Nou de Baó assagen a la Vilbau, la seu de la colla. El dimarts hi ha assaig de gralles; el divendres, de percussió i de gralles i sacs de gemecs. Són els instruments que acompanyen els castells i les cercaviles de la colla. Qui vulgui provar-ho hi pot anar sense avisar.",
+    "descripcio_fr": "Les musiciens d'Aire Nou de Baó répètent à la Vilbau, le local de la colla. Le mardi, répétition de gralles ; le vendredi, de percussions et de gralles et sacs de gemecs (cornemuse catalane). Ce sont les instruments qui accompagnent les castells et les cercaviles de la colla. Ceux qui veulent essayer peuvent venir sans prévenir.",
+    "associacio": "Aire Nou de Baó",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797261892/airenou-gralla.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-14T15:02:28.682Z",
+    "periodicitat": "dimarts, 18.30-20 h (gralles); divendres, 18.30-20 h (percussió) i 18.30-20.30 h (gralles i sacs de gemecs)"
   }
 ]
