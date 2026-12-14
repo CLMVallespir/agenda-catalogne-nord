@@ -16,7 +16,7 @@
 | Cervell estratègic | Claude Chat (projecte claude.ai) | què s'audita, en quin ordre es refà, l'arbitratge entre criteris, la redacció dels encàrrecs | executar res al Quefas2 de Miquel; donar per bo un informe sense contrastar-lo amb el codi |
 | Cervell local (mestre) | el coordinador de Claude Code (la sessió principal) | com s'executa l'encàrrec, quan s'atura, la síntesi dels resultats dels sub-agents | tornar a decidir el que l'encàrrec ja ha decidit; `git push` |
 | Mans | sub-agents `agenda-lector`, `agenda-auditor`, `agenda-implementador` | res: executen una tasca tancada | git; escriure `pendents.json`/`events.json`; decidir davant d'una ambigüitat (s'aturen i informen) |
-| Executor d'un fil (§2 bis) | un fil del projecte Claude, amb el repositori clonat | com s'executa el seu encàrrec, dins la seva branca | git a `main`; fusionar; escriure `pendents.json`/`events.json`; desplegar; tornar a decidir el que l'encàrrec ja decideix |
+| Executor d'un fil (§2 bis) | un fil del projecte Claude, amb el repositori clonat | com s'executa el seu encàrrec, dins la seva branca | git a `main`; fusionar; escriure `events.json`; escriure `pendents.json` fora de la seva branca (§2 bis, punt 6); desplegar; tornar a decidir el que l'encàrrec ja decideix |
 
 En el camí dels fils, el cervell estratègic és la sessió principal del projecte
 Claude (el coordinador), que obre un fil per encàrrec. El fil empeny **la seva
@@ -87,6 +87,15 @@ s'esborren: no hi ha arxiu d'encàrrecs vells.
    la PR. La comprovació del hash es fa contra la PR fusionada, que el clon veu.
 5. Fet = criteri de fi complert, PR fusionada per Miquel, i la fila del registre
    (§8) dins la mateixa PR.
+
+6. **Una càrrega de dades a `pendents.json`** (una feina d'un sol ús que afegeix
+   files a la cua, com l'ENC-019) també la fa el fil, des del 14 de desembre de
+   2026, per decisió de Miquel: l'eina d'un sol ús corre al clon, el commit
+   només toca `pendents.json`, només hi afegeix files al final, i va a la branca
+   del fil amb una PR que Miquel fusiona. Cap terminal ni cap Quefas2. Si `main`
+   canvia abans de la fusió i la PR entra en conflicte, el fil torna a fer la
+   càrrega sobre el `main` nou; no resol el conflicte a mà. `events.json` no:
+   només l'escriu el curador.
 
 Sense accés d'escriptura, el fil lliura `git format-patch` a
 `/mnt/project-files/refactor/pedacos/ENC-NNN/` i Miquel l'aplica amb `git am`.
