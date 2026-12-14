@@ -956,7 +956,8 @@ function avuiLocal() {
 // Afegeix a events.json, en un sol commit, tots els actes publicats del
 // lot. Deixa a cada decisió el seu `errorEvents` (null si s'ha escrit).
 //
-// afegeixAPublicats() (curador-cua.js) no escriu un id que ja hi sigui, i
+// afegeixAPublicats() (curador-cua.js) no escriu un acte que ja hi sigui
+// (id + titol + municipi), i
 // ho comprova dins la transformació perquè el reintent la torni a fer.
 //
 // Al mateix commit treu d'events.json els actes que ja han passat (D-08,

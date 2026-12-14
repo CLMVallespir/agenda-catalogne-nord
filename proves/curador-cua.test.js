@@ -724,13 +724,16 @@ test('trobaIndex: la primera coincidència exacta, o -1 si la fila ha canviat', 
   assert.equal(p.pag.ctx.trobaIndex([], f.mig), -1);
 });
 
-test('idJaPublicat: troba l’id, i un id buit mai no compta', async function () {
+test('idJaPublicat: id + titol + municipi; el mateix id en un altre poble no compta, i un id buit mai', async function () {
   var p = await preparaPagina([], []);
-  var events = [filaEvent({ id: '2026-11-07-ball-a-prats' }), filaEvent({ id: '' })];
+  var ball = filaEvent({ id: '2026-11-07-ball-a-prats' });
+  var events = [ball, filaEvent({ id: '' })];
 
-  assert.equal(p.pag.ctx.idJaPublicat(events, '2026-11-07-ball-a-prats'), true);
-  assert.equal(p.pag.ctx.idJaPublicat(events, '2026-11-08-altre'), false);
-  assert.equal(p.pag.ctx.idJaPublicat(events, ''), false);
+  assert.equal(p.pag.ctx.idJaPublicat(events, ball), true);
+  assert.equal(p.pag.ctx.idJaPublicat(events, filaEvent({ id: '2026-11-08-altre' })), false);
+  assert.equal(p.pag.ctx.idJaPublicat(events, filaEvent({ id: '2026-11-07-ball-a-prats', municipi: 'Ceret' })), false);
+  assert.equal(p.pag.ctx.idJaPublicat(events, filaEvent({ id: '2026-11-07-ball-a-prats', titol: 'Ball a Prats, segona part' })), false);
+  assert.equal(p.pag.ctx.idJaPublicat(events, filaEvent({ id: '' })), false);
 });
 
 test('creaFilaPublicada: divuit camps en ordre, estat «publicat», nota_curador de l’original', async function () {

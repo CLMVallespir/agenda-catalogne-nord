@@ -94,17 +94,20 @@ function trobaIndex(cua, original) {
 }
 
 // ------------------------------------------------------------
-// Diu si un identificador ja és a la llista d'actes publicats. Un id
-// buit (un acte sense data d'inici) no compta: no identifica ningú, i
-// tots els actes sense data el compartirien.
+// Diu si l'acte ja és a la llista d'actes publicats. L'id no és únic
+// (data + tres paraules del títol, CLAUDE.md §4): un acte s'identifica
+// per id + titol + municipi, i les classes d'un mateix curs en pobles
+// diferents comparteixen id. Un id buit (un acte sense data d'inici) no
+// compta: no identifica ningú, i tots els actes sense data el compartirien.
 // ------------------------------------------------------------
-function idJaPublicat(events, id) {
-  if (id === '') {
+function idJaPublicat(events, acte) {
+  if (acte.id === '') {
     return false;
   }
 
   for (var i = 0; i < events.length; i++) {
-    if (events[i].id === id) {
+    var publicat = events[i];
+    if (publicat.id === acte.id && publicat.titol === acte.titol && publicat.municipi === acte.municipi) {
       return true;
     }
   }
@@ -116,7 +119,8 @@ function idJaPublicat(events, id) {
 
 // ------------------------------------------------------------
 // Torna una transformació que afegeix l'acte al final d'events.json amb
-// estat «publicat». Si l'id ja hi és, peta amb JA_PUBLICAT + l'id: val més
+// estat «publicat». Si l'acte ja hi és (id + titol + municipi), peta amb
+// JA_PUBLICAT + l'id: val més
 // aturar-se que duplicar. La comprovació va DINS de la transformació, sobre
 // la llista acabada de llegir, perquè el reintent de conflicte de sha la
 // torna a fer sobre el fitxer fresc i no s'escriu res si algú altre ha
@@ -126,7 +130,7 @@ function idJaPublicat(events, id) {
 // ------------------------------------------------------------
 function afegeixAPublicats(editat) {
   return function (events) {
-    if (idJaPublicat(events, editat.id)) {
+    if (idJaPublicat(events, editat)) {
       throw new Error(JA_PUBLICAT + ' Identificador: ' + editat.id + '.');
     }
 

@@ -170,13 +170,16 @@ test('afegeixAPublicats: afegeix una còpia amb estat «publicat» al final, sen
   assert.equal(events.length, 1);
 });
 
-test('afegeixAPublicats: un id que ja hi és peta amb el text i l’id; un id buit no', function () {
+test('afegeixAPublicats: un acte que ja hi és peta amb el text i l’id; el mateix id en un altre poble i un id buit, no', function () {
   var editat = filaEvent({});
   var jaHiEra = [filaEvent({ estat: 'publicat' })];
 
   assert.throws(function () {
     cua.afegeixAPublicats(editat)(jaHiEra);
   }, { message: cua.JA_PUBLICAT + ' Identificador: 2026-11-07-ball-a-prats.' });
+
+  var altrePoble = filaEvent({ municipi: 'Ceret' });
+  assert.equal(cua.afegeixAPublicats(altrePoble)(jaHiEra).length, 2);
 
   var sensePata = filaEvent({ id: '', data_inici: '', data_fi: '' });
   var altreSensePata = [filaEvent({ id: '', titol: 'Un altre', data_inici: '', data_fi: '' })];
