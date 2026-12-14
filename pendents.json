@@ -180,7 +180,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQAR] L'acte es fa 8 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Categoria per tema infantil; RechercheTYPE deia: Esports Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2026-12-12-cinema-osseja-hunger",
+    "id": "2026-12-12-cinema-hunger-games",
     "titol": "Cinema - Hunger Games",
     "data_inici": "2026-12-12",
     "data_fi": "2026-12-12",
@@ -192,9 +192,9 @@
     "descripcio_ca": "La pel·lícula Hunger Games: Lever de soleil sur la moisson explica com Haymitch Abernathy, de 16 anys, és escollit per sorteig per participar a la 50a edició dels Hunger Games, els més cruels mai organitzats. A l'arena, on s'enfronten dues vegades més tributs del que és habitual, s'alia amb Maysilee Donner i descobreix una altra lluita que es lliura entre bastidors: la que l'enfronta al Capitole i al president Snow. Haymitch haurà de trencar les regles del joc per fer néixer una rebel·lió que canviarà Panem per sempre.",
     "descripcio_fr": "Le film Hunger Games: Lever de soleil sur la moisson raconte comment Haymitch Abernathy, âgé de 16 ans, est tiré au sort pour participer à la 50e édition des Hunger Games, les plus cruels jamais organisés. Dans l'arène, où s'affrontent deux fois plus de tributs que d'habitude, il s'allie à Maysilee Donner et découvre une autre lutte qui se joue en coulisses : celle qui l'oppose au Capitole et au président Snow. Haymitch devra briser les règles du jeu pour faire naître une rébellion qui changera Panem à jamais.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/HUNGER.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229689/HUNGER_u0fe2k.webp",
     "font_url": "https://www.pyrenees-cerdagne.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.727Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWRX] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
