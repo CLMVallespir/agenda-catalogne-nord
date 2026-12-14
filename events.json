@@ -3164,5 +3164,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.747Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-19-pessebre-vivent",
+    "titol": "Pessebre vivent",
+    "data_inici": "2026-12-19",
+    "data_fi": "2026-12-19",
+    "hora": "16:00",
+    "lloc": "",
+    "municipi": "Codalet",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "El grup cantarelles de Sant Andreu presenta el seu pessebre. Ho fa a l'abadia de Saint Michel de Cuxa.",
+    "descripcio_fr": "Le groupe cantarelles de Sant Andreu présente sa crèche. Il le fait à l'abbaye de Saint Michel de Cuxa.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229749/pessebre-codalet_j7fiua.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.716Z",
+    "periodicitat": ""
   }
 ]
