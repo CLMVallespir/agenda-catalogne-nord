@@ -3468,5 +3468,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.604Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-taller-de-descoberta",
+    "titol": "Taller de descoberta de la ceràmica i del modelatge de la terra per a infants",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "",
+    "lloc": "Maison Raku Céram14 rue Paul Eluard 66750 Saint Cyprien",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La Maison Raku Céram proposa un taller perquè els infants s'iniciïn en l'art del modelatge en un entorn lúdic i creatiu. Els participants descobreixen els gestos de la ceràmica i donen forma a la imaginació modelant l'argila. Cada sessió explora textures, formes i tècniques bàsiques del modelatge, i els infants s'enduen les seves creacions després de la cocció. L'activitat està adreçada a infants a partir de 7 anys.",
+    "descripcio_fr": "La Maison Raku Céram propose un atelier pour initier les enfants à l'art du modelage dans un cadre ludique et créatif. Les participants découvrent les gestes de la céramique et donnent forme à leur imagination en façonnant l'argile. Chaque séance explore les textures, les formes et les techniques de base du modelage, et les enfants repartent avec leurs créations après cuisson. L'activité s'adresse aux enfants à partir de 7 ans.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229882/event-FMALAR066V52ZOJI-1793788926003_xfqjq7.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.641Z",
+    "periodicitat": ""
   }
 ]
