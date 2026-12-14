@@ -3126,5 +3126,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.718Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-16-taller-per-a",
+    "titol": "Taller per a famílies: el Tió de Nadal",
+    "data_inici": "2026-12-16",
+    "data_fi": "2026-12-16",
+    "hora": "15:00",
+    "lloc": "Avenue Léon-Jean Grégory",
+    "municipi": "El Voló",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "L'acte permet descobrir la tradició catalana del Nadal i compartir un moment en família en un ambient de convivència. Les places són limitades.",
+    "descripcio_fr": "L'activité permet de découvrir la tradition catalane de Noël et de partager un moment en famille dans une ambiance conviviale. Les places sont limitées.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229736/Atelier-Tio-de-Nadal_zpvymz.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.741Z",
+    "periodicitat": ""
   }
 ]
