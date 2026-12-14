@@ -960,7 +960,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZXTP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
   },
   {
-    "id": "2027-01-01-grand-marche-de",
+    "id": "2027-01-01-gran-mercat",
     "titol": "Gran mercat",
     "data_inici": "2027-01-01",
     "data_fi": "2027-01-01",
@@ -972,9 +972,9 @@
     "descripcio_ca": "El mercat de Prada és un dels més grans del departament. Ofereix gastronomia, roba, idees per a regals i productes locals i de la terra. Es fa al peu de l'església Saint Pierre, amb parades riques en sabors, olors i colors.",
     "descripcio_fr": "Le marché de Prada est l'un des plus grands du département. Il propose de la gastronomie, des vêtements, des idées cadeaux et des produits locaux et du terroir. Il se tient au pied de l'église Saint Pierre, avec des étals riches en saveurs, en odeurs et en couleurs.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Marche-de-Prades.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229940/Marche-de-Prades_bbxlif.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.740Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZXTR] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar."
