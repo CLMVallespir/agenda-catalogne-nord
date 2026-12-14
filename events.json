@@ -3202,5 +3202,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.745Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-20-grande-rifle-de",
+    "titol": "Grande rifle de Noël – Basket Club des Albères",
+    "data_inici": "2026-12-20",
+    "data_fi": "2026-12-20",
+    "hora": "14:30",
+    "lloc": "10 Allée de la Liberté",
+    "municipi": "Sant Andreu de Sureda",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "El Basket Club des Albères organitza la Grande Rifle de Noël, amb 32 partides de cartrons per provar fortuna. Hi haurà una tómbola amb cistelles guarnides i vals de compra dels comerços locals entre els premis. A més, el públic hi trobarà una barra i un servei de snacks.",
+    "descripcio_fr": "Le Basket Club des Albères organise la Grande Rifle de Noël, avec 32 parties de cartons pour tenter sa chance. Il y aura une tombola avec des paniers garnis et des bons d'achat des commerces locaux parmi les lots. Le public y trouvera également une buvette et un service de snacks.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229760/illu-rifle_dc2r90.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.745Z",
+    "periodicitat": ""
   }
 ]
