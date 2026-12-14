@@ -4399,5 +4399,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-14T15:02:28.682Z",
     "periodicitat": "dimarts, 18.30-20 h (gralles); divendres, 18.30-20 h (percussió) i 18.30-20.30 h (gralles i sacs de gemecs)"
+  },
+  {
+    "id": "2027-01-12-assajos-de-castells",
+    "titol": "Assajos de castells d'Aire Nou de Baó",
+    "data_inici": "2027-01-12",
+    "data_fi": "2027-06-30",
+    "hora": "19:00",
+    "lloc": "La Vilbau, seu d'Aire Nou",
+    "municipi": "Baó",
+    "comarca": "Rosselló",
+    "categoria": "Patrimoni i tradicions",
+    "descripcio_ca": "La colla castellera Aire Nou de Baó assaja dues vegades per setmana a la Vilbau, la seva seu. Un divendres al mes l'assaig es fa amb els Pallagos: un mes a Baó, l'altre a Prada. El primer divendres del mes no hi ha assaig de castells. Qui vulgui provar-ho hi pot anar sense avisar a partir del 12 de gener, quan es reprenen els assajos.",
+    "descripcio_fr": "La colla castellera Aire Nou de Baó répète deux fois par semaine à la Vilbau, son local. Un vendredi par mois, la répétition est commune avec les Pallagos : un mois à Baó, le suivant à Prada. Pas de répétition de castells le premier vendredi du mois. Ceux qui veulent essayer peuvent venir sans prévenir dès le 12 janvier, à la reprise des répétitions.",
+    "associacio": "Aire Nou de Baó",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797261893/airenou-castells.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-14T15:02:28.682Z",
+    "periodicitat": "dimarts, 19-21 h; divendres, 20-22 h (no el primer del mes)"
   }
 ]
