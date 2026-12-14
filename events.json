@@ -3430,5 +3430,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-11T08:04:50.538Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-les-insectes-un",
+    "titol": "Les insectes, un peuple pas si minuscule",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "10:30",
+    "lloc": "MUSEUM D’HISTOIRE NATURELLE12 Rue Fontaine Neuve",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "Omnipresents i alhora poc coneguts, els insectes modelen els ecosistemes, pol·linitzen, reciclen i mantenen l'equilibri del vivent. Entre bellesa, estranyesa i fragilitat, l'exposició proposa canviar la mirada sobre aquest poble invisible que sosté la vida a la Terra.",
+    "descripcio_fr": "Omniprésents mais peu connus, les insectes façonnent les écosystèmes, pollinisent, recyclent et maintiennent l'équilibre du vivant. Entre beauté, étrangeté et fragilité, l'exposition propose de changer de regard sur ce peuple invisible qui soutient la vie sur Terre.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797229855/LES-INSECTES--un-peuple-pas-si-minuscule_i1sypu.webp",
+    "font_url": "https://www.perpignantourisme.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-11T08:04:50.544Z",
+    "periodicitat": ""
   }
 ]
