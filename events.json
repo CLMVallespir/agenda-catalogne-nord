@@ -3753,5 +3753,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.554Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-31-festa-de-la",
+    "titol": "Festa de la Santa Colomba",
+    "data_inici": "2026-12-31",
+    "data_fi": "2026-12-31",
+    "hora": "18:00",
+    "lloc": "",
+    "municipi": "Finestret",
+    "comarca": "Conflent",
+    "categoria": "",
+    "descripcio_ca": "L'associació Afal convoca un aperitiu convivial per celebrar la festa de la Santa Colomba. Es tracta d'una trobada festiva al voltant d'aquesta diada.",
+    "descripcio_fr": "L'association Afal convie à un apéritif convivial pour célébrer la fête de la Santa Colomba. Il s'agit d'une rencontre festive autour de cette journée.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797868719/Capture-d-ecran--100-_lfcj1q.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.572Z",
+    "periodicitat": ""
   }
 ]
