@@ -2765,5 +2765,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.526Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-24-les-aperos-contemporains",
+    "titol": "Les Apéros Contemporains",
+    "data_inici": "2026-12-24",
+    "data_fi": "2026-12-24",
+    "hora": "18:30",
+    "lloc": "75 Avenue Jean Jaurès",
+    "municipi": "Maurí",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Els Apéros Contemporains s'instal·len a la sala de festes de Maurí, en un format distès amb cervesa, vi, suc de fruita i xips. Cada sessió comença amb una breu intervenció artística contemporània, una experiència sonora o una performance original d'uns quinze minuts, davant del públic. L'acte és obert a tota la família i està pensat perquè el públic amb poca disponibilitat pugui descobrir estètiques diferents i intercanviar impressions amb els artistes. S'adreça especialment a les persones curioses.",
+    "descripcio_fr": "Les Apéros Contemporains s'installent dans la salle des fêtes de Maurí, dans une ambiance détendue avec bière, vin, jus de fruits et chips. Chaque séance commence par une courte intervention artistique contemporaine, une expérience sonore ou une performance originale d'environ un quart d'heure, devant le public. L'événement est ouvert à toute la famille et vise à permettre à un public disposant de peu de temps de découvrir des esthétiques différentes et d'échanger avec les artistes. Il s'adresse particulièrement aux personnes curieuses.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866064/Aperos-contemporains--Maury_nsevdt.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.529Z",
+    "periodicitat": ""
   }
 ]
