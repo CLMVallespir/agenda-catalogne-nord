@@ -2480,5 +2480,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.523Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-23-concert-trio-nadal",
+    "titol": "Concert Trio Nadal",
+    "data_inici": "2026-12-23",
+    "data_fi": "2026-12-23",
+    "hora": "19:30",
+    "lloc": "Ave de la Méditérranée ( Ramblas )",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "Trio Nadal ofereix un concert de rock dels anys 80, amb riffs mítics i ritmes electritzants. L'actuació es fa a les Ramblas de Canet de Rosselló, entre les cabanes de Nadal. Es presenta com un viatge musical per una dècada inoblidable, en un ambient animat.",
+    "descripcio_fr": "Trio Nadal propose un concert de rock des années 80, avec des riffs mythiques et des rythmes électrisants. La prestation a lieu sur les Ramblas de Canet de Rosselló, parmi les chalets de Noël. Elle se présente comme un voyage musical dans une décennie inoubliable, dans une ambiance animée.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865662/Chalets-Noel-Canet-2026-10_jelqjd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.524Z",
+    "periodicitat": ""
   }
 ]
