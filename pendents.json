@@ -280,7 +280,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZTZZ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2026-12-22-apres-midi-creatif",
+    "id": "2026-12-22-tarda-creativa-de",
     "titol": "Tarda creativa de Nadal",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -292,9 +292,9 @@
     "descripcio_ca": "L'acte és un moment de complicitat en l'ambient de les festes de fi d'any, amb un berenar per als joves participants. Les places són limitades i cal inscriure-s'hi prèviament.",
     "descripcio_fr": "L'activité est un moment de complicité dans l'ambiance des fêtes de fin d'année, avec un goûter pour les jeunes participants. Les places étant limitées, l'inscription préalable est obligatoire.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Atelier-de-Noel-pour-enfants--Pexels---Лена-Щербакова.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865307/Atelier-de-Noel-pour-enfants--Pexels---%D0%9B%D0%B5%D0%BD%D0%B0-%D0%A9%D0%B5%D1%80%D0%B1%D0%B0%D0%BA%D0%BE%D0%B2%D0%B0_s3qoui.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.555Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZW5W] Categoria per tema infantil; RechercheTYPE deia: Taller Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
