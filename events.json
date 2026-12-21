@@ -5710,5 +5710,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.321Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-16-sessio-de-trobada",
+    "titol": "Sessió de trobada i dedicatòria literària",
+    "data_inici": "2027-01-16",
+    "data_fi": "2027-01-16",
+    "hora": "10:00",
+    "lloc": "44 Avenue Général de Gaulle",
+    "municipi": "Vinçà",
+    "comarca": "Conflent",
+    "categoria": "Conferència",
+    "descripcio_ca": "L'autor Bruno Lizot presenta la seva nova novel·la, «Le sang et l'or : la forgeronne de Valmanya». L'acte és una trobada amb l'autor.",
+    "descripcio_fr": "L'auteur Bruno Lizot présente son nouveau roman, « Le sang et l'or : la forgeronne de Valmanya ». L'acte est une rencontre avec l'auteur.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887776/Affiche-conference-M.-Lizot_xjiwhc.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.346Z",
+    "periodicitat": ""
   }
 ]
