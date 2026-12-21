@@ -2640,7 +2640,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52V1AW] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2026-12-29-don-du-sang",
+    "id": "2026-12-29-donacio-de-sang",
     "titol": "Donació de sang",
     "data_inici": "2026-12-29",
     "data_fi": "2026-12-29",
@@ -2652,9 +2652,9 @@
     "descripcio_ca": "La col·lecta de sang permet contribuir a salvar vides mitjançant una donació, amb o sense cita prèvia. Per donar cal tenir entre 18 i 70 anys, pesar més de 50 quilos, no haver rebut mai una transfusió i estar en bona forma. Cal menjar i beure bé abans de venir i portar un document d'identitat. Una sola donació pot servir per tractar fins a tres pacients diferents en els dies següents.",
     "descripcio_fr": "La collecte de sang permet de contribuer à sauver des vies par un don, avec ou sans rendez-vous. Pour donner, il faut avoir entre 18 et 70 ans, peser plus de 50 kilos, n'avoir jamais reçu de transfusion et être en bonne forme. Il faut manger et bien s'hydrater avant de venir et se munir d'un document d'identité. Un seul don de sang peut permettre de soigner jusqu'à 3 patients différents dans les jours qui suivent.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/don-de-sang-3.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867518/don-de-sang-3_xvhz78.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.498Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52X3WO] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
