@@ -3886,5 +3886,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.525Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-03-el-dia-dels",
+    "titol": "El dia dels Reis",
+    "data_inici": "2027-01-03",
+    "data_fi": "2027-01-03",
+    "hora": "",
+    "lloc": "COEUR DE VILLAGE",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'acte proposa un moment festiu i càlid en família amb motiu de la visita dels Reis Mags. Els Reis Mags són rebuts davant de l'església, d'on surt la cavalcada. Després hi ha el tradicional repartiment de la coca de Reis a la place de la République, acompanyat d'una xocolatada ben calenta per a grans i petits. És una trobada convivial i oberta a tothom.",
+    "descripcio_fr": "L'acte propose un moment festif et chaleureux en famille à l'occasion de la visite des Rois Mages. Les Rois Mages sont accueillis devant l'église, d'où part la cavalcade. Ensuite a lieu le traditionnel partage de la galette des Rois place de la République, accompagné d'un chocolat bien chaud pour petits et grands. C'est une rencontre conviviale et ouverte à tous.",
+    "associacio": "",
+    "imatge_url": "",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.530Z",
+    "periodicitat": ""
   }
 ]
