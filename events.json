@@ -3373,5 +3373,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.539Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-29-tallers-infantils-puzzles",
+    "titol": "Tallers infantils: puzzles, jocs i colorejar",
+    "data_inici": "2026-12-29",
+    "data_fi": "2026-12-29",
+    "hora": "10:00",
+    "lloc": "6, rue de la République",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "Els tallers, pensats per als infants, proposen activitats lúdiques que es poden compartir en família. Hi ha puzzles de Cotlliure, jocs de memòria, el joc de les set diferències, colorejar i rebuses.",
+    "descripcio_fr": "Ces ateliers, conçus pour les enfants, proposent des activités ludiques à partager en famille. On y trouve des puzzles de Cotlliure, des jeux de mémoire, le jeu des sept différences, du coloriage et des rébus.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867512/29.12-atelier-enfant_rarmso.webp",
+    "font_url": "https://www.tourisme-collioure.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.488Z",
+    "periodicitat": ""
   }
 ]
