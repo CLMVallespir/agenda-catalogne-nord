@@ -660,7 +660,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZJFA] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2026-12-23-spectacle-mirabelle-jaco",
+    "id": "2026-12-23-espectacle-mirabelle-jaco",
     "titol": "Espectacle Mirabelle & Jaco",
     "data_inici": "2026-12-23",
     "data_fi": "2026-12-23",
@@ -672,9 +672,9 @@
     "descripcio_ca": "El poble de Canet de Rosselló acull un espectacle de Mirabelle & Jaco, ple de fantasia i bon humor, pensat per a petits i grans. Hi serà també el Pare Noel, que compartirà uns moments amb la mainada, i s'hi servirà una xicolatada, una tradició gastronòmica de les festes de final d'any.",
     "descripcio_fr": "Le village de Canet de Rosselló accueille un spectacle de Mirabelle & Jaco, plein de fantaisie et de bonne humeur, destiné aux petits comme aux grands. Le Père Noël sera également présent pour partager quelques moments avec les enfants, et une xicolatada, tradition gourmande de fin d'année, y sera servie.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Logo-Mirabelle-et-Jaco.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865618/Logo-Mirabelle-et-Jaco_ba1yr4.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.523Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZJRS] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Categoria per tema infantil; RechercheTYPE deia: Teatre Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
