@@ -2404,5 +2404,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.493Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-23-taller-de-costura",
+    "titol": "Taller de costura infantil",
+    "data_inici": "2026-12-23",
+    "data_fi": "2026-12-23",
+    "hora": "15:00",
+    "lloc": "Office de Tourisme Pyrénées 2000",
+    "municipi": "Bolquera",
+    "comarca": "Cerdanya",
+    "categoria": "Taller",
+    "descripcio_ca": "Es tracta d'un taller de costura adreçat a infants a partir de 6 anys. Els participants hi creen un petit pa d'espècies de feltre, amb el material inclòs.",
+    "descripcio_fr": "Il s'agit d'un atelier de couture destiné aux enfants à partir de 6 ans. Les participants y créent un petit pain d'épice en feutrine, le matériel étant fourni.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865556/Affiche-couture-23-decembre_jtmdhz.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.493Z",
+    "periodicitat": ""
   }
 ]
