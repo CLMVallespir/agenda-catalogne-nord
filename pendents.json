@@ -720,7 +720,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZBTM] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R5)."
   },
   {
-    "id": "2027-01-10-marche-de-producteurs",
+    "id": "2027-01-10-mercat-de-productors",
     "titol": "Mercat de productors",
     "data_inici": "2027-01-10",
     "data_fi": "2027-01-10",
@@ -732,9 +732,9 @@
     "descripcio_ca": "L'associació Val Llech organitza els mercats a la pista de petanca, amb el suport de l'ajuntament. Els mercats entren en el seu ritme hivernal.",
     "descripcio_fr": "L'association Val Llech organise les marchés sur le boulodrome, avec le soutien de la mairie. Les marchés prennent leur rythme hivernal.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Capture-242.JPG?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887473/Capture-242_vlhdwx.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.300Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZLFE] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
