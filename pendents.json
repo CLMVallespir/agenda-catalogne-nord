@@ -1620,7 +1620,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZU7T] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2026-12-25-rifle-du-football",
+    "id": "2026-12-25-rifa-del-football",
     "titol": "Rifa del football Elne F.C",
     "data_inici": "2026-12-25",
     "data_fi": "2026-12-25",
@@ -1632,9 +1632,9 @@
     "descripcio_ca": "El Elne F.C organitza dues rifes de Nadal. Es fan en un ambient de bon humor i esperit festiu.",
     "descripcio_fr": "Le Elne F.C organise deux rifles de Noël. Elles se déroulent dans la bonne humeur et l'esprit festif.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/rifles-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866661/rifles-2_atptox.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.553Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZW2E] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
