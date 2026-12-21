@@ -5634,5 +5634,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.267Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-16-accapna-conferencia-la",
+    "titol": "ACCAPNA: conferència «La problemàtica de la llibertat d'expressió»",
+    "data_inici": "2027-01-16",
+    "data_fi": "2027-01-16",
+    "hora": "15:00",
+    "lloc": "2759 Imp. Jean Mermoz",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Conferència",
+    "descripcio_ca": "L'advocat Maurice Halimi fa una conferència sobre la llibertat d'expressió, que la Declaració dels Drets de l'Home i del Ciutadà de 1789 recull a l'article 11. La intervenció tracta els límits d'aquest dret, com ara la seguretat nacional, la seguretat pública, la integritat del territori, el deure de reserva dels agents públics i la protecció de documents classificats secret de defensa. Es presenta com un debat sobre un tema d'actualitat.",
+    "descripcio_fr": "L'avocat Maurice Halimi donne une conférence sur la liberté d'expression, que la Déclaration des droits de l'homme et du citoyen de 1789 inscrit à son article 11. L'intervention porte sur les limites de ce droit, comme la sécurité nationale, la sûreté publique, l'intégrité du territoire, le devoir de réserve des agents publics et la protection des documents classés secret défense. Elle se présente comme un débat sur un sujet d'actualité.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887719/Image11-2_c4bh77.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.290Z",
+    "periodicitat": ""
   }
 ]
