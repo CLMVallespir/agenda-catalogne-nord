@@ -4342,5 +4342,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.564Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-30-descens-amb-torxes",
+    "titol": "Descens amb torxes",
+    "data_inici": "2026-12-30",
+    "data_fi": "2026-12-30",
+    "hora": "19:00",
+    "lloc": "Au pied des pistes de Pyrénées 2000",
+    "municipi": "Bolquera",
+    "comarca": "Cerdanya",
+    "categoria": "Patrimoni i tradicions",
+    "descripcio_ca": "Descens tradicional amb torxes a càrrec dels monitors i monitores de l'Ecole du Ski Français de Pyrénées 2000. Està pensat per a famílies, per a petits i grans.",
+    "descripcio_fr": "Descente aux flambeaux traditionnelle, animée par les moniteurs et monitrices de l'Ecole du Ski Français de Pyrénées 2000. L'activité s'adresse aux familles, aux petits et aux grands.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797870488/1-24_k3e5ub.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.487Z",
+    "periodicitat": ""
   }
 ]
