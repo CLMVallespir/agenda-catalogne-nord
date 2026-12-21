@@ -3734,5 +3734,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.548Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-31-revetlla-de-sant",
+    "titol": "Revetlla de Sant Silvestre",
+    "data_inici": "2026-12-31",
+    "data_fi": "2026-12-31",
+    "hora": "19:00",
+    "lloc": "Carrer de la Porta de France",
+    "municipi": "Prats de Molló",
+    "comarca": "Vallespir",
+    "categoria": "Música",
+    "descripcio_ca": "La revetlla de Sant Silvestre es fa pels carrers de la ciutat fortificada. La nit té la música com a eix, amb un concert d'AL CHEMIST, un concert de MARINE i una sessió de DJ. Es pot menjar al lloc.",
+    "descripcio_fr": "Le réveillon de la Saint-Sylvestre se déroule dans les rues de la cité fortifiée. La soirée est placée sous le rythme de la musique, avec un concert d'AL CHEMIST, un concert de MARINE et un DJ. Il est possible de se restaurer sur place.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797868689/reveillon-pdm_goqege.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.554Z",
+    "periodicitat": ""
   }
 ]
