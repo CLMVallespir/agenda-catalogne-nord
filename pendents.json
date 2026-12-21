@@ -2060,7 +2060,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52EIFL] L'acte es fa 35 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R6)."
   },
   {
-    "id": "2026-12-27-tournoi-futsal",
+    "id": "2026-12-27-torneig-de-futbol",
     "titol": "Torneig de futbol sala",
     "data_inici": "2026-12-27",
     "data_fi": "2026-12-27",
@@ -2072,9 +2072,9 @@
     "descripcio_ca": "El FC Thuir, en col·laboració amb Thuir Solidarité, organitza el Tournoi Sénégal, un torneig de futbol sala obert a jugadors a partir de 16 anys. És una jornada d'esport, convivència i solidaritat al voltant del futbol, amb servei de restauració al mateix lloc.",
     "descripcio_fr": "Le FC Thuir, en collaboration avec Thuir Solidarité, organise le Tournoi Sénégal, un tournoi de football en salle ouvert aux joueurs à partir de 16 ans. C'est une journée de sport, de convivialité et de solidarité autour du football, avec un service de restauration sur place.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-thuir-tournoisenegals.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867303/Aspres-thuir-tournoisenegals_mkvwpg.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.486Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52UUQ8] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
