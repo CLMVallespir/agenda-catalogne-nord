@@ -4988,5 +4988,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.290Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-09-arribada-dels-reis",
+    "titol": "Arribada dels Reis Mags",
+    "data_inici": "2027-01-09",
+    "data_fi": "2027-01-09",
+    "hora": "15:00",
+    "lloc": "",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "La cavalcada dels Reis Mags celebra l'Epifania a Cervera de la Marenda, amb l'arribada dels Reis al poble per mar. És una tradició molt arrelada a la cultura catalana, i la desfilada és símbol de compartir i de convivència, obert tant als habitants com als visitants. L'acte és una ocasió perquè els infants coneguin la llegenda dels Reis Mags.",
+    "descripcio_fr": "La cavalcade des Rois Mages célèbre l'Épiphanie à Cervera de la Marenda, avec l'arrivée des Rois au village par la mer. C'est une tradition très attachée à la culture catalane, et le défilé est un symbole de partage et de convivialité, ouvert aux habitants comme aux visiteurs. L'événement est l'occasion de faire découvrir aux enfants la légende des Rois Mages.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887421/Rois-Mages---Pixabay---Vicki-Hamilton-flutie8211---8432645-1280_albrow.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.305Z",
+    "periodicitat": ""
   }
 ]
