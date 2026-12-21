@@ -1648,7 +1648,6 @@ function capcaleresGitHub(token) {
 module.exports = {
   sincronitzaProgramada: sincronitzaProgramada,
   llegeixCriteriEditorial: llegeixCriteriEditorial,
-  demanaTraduccioClaude: demanaTraduccioClaude,
   construeixMissatge: construeixMissatge,
   notaDeVeredicte: notaDeVeredicte,
   RUTA_CRITERI_EDITORIAL: RUTA_CRITERI_EDITORIAL,

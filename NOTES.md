@@ -371,8 +371,8 @@ protocol de coordinació.
   El vespre del mateix dia, després de dues passades curades (entra 90 %
   publicades, fora 0 de 4, però «dubte» en 6 files de cada 10 i publicades a
   mitges), «dubte» queda reservat als casos que el criteri deixa al curador, i
-  la manca de dades ja no ho és. `eines/reavalua-veredictes.js` (d'un sol ús,
-  amb el seu workflow) ho mesura sobre les files ja decidides.
+  la manca de dades ja no ho és. Es mesura a la passada següent, sobre ofertes
+  noves: Miquel no vol reavaluar les files ja decidides.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
