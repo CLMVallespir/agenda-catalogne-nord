@@ -2220,7 +2220,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRYW] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2026-12-27-rifle-de-fin",
+    "id": "2026-12-27-rifa-de-fi",
     "titol": "Rifa de fi d'any",
     "data_inici": "2026-12-27",
     "data_fi": "2026-12-27",
@@ -2232,9 +2232,9 @@
     "descripcio_ca": "Es tracta d'una rifa amb grans premis per guanyar: pernils, espatlles, aus, cistelles d'embotits, mig porc, filets guarnits, àpats i electrodomèstics. Hi ha també molts més premis.",
     "descripcio_fr": "Il s'agit d'une tombola avec de gros lots à gagner : jambons, épaules, volailles, corbeilles de charcuterie, demi-cochon, filets garnis, repas et appareils électroménagers. Il y a aussi bien d'autres lots.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Rifles.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867363/Rifles_hhd84c.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.548Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZT5K] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
