@@ -900,7 +900,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZS5S] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2026-12-23-soiree-blind-test",
+    "id": "2026-12-23-vetllada-blind-test",
     "titol": "Vetllada blind test",
     "data_inici": "2026-12-23",
     "data_fi": "2026-12-23",
@@ -912,9 +912,9 @@
     "descripcio_ca": "Aquesta vetllada és una competició de blind test, novetat d'aquesta edició, en què poden participar fins a 24 equips d'entre 1 i 5 jugadors, cadascun amb el seu nom. El joc es desenvolupa en tres rondes amb comandament a distància sobre una pantalla gran, i una final amb polsadors decideix els millors. Hi ha una copa i premis per als guanyadors, i l'activitat es proposa a qui conegui bé els èxits musicals o a qui vulgui competir entre amics per posar a prova els seus coneixements i compartir un bon moment.",
     "descripcio_fr": "Cette soirée est une compétition de blind test, nouveauté de cette édition, à laquelle peuvent participer jusqu'à 24 équipes de 1 à 5 joueurs, chacune avec son propre nom. Le jeu se déroule en trois manches à la télécommande sur grand écran, et une finale aux buzzers départage les meilleurs. Une coupe et des lots récompensent les gagnants, et l'activité s'adresse à ceux qui connaissent bien les grands tubes ainsi qu'à ceux qui souhaitent simplement défier leurs amis, afin de tester leurs connaissances et de partager un moment convivial.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/pexels-freestockpro-12945042.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865879/pexels-freestockpro-12945042_ffa1v7.webp",
     "font_url": "https://www.noel-portvendres.fr/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.541Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS7T] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
