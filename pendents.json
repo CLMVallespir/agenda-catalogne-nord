@@ -1200,7 +1200,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52OQDA] Categoria per tema infantil; RechercheTYPE deia: Patrimoni i tradicions Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2026-12-24-contes-et-legendes",
+    "id": "2026-12-24-contes-i-llegendes",
     "titol": "Contes i llegendes dels Pirineus catalans",
     "data_inici": "2026-12-24",
     "data_fi": "2026-12-24",
@@ -1212,9 +1212,9 @@
     "descripcio_ca": "L'espectacle és de contes en plena muntanya, amb bruixes, criatures misterioses, boscos encantats i un barret molt estrany. S'adreça a infants a partir de 6 anys. La inscripció és obligatòria i les places són limitades a 30 persones.",
     "descripcio_fr": "Il s'agit d'un spectacle de contes en pleine montagne, avec sorcières, créatures mystérieuses, forêts enchantées et un chapeau bien étrange. Il s'adresse aux enfants à partir de 6 ans. L'inscription est obligatoire et les places sont limitées à 30 personnes.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Affiche-Chapeau-du-Diable-Formi-24-decembre-2026.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866020/Affiche-Chapeau-du-Diable-Formi-24-decembre-2026_sedswb.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.487Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52UZT3] Categoria per tema infantil; RechercheTYPE deia: Teatre Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R2)."
