@@ -4760,7 +4760,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZXHV] La categoria queda buida a posta: «Action citoyenne» no s'autoclassifica i l'ha de decidir el curador. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2027-01-05-don-du-sang",
+    "id": "2027-01-05-donacio-de-sang",
     "titol": "Donació de sang",
     "data_inici": "2027-01-05",
     "data_fi": "2027-01-05",
@@ -4772,15 +4772,15 @@
     "descripcio_ca": "Es fa una col·lecta de donació de sang a Cotlliure, amb o sense cita prèvia. Per donar cal tenir entre 18 i 70 anys, pesar més de 50 kg, estar en bon estat de salut i no haver rebut mai una transfusió. Es recomana menjar i beure abans de donar, i cal portar un document d'identitat. La durada de l'acte és d'una hora, amb uns 10 minuts dedicats a la donació pròpiament dita.",
     "descripcio_fr": "Il s'agit d'une collecte de sang à Cotlliure, avec ou sans rendez-vous. Pour donner, il faut avoir entre 18 et 70 ans, peser plus de 50 kg, être en bonne santé et n'avoir jamais reçu de transfusion. Il est conseillé de manger et de boire avant de donner, et il faut se munir d'une pièce d'identité. La durée de l'activité est d'une heure, dont environ 10 minutes consacrées au don proprement dit.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Visuel-Collioure.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869401/Visuel-Collioure_yqhi5f.webp",
     "font_url": "https://dondesang.efs.sante.fr/don-de-sang",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.559Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZXNV] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2027-01-06-session-jeu-dechecs",
+    "id": "2027-01-06-sessio-de-joc",
     "titol": "Sessió de joc d'escacs a la mediateca",
     "data_inici": "2027-01-06",
     "data_fi": "2027-01-06",
@@ -4792,9 +4792,9 @@
     "descripcio_ca": "Es proposa una tarda de joc d'escacs a la mediateca, pensada tant per a principiants com per a jugadors experimentats. Els assistents hi podran jugar durant la sessió, i l'organització hi és present per fer-los jugar.",
     "descripcio_fr": "Une après-midi de jeu d'échecs est proposée à la médiathèque, destinée aux débutants comme aux joueurs confirmés. Les participants pourront jouer pendant la séance, l'organisation étant présente pour les faire jouer.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/ChessSet-2.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869402/ChessSet-2_xozpip.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.467Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52C7N4] L'acte es fa 7 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
