@@ -2138,5 +2138,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.571Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-22-mercat-place-de",
+    "titol": "Mercat Place de la République i Place des Poilus",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "07:30",
+    "lloc": "Place République",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Mercat",
+    "descripcio_ca": "Es tracta d'un mercat alimentari que es fa a la Place de la République, al cor del centre històric. També es fa a la Place des Poilus. Els dissabtes s'hi afegeixen productes ecològics.",
+    "descripcio_fr": "Il s'agit d'un marché alimentaire qui se tient sur la Place de la République, au cœur du centre historique. Le marché se tient également Place des Poilus. Le samedi, des produits bio s'ajoutent au marché.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865161/marche-republique-1_ydjsdx.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.463Z",
+    "periodicitat": "cada setmana"
   }
 ]
