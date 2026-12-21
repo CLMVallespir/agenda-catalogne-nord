@@ -3924,5 +3924,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.532Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-03-concert-de-cap",
+    "titol": "Concert de Cap d'Any",
+    "data_inici": "2027-01-03",
+    "data_fi": "2027-01-03",
+    "hora": "15:00",
+    "lloc": "Parking des marroniers",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Música",
+    "descripcio_ca": "Concert de Cap d'Any amb solistes de l'Orchestre de Catalogne, músics del Capitole de Toulouse i dansaires del Ballet du Capitole. Forma part de la temporada cultural. L'espectacle dura una hora i mitja.",
+    "descripcio_fr": "Concert du Nouvel An avec des solistes de l'Orchestre de Catalogne, des musiciens du Capitole de Toulouse et des danseurs du Ballet du Capitole. Il fait partie de la saison culturelle. Le spectacle dure une heure et demie.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869286/Ville-de-Ceret-107_qoixjo.webp",
+    "font_url": "https://www.billetweb.fr",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.533Z",
+    "periodicitat": ""
   }
 ]
