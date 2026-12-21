@@ -1980,7 +1980,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52OZ1E] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2027-01-18-atelier-decouverte-de",
+    "id": "2027-01-18-taller-de-descoberta",
     "titol": "Taller de descoberta del pa de petit espelta i del llevat natural",
     "data_inici": "2027-01-18",
     "data_fi": "2027-01-18",
@@ -1994,13 +1994,13 @@
     "associacio": "",
     "imatge_url": "",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.256Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52U3KD] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
   },
   {
-    "id": "2027-01-18-apres-midi-jeux",
+    "id": "2027-01-18-tarda-de-jocs",
     "titol": "Tarda de jocs de societat",
     "data_inici": "2027-01-18",
     "data_fi": "2027-01-18",
@@ -2012,9 +2012,9 @@
     "descripcio_ca": "La Maison des Améliens proposa una tarda de jocs de societat adaptats a tots els nivells. És un moment de distensió i de convivència, per intercanviar impressions, divertir-se i passar una estona agradable junts.",
     "descripcio_fr": "La Maison des Améliens propose un après-midi de jeux de société adaptés à tous les niveaux. C'est un moment de détente et de convivialité, pour échanger, s'amuser et passer ensemble un agréable moment.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/clickerhappy-board-761586-11.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887858/clickerhappy-board-761586-11_bexbqd.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.271Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52WTTL] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
