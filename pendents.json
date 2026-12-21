@@ -2060,7 +2060,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52X6WN] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2027-01-19-don-du-sang",
+    "id": "2027-01-19-donacio-de-sang",
     "titol": "Donació de sang",
     "data_inici": "2027-01-19",
     "data_fi": "2027-01-19",
@@ -2072,9 +2072,9 @@
     "descripcio_ca": "Es fa una collecta de sang, amb o sense cita prèvia. Hi poden donar sang les persones d'entre 18 i 70 anys que pesin més de 50 kg i que mai no hagin rebut una transfusió, i cal presentar un document d'identitat i haver menjat i begut abans. El donatiu dura una hora, dels quals deu minuts corresponen a l'extracció.",
     "descripcio_fr": "Une collecte de sang a lieu, avec ou sans rendez-vous. Peuvent donner les personnes âgées de 18 à 70 ans, pesant plus de 50 kg et n'ayant jamais reçu de transfusion, et il faut présenter une pièce d'identité et avoir mangé et bu avant le don. Le don dure une heure, dont dix minutes pour le prélèvement.",
     "associacio": "Service Culturel",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/EFS-POST.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887876/EFS-POST_nhzm6j.webp",
     "font_url": "https://dondesang.efs.sante.fr/trouver-une-collecte/167364/sang?ville=saint-g%C3%A9nis-des-fontaines",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.247Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52I80C] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
@@ -2094,7 +2094,7 @@
     "associacio": "",
     "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/yoga-sur-chaise-21-avril.jpg?width=150&height=120",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "rebutjat",
     "data_entrada": "2026-12-21T17:42:54.268Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52VUCO] Possible nova era o guia espiritual («bien-etre», «yoga»): comproveu de qui és l'acte i si hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
