@@ -4285,5 +4285,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.499Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-07-taller-les-metamorfosis",
+    "titol": "Taller «Les metamorfosis dels gests»",
+    "data_inici": "2027-01-07",
+    "data_fi": "2027-01-07",
+    "hora": "15:00",
+    "lloc": "22 Avenue du Vallespir",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Taller",
+    "descripcio_ca": "El taller proposa explorar, crear i experimentar, i presenta l'art com un espai de compartir, de benestar i de relaxació. Cal inscriure's prèviament.",
+    "descripcio_fr": "L'atelier propose d'explorer, de créer et d'expérimenter, et présente l'art comme un espace de partage, de bien-être et de détente. L'inscription préalable est obligatoire.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869525/metamorphoses-des-gestes_xq2lsx.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.570Z",
+    "periodicitat": ""
   }
 ]
