@@ -3640,7 +3640,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQ95] La categoria queda buida a posta: «Repas spectacle» no s'autoclassifica i l'ha de decidir el curador. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2026-12-31-reveillon-de-la",
+    "id": "2026-12-31-revetlla-de-sant",
     "titol": "Revetlla de Sant Silvestre – Cerbère Festivités",
     "data_inici": "2026-12-31",
     "data_fi": "2026-12-31",
@@ -3652,9 +3652,9 @@
     "descripcio_ca": "L'associació Cerbère Festivités organitza una revetlla de Sant Silvestre, amb sopar en una taula refinada entre amics o en família i ball a la pista fins a l'entrada del nou any. El menú inclou aperitiu, plats de marisc i de carn, i postres. Hi ha vi i cava a discreció, i la participació és amb inscripció prèvia.",
     "descripcio_fr": "L'association Cerbère Festivités organise une soirée de réveillon de la Saint-Sylvestre, avec un dîner autour d'une table raffinée entre amis ou en famille et de la danse sur la piste jusqu'à l'entrée de la nouvelle année. Le menu comprend un apéritif, des plats de fruits de mer et de viande, et des desserts. Vin et champagne à volonté, et la participation se fait sur inscription préalable.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Nouvel-An--Pexels-1283521-1280.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797871377/Nouvel-An--Pexels-1283521-1280_xlg9qw.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.532Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQ9R] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
