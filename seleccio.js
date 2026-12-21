@@ -59,11 +59,11 @@ if (typeof module !== 'undefined' && module.exports) {
 // només es troba en majúscules, perquè «aplec» és també una paraula.
 var ORGANITZACIONS_PREFERIDES = [
   'Angelets de la Terra',
-  'Òmnium Catalunya Nord',
+  'Òmnium Cultural Catalunya Nord (Òmnium Catalunya Nord)',
   'Cireres de Ceret',
   'Casa Macià',
   'Casal del Conflent',
-  'Airenou de Bao',
+  'Aire Nou de Bao (Airenou de Bao)',
   'Centre Cultural Català del Vallespir (CCCV)',
   'Mariners Cebrianencs',
   'Xarxa Cebrianenca',

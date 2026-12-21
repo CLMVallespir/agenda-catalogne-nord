@@ -1086,7 +1086,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-022 (el 016 es va fondre amb el 015).
+següent és l'ENC-024 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1112,6 +1112,7 @@ següent és l'ENC-022 (el 016 es va fondre amb el 015).
 | 020 | 2026-12-10 | Els canals RSS de les entitats (D-20) | `eines/fonts-entitats.js`, segon pas de l'Action; memòria per `font_url`; prompt d'extracció sense tocar, imatges per URL; 22 proves a `proves/lector-rss.test.js` amb un tros del canal d'Aire Nou; cap canvi al Worker |
 | 021 | 2026-12-11 | Exclusions editorials noves de l'ADT66 (D-21) | cinc entrades noves a `EXCLUSIONS_EDITORIALS` i el Tast eixamplat; 18 proves a `proves/criteri-editorial.test.js`; esperat de la passada regenerat a posta: hi cauen el Mas Gregori i l'escape game de les Caves Byrrh, i res més |
 | 022 | 2026-12-21 | El veredicte editorial d'Haiku (D-22) | dues claus noves a l'esquema de la traducció, el criteri editorial sencer al missatge, una frase fixa a `nota_curador` i cap fila apartada; 10 proves a `proves/veredicte-del-model.test.js`; esperat de la passada regenerat a posta: només els recomptes nous de l'informe, cap fila canviada. Les 302 files `pendent` de l'ADT66 tretes de la cua perquè la passada següent les torni a oferir amb veredicte |
+| 023 | 2026-12-21 | Noms de les entitats i previsualització de l'enllaç | «Aire Nou de Bao» i «Òmnium Cultural Catalunya Nord», tal com surten a `events.json`, a `ORGANITZACIONS_PREFERIDES` (fins ara cap acte d'aquestes dues entitats passava al nivell 1); etiquetes `og:` i `img/logo/que-fas_enllac.png` a `index.html`; res de visible a la pàgina |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
