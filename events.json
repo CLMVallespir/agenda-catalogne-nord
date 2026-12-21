@@ -5577,5 +5577,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.333Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-15-taller-creatiu-japo",
+    "titol": "Taller creatiu Japó segons Jakuchu",
+    "data_inici": "2027-01-15",
+    "data_fi": "2027-01-15",
+    "hora": "14:30",
+    "lloc": "2 Rue du Commerce",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Taller",
+    "descripcio_ca": "El taller creatiu Japó segons Jakuchu introdueix a l'art del sumi-e, a càrrec de Monique Fradier. Cal portar pinzell, tinta xina i paper. La inscripció es pot fer per telèfon o al mateix lloc, a la mediateca.",
+    "descripcio_fr": "L'atelier créatif Japon selon Jakuchu initie à l'art du sumi-e, animé par Monique Fradier. Il faut prévoir un pinceau, de l'encre de Chine et du papier. L'inscription se fait par téléphone ou sur place, à la médiathèque.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887695/ATELIER-CREATIF-JAPON-FRADIER-MONIQUE-1-_clk3xz.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.339Z",
+    "periodicitat": ""
   }
 ]
