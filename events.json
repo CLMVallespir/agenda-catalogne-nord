@@ -5672,5 +5672,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.309Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-16-akim-omiri-contexte",
+    "titol": "Akim Omiri : Contexte",
+    "data_inici": "2027-01-16",
+    "data_fi": "2027-01-16",
+    "hora": "18:00",
+    "lloc": "Palais des CongrèsPlace Armand Lanoux",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Akim Omiri examina amb sarcasme qüestions candents de la nostra societat, com l'educació estandarditzada, la cultura de la cancel·lació i les teories conspiratives. L'espectacle no es limita a l'entreteniment, sinó que aborda temes socials de fons.",
+    "descripcio_fr": "Akim Omiri examine avec sarcasme des questions brûlantes de notre société, comme l'éducation standardisée, la culture de l'annulation et les théories complotistes. Ce spectacle ne se limite pas au simple divertissement : il aborde des enjeux sociaux de fond.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887743/Akim-Omiri---Janvier-2027_cyjsbt.webp",
+    "font_url": "https://ondiraitlesudspectacles.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.319Z",
+    "periodicitat": ""
   }
 ]
