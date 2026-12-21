@@ -2632,5 +2632,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.541Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-23-taller-de-brodat",
+    "titol": "Taller de brodat",
+    "data_inici": "2026-12-23",
+    "data_fi": "2026-12-23",
+    "hora": "14:00",
+    "lloc": "2 Rue Antonio Machado",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "Taller creatiu conduït per Claudia Comelade, en què cada participant realitza un micro-paisatge brodat amb la tècnica del monocrom. A través de jocs de trames, volums i repeticions de traços, el taller s'inspira en el treball de l'artista Laëtitia Grün per crear una obra tèxtil única. És per a persones a partir de 14 anys.",
+    "descripcio_fr": "Atelier créatif animé par Claudia Comelade, au cours duquel chaque participant réalise un micro-paysage brodé selon la technique du monochrome. À travers un jeu de trames, de volumes et de répétitions de traits, l'atelier s'inspire du travail de l'artiste Laëtitia Grün pour créer une œuvre textile unique. Il est ouvert à partir de 14 ans.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865904/Atelier-broderie-2_vezemh.webp",
+    "font_url": "https://museecollioure.com/event/balade-dessinee-dessin-de-nature-morte-2/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.546Z",
+    "periodicitat": ""
   }
 ]
