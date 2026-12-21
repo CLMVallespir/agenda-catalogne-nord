@@ -3500,7 +3500,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52VVX7] Categoria per tema infantil; RechercheTYPE deia: Taller Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2026-12-31-reveillon-du-nouvel",
+    "id": "2026-12-31-revetlla-de-cap",
     "titol": "Revetlla de Cap d'Any",
     "data_inici": "2026-12-31",
     "data_fi": "2026-12-31",
@@ -3512,9 +3512,9 @@
     "descripcio_ca": "L'acte celebra la fi d'any a Marqueixanes amb una nit de ball organitzada per l'associació So Music Station. Hi ha ball amb DJO i un gran bufet festiu. Les places són limitades i cal fer reserva prèvia.",
     "descripcio_fr": "L'événement célèbre la fin d'année à Marqueixanes avec une soirée dansante organisée par l'association So Music Station. Il y a de la danse avec DJO et un grand buffet festif. Les places étant limitées, une réservation préalable est obligatoire.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Marquixanes---Reveillon-de-la-saint-Sylvestre-1792661461.jpeg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797871330/Marquixanes---Reveillon-de-la-saint-Sylvestre-1792661461_fb3bdd.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.524Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZKOD] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
