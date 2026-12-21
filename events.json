@@ -3582,5 +3582,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.491Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-30-visita-contada-del",
+    "titol": "Visita contada del castell",
+    "data_inici": "2026-12-30",
+    "data_fi": "2026-12-30",
+    "hora": "15:00",
+    "lloc": "Place du Château",
+    "municipi": "Castellnou dels Aspres",
+    "comarca": "Rosselló",
+    "categoria": "Patrimoni i tradicions",
+    "descripcio_ca": "Visita contada pel castell de Castelnou dels Aspres, a càrrec de Jordi i Bruno, que porten el públic per l'interior del recinte a través de tres contes fantàstics i novel·lescs. És una visita musical, amb cants en català. El castell reobre les portes per a les festes de final d'any.",
+    "descripcio_fr": "Visite contée du château de Castelnou dels Aspres, menée par Jordi et Bruno, qui conduisent le public à travers l'intérieur du site au fil de trois contes fantastiques et romanesques. Il s'agit d'une visite musicale, avec des chants en catalan. Le château rouvre ses portes pour les fêtes de fin d'année.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867678/Pa-d-Ocell-C1_al9d4j.webp",
+    "font_url": "https://www.ledepartement66.fr/dossier/le-chateau-de-castelnou/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.491Z",
+    "periodicitat": ""
   }
 ]
