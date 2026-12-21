@@ -720,7 +720,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQ87] Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2026-12-23-animations-de-noel",
+    "id": "2026-12-23-animacions-de-nadal",
     "titol": "Animacions de Nadal - dia 3",
     "data_inici": "2026-12-23",
     "data_fi": "2026-12-23",
@@ -732,9 +732,9 @@
     "descripcio_ca": "Ceret proposa diverses animacions de Nadal. Hi ha jocs de fusta, una desfilada de Nadal i un concert de la banda Els Tiron's, que els músics interpretaran en dos punts del poble.",
     "descripcio_fr": "Ceret propose plusieurs animations de Noël. Au programme : des jeux en bois, une parade de Noël et un concert de la banda Els Tiron's, joué en deux points du village.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Ville-de-Ceret-107.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865700/Ville-de-Ceret-107_d1ixdz.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.533Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQPR] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
