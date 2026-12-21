@@ -3563,5 +3563,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.566Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-30-kamishibai-i-teatre",
+    "titol": "Kamishibai i teatre d'objectes",
+    "data_inici": "2026-12-30",
+    "data_fi": "2026-12-30",
+    "hora": "16:00",
+    "lloc": "6 Rue de la République",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "La companyia La Truculente presenta un kamishibai titulat «Quel drôle de monde !», en què Léon viu un viatge de classe a la vora del mar. Al llarg de la història descobreix un món inesperat i es troba amb personatges divertits. L'acte s'adreça a infants a partir de cinc anys.",
+    "descripcio_fr": "La compagnie La Truculente présente un kamishibai intitulé « Quel drôle de monde ! », dans lequel Léon vit un voyage scolaire au bord de la mer. Au fil de l'histoire, il découvre un monde inattendu et rencontre des personnages drôles. L'activité s'adresse aux enfants à partir de cinq ans.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867669/Animation-hiver-paysage-2026_lahafl.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.491Z",
+    "periodicitat": ""
   }
 ]
