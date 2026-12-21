@@ -4456,5 +4456,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.556Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-31-cap-dany-2027",
+    "titol": "Cap d'any 2027",
+    "data_inici": "2026-12-31",
+    "data_fi": "2026-12-31",
+    "hora": "19:30",
+    "lloc": "",
+    "municipi": "Talteüll",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "L'associació Taut en Festa organitza una celebració de cap d'any a la sala Jo de Talteüll. La vetllada inclou animació musical a càrrec de Tu y Jo, un taller de tatuatges efímers obert a tothom i un sopar de festa amb menú per a adults i menú per a infants. Hi haurà també un castell inflable gegant en forma de vaixell pirata, enigmes i una caça del tresor per als infants. Les begudes, els refrescos i els cotillons estan inclosos en el menú; la reserva és obligatòria i les places són limitades.",
+    "descripcio_fr": "L'association Taut en Festa organise une célébration du réveillon du Nouvel An dans la salle Jo de Talteüll. La soirée comprend une animation musicale assurée par Tu y Jo, un atelier de tatouages éphémères ouvert à tous et un repas de fête avec menu adulte et menu enfant. Un château gonflable géant en forme de bateau pirate, des énigmes et une chasse au trésor sont également prévus pour les enfants. Les boissons, les softs et les cotillons sont compris dans le menu ; la réservation est obligatoire et les places sont limitées.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797871037/Reveillon-du-nouvel-an-2027-Tautavel-31-decembre_xzjglw.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.548Z",
+    "periodicitat": ""
   }
 ]
