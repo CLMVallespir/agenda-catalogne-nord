@@ -3440,7 +3440,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V524I9X] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2026-12-31-reveillon-de-la",
+    "id": "2026-12-31-revetlla-de-sant",
     "titol": "Revetlla de Sant Silvestre",
     "data_inici": "2026-12-31",
     "data_fi": "2026-12-31",
@@ -3452,9 +3452,9 @@
     "descripcio_ca": "La ciutat de Cotlliure recupera la tradició de la festa de Sant Silvestre, amb comptoirs festius, fanfares i balls amb DJ. La nit del 31 de desembre acaba amb un feu d'artifici sobre la badia, en el moment de les dotze campanades de mitjanit tocades per les campanes de l'església de Notre-Dame-des-Anges. Segons la tradició, cal anar disfressat, i el tema d'enguany és «La croisière s'amuse». L'1 de gener hi ha un concert de cap d'any a càrrec de l'Orchestre Perpignan Catalogne.",
     "descripcio_fr": "La ville de Cotlliure renoue avec la tradition de la fête de la Saint-Sylvestre, avec des comptoirs festifs, des fanfares et des bals animés par des DJ. La nuit du 31 décembre se termine par un feu d'artifice sur la baie, au moment des douze coups de minuit sonnés par les cloches de l'église Notre-Dame-des-Anges. Selon la tradition, il faut être déguisé, et le thème de cette année est « La croisière s'amuse ». Le 1er janvier, un concert du Nouvel An est donné par l'Orchestre Perpignan Catalogne.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/ZEBU-PHOTO.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797870650/ZEBU-PHOTO_cbewgg.webp",
     "font_url": "https://www.tourisme-collioure.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.470Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52H2RR] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
