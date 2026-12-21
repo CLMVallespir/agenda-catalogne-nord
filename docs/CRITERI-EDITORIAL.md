@@ -233,6 +233,54 @@ sis: el lloc no diu prou. Només surten les gires comercials.
 
 ---
 
+## Precisions del 21 de desembre de 2026
+
+Decidides per Miquel després de revisar la primera passada amb veredicte del
+model (253 files). Modulen les set regles: on una d'aquestes diu una cosa més
+concreta que R1–R7, mana aquesta. No les aplica cap codi; el model les llegeix
+aquí.
+
+**Associacions i biblioteques.** Un acte associatiu es publica gairebé sempre,
+encara que no tingui cap lligam amb la cultura catalana (un taller de dibuix
+manga). Els tallers i les activitats de les associacions i de les mediateques
+són sovint gratuïts, sense pantalla, fan comunitat i s'adrecen sovint als
+joves: la manca de dimensió catalana no els treu.
+
+**Infants i famílies.** Les activitats per a infants tenen més tolerància amb
+la manca de catalanitat: són sobretot per a la gent del poble, i a la Catalunya
+Nord cal fer lloc perquè les famílies hi tinguin vida, sobretot amb activitats
+gratuïtes.
+
+**Mida del poble.** Com més petit és el poble, més tolerància. A Perpinyà, on
+passa la major part de l'oferta del flux, l'exigència és la més alta: un acte
+de Perpinyà ha de ser més clarament català que el d'un poble per entrar. Elna
+té el mateix grau d'exigència que Perpinyà (vegeu també les exclusions per
+criteri polític).
+
+**Programació municipal de Perpinyà.** La música religiosa en un espai
+patrimonial durant les festes religioses, o el pessebre gegant a la via
+pública, no entren, encara que en un altre lloc serien activitats de qualitat
+o tradicions catalanes: aquí el patrimoni hi fa de decorat d'una programació
+institucional, no és el país fent-se.
+
+**Cinema.** Només si és documental, si hi ha els autors o productors, si
+tracta del país o si és en català. La resta de cinema, fora.
+
+**Rifles.** Només si són associatives o en català. Una rifa comercial, fora.
+
+**Festes de temporada (Halloween, Nadal, Cap d'Any…).** Només si porten una
+dimensió catalana concreta: una xocolatada, fer cagar el tió, un grup local
+(la banda Els Tirons a Ceret). Unes «animacions de Nadal» sense res d'això,
+fora.
+
+**Mercats.** Els mercats que no són de temporada entren tots (R6). Els de
+temporada (de Nadal, d'estiu…) queden fora si no tenen una activitat o una
+dimensió catalana clara. Excepció: una activitat concreta d'un mercat que
+s'anuncia a part s'avalua sola. Un concert dins d'un mercat de Nadal sense res
+de català: el mercat, fora; el concert, s'avalua com a concert.
+
+---
+
 ## Les portes manuals: correu i formulari
 
 Qui escriu a agenda@clm.cat o omple el formulari s'ha pres la molèstia de fer-ho.
