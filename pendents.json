@@ -4440,7 +4440,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZP0A] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra."
   },
   {
-    "id": "2027-01-03-cloture-du-village",
+    "id": "2027-01-03-clausura-del-vilatge",
     "titol": "Clausura del Vilatge de Nadal i concert de Plume",
     "data_inici": "2027-01-03",
     "data_fi": "2027-01-03",
@@ -4452,9 +4452,9 @@
     "descripcio_ca": "El Vilatge de Nadal de Cerbère acaba amb un concert del grup Plume. Organitzat pel Comitè de festes de Cerbère, l'acte és un darrer encontre amb la música per celebrar la fi de les festes, i hi són convidats habitants, famílies i visitants. Després de diverses setmanes de festa, permet compartir un moment agradable i l'ambient alegre que ha animat el vilatge durant tot aquest temps.",
     "descripcio_fr": "Le Village de Noël de Cerbère prend fin avec un concert du groupe Plume. Organisé par le Comité des fêtes de Cerbère, l'acte est un dernier rendez-vous musical pour célébrer la fin des fêtes, auquel sont conviés habitants, familles et visiteurs. Après plusieurs semaines de festivités, il permet de partager un moment agréable et l'atmosphère joyeuse qui a animé le village tout au long des fêtes.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/pexels-zafer-erdogan-49915050-32510229.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869274/pexels-zafer-erdogan-49915050-32510229_pk6vxg.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.532Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQAG] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
