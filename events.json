@@ -2955,5 +2955,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.462Z",
     "periodicitat": "cada setmana"
+  },
+  {
+    "id": "2026-12-21-train-rouge-les",
+    "titol": "Train Rouge: les trains du Père Noël",
+    "data_inici": "2026-12-21",
+    "data_fi": "2026-12-21",
+    "hora": "",
+    "lloc": "Avenue René-victor Manaut",
+    "municipi": "Ribesaltes",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "És un viatge en tren pels paisatges de la regió, amb música, animacions i llaminadures, i amb la presència del Pare Noel, que rep cada família, escolta els desitjos dels infants i els immortalitza en fotografies. Hi ha berenar i begudes calentes per a tothom a Axat, i cada infant rep un regal. El tren surt de Ribesaltes, d'Estagel i de Saint-Paul de Fenouillet, i les places s'han de reservar amb antelació.",
+    "descripcio_fr": "C'est un voyage en train à travers les paysages de la région, avec musique, animations et friandises, et la présence du Père Noël, qui accueille chaque famille, écoute les vœux des enfants et les immortalise en photo. Il y a un goûter et des boissons chaudes pour tous à Axat, et chaque enfant reçoit un cadeau. Le train part de Ribesaltes, d'Estagel et de Saint-Paul de Fenouillet, et les places sont à réserver à l'avance.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866730/Train-Rouge---Train-du-Pere-Noel_th2psh.webp",
+    "font_url": "https://www.letrainrouge.fr",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.532Z",
+    "periodicitat": ""
   }
 ]
