@@ -4798,5 +4798,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.299Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-30-mercat-daqui",
+    "titol": "Mercat d'aquí",
+    "data_inici": "2026-12-30",
+    "data_fi": "2026-12-30",
+    "hora": "",
+    "lloc": "salle Angleo",
+    "municipi": "Els Angles",
+    "comarca": "Capcir",
+    "categoria": "Música",
+    "descripcio_ca": "Es tracta d'un mercat de productes gastronòmics amb ambient festiu, situat al cor del poble. Hi haurà també un concert en directe.",
+    "descripcio_fr": "Il s'agit d'un marché de produits gastronomiques à l'ambiance festive, situé au cœur du village. Un concert en direct est également prévu.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887286/mercat-30decembre_mljmp7.webp",
+    "font_url": "https://lesangles.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.309Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-rifle-cerbere-festivites",
+    "titol": "Rifle Cerbère Festivités",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "15:00",
+    "lloc": "Route d'Espagne",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L'associació Cerbère Festivités proposa de retrobar tot l'ambient de les tradicionals rifles catalanes. Als números que es van tirant, creix l'expectació, s'omplen els cartrons i cadascú espera aconseguir la combinació guanyadora. L'animació s'adreça tant a jugadors experimentats com a qui sent curiositat per aquesta tradició popular, i reuneix totes les generacions. És una ocasió per divertir-se, animar els participants i compartir moments de complicitat en l'esperit de les festes.",
+    "descripcio_fr": "L'association Cerbère Festivités propose de retrouver toute l'ambiance des traditionnelles rifles catalanes. Au fil des numéros tirés, l'attention monte, les cartons se remplissent et chacun espère décrocher la combinaison gagnante. L'animation s'adresse aussi bien aux joueurs expérimentés qu'à ceux qui sont curieux de cette tradition populaire, et rassemble toutes les générations. C'est une occasion de se divertir, d'encourager les participants et de partager quelques instants de complicité dans l'esprit des fêtes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887288/rifle-84_v7qek6.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.312Z",
+    "periodicitat": ""
   }
 ]
