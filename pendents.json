@@ -1600,7 +1600,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52Z40O] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2027-01-16-realisez-votre-vitrail",
+    "id": "2027-01-16-realitzar-el-vostre",
     "titol": "Realitzar el vostre vitrall",
     "data_inici": "2027-01-16",
     "data_fi": "2027-01-16",
@@ -1612,9 +1612,9 @@
     "descripcio_ca": "Taller de vitrall amb la tècnica Tiffany, dirigit per Anne Lagrange, formada per un mestre vidrier a Limoges. Els participants aprenen a tallar i ajustar el vidre i a soldar amb estany les peces d'un vitrall de 20 x 15 cm, a partir d'un motiu escollit sobre el lloc o d'un projecte propi. L'activitat s'adreça a adults i a infants a partir de 14 anys.",
     "descripcio_fr": "Atelier de réalisation d'un vitrail selon la technique Tiffany, animé par Anne Lagrange, formée par un maître verrier à Limoges. Les participants apprennent à couper et ajuster le verre, puis à souder à l'étain les pièces d'un vitrail de 20 x 15 cm, à partir d'un motif choisi sur place ou d'un projet personnel. L'activité s'adresse aux adultes et aux enfants à partir de 14 ans.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-thuir-realisezvotrevitrail.JPG?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887725/Aspres-thuir-realisezvotrevitrail_buz7cd.webp",
     "font_url": "https://atelier-arago.com/ateliers-decouverte/stage-decouverte-fondamentaux-tapissier/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.309Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQWT] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
