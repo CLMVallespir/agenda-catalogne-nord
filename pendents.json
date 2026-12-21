@@ -400,7 +400,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZZEK] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2026-12-23-marche-du-moulin",
+    "id": "2026-12-23-mercat-del-moulin",
     "titol": "Mercat del Moulin-à-Vent",
     "data_inici": "2026-12-23",
     "data_fi": "2026-12-23",
@@ -412,9 +412,9 @@
     "descripcio_ca": "Es tracta d'un mercat setmanal de tota mena de comerços. Es presenta com una cita habitual dels seus clients fidels.",
     "descripcio_fr": "Il s'agit d'un marché hebdomadaire de toutes sortes de commerces. Il se présente comme un rendez-vous habituel de ses clients fidèles.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/FMA-Marche-Moulin-a-vent.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865432/FMA-Marche-Moulin-a-vent_uubb0g.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.463Z",
     "periodicitat": "cada setmana",
     "nota_curador": "[ADT66 id: FMALAR066V51ERBH] L'acte es fa 16 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
