@@ -4570,5 +4570,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.524Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-31-spectacles-les-oiseaux",
+    "titol": "Spectacles Les Oiseaux de Nuits",
+    "data_inici": "2026-12-31",
+    "data_fi": "2026-12-31",
+    "hora": "20:30",
+    "lloc": "Ave de la Méditerranée ( Ramblas)",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "Espectacle de revista i cabaret pensat per a la nit de Cap d'Any. Hi actuen artistes de transformacions espectaculars, amb números que combinen dansa, cant i il·lusions en un univers dedicat a la màgia i a l'esplendor de la nit. Hi haurà plomes, brillants i glamur.",
+    "descripcio_fr": "Spectacle de revue et de cabaret conçu pour la nuit de la Saint-Sylvestre. Y participent des artistes aux transformations spectaculaires, avec des numéros qui associent danse, chant et illusions dans un univers consacré à la magie et à la splendeur de la nuit. On y trouvera plumes, paillettes et glamour.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797871336/Bando-oisequx-de-nuit_d4jzea.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.525Z",
+    "periodicitat": ""
   }
 ]
