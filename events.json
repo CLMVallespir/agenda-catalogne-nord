@@ -2252,5 +2252,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.556Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-22-cine-echange-la",
+    "titol": "Ciné Echange - La liberté d'être",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "20:30",
+    "lloc": "1 Avenue du Puigmal",
+    "municipi": "Osseja",
+    "comarca": "Cerdanya",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "Documental dirigit per Sébastien Casagrande i Eva Ester sobre un educador de joves en l'educació popular que, després d'un burnout, decideix deixar la feina amb la seva dona, també educadora, per viatjar i fer una pel·lícula sobre l'educació. Durant el recorregut, la recerca s'amplia: prenen consciència de la influència de la societat sobre les llibertats individuals i es pregunten pel paper de l'educació en la transformació col·lectiva. El film proposa repensar la relació amb l'aprenentatge, la llibertat i la manera de construir col·lectivament el món de demà. L'acte es fa en presència d'Eva i Sébastien.",
+    "descripcio_fr": "Documentaire réalisé par Sébastien Casagrande et Eva Ester sur un éducateur de jeunes dans l'éducation populaire qui, après un burn-out, décide de quitter son travail avec sa femme, également éducatrice, pour voyager et faire un film sur l'éducation. Au fil du parcours, la quête s'élargit : ils prennent conscience de l'influence de la société sur les libertés individuelles et s'interrogent sur le rôle de l'éducation dans la transformation collective. Le film propose de repenser le rapport à l'apprentissage, à la liberté et à la manière de construire collectivement le monde de demain. L'acte se déroule en présence d'Eva et de Sébastien.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865423/Image4-7_gfteen.webp",
+    "font_url": "https://www.pyrenees-cerdagne.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.568Z",
+    "periodicitat": ""
   }
 ]
