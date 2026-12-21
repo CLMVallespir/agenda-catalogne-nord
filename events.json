@@ -5615,5 +5615,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.339Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-16-atelier-parent-enfant",
+    "titol": "Atelier parent-enfant «Eveil bien-être sonore»",
+    "data_inici": "2027-01-16",
+    "data_fi": "2027-01-16",
+    "hora": "10:30",
+    "lloc": "13 Rue Georges Clemenceau",
+    "municipi": "Sant Genís de Fontanes",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "Taller pensat per a infants acompanyats d'un adult, en què el so s'empra com a eina de benestar. El condueix una monitora educadora amb 18 anys d'experiència, formada en ioga del so i sonoteràpia, que n'adapta el ritme, l'edat i la sensibilitat de cada infant. Segons el text, pretén reduir l'estrès i l'ansietat escolar, millorar la concentració i afavorir el son. La presència d'un adult acompanyant és obligatòria.",
+    "descripcio_fr": "Atelier conçu pour les enfants accompagnés d'un adulte, où le son sert d'outil de bien-être. Il est animé par une monitrice éducatrice ayant 18 ans d'expérience, formée au yoga du son et à la sonothérapie, qui en adapte le rythme, l'âge et la sensibilité de chaque enfant. Selon le texte, il vise à réduire le stress et l'anxiété scolaire, à améliorer la concentration et à favoriser le sommeil. La présence d'un adulte accompagnateur est obligatoire.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887708/atelier-conte-sonore-1_b2btpc.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.267Z",
+    "periodicitat": ""
   }
 ]
