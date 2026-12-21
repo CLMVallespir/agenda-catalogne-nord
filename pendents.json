@@ -140,7 +140,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZYS8] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2026-12-21-parade-du-21",
+    "id": "2026-12-21-desfilada",
     "titol": "Desfilada",
     "data_inici": "2026-12-21",
     "data_fi": "2026-12-21",
@@ -152,9 +152,9 @@
     "descripcio_ca": "A la Place Gambetta hi ha un espai infantil amb animacions gratuïtes: cavalls a pedals de Sulkys, cotxes teledirigits i passejos en poni, i també parades de llaminadures. Durant la tarda es fa una desfilada pel centre de la vila, i a l'Avenue de la Libération hi ha un recorregut de jocs de fusta. A la Place Saint Côme et Saint Damien, la Bodega de Noël ofereix estands de menjar per a l'aperitiu i el sopar, i un concert acústic de ANJ. A la Salle Salengro hi ha tallers creatius de Curiosité de Sophie i de Florever, amb inscripció prèvia.",
     "descripcio_fr": "À la Place Gambetta, un espace pour les enfants propose des animations gratuites : chevaux à pédales de Sulkys, voitures télécommandées et balades à poneys, ainsi que des chalets de gourmandises. Pendant l'après-midi a lieu un défilé dans le centre-ville, et l'Avenue de la Libération accueille un parcours de jeux en bois. À la Place Saint Côme et Saint Damien, la Bodega de Noël propose des stands de restauration pour l'apéritif et le dîner, ainsi qu'un concert acoustique de ANJ. À la Salle Salengro, des ateliers créatifs sont proposés par Curiosité de Sophie et Florever, sur inscription préalable.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/A3-21.12-anges-parade.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865154/A3-21.12-anges-parade_aeahee.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.571Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZZEJ] Categoria per tema infantil; RechercheTYPE deia: Música Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R7)."
