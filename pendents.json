@@ -1140,7 +1140,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZXY7] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2027-01-13-don-du-sang",
+    "id": "2027-01-13-donacio-de-sang",
     "titol": "Donació de sang",
     "data_inici": "2027-01-13",
     "data_fi": "2027-01-14",
@@ -1152,9 +1152,9 @@
     "descripcio_ca": "Es fa una jornada de donació de sang a Argelers, amb o sense cita prèvia. Hi poden donar sang les persones d'entre 18 i 70 anys que pesin més de 50 kg, que no hagin rebut mai una transfusió i que es trobin en forma; cal haver menjat i begut abans del donatiu i portar un document d'identitat. La donació dura una hora, dels quals deu minuts corresponen a l'extracció. El donatiu permetrà atendre tres pacients diferents en els propers dies.",
     "descripcio_fr": "Une journée de don du sang se tient à Argelers, avec ou sans rendez-vous. Peuvent donner leur sang les personnes âgées de 18 à 70 ans qui pèsent plus de 50 kg, qui n'ont jamais reçu de transfusion et qui sont en forme ; il faut avoir mangé et bu avant le don et se présenter avec une pièce d'identité. Le don dure une heure, dont dix minutes pour le prélèvement. Le don permettra de soigner trois patients différents dans les jours qui viennent.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Generique-2026--1080-x-1350-px---1-.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887575/Generique-2026--1080-x-1350-px---1-_gxtgbf.webp",
     "font_url": "https://dondesang.efs.sante.fr/trouver-une-collecte/176153/sang?ville=argel%C3%A8s-sur-mer",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.345Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZZEV] La categoria queda buida a posta: «Action citoyenne» no s'autoclassifica i l'ha de decidir el curador. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
