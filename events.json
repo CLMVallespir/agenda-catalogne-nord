@@ -5900,5 +5900,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.274Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-19-donacio-de-sang",
+    "titol": "Donació de sang",
+    "data_inici": "2027-01-19",
+    "data_fi": "2027-01-19",
+    "hora": "15:00",
+    "lloc": "",
+    "municipi": "Sant Genís de Fontanes",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Es fa una collecta de sang, amb o sense cita prèvia. Hi poden donar sang les persones d'entre 18 i 70 anys que pesin més de 50 kg i que mai no hagin rebut una transfusió, i cal presentar un document d'identitat i haver menjat i begut abans. El donatiu dura una hora, dels quals deu minuts corresponen a l'extracció.",
+    "descripcio_fr": "Une collecte de sang a lieu, avec ou sans rendez-vous. Peuvent donner les personnes âgées de 18 à 70 ans, pesant plus de 50 kg et n'ayant jamais reçu de transfusion, et il faut présenter une pièce d'identité et avoir mangé et bu avant le don. Le don dure une heure, dont dix minutes pour le prélèvement.",
+    "associacio": "Service Culturel",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887876/EFS-POST_nhzm6j.webp",
+    "font_url": "https://dondesang.efs.sante.fr/trouver-une-collecte/167364/sang?ville=saint-g%C3%A9nis-des-fontaines",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.247Z",
+    "periodicitat": ""
   }
 ]
