@@ -1280,7 +1280,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZY5V] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2027-01-14-atelier-les-metamorphoses",
+    "id": "2027-01-14-taller-les-metamorphoses",
     "titol": "Taller «Les metamorphoses des gestes»",
     "data_inici": "2027-01-14",
     "data_fi": "2027-01-14",
@@ -1292,9 +1292,9 @@
     "descripcio_ca": "És un taller per explorar, crear i experimentar, on l'art esdevé un espai de compartir, de benestar i de relaxació. L'entrada és gratuïta i cal inscripció prèvia.",
     "descripcio_fr": "Il s'agit d'un atelier pour explorer, créer et expérimenter, où l'art devient un espace de partage, de bien-être et de détente. L'entrée est gratuite et l'inscription est obligatoire.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/metamorphoses-des-gestes.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887625/metamorphoses-des-gestes_ajaajd.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.344Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZYWL] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R7)."
