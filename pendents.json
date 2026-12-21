@@ -180,7 +180,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZKCT] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2026-12-28-rifle-de-la",
+    "id": "2026-12-28-rifa-de-la",
     "titol": "Rifa de la petanca",
     "data_inici": "2026-12-28",
     "data_fi": "2026-12-28",
@@ -192,9 +192,9 @@
     "descripcio_ca": "Els aficionats a la petanca substitueixen les boles pels cartrons en dues trobades on l'atzar és l'únic amo del joc. Per participar-hi no cal apuntar ni tirar: els números són els que fan l'espectacle. L'activitat combina la concentració, petits moments de suspens i l'alegria de l'anunci de cada número, i és una animació popular i accessible a tothom. Permet retrobar-se i compartir l'esperit convivial que caracteritza la petanca.",
     "descripcio_fr": "Les amateurs de pétanque remplacent les boules par des cartons lors de deux rendez-vous où le hasard est le seul maître du jeu. Pour y participer, pas besoin de pointer ni de tirer : ce sont les numéros qui font le spectacle. L'activité allie concentration, petits moments de suspense et joie à l'annonce de chaque numéro, dans une animation populaire et accessible à tous. Elle permet de se retrouver et de partager l'esprit convivial qui fait le charme de la pétanque.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/russkoe-loto-5875700-1280-3.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887274/russkoe-loto-5875700-1280-3_ztxr78.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.306Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZPQX] L'acte es fa 3 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
