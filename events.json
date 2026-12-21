@@ -5501,5 +5501,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.344Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-15-donacio-de-sang",
+    "titol": "Donació de sang",
+    "data_inici": "2027-01-15",
+    "data_fi": "2027-01-15",
+    "hora": "15:00",
+    "lloc": "Rue du soleil",
+    "municipi": "Banyuls dels Aspres",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Es fa una col·lecta de sang a Banyuls dels Aspres. Cal reservar cita prèvia, i hi poden donar les persones d'entre 18 i 70 anys que pesen més de 50 kg i es troben en bona forma.",
+    "descripcio_fr": "Une collecte de sang se déroule à Banyuls dels Aspres. Il faut prendre rendez-vous ; peuvent donner les personnes âgées de 18 à 70 ans, pesant plus de 50 kg et en bonne forme.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887631/Aspres-don-du-sang-5_oekdri.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.241Z",
+    "periodicitat": ""
   }
 ]
