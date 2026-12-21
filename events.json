@@ -2879,5 +2879,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.567Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-25-gran-rifle-de",
+    "titol": "Gran rifle de Nadal",
+    "data_inici": "2026-12-25",
+    "data_fi": "2026-12-25",
+    "hora": "18:30",
+    "lloc": "Place de l'ObélisqueSous le chapiteau du Village de Noël",
+    "municipi": "Portvendres",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "El CVA Basket proposa un joc de la rifle, un joc popular en què cada número anunciat fa augmentar l'emoció. L'activitat és pensada per fer-la en família, entre amics o entre aficionats, com a ocasió de passar una estona lúdica. Es presenta també com una manera de donar suport a la vida associativa local en el marc de les festivitats de final d'any.",
+    "descripcio_fr": "Le CVA Basket propose un jeu de la rifle, jeu populaire où chaque numéro annoncé fait monter l'excitation. L'activité se pratique en famille, entre amis ou entre passionnés, comme occasion de passer un moment ludique. Elle est présentée aussi comme un moyen de soutenir la vie associative locale dans l'esprit des festivités de fin d'année.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866288/illu-rifle_tegvio.webp",
+    "font_url": "https://www.noel-portvendres.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.542Z",
+    "periodicitat": ""
   }
 ]
