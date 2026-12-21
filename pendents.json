@@ -40,7 +40,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZW2J] L'acte es fa 4 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2026-12-22-exposition-creches-de",
+    "id": "2026-12-22-exposicio-creches-de",
     "titol": "Exposició «Crèches de Noël, d'ici et d'ailleurs»",
     "data_inici": "2026-12-22",
     "data_fi": "2026-12-22",
@@ -52,9 +52,9 @@
     "descripcio_ca": "El Comité de Jumelage convida aficionats d'Argelers i d'altres llocs a exposar els seus millors pessebres. Hi seran de tradicionals i d'originals, fets de ganxet, fusta, palla, cristall o punt, i n'arribaran d'aquí i d'altres llocs. Totes són petites meravelles de creativitat.",
     "descripcio_fr": "Le Comité de Jumelage invite des passionnés d'Argelers et d'ailleurs à exposer leurs plus belles crèches. Il y en aura de traditionnelles et d'originales, en crochet, en bois, en paille, en cristal ou en tricot, venues d'ici et d'ailleurs. Toutes sont de petites merveilles de créativité.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/A3-creches-de-Noel.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887227/A3-creches-de-Noel_p2byqd.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.327Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZW28] L'acte es fa 27 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
