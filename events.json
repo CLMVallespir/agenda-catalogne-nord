@@ -5216,5 +5216,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.244Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-12-taller-de-pastisseria",
+    "titol": "Taller de pastisseria per a adults",
+    "data_inici": "2027-01-12",
+    "data_fi": "2027-01-12",
+    "hora": "18:30",
+    "lloc": "2 boulevard Violet",
+    "municipi": "Tuïr",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "Es tracta d'un taller de pastisseria per a adults de la nova temporada. S'hi preparen tartes de temporada, entremets i altres dolços, amb receptes creatives, i la cuinera comparteix els seus secrets i trucs. Cal reservar-hi plaça prèviament.",
+    "descripcio_fr": "Il s'agit d'un atelier de pâtisserie pour adultes proposé pour la nouvelle saison. On y prépare des tartes de saison, des entremets et d'autres desserts, avec des recettes créatives, et la cheffe partage ses secrets et ses astuces. Une réservation préalable est obligatoire.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887503/Programme-A3-2026-2027-ateliers-patisserie-adultes-page-0001_svsvyt.webp",
+    "font_url": "https://caves-byrrh-boutique.fr/ateliers-culinaires/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.250Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2027-01-12-tarda-de-jocs",
+    "titol": "Tarda de jocs de societat",
+    "data_inici": "2027-01-12",
+    "data_fi": "2027-01-12",
+    "hora": "14:00",
+    "lloc": "1 rue de la Riviera",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Es tracta d'una animació de jocs de societat oberta a tothom, pensada per retrobar-se i jugar junts en un ambient càlid. És un moment de distensió per compartir.",
+    "descripcio_fr": "Il s'agit d'une animation de jeux de société ouverte à tous, pensée pour se retrouver et jouer ensemble dans une ambiance chaleureuse. C'est un moment de détente à partager.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887504/clickerhappy-board-761586-11_chy15d.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.274Z",
+    "periodicitat": ""
   }
 ]
