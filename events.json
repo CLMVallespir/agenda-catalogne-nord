@@ -5881,5 +5881,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.271Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-18-taller-de-memoria",
+    "titol": "Taller de memòria",
+    "data_inici": "2027-01-18",
+    "data_fi": "2027-01-18",
+    "hora": "10:00",
+    "lloc": "Riviera club",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Taller",
+    "descripcio_ca": "L'acte consisteix en un taller de memòria pensat per mantenir i estimular les capacitats cognitives en un ambient distès i acollidor. Mitjançant exercicis lúdics, jocs de reflexió i intercanvis, s'hi treballen la concentració, la memòria i l'agilitat mental. Els participants comparteixen la sessió amb altres persones.",
+    "descripcio_fr": "L'activité consiste en un atelier de mémoire conçu pour entretenir et stimuler les capacités cognitives dans une ambiance détendue et accueillante. Au moyen d'exercices ludiques, de jeux de réflexion et d'échanges, on y travaille la concentration, la mémoire et l'agilité mentale. Les participants partagent la séance avec d'autres personnes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887870/Image-d-illustration--5-_uxgj1q.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.274Z",
+    "periodicitat": ""
   }
 ]
