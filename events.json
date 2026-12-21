@@ -5045,5 +5045,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.282Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-10-obra-de-teatre",
+    "titol": "Obra de teatre",
+    "data_inici": "2027-01-10",
+    "data_fi": "2027-01-10",
+    "hora": "17:00",
+    "lloc": "Village",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "La Compagnie Desinvolte presenta Les planches craquent, una comèdia metateatral. L'obra transcorre en un teatre a punt de tancar, on cinc actors es retroben per a un últim assaig i descobreixen un manuscrit misteriós. Entre l'humor, els malentesos, el misteri, l'absurd i els fracassos, l'obra explora la frontera fràgil entre la ficció i la realitat.",
+    "descripcio_fr": "La Compagnie Desinvolte présente Les planches craquent, une comédie métathéâtrale. L'œuvre se déroule dans un théâtre sur le point de fermer, où cinq comédiens se retrouvent pour une dernière répétition et découvrent un manuscrit mystérieux. Entre humour, quiproquos, mystère, absurde et ratés, la pièce explore la frontière fragile entre la fiction et la réalité.",
+    "associacio": "Collections de Saint Cyprien",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887447/event-FMALAR066V52YCAM-1793267445860_xkwv02.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.283Z",
+    "periodicitat": ""
   }
 ]
