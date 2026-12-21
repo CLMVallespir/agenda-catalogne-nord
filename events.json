@@ -4722,5 +4722,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.298Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-28-pista-de-patins",
+    "titol": "Pista de patins de rodes",
+    "data_inici": "2026-12-28",
+    "data_fi": "2026-12-28",
+    "hora": "14:00",
+    "lloc": "Place Méditerranée",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "A Canet de Rosselló, a tocar de la Mediterrània, es munta una pista de patins de rodes efímera, oberta a petits i grans. Hi pot anar en família o entre amics, amb música i un ambient retro de l'estil dels setanta. No cal portar equipament, perquè els patins es posen a disposició dels participants de manera gratuïta.",
+    "descripcio_fr": "À Canet de Rosselló, au bord de la Méditerranée, une piste de roller éphémère est installée, ouverte aux petits comme aux grands. Elle peut être fréquentée en famille ou entre amis, au rythme de la musique et dans une ambiance rétro dans le style des années soixante-dix. Aucun équipement n'est nécessaire, les rollers étant mis gratuitement à la disposition des participants.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887260/1717216498-astuces-pour-entretenir-ses-patins-a-roulettes-et-prolonger-leur-duree-de-vie_youhxd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.298Z",
+    "periodicitat": ""
   }
 ]
