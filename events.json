@@ -4133,5 +4133,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.558Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-05-donacio-de-sang",
+    "titol": "Donació de sang",
+    "data_inici": "2027-01-05",
+    "data_fi": "2027-01-05",
+    "hora": "15:30",
+    "lloc": "13 Rue Jules Michelet",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "Es fa una col·lecta de donació de sang a Cotlliure, amb o sense cita prèvia. Per donar cal tenir entre 18 i 70 anys, pesar més de 50 kg, estar en bon estat de salut i no haver rebut mai una transfusió. Es recomana menjar i beure abans de donar, i cal portar un document d'identitat. La durada de l'acte és d'una hora, amb uns 10 minuts dedicats a la donació pròpiament dita.",
+    "descripcio_fr": "Il s'agit d'une collecte de sang à Cotlliure, avec ou sans rendez-vous. Pour donner, il faut avoir entre 18 et 70 ans, peser plus de 50 kg, être en bonne santé et n'avoir jamais reçu de transfusion. Il est conseillé de manger et de boire avant de donner, et il faut se munir d'une pièce d'identité. La durée de l'activité est d'une heure, dont environ 10 minutes consacrées au don proprement dit.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869401/Visuel-Collioure_yqhi5f.webp",
+    "font_url": "https://dondesang.efs.sante.fr/don-de-sang",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.559Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2027-01-06-sessio-de-joc",
+    "titol": "Sessió de joc d'escacs a la mediateca",
+    "data_inici": "2027-01-06",
+    "data_fi": "2027-01-06",
+    "hora": "15:00",
+    "lloc": "4 Avenue de Perpignan",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Es proposa una tarda de joc d'escacs a la mediateca, pensada tant per a principiants com per a jugadors experimentats. Els assistents hi podran jugar durant la sessió, i l'organització hi és present per fer-los jugar.",
+    "descripcio_fr": "Une après-midi de jeu d'échecs est proposée à la médiathèque, destinée aux débutants comme aux joueurs confirmés. Les participants pourront jouer pendant la séance, l'organisation étant présente pour les faire jouer.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869402/ChessSet-2_xozpip.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.467Z",
+    "periodicitat": ""
   }
 ]
