@@ -4209,5 +4209,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.499Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-06-english-time",
+    "titol": "English Time",
+    "data_inici": "2027-01-06",
+    "data_fi": "2027-01-06",
+    "hora": "10:00",
+    "lloc": "22 Avenue du Vallespir",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Taller",
+    "descripcio_ca": "Espai de cultura per a infants a partir de 7 anys, dedicat a la descoberta i la iniciació a la llengua anglesa. Cal inscripció prèvia i l'entrada és gratuïta.",
+    "descripcio_fr": "Espace de culture pour les enfants à partir de 7 ans, consacré à la découverte et à l'initiation à la langue anglaise. L'inscription préalable est obligatoire et l'entrée est gratuite.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869414/Design-sans-titre--1--8_or6ggu.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.527Z",
+    "periodicitat": ""
   }
 ]
