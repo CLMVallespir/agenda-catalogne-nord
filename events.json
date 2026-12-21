@@ -3031,5 +3031,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.518Z",
     "periodicitat": "cada setmana"
+  },
+  {
+    "id": "2026-12-26-somiar-crear-imaginar",
+    "titol": "Somiar, crear, imaginar amb Miró: tallers en família",
+    "data_inici": "2026-12-26",
+    "data_fi": "2026-12-26",
+    "hora": "14:30",
+    "lloc": "Musée Hyacinthe Rigaud21 Rue Mailly",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "Inspirat en les formes, la poesia i el vocabulari de Joan Miró, el taller és un espai lúdic i convivial. Hi poden participar infants a partir de 5 anys en parella amb un pare, una mare o un adult, i també persones adultes soles.",
+    "descripcio_fr": "Inspiré par les formes, la poésie et le vocabulaire de Joan Miró, l'atelier est un espace ludique et convivial. Il s'adresse aux enfants dès 5 ans, en duo avec un parent ou un adulte, ainsi qu'aux adultes seuls.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867025/Atelier-famille---rever--creer--imaginer-avec-Miro-2_vqnnj0.webp",
+    "font_url": "https://www.musee-rigaud.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.518Z",
+    "periodicitat": ""
   }
 ]
