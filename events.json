@@ -2176,5 +2176,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.470Z",
     "periodicitat": "cada setmana"
+  },
+  {
+    "id": "2026-12-22-lumieres-de-noel",
+    "titol": "Lumières de Noël: conte, orgue i cant",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "20:30",
+    "lloc": "place de la cellera",
+    "municipi": "Tuïr",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'acte és un conte amb orgue i cant, a l'orgue de l'església Notre Dame de la Victoire de Tuïr. Hi intervenen Bernard Bailbe, titular de l'orgue Orgesud i de Sant Felip de Barcelona, la solista Odile Pech i Wilfried Delahaie, format en dansa contemporània, teatre d'improvisació i teatre de carrer.",
+    "descripcio_fr": "L'acte est un conte accompagné d'orgue et de chant, à l'orgue de l'église Notre Dame de la Victoire de Tuïr. Y participent Bernard Bailbe, titulaire de l'orgue Orgesud et de Sant Felip de Barcelone, la soliste Odile Pech et Wilfried Delahaie, formé en danse contemporaine, théâtre d'improvisation et théâtre de rue.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865202/Aspres-thuir-lumieres-de-noel-orgue_fqvaps.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.483Z",
+    "periodicitat": ""
   }
 ]
