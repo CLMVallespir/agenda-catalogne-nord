@@ -1300,7 +1300,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZYWL] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R7)."
   },
   {
-    "id": "2027-01-15-don-du-sang",
+    "id": "2027-01-15-donacio-de-sang",
     "titol": "Donació de sang",
     "data_inici": "2027-01-15",
     "data_fi": "2027-01-15",
@@ -1308,13 +1308,13 @@
     "lloc": "Rue du soleil",
     "municipi": "Banyuls dels Aspres",
     "comarca": "Rosselló",
-    "categoria": "",
+    "categoria": "Vida associativa",
     "descripcio_ca": "Es fa una col·lecta de sang a Banyuls dels Aspres. Cal reservar cita prèvia, i hi poden donar les persones d'entre 18 i 70 anys que pesen més de 50 kg i es troben en bona forma.",
     "descripcio_fr": "Une collecte de sang se déroule à Banyuls dels Aspres. Il faut prendre rendez-vous ; peuvent donner les personnes âgées de 18 à 70 ans, pesant plus de 50 kg et en bonne forme.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-don-du-sang-5.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887631/Aspres-don-du-sang-5_oekdri.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.241Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V5265VD] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
