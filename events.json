@@ -2898,5 +2898,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.542Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-25-rifa-del-football",
+    "titol": "Rifa del football Elne F.C",
+    "data_inici": "2026-12-25",
+    "data_fi": "2026-12-25",
+    "hora": "17:00",
+    "lloc": "14 Boulevard Voltaire",
+    "municipi": "Elna",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "El Elne F.C organitza dues rifes de Nadal. Es fan en un ambient de bon humor i esperit festiu.",
+    "descripcio_fr": "Le Elne F.C organise deux rifles de Noël. Elles se déroulent dans la bonne humeur et l'esprit festif.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866661/rifles-2_atptox.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.553Z",
+    "periodicitat": ""
   }
 ]
