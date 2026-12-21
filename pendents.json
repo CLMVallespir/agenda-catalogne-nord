@@ -4600,7 +4600,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZYX7] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2027-01-04-exposition-evelyne-fabbro",
+    "id": "2027-01-04-exposicio-evelyne-fabbro",
     "titol": "Exposició Evelyne Fabbro-Jean-Claude Davoust",
     "data_inici": "2027-01-04",
     "data_fi": "2027-01-04",
@@ -4612,9 +4612,9 @@
     "descripcio_ca": "L'exposició reuneix obres de dues sensibilitats artístiques, les d'Evelyne Fabbro i Jean-Claude Davoust. Els quadres destaquen per la finesa dels detalls, l'harmonia dels colors i els jocs de llum. Cada obra proposa una manera pròpia de plasmar les emocions i la bellesa del món que ens envolta.",
     "descripcio_fr": "L'exposition réunit des œuvres de deux sensibilités artistiques, celles d'Evelyne Fabbro et de Jean-Claude Davoust. Les tableaux se distinguent par la finesse des détails, l'harmonie des couleurs et les jeux de lumière. Chaque œuvre propose une manière singulière de restituer les émotions et la beauté du monde qui nous entoure.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/apdstg.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869347/apdstg_qks4yx.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.474Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52K9KP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
