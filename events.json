@@ -3487,5 +3487,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.539Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-29-jeu-montagne-daqui",
+    "titol": "Jeu Montagne d'Aquí",
+    "data_inici": "2026-12-29",
+    "data_fi": "2026-12-29",
+    "hora": "15:00",
+    "lloc": "2 Avenue Dumayne",
+    "municipi": "Font-romeu",
+    "comarca": "Cerdanya",
+    "categoria": "",
+    "descripcio_ca": "L'acte proposa un joc d'enigmes per fer en família o entre amics, que descobreix la cara amagada de les muntanyes catalanes. Hi són presents la biodiversitat, l'aigua, els paisatges i l'energia del territori. S'hi expliquen bons gestos per preservar la muntanya, gràcies al distintiu Flocon Vert. Cal inscripció prèvia.",
+    "descripcio_fr": "L'activité propose un jeu d'énigmes à faire en famille ou entre amis, qui fait découvrir la face cachée des montagnes catalanes. Y sont présents la biodiversité, l'eau, les paysages et l'énergie du territoire. On y explique de bons gestes pour préserver la montagne, grâce au label Flocon Vert. L'inscription préalable est nécessaire.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867574/Base-animation-inscription---1--2_xyprt7.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.545Z",
+    "periodicitat": ""
   }
 ]
