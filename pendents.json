@@ -3420,7 +3420,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V50KJMS] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2026-12-31-soiree-du-nouvel",
+    "id": "2026-12-31-vetlada-de-cap",
     "titol": "Vetlada de cap d'any",
     "data_inici": "2026-12-31",
     "data_fi": "2026-12-31",
@@ -3432,9 +3432,9 @@
     "descripcio_ca": "El comitè d'animacions organitza a Trullars una vetlada festiva a la sala de festes per acomiadar l'any. Hi haurà música a càrrec del DJ Lolo, aperitiu de l'amistat i cafè convidats, i també cotillons convidats. El menjar es porta de casa i la reserva és obligatòria.",
     "descripcio_fr": "Le comité d'animations organise à Trullars une soirée festive à la salle des fêtes pour clore l'année. Il y aura de la musique avec le DJ Lolo, un apéritif de l'amitié et un café offerts, ainsi que des cotillons offerts. Le repas est tiré du sac et la réservation est obligatoire.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-trouillas-soirrenovelan26.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797870589/Aspres-trouillas-soirrenovelan26_drein1.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.466Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V524I9X] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
