@@ -4247,5 +4247,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.569Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-07-visita-guiada-la",
+    "titol": "Visita guiada: la medieval",
+    "data_inici": "2027-01-07",
+    "data_fi": "2027-01-07",
+    "hora": "10:00",
+    "lloc": "allée de la Liberté",
+    "municipi": "Sant Andreu de Sureda",
+    "comarca": "Rosselló",
+    "categoria": "Patrimoni i tradicions",
+    "descripcio_ca": "Sant Andreu de Sureda es va bastir al voltant d'un monestir benedictí, el cor del qual, l'església abacial romànica, s'ha conservat gairebé mil anys. La seva arquitectura, la decoració i l'entorn tranquil permeten fer un viatge en el temps durant la visita, que es presenta com a rica i convivial. La visita es fa en francès, és oberta a tothom i és accessible a persones amb mobilitat reduïda.",
+    "descripcio_fr": "Sant Andreu de Sureda s'est construit autour d'un monastère bénédictin, dont le cœur, l'église abbatiale romane, est resté conservé pendant près de mille ans. Son architecture, son décor et son cadre paisible permettent d'effectuer un voyage dans le temps pendant la visite, présentée comme riche et conviviale. La visite se déroule en français, elle est ouverte à tous et accessible aux personnes à mobilité réduite.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869434/visite-caro-st-andre_hz7uft.webp",
+    "font_url": "https://www.tourisme-pyrenees-mediterranee.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.498Z",
+    "periodicitat": ""
   }
 ]
