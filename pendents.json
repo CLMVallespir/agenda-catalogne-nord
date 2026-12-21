@@ -1220,7 +1220,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52UZT3] Categoria per tema infantil; RechercheTYPE deia: Teatre Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R2)."
   },
   {
-    "id": "2026-12-24-rifle-des-geants",
+    "id": "2026-12-24-rifle-dels-gegants",
     "titol": "Rifle dels gegants",
     "data_inici": "2026-12-24",
     "data_fi": "2026-12-24",
@@ -1232,9 +1232,9 @@
     "descripcio_ca": "L'Association des Géants de Vilafranca de Conflent organitza una rifle. Hi haurà lots tradicionals, lots sorpresa i un cistell guarnit, gràcies als comerciants i artesans que hi col·laboren. És una vetllada festiva per provar sort i compartir un moment abans de Nadal.",
     "descripcio_fr": "L'Association des Géants de Vilafranca de Conflent organise une rifle. Il y aura des lots traditionnels, des lots surprise et un panier garni, grâce aux commerçants et artisans qui y participent. C'est une soirée conviviale pour tenter sa chance et partager un moment festif avant Noël.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/G2022-rifles-affiche-2.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866028/G2022-rifles-affiche-2_ydezkl.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.526Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZM77] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
