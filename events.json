@@ -5102,5 +5102,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.293Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-10-mercat-de-productors",
+    "titol": "Mercat de productors",
+    "data_inici": "2027-01-10",
+    "data_fi": "2027-01-10",
+    "hora": "10:00",
+    "lloc": "",
+    "municipi": "Estoer",
+    "comarca": "Conflent",
+    "categoria": "Mercat",
+    "descripcio_ca": "L'associació Val Llech organitza els mercats a la pista de petanca, amb el suport de l'ajuntament. Els mercats entren en el seu ritme hivernal.",
+    "descripcio_fr": "L'association Val Llech organise les marchés sur le boulodrome, avec le soutien de la mairie. Les marchés prennent leur rythme hivernal.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887473/Capture-242_vlhdwx.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.300Z",
+    "periodicitat": ""
   }
 ]
