@@ -4950,5 +4950,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.271Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-09-concert-de-cap",
+    "titol": "Concert de Cap d'Any",
+    "data_inici": "2027-01-09",
+    "data_fi": "2027-01-09",
+    "hora": "20:30",
+    "lloc": "Boulevard Violet",
+    "municipi": "Tuïr",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "El concert de cap d'any proposa una experiència en què la música i la imatge es combinen. Sota la direcció de Medhi Lougraïda, al capdavant del sÔlis Orchestra, s'interpreten obres de Bizet i Fauré, com L'Arlésienne i Masques et Bergamasques. L'artista espanyol Toni Ortiz crea en directe un visual inspirat en cada obra, amb sorra i pintura, al ritme de l'orquestra.",
+    "descripcio_fr": "Le concert de cap d'any propose une expérience où la musique et l'image ne font plus qu'un. Sous la direction de Medhi Lougraïda, à la tête du sÔlis Orchestra, sont interprétées des œuvres de Bizet et Fauré, comme L'Arlésienne et Masques et Bergamasques. L'artiste espagnol Toni Ortiz crée en direct un visuel inspiré de chaque œuvre, avec du sable et de la peinture, au rythme de l'orchestre.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887409/Aspres-thuir-concert-du-nouvealan26_xvxavk.webp",
+    "font_url": "https://thuir.fr/le-theatre-des-aspres/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.288Z",
+    "periodicitat": ""
   }
 ]
