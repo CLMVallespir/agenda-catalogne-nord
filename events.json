@@ -4266,5 +4266,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.498Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-07-tarda-de-jocs",
+    "titol": "Tarda de jocs de societat",
+    "data_inici": "2027-01-07",
+    "data_fi": "2027-01-07",
+    "hora": "14:00",
+    "lloc": "1 rue de la Riviera",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Es tracta d'un temps de distensió compartit al voltant dels jocs de societat. L'animació està oberta a tothom i permet retrobar-se i jugar junts en un ambient cordial. Els divendres es duu a terme a la sala del Consell Municipal.",
+    "descripcio_fr": "Il s'agit d'un temps de détente partagé autour de jeux de société. L'animation est ouverte à tous et permet de se retrouver et de jouer ensemble dans une ambiance chaleureuse. Le vendredi, elle se tient dans la salle du Conseil Municipal.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869439/clickerhappy-board-761586-11_owsxf1.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.499Z",
+    "periodicitat": ""
   }
 ]
