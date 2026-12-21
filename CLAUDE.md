@@ -423,7 +423,7 @@ lloc.
 | Unitat de treball | un esdeveniment, en directe | un lot sencer, periòdicament |
 | Què el dispara | un correu, un POST del Typebot, el cron del digest | el botó «Run workflow» (el cron setmanal hi és escrit però comentat) |
 | Feines | tres portes: `email()`, `fetch()`, `scheduled()` | dues, en dos passos del mateix workflow: l'ADT66, i els canals RSS dels webs de les entitats (D-20) |
-| Crida models? | **sí** — Claude i Cloudinary | **sí, Claude i prou**. ADT66: fins a dos intents per fila (`INTENTS_PER_FILA`), i cada intent gasta pressupost, per traduir-la al català abans d'encuar-la (pas 7 bis); la que no es tradueix no s'encua (D-10). Entitats: una crida d'extracció per article nou, amb el prompt mestre i les imatges per URL, com a molt 20 (`PRESSUPOST_CRIDES_FONTS`). Cloudinary, mai |
+| Crida models? | **sí** — Claude i Cloudinary | **sí, Claude i prou**. ADT66: fins a dos intents per fila (`INTENTS_PER_FILA`), i cada intent gasta pressupost, per traduir-la al català abans d'encuar-la (pas 7 bis); la que no es tradueix no s'encua (D-10). La mateixa crida llegeix `docs/CRITERI-EDITORIAL.md` sencer i torna un veredicte (entra, dubte, fora) i la regla, que el sistema escriu com a frase fixa a `nota_curador` i que no aparta cap fila (D-22). Entitats: una crida d'extracció per article nou, amb el prompt mestre i les imatges per URL, com a molt 20 (`PRESSUPOST_CRIDES_FONTS`). Cloudinary, mai |
 | Escriu | `pendents.json` | `pendents.json`, i res més (els dos passos) |
 | Es desplega | enganxant `worker/worker-concatenat.js` al tauler de Cloudflare | fent commit del `.yml`; no hi ha res a desplegar |
 | Fitxers | `worker/worker.js`, `worker/worker-concatenat.js` | `.github/workflows/sincronitza-adt66.yml` + `eines/sincronitza-programada.js` + `eines/fonts-entitats.js` |
@@ -518,5 +518,6 @@ Tot el que és al repositori (web públic, curador, Worker, prompts, `docs/`) é
   el Worker en porta una còpia literal.
 - **`img/_disseny/` comença amb `_` a posta:** Pages no publica aquestes carpetes, i els `.dc.html`
   carreguen codi d'un CDN sense CSP. No les posis en una carpeta publicada.
-- **`docs/CRITERI-EDITORIAL.md`** és el criteri del curador, no del codi (les exclusions i «Tast
-  comercial» les aplica `eines/exclusions-editorials.js`). **`NOTES.md`**: història, decisions, lliçons.
+- **`docs/CRITERI-EDITORIAL.md`** és el criteri del curador (les exclusions i «Tast
+  comercial» les aplica `eines/exclusions-editorials.js`), i l'Action el passa sencer al model per
+  al veredicte de l'ADT66 (D-22): un canvi al document canvia el veredicte. **`NOTES.md`**: història, decisions, lliçons.

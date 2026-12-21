@@ -351,8 +351,23 @@ protocol de coordinació.
   l'ADT66 decidides, 104 de 363, l'11 de desembre), no la mida de la cua: el
   pressupost de 300 crides no es toca. Les grans institucions de Perpinyà no
   s'exclouen per lloc, perquè el curador hi publica tant com hi rebutja. Cap
-  filtre per model (la tria automàtica es va tancar al novembre). Decisió del
-  propietari de l'11 de desembre.
+  filtre per model: el model només marca (D-22). Decisió del propietari de
+  l'11 de desembre.
+- **D-22 · 21 de desembre.** La crida de traducció de l'ADT66 dona també un
+  **veredicte editorial**: Haiku llegeix `docs/CRITERI-EDITORIAL.md` sencer a
+  cada passada i diu `entra`, `dubte` o `fora`, amb la regla (R2–R7,
+  `exclusio` o `cap`). El sistema en compon una frase fixa a `nota_curador`
+  («Veredicte del model: fora (R3).»); el model no hi escriu cap text seu. **No
+  aparta cap fila**: «si dubtes, encua» (§4 ter de `CLAUDE.md`), i D-10 no
+  canvia. Ni Jev ni Clef (comentats a l'octubre): Haiku ja era a la crida, i
+  una crida de classificació a part passaria del pressupost de 300. El
+  criteri s'aclareix al document a partir de les discrepàncies: les files
+  «entra» que el curador rebutja i les «fora» que publica. Una exclusió
+  automàtica seria una decisió nova, i només si, sobre almenys 60 files
+  decidides amb veredicte, com a molt 1 de cada 20 publicades porta «fora» i
+  almenys la meitat de les rebutjades porten «fora» o «dubte» (llindars fixats
+  per Miquel abans de cap resultat). Cost: uns 4.500 tokens més d'entrada per
+  crida, 0,14 $ per passada (§5.5). Decisió del propietari del 21 de desembre.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -837,7 +852,9 @@ crèdit a Anthropic, que es renova sol, i Claude no té quota diària.
 El compte, amb els preus d'Haiku 5.5 (0,10 $ / 0,50 $ el milió de tokens
 d'entrada / sortida): una traducció al pitjor cas, 0,0047 $; una passada de
 300 crides, 1,42 $; un mes de cinc dimarts, 7,12 $; un correu mesurat, uns
-0,001 $. Sonnet costa vint vegades més i el pitjor mes no hi cabria: **Haiku i
+0,001 $. Des de D-22 (21 de desembre) cada traducció porta el criteri
+editorial sencer, uns 4.500 tokens més d'entrada: +0,14 $ per passada, i el
+pitjor mes passa a uns 7,80 $. Sonnet costa vint vegades més i el pitjor mes no hi cabria: **Haiku i
 prou.**
 
 **Amb pensament, no sense.** *23 d'octubre.* Les mateixes 19 files de l'ADT66
@@ -1089,6 +1106,7 @@ següent és l'ENC-022 (el 016 es va fondre amb el 015).
 | 019 | 2026-12-14 | Càrrega única: classes d'Òmnium i assajos d'Aire Nou | 35 files `pendent` al final de `pendents.json` (33 classes amb el cartell de cada poble ja a Cloudinary, 2 assajos amb foto de domini públic), 0 saltades; primera càrrega de dades feta per un fil amb PR (`docs/COORDINACIO.md` §2 bis, punt 6) |
 | 020 | 2026-12-10 | Els canals RSS de les entitats (D-20) | `eines/fonts-entitats.js`, segon pas de l'Action; memòria per `font_url`; prompt d'extracció sense tocar, imatges per URL; 22 proves a `proves/lector-rss.test.js` amb un tros del canal d'Aire Nou; cap canvi al Worker |
 | 021 | 2026-12-11 | Exclusions editorials noves de l'ADT66 (D-21) | cinc entrades noves a `EXCLUSIONS_EDITORIALS` i el Tast eixamplat; 18 proves a `proves/criteri-editorial.test.js`; esperat de la passada regenerat a posta: hi cauen el Mas Gregori i l'escape game de les Caves Byrrh, i res més |
+| 022 | 2026-12-21 | El veredicte editorial d'Haiku (D-22) | dues claus noves a l'esquema de la traducció, el criteri editorial sencer al missatge, una frase fixa a `nota_curador` i cap fila apartada; 10 proves a `proves/veredicte-del-model.test.js`; esperat de la passada regenerat a posta: només els recomptes nous de l'informe, cap fila canviada. Les 302 files `pendent` de l'ADT66 tretes de la cua perquè la passada següent les torni a oferir amb veredicte |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

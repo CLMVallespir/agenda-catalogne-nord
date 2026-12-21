@@ -96,7 +96,14 @@
       "retalladesPerPressupost": 0,
       "exhauridesPerQuota": 0,
       "motiuDeQuota": "",
-      "limitDeQuota": ""
+      "limitDeQuota": "",
+      "veredictes": {
+        "entra": 0,
+        "dubte": 0,
+        "fora": 0,
+        "senseVeredicte": 13
+      },
+      "titolsFora": []
     },
     "noves": [
       {
@@ -463,7 +470,14 @@
       "retalladesPerPressupost": 0,
       "exhauridesPerQuota": 0,
       "motiuDeQuota": "",
-      "limitDeQuota": ""
+      "limitDeQuota": "",
+      "veredictes": {
+        "entra": 0,
+        "dubte": 0,
+        "fora": 0,
+        "senseVeredicte": 9
+      },
+      "titolsFora": []
     },
     "noves": [
       {

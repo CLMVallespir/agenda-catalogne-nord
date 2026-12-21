@@ -204,6 +204,7 @@ var esData = caducitat.esData;
 var segura = require('./fila-segura.js');
 
 var fs = require('fs');
+var path = require('path');
 
 
 // --- Coordenades ------------------------------------------------------------
@@ -285,19 +286,36 @@ var CLAUDE_MAX_TOKENS = 8192;
 // com una fallada i té el seu reintent, com qualsevol altra.
 var TEMPS_MAXIM_CLAUDE_MS = 120000;
 
-// L'objecte que ha de tornar el model: les tres claus del prompt, totes
-// cadenes, cap més. L'API el fa complir (`output_config.format`). Si el
-// prompt canvia de claus, aquest esquema canvia amb ell.
+// Els valors que pot dir el model al veredicte editorial (D-22), i les regles
+// de docs/CRITERI-EDITORIAL.md que hi pot citar. `exclusio` vol dir una de les
+// exclusions amb nom del document (tast, guia de pagament, escape game…).
+var VEREDICTES = ['entra', 'dubte', 'fora'];
+var REGLES_DEL_VEREDICTE = ['R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'exclusio', 'cap'];
+
+// L'objecte que ha de tornar el model: les tres claus de la traducció i les
+// dues del veredicte (D-22), totes cadenes, cap més. L'API el fa complir
+// (`output_config.format`). Si el prompt canvia de claus, aquest esquema
+// canvia amb ell.
 var ESQUEMA_TRADUCCIO = {
   type: 'object',
   properties: {
     titol: { type: 'string' },
     descripcio_ca: { type: 'string' },
-    descripcio_fr: { type: 'string' }
+    descripcio_fr: { type: 'string' },
+    veredicte: { type: 'string', enum: VEREDICTES },
+    regla: { type: 'string', enum: REGLES_DEL_VEREDICTE }
   },
-  required: ['titol', 'descripcio_ca', 'descripcio_fr'],
+  required: ['titol', 'descripcio_ca', 'descripcio_fr', 'veredicte', 'regla'],
   additionalProperties: false
 };
+
+// El criteri editorial que el model llegeix sencer a cada passada (D-22). Una
+// sola font: el document del curador, mai una còpia dins del prompt.
+var RUTA_CRITERI_EDITORIAL = path.join(__dirname, '..', 'docs', 'CRITERI-EDITORIAL.md');
+
+// El començament de la frase que el sistema posa a `nota_curador` amb el
+// veredicte del model. La compon el sistema: el model no hi escriu mai res.
+var PREFIX_VEREDICTE = 'Veredicte del model: ';
 
 // EL PRESSUPOST DE CRIDES D'UNA PASSADA: 300, i ara és un sostre de despesa.
 //
@@ -378,16 +396,18 @@ var AVIS_TRADUIT =
 //     això la regla diu ara, en primer lloc, que el títol NO és matèria.
 //
 // La fitxa s'enganxa darrere de la línia `FITXA:`, com el prompt d'extracció
-// fa amb `CORREU:`.
+// fa amb `CORREU:`. El criteri editorial (D-22) va AL DAVANT de tot, entre
+// `CRITERI:` i `FI DEL CRITERI`: és un document llarg, i les instruccions que
+// el fan servir van després. Vegeu construeixMissatge().
 var PROMPT_TRADUCCIO = [
   'Ets el redactor en català de l\'agenda cultural «Què fas?» de la Catalunya Nord.',
   'Reps la fitxa d\'un acte tal com arriba del flux de l\'agència de turisme dels Pirineus Orientals: el títol en francès i sovint tot en majúscules, i un text descriptiu en francès, cru, que pot portar preus, horaris, adreces i línies enganxades. La teva feina és escriure el títol i la descripció en català, i després la versió francesa d\'aquesta descripció catalana. Res més.',
   '',
   'FORMAT DE RESPOSTA — REGLES ABSOLUTES',
   '1. Respon NOMÉS amb un objecte JSON vàlid. Cap text abans ni després. Cap explicació. Cap bloc de codi markdown.',
-  '2. L\'objecte conté exactament aquestes 3 claus, totes presents sempre, en aquest ordre: titol, descripcio_ca, descripcio_fr.',
+  '2. L\'objecte conté exactament aquestes 5 claus, totes presents sempre, en aquest ordre: titol, descripcio_ca, descripcio_fr, veredicte, regla.',
   '3. Tots els valors són cadenes de text. Cap altra clau, mai.',
-  '4. No et demano cap altre camp. La data, l\'hora, el lloc, la categoria i l\'organitzador ja són decidits: no els toquis ni els esmentis. El MUNICIPI i la COMARCA te\'ls dono només com a context, i el bloc «EL MUNICIPI ÉS CONTEXT, NO MATÈRIA» diu exactament per a què serveixen i per a què no.',
+  '4. No et demano cap altre camp. La data, l\'hora, el lloc, la categoria i l\'organitzador ja són decidits: no els toquis ni els esmentis. El MUNICIPI i la COMARCA te\'ls dono només com a context, i el bloc «EL MUNICIPI ÉS CONTEXT, NO MATÈRIA» diu exactament per a què serveixen i per a què no. La CATEGORIA, el LLOC i l\'ORGANITZADOR de la fitxa són context només per al veredicte: no els posis a la traducció.',
   '',
   'ELS TRES CAMPS',
   '- titol: el títol de l\'acte en català, en caixa normal —majúscula inicial i prou, mai tot en majúscules. Sense preus, sense hores, sense dates i sense el nom del poble. Amb els noms propis, fes el que digui la regla de sota: n\'hi ha molts, als títols d\'aquest flux.',
@@ -426,8 +446,15 @@ var PROMPT_TRADUCCIO = [
   'SI EL CAMP TEXT ARRIBA BUIT, no hi ha matèria de cap mena: torna descripcio_ca i descripcio_fr totes dues com a cadenes buides i limita\'t a escriure el titol. Un títol sol no és informació sobre l\'acte, i escriure-hi dues frases al damunt seria inventar-les.',
   'Si el títol tampoc no es pot escriure —no n\'hi ha cap, o és il·legible—, torna també titol com a cadena buida.',
   '',
+  'EL VEREDICTE EDITORIAL',
+  'Després de la traducció, digues si l\'acte entra a l\'agenda segons el criteri editorial que trobaràs entre les línies CRITERI: i FI DEL CRITERI. Llegeix-lo sencer: les regles, els casos i les exclusions amb nom.',
+  '- veredicte: «entra» si el criteri el fa entrar; «fora» si el criteri l\'exclou; «dubte» si el criteri deixa la decisió al curador (per exemple un acte de discurs en francès sense lligam amb el país, o un mercat en un domini vinícola) o si la fitxa no dona prou dades per decidir.',
+  '- regla: la regla del criteri que més pesa en la decisió (R2, R3, R4, R5, R6 o R7); «exclusio» si és una de les exclusions amb nom del document; «cap» si no n\'hi ha cap de concreta.',
+  '- SI DUBTES ENTRE «fora» I «dubte», TRIA «dubte». El veredicte no l\'aplica ningú sol: el llegeix una persona, i un error cap a «fora» és el que costa més.',
+  '- El veredicte no canvia res de la traducció: titol, descripcio_ca i descripcio_fr s\'escriuen igual sigui quin sigui.',
+  '',
   'EXEMPLE DE RESPOSTA (només per il·lustrar el format; no copiïs aquestes dades)',
-  '{"titol":"Festa de la carbassa","descripcio_ca":"El comitè de festes organitza una diada al voltant de la carbassa a la plaça del poble. Hi haurà parades de productors, tallers de cuina i jocs per a la mainada. L\'activitat s\'adreça a tothom.","descripcio_fr":"Le comité des fêtes organise une journée autour de la courge sur la place du village. Il y aura des stands de producteurs, des ateliers de cuisine et des jeux pour les enfants. L\'activité s\'adresse à tous."}',
+  '{"titol":"Festa de la carbassa","descripcio_ca":"El comitè de festes organitza una diada al voltant de la carbassa a la plaça del poble. Hi haurà parades de productors, tallers de cuina i jocs per a la mainada. L\'activitat s\'adreça a tothom.","descripcio_fr":"Le comité des fêtes organise une journée autour de la courge sur la place du village. Il y aura des stands de producteurs, des ateliers de cuisine et des jeux pour les enfants. L\'activité s\'adresse à tous.","veredicte":"entra","regla":"R6"}',
   '',
   'FITXA:',
 ].join('\n');
@@ -830,6 +857,10 @@ function comparaPerDataInici(a, b) {
 //   limitDeQuota quin límit diu Anthropic que s'ha acabat, llegit del cos de
 //                l'error; '' si no n'hi ha hagut cap. Vegeu
 //                descriuLimitDeQuota()
+//   veredictes   { entra, dubte, fora, senseVeredicte }: el veredicte del
+//                model de les files traduïdes (D-22). Només compta, no
+//                n'aparta cap
+//   titolsFora   els títols de les traduïdes que el model diu «fora»
 //
 // PER QUÈ `fallades` I `senseMateria` VAN SEPARADES. La fila acaba igual —no
 // s'escriu—, però la causa no té res a veure i el que se n'ha de fer, tampoc.
@@ -855,7 +886,9 @@ async function tradueixLot(files, config) {
     retalladesPerPressupost: 0,
     exhauridesPerQuota: 0,
     motiuDeQuota: '',
-    limitDeQuota: ''
+    limitDeQuota: '',
+    veredictes: { entra: 0, dubte: 0, fora: 0, senseVeredicte: 0 },
+    titolsFora: []
   };
 
   // Sense crida no es tradueix res, i per tant no s'escriu res (D-10). En sec
@@ -1101,7 +1134,54 @@ function aplicaTraduccio(fila, sortida, informe) {
   fila.descripcio_fr = descFr;
   informe.traduides++;
   posaAvisDeTraduccio(fila, AVIS_TRADUIT);
+  comptaVeredicte(fila, camps, informe);
   return true;
+}
+
+// ------------------------------------------------------------
+// Posa el veredicte del model a `nota_curador`, darrere de l'avís de la
+// traducció, i el compta (D-22). NO decideix res d'entrar: la fila ja és a
+// dins, sigui quin sigui el veredicte (D-10 no canvia). Sense veredicte vàlid,
+// la fila no porta cap frase i es compta a `senseVeredicte`.
+// ------------------------------------------------------------
+function comptaVeredicte(fila, camps, informe) {
+  var nota = notaDeVeredicte(camps);
+
+  if (nota === '') {
+    informe.veredictes.senseVeredicte++;
+    return;
+  }
+
+  informe.veredictes[camps.veredicte]++;
+  if (camps.veredicte === 'fora') {
+    informe.titolsFora.push(fila.titol);
+  }
+  posaAvisDeTraduccio(fila, nota);
+}
+
+// ------------------------------------------------------------
+// La frase fixa del veredicte, o '' si el model no n'ha dit cap de vàlid. La
+// compon el sistema amb els dos valors de la llista tancada: el model no
+// escriu mai a `nota_curador` (CLAUDE.md §4), i la frase no porta claudàtors,
+// que filaSegura() no deixa passar.
+// ------------------------------------------------------------
+function notaDeVeredicte(camps) {
+  var dades = camps || {};
+
+  if (VEREDICTES.indexOf(dades.veredicte) === -1) {
+    return '';
+  }
+  if (REGLES_DEL_VEREDICTE.indexOf(dades.regla) === -1) {
+    return '';
+  }
+
+  if (dades.regla === 'cap') {
+    return PREFIX_VEREDICTE + dades.veredicte + '.';
+  }
+  if (dades.regla === 'exclusio') {
+    return PREFIX_VEREDICTE + dades.veredicte + ' (exclusió del criteri).';
+  }
+  return PREFIX_VEREDICTE + dades.veredicte + ' (' + dades.regla + ').';
 }
 
 // ------------------------------------------------------------
@@ -1159,23 +1239,60 @@ function espera(ms) {
 // paquet npm, i l'SDK d'Anthropic ho seria.
 
 // ------------------------------------------------------------
-// Demana a Claude el títol i les dues descripcions d'una fila, i torna
-// l'objecte que hagi respost el model. NO en mira cap camp: qui decideix què
-// se n'escriu és aplicaTraduccio().
+// Llegeix el criteri editorial que el model rep a cada crida (D-22). Es crida
+// UN COP per passada, abans de cap crida. Llança si el fitxer no hi és o és
+// buit: és un fitxer commitat, i una passada que tradueix sense criteri no ho
+// ha de fer en silenci.
+// ------------------------------------------------------------
+function llegeixCriteriEditorial(ruta) {
+  var text = '';
+
+  try {
+    text = fs.readFileSync(ruta, 'utf8');
+  } catch (error) {
+    throw new Error('no es pot llegir el criteri editorial (' + ruta + '): ' + error.message);
+  }
+
+  if (text.trim() === '') {
+    throw new Error('el criteri editorial (' + ruta + ') és buit.');
+  }
+
+  return text;
+}
+
+// ------------------------------------------------------------
+// Construeix el missatge que rep el model per a una fila: el criteri editorial
+// al davant, el prompt i la fitxa.
+//
+// El municipi i la comarca hi van com a CONTEXT, no com a camps que hagi
+// d'escriure: el prompt li diu que la forma bona del nom del poble és la
+// d'aquest camp i no la del text original, que ve en francès. Vegeu la regla
+// dels noms propis a PROMPT_TRADUCCIO. La categoria, el lloc i l'organitzador
+// són context només per al veredicte (D-22): R3 no es pot jutjar sense saber
+// qui organitza.
+// ------------------------------------------------------------
+function construeixMissatge(fila, criteri) {
+  var fitxa = 'MUNICIPI: ' + fila.municipi +
+    '\nCOMARCA: ' + fila.comarca +
+    '\nCATEGORIA: ' + fila.categoria +
+    '\nLLOC: ' + fila.lloc +
+    '\nORGANITZADOR: ' + fila.associacio +
+    '\nTÍTOL: ' + fila.titol +
+    '\nTEXT: ' + fila.descripcio_fr;
+
+  return 'CRITERI:\n' + criteri + '\nFI DEL CRITERI\n\n' + PROMPT_TRADUCCIO + '\n' + fitxa;
+}
+
+// ------------------------------------------------------------
+// Demana a Claude el títol, les dues descripcions i el veredicte d'una fila, i
+// torna l'objecte que hagi respost el model. NO en mira cap camp: qui decideix
+// què se n'escriu és aplicaTraduccio().
 //
 // Llança si la crida falla o si la resposta no és un objecte JSON llegible.
 // Llançar és el que toca: qui la crida és tradueixUnaFila(), que ho recull i
 // encua la fila amb l'avís.
 // ------------------------------------------------------------
-async function demanaTraduccioClaude(fila, clau) {
-  // El municipi i la comarca hi van com a CONTEXT, no com a camps que hagi
-  // d'escriure: el prompt li diu que la forma bona del nom del poble és la
-  // d'aquest camp i no la del text original, que ve en francès. Vegeu la regla
-  // dels noms propis a PROMPT_TRADUCCIO.
-  var fitxa = 'MUNICIPI: ' + fila.municipi +
-    '\nCOMARCA: ' + fila.comarca +
-    '\nTÍTOL: ' + fila.titol +
-    '\nTEXT: ' + fila.descripcio_fr;
+async function demanaTraduccioClaude(fila, clau, criteri) {
 
   // AMB PENSAMENT, I A ESFORÇ ALT. Sense pensar (la primera prova, del 23
   // d'octubre de 2026), Haiku saltava les regles del prompt en 15 de 19 files:
@@ -1194,7 +1311,7 @@ async function demanaTraduccioClaude(fila, clau) {
       format: { type: 'json_schema', schema: ESQUEMA_TRADUCCIO }
     },
     messages: [
-      { role: 'user', content: PROMPT_TRADUCCIO + '\n' + fitxa }
+      { role: 'user', content: construeixMissatge(fila, criteri) }
     ]
   };
 
@@ -1381,10 +1498,14 @@ function decideixCrida(donades, enSec) {
     };
   }
 
+  // El criteri es llegeix aquí, un cop per passada i abans de cap crida (D-22).
+  // Si no hi és, llança, i la passada s'atura abans de baixar res.
+  var criteri = llegeixCriteriEditorial(RUTA_CRITERI_EDITORIAL);
+
   // La clau es queda tancada aquí dins i no viatja enlloc més: tradueixLot()
   // rep una funció, no un secret.
   return {
-    crida: function (fila) { return demanaTraduccioClaude(fila, clau); },
+    crida: function (fila) { return demanaTraduccioClaude(fila, clau, criteri); },
     motiu: ''
   };
 }
@@ -1526,6 +1647,10 @@ function capcaleresGitHub(token) {
 
 module.exports = {
   sincronitzaProgramada: sincronitzaProgramada,
+  llegeixCriteriEditorial: llegeixCriteriEditorial,
+  construeixMissatge: construeixMissatge,
+  notaDeVeredicte: notaDeVeredicte,
+  RUTA_CRITERI_EDITORIAL: RUTA_CRITERI_EDITORIAL,
   dedupDinsDelLot: dedupDinsDelLot,
   aplicaLimit: aplicaLimit,
   tradueixLot: tradueixLot,
@@ -2378,6 +2503,26 @@ function informeDeTraduccio(traducio) {
   }
   if (traducio.motiuDeQuota !== '') {
     console.log('      ' + traducio.motiuDeQuota);
+  }
+  informeDeVeredictes(traducio);
+}
+
+// ------------------------------------------------------------
+// Les línies del veredicte del model al registre del run (D-22): els quatre
+// recomptes, i els títols que el model diu «fora», que han entrat igualment a
+// la cua i que el curador decideix.
+// ------------------------------------------------------------
+function informeDeVeredictes(traducio) {
+  var v = traducio.veredictes;
+
+  if (!v) {
+    return;
+  }
+
+  console.log('    veredicte del model: entra ' + v.entra + ' · dubte ' + v.dubte +
+    ' · fora ' + v.fora + ' · sense veredicte ' + v.senseVeredicte);
+  for (var i = 0; i < traducio.titolsFora.length; i++) {
+    console.log('      fora (encuada igualment): ' + traducio.titolsFora[i]);
   }
 }
 
