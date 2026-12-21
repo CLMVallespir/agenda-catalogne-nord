@@ -4038,5 +4038,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.490Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-04-vetlla-en-catala",
+    "titol": "Vetlla en català i en francès",
+    "data_inici": "2027-01-04",
+    "data_fi": "2027-01-04",
+    "hora": "18:30",
+    "lloc": "Refuge des Farneils",
+    "municipi": "Font-romeu",
+    "comarca": "Cerdanya",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "Es tracta d'una vetlla on es narren contes i llegendes de muntanya, explicats en català i en francès. L'acte recull històries del país en totes dues llengües. L'assistència es fa amb inscripció prèvia.",
+    "descripcio_fr": "Il s'agit d'une veillée au cours de laquelle sont racontés des contes et des légendes de montagne, en catalan et en français. L'acte réunit des histoires du pays dans les deux langues. La participation se fait sur inscription préalable.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869359/Base-animation-inscription---3--2_coec5r.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.541Z",
+    "periodicitat": ""
   }
 ]
