@@ -440,7 +440,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V51NMMZ] L'acte es fa 15 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R6)."
   },
   {
-    "id": "2026-12-23-don-du-sang",
+    "id": "2026-12-23-donacio-de-sang",
     "titol": "Donació de sang",
     "data_inici": "2026-12-23",
     "data_fi": "2026-12-23",
@@ -452,9 +452,9 @@
     "descripcio_ca": "Es convoca una donació de sang a Tuïr, a la qual es pot acudir amb o sense cita prèvia. Hi poden donar persones d'entre 18 i 70 anys que pesin més de 50 kg, que no hagin rebut mai una transfusió i que estiguin en bona forma, i cal menjar i hidratar-se abans de donar. La donació dura una hora, dels quals deu minuts corresponen a l'extracció, i cal presentar un document d'identitat. Cada donació permet tractar tres pacients en els dies següents.",
     "descripcio_fr": "Une collecte de sang est organisée à Tuïr, à laquelle on peut se rendre avec ou sans rendez-vous. Peuvent donner les personnes âgées de 18 à 70 ans qui pèsent plus de 50 kg, n'ont jamais reçu de transfusion et sont en bonne forme, et il faut avoir mangé et bu avant de donner. Le don dure une heure, dont dix minutes pour le prélèvement, et il faut présenter une pièce d'identité. Chaque don permet de soigner trois patients dans les jours suivants.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-don-du-sang-5.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865465/Aspres-don-du-sang-5_zpnk2k.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.466Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V520OZZ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
