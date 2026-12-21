@@ -6147,5 +6147,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.281Z",
     "periodicitat": ""
+  },
+  {
+    "id": "",
+    "titol": "Regards sur ma région",
+    "data_inici": "",
+    "data_fi": "",
+    "hora": "09:30",
+    "lloc": "81 Bis rue du Palais de Justice",
+    "municipi": "Prada",
+    "comarca": "Conflent",
+    "categoria": "Exposició",
+    "descripcio_ca": "L'exposició Regards sur ma région reuneix l'obra del pintor Raphael Martinez, nascut a Perpinyà. Autodidacte, Martinez fa servir la pintura com a mitjà d'expressió preferit, guiat per les emocions i la llum. Fa una desena d'anys que n'ha fet la seva professió i consagra la seva feina a transcriure, a través de les teles, la bellesa i les emocions dels paisatges lluminosos. L'acte inclou la inauguració de l'exposició.",
+    "descripcio_fr": "L'exposition Regards sur ma région réunit l'œuvre du peintre Raphael Martinez, né à Perpignan. Autodidacte, Martinez utilise la peinture comme moyen d'expression privilégié, guidé par les émotions et la lumière. Il y a une dizaine d'années, il en a fait son métier et consacre son travail à retranscrire, à travers ses toiles, la beauté et les émotions des paysages lumineux. L'événement comprend le vernissage de l'exposition.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887933/Affiche---Exposition-Martin-Vives--2-_bb8ecg.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.285Z",
+    "periodicitat": ""
   }
 ]
