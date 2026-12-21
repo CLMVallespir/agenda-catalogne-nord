@@ -3202,5 +3202,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.511Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-27-rifa-salvem-querroig",
+    "titol": "Rifa Salvem Querroig",
+    "data_inici": "2026-12-27",
+    "data_fi": "2026-12-27",
+    "hora": "15:00",
+    "lloc": "1 Route d'Espagne",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L'associació Salvem Querroig organitza una rifa en el marc del Village de Noël de Cerbère. L'activitat es planteja com un joc col·lectiu, pensat tant per a qui hi està habituat com per a famílies o grups d'amics, i consisteix a esperar el número guanyador. S'inscriu en l'esperit de les tradicions de final d'any.",
+    "descripcio_fr": "L'association Salvem Querroig organise une tombola dans le cadre du Village de Noël de Cerbère. L'activité se conçoit comme un jeu collectif, pensé aussi bien pour les habitués que pour les familles ou les groupes d'amis, et consiste à attendre le numéro gagnant. Elle s'inscrit dans l'esprit des traditions de fin d'année.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867343/bingo-1044718--340_vghs8i.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.530Z",
+    "periodicitat": ""
   }
 ]
