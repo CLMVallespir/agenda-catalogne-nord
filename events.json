@@ -6166,5 +6166,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.285Z",
     "periodicitat": ""
+  },
+  {
+    "id": "",
+    "titol": "MONIALES Alchemical Gardens",
+    "data_inici": "",
+    "data_fi": "",
+    "hora": "",
+    "lloc": "RD 37 Mas de l'Eula",
+    "municipi": "El Soler",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "MONIALES acull, a l'antiga capella cistercenca del segle XII, l'exposició de l'artista franco-colombiana Maria Emma Galba, que viu entre Mèxic i Austin, a Texas. Hi presenta per primera vegada les obres pintades durant la seva estada a Mèxic, amb el títol Alchemical Gardens. L'exposició explora la transformació interior i la capacitat de treure alguna cosa valuosa de les experiències doloroses; l'artista resumeix aquesta idea en la imatge de transformar el dolor en perles. Les seves composicions de colors evoquen paisatges interiors on les emocions prenen forma i matèria, i la família Nadal, que impulsa la creació artística, fa dialogar el patrimoni històric amb les expressions contemporànies.",
+    "descripcio_fr": "MONIALES accueille, dans l'ancienne chapelle cistercienne du XIIe siècle, l'exposition de l'artiste franco-colombienne Maria Emma Galba, qui vit entre le Mexique et Austin, au Texas. Elle y présente pour la première fois les œuvres peintes pendant son séjour au Mexique, avec le titre Alchemical Gardens. L'exposition explore la transformation intérieure et la capacité à tirer quelque chose de précieux des expériences douloureuses ; l'artiste résume cette démarche par l'image de transformer la douleur en perles. Ses compositions colorées évoquent des paysages intérieurs où les émotions prennent forme et matière, et la famille Nadal, qui soutient la création artistique, fait dialoguer le patrimoine historique avec les expressions contemporaines.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887945/Expo-Nadal-Hainaut_da4aop.webp",
+    "font_url": "https://www.chateaunadalhainaut.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.324Z",
+    "periodicitat": ""
   }
 ]
