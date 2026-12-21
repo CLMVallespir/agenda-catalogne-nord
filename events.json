@@ -2442,5 +2442,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.517Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-23-richard-besse-et",
+    "titol": "Richard Besse et ses saxos périlleux",
+    "data_inici": "2026-12-23",
+    "data_fi": "2026-12-23",
+    "hora": "10:30",
+    "lloc": "6, rue de la République",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'artista músic Richard Besse hi intervindrà amb el saxofon per acompanyar les dedicatòries dels seus tres llibres OBJETS d'ART, amb dibuixos i pintures d'humor que barregen instruments de música i ocells. Es presenta com una trilogia enciclopèdica d'humor absurd, Concerto pour drôles d'oiseaux. L'acte és adreçat a tot el públic.",
+    "descripcio_fr": "L'artiste musicien Richard Besse y interviendra au saxophone pour accompagner les dédicaces de ses trois livres OBJETS d'ART, avec des dessins et des peintures humoristiques mêlant instruments de musique et oiseaux. Ce travail est présenté comme une trilogie encyclopédique d'humour absurde, Concerto pour drôles d'oiseaux. L'acte est destiné à tout public.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865603/Animation-hiver-paysage-2026--8-_rpmhcl.webp",
+    "font_url": "https://www.tourisme-collioure.com",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.522Z",
+    "periodicitat": ""
   }
 ]
