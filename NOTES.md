@@ -371,8 +371,14 @@ protocol de coordinació.
   El vespre del mateix dia, després de dues passades curades (entra 90 %
   publicades, fora 0 de 4, però «dubte» en 6 files de cada 10 i publicades a
   mitges), «dubte» queda reservat als casos que el criteri deixa al curador, i
-  la manca de dades ja no ho és. `eines/reavalua-veredictes.js` (d'un sol ús,
-  amb el seu workflow) ho mesura sobre les files ja decidides.
+  la manca de dades ja no ho és. Mesurat amb una eina d'un sol ús (ja
+  esborrada) sobre les 200 files decidides més recents: «dubte» passa de 124
+  a 19; «entra», 81 publicades i 13 rebutjades; «fora», 23 publicades i 64
+  rebutjades. **L'exclusió automàtica dels «fora» no es valida**: 23 de 104
+  publicades (22 %) passen del llindar d'1 de cada 20. Els errors són donacions
+  de sang, rifles i revetlles associatives de poble, concerts de Canet i
+  tallers de Sant Cebrià: el criteri s'ha d'aclarir abans de tornar-ho a
+  mirar a la passada següent.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
