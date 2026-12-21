@@ -3660,7 +3660,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZQ9R] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2026-12-31-descente-aux-flambeaux",
+    "id": "2026-12-31-davallada-amb-torxes",
     "titol": "Davallada amb torxes",
     "data_inici": "2026-12-31",
     "data_fi": "2026-12-31",
@@ -3672,9 +3672,9 @@
     "descripcio_ca": "L'acte consisteix en una davallada amb torxes i en un espectacle de focs artificials al peu de l'estació. S'ofereixen xocolata calenta i vi calent.",
     "descripcio_fr": "Il s'agit d'une descente avec des torches et d'un spectacle de feux d'artifice au pied de la station. Du chocolat chaud et du vin chaud sont offerts.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/descente-aux-flambeaux-a4.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797868638/descente-aux-flambeaux-a4_bllskl.webp",
     "font_url": "https://lesangles.com",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.534Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZQVN] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
