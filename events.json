@@ -4703,5 +4703,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.322Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-26-jocs-de-fusta",
+    "titol": "Jocs de fusta",
+    "data_inici": "2026-12-26",
+    "data_fi": "2026-12-26",
+    "hora": "14:00",
+    "lloc": "2 Promenade de la Côte Vermeille",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "La Case du Jeu proposa una estona lúdica i de convivència per descobrir o redescobrir els jocs de fusta tradicionals. Hi ha proves de destresa i desafiaments entre els participants, en família o entre amics. L'activitat s'adreça a petits i grans.",
+    "descripcio_fr": "La Case du Jeu propose un moment ludique et convivial pour découvrir ou redécouvrir les jeux en bois traditionnels. Des épreuves d'adresse et des défis entre participants sont proposés, en famille ou entre amis. L'activité s'adresse aux petits comme aux grands.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887247/jeux-picard-1_xsl0gu.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.298Z",
+    "periodicitat": ""
   }
 ]
