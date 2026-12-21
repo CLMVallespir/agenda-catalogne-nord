@@ -2980,7 +2980,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZY45] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R4)."
   },
   {
-    "id": "2026-12-29-rifle-de-noel",
+    "id": "2026-12-29-rifle-de-nadal",
     "titol": "Rifle de Nadal",
     "data_inici": "2026-12-29",
     "data_fi": "2026-12-29",
@@ -2992,9 +2992,9 @@
     "descripcio_ca": "La comuna de Mosset convida a la seva rifle d'hivern. Al programa hi ha 10 partides, una tómbola, vals de compra i nombrosos lots per guanyar.",
     "descripcio_fr": "La commune de Mosset convie à sa rifle d'hiver. Au programme : 10 parties, une tombola, des bons d'achat et de nombreux lots à gagner.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/1796385252547.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867628/1796385252547_ykhf1c.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.566Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZY5A] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra."
