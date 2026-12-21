@@ -740,7 +740,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZLFE] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
   },
   {
-    "id": "2027-01-10-tournoi-departemental-adultes",
+    "id": "2027-01-10-torneig-departamental-dadults",
     "titol": "Torneig departamental d'adults de bàdminton",
     "data_inici": "2027-01-10",
     "data_fi": "2027-01-10",
@@ -752,15 +752,15 @@
     "descripcio_ca": "El SCB convida a assistir al seu torneig departamental d'adults. Hi ha partits per veure i l'ocasió d'animar els jugadors de la regió, en un ambient esportiu i distès. Hi haurà una barra de begudes amb menjar lleuger.",
     "descripcio_fr": "Le SCB invite à assister à son tournoi départemental adultes. Il permet de découvrir les rencontres et d'encourager les joueurs de la région, dans une ambiance sportive et conviviale. Une buvette sera à disposition avec restauration légère.",
     "associacio": "Club de Badminton de St Cyprien",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/event-FMALAR066V52ZT9M-1795710299139.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887478/event-FMALAR066V52ZT9M-1795710299139_vdvnht.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.323Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZT9M] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2027-01-11-atelier-decouverte-de",
+    "id": "2027-01-11-taller-de-descoberta",
     "titol": "Taller de descoberta del pa de petit espelta i el llevat natural",
     "data_inici": "2027-01-11",
     "data_fi": "2027-01-11",
@@ -772,9 +772,9 @@
     "descripcio_ca": "El taller permet descobrir l'elaboració del pa de petit espelta, des de la mòlta del cereal fins a la cocció al forn de llenya. Es presenta la preparació del llevat natural i es repassa la història d'aquest cereal ancestral. Els participants aprenen gestos tradicionals i s'emporten el pa de llevat i el seu propi llevat.",
     "descripcio_fr": "L'atelier permet de découvrir la fabrication du pain au petit épeautre, de la mouture du grain à la cuisson au four à bois. Il présente la préparation du levain naturel et retrace l'histoire de cette céréale ancestrale. Les participants apprennent des gestes traditionnels et repartent avec leur pain au levain et leur propre levain.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/518081863-1239931604586472-5525906270418014414-n-3.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887480/518081863-1239931604586472-5525906270418014414-n-3_hqcul8.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.270Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52WPZ6] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
