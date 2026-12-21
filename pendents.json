@@ -1120,7 +1120,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZXPN] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra."
   },
   {
-    "id": "2027-01-13-spectacle-o-poisson",
+    "id": "2027-01-13-o-poisson-pomme",
     "titol": "O poisson pomme oiseau",
     "data_inici": "2027-01-13",
     "data_fi": "2027-01-13",
@@ -1132,9 +1132,9 @@
     "descripcio_ca": "És un espectacle de la companyia Sur la peau du monde. S'adreça a infants a partir d'un any.",
     "descripcio_fr": "C'est un spectacle de la compagnie Sur la peau du monde. Il s'adresse aux enfants à partir d'un an.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Affiche-O-poisson-20-janvier-retenue.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887568/Affiche-O-poisson-20-janvier-retenue_fdznhj.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.338Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZXY7] Ve marcada només «Spectacle», que no diu de què va: es posa Teatre per defecte. Comproveu-ho. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
