@@ -2366,5 +2366,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.469Z",
     "periodicitat": "cada setmana"
+  },
+  {
+    "id": "2026-12-23-taller-de-creacio",
+    "titol": "Taller de creació sonora digital",
+    "data_inici": "2026-12-23",
+    "data_fi": "2026-12-23",
+    "hora": "09:30",
+    "lloc": "Avenue Jean Jaures",
+    "municipi": "Maurí",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "La biblioteca de Maurí convida el públic de totes les generacions a experimentar l'univers de la creació sonora digital. El taller està dirigit pel compositor, músic i director de l'associació Flashback de Perpignan, Alexandre Vert.",
+    "descripcio_fr": "La bibliothèque de Maurí invite le public de toutes les générations à expérimenter l'univers de la création sonore numérique. L'atelier est animé par le compositeur, musicien et directeur de l'association Flashback de Perpignan, Alexandre Vert.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865527/ATELIER-DE-CREATION-SONNORE-NUMERIQUE---MAURY---23-12-2026_u2ynvs.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.474Z",
+    "periodicitat": ""
   }
 ]
