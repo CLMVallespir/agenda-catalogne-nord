@@ -1440,7 +1440,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZSVQ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2027-01-15-conference-association-mosaique",
+    "id": "2027-01-15-conferencia-association-mosaique",
     "titol": "Conferència Association Mosaïque 66: el meu fill té un TND… i ara què?",
     "data_inici": "2027-01-15",
     "data_fi": "2027-01-15",
@@ -1452,9 +1452,9 @@
     "descripcio_ca": "A partir del testimoni autèntic d'un pare o una mare, la conferència proposa conèixer el dia a dia d'una família amb trastorns del neurodesenvolupament (TND). Hi apareixen preguntes, dificultats, descobriments i petites victòries, en un recorregut sovint ple d'entrebancs. És un moment de compartir per entendre millor la realitat de les famílies i canviar la mirada sobre la diferència.",
     "descripcio_fr": "À partir du témoignage authentique d'un père ou d'une mère, la conférence propose de découvrir le quotidien d'une famille confrontée aux troubles du neurodéveloppement (TND). Questionnements, difficultés, découvertes et petites victoires jalonnent un parcours souvent semé d'embûches. C'est un temps de partage pour mieux comprendre la réalité des familles et changer de regard sur la différence.",
     "associacio": "Médiathèque Propser Mérimée",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/event-FMALAR066V52ZT18-1795617787408.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887685/event-FMALAR066V52ZT18-1795617787408_qonh56.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.321Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZT18] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
