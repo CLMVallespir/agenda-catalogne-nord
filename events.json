@@ -5444,5 +5444,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.345Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-14-dijous-a-les",
+    "titol": "Dijous a les col·leccions",
+    "data_inici": "2027-01-14",
+    "data_fi": "2027-01-14",
+    "hora": "18:30",
+    "lloc": "Village",
+    "municipi": "Sant Cebrià de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Taller",
+    "descripcio_ca": "Taller creatiu per a adults a càrrec de Cindy Facon, dedicat a descobrir el cianotip, una antiga tècnica fotogràfica que crea imatges en tonalitats de blau gràcies a l'acció de la llum. Els participants fan composicions a partir de vegetals, flors, fulles i altres objectes o materials. Les places són limitades i cal fer reserva prèvia.",
+    "descripcio_fr": "Atelier créatif pour adultes animé par Cindy Facon, consacré à la découverte du cyanotype, une ancienne technique photographique qui crée des images dans de magnifiques nuances de bleu grâce à l'action de la lumière. Les participants réalisent des compositions à partir de végétaux, de fleurs, de feuilles et de divers objets ou matières. Sur réservation, les places sont limitées.",
+    "associacio": "Collections de Saint Cyprien",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887605/lcd-jeudis--2--2_iictsh.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.310Z",
+    "periodicitat": ""
   }
 ]
