@@ -3164,5 +3164,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.486Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-27-concert-gospel-blue",
+    "titol": "Concert gospel: Blue Note Sisters",
+    "data_inici": "2026-12-27",
+    "data_fi": "2026-12-27",
+    "hora": "17:30",
+    "lloc": "Rue de l'Eglise",
+    "municipi": "Bolquera",
+    "comarca": "Cerdanya",
+    "categoria": "Música",
+    "descripcio_ca": "Concert de gospel a càrrec de les Blue Note Sisters, un grup de cantants apassionades amb vint-i-tres anys d'experiència en aquest repertori. La música gospel es presenta com una música comunicativa que transmet molts missatges positius i valors forts.",
+    "descripcio_fr": "Concert de gospel par les Blue Note Sisters, des chanteuses passionnées avec vingt-trois ans d'expérience dans ce répertoire. La musique gospel est une musique communicative qui transmet de nombreux messages positifs et des valeurs fortes.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867311/Affiche-gospel-eglise-de-Bolquere_cagasr.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.487Z",
+    "periodicitat": ""
   }
 ]
