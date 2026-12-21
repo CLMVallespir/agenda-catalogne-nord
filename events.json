@@ -5026,5 +5026,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.323Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-10-concert-de-cap",
+    "titol": "Concert de Cap d'Any: músiques de la Mediterrània",
+    "data_inici": "2027-01-10",
+    "data_fi": "2027-01-10",
+    "hora": "17:00",
+    "lloc": "Port",
+    "municipi": "Canet de Rosselló",
+    "comarca": "Rosselló",
+    "categoria": "Teatre",
+    "descripcio_ca": "L'Orchestre Syphonique de Canet en Roussillon Mediterranée, dirigida per François Ragot, interpreta un concert de Cap d'Any dedicat a la música dels països del voltant de la Mediterrània. El programa reuneix obres de compositors d'Espanya, França, Itàlia, Grècia, Turquia i el Magreb. Hi participen com a solistes convidats l'Alice Bell, mezzosoprano, la Maëlle Rouifed, música, cantant i actriu, i en Lakhdar Hanou, músic i compositor.",
+    "descripcio_fr": "L'Orchestre Syphonique de Canet en Roussillon Mediterranée, dirigé par François Ragot, interprète un concert du Nouvel An consacré à la musique des pays du pourtour méditerranéen. Le programme réunit des œuvres de compositeurs d'Espagne, de France, d'Italie, de Grèce, de Turquie et du Maghreb. Y participent comme solistes invités Alice Bell, mezzo-soprano, Maëlle Rouifed, musicienne, chanteuse et actrice, et Lakhdar Hanou, musicien et compositeur.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887433/Afiches-A3-TJP-13_ux45qy.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.282Z",
+    "periodicitat": ""
   }
 ]
