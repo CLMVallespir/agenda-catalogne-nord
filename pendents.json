@@ -2400,7 +2400,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZRYX] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R7)."
   },
   {
-    "id": "2026-12-28-veillee-au-refuge",
+    "id": "2026-12-28-vetlada-al-refuge",
     "titol": "Vetlada al Refuge des Farneils",
     "data_inici": "2026-12-28",
     "data_fi": "2026-12-28",
@@ -2412,9 +2412,9 @@
     "descripcio_ca": "Un narrador fa conèixer en aquest refugi les històries i les llegendes dels Pirineus Catalans. Després d'una jornada a l'aire lliure, el públic es reuneix al refugi per escoltar relats de muntanya.",
     "descripcio_fr": "Un conteur fait découvrir dans ce refuge les histoires et les légendes des Pyrénées Catalanes. Après une journée au grand air, le public se retrouve au refuge pour écouter des récits de montagne.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Base-animation-inscription-Christmas-Family-Weeks--6--2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867435/Base-animation-inscription-Christmas-Family-Weeks--6--2_np940u.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.539Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZS0J] Visita comentada (R4): es queda perquè el text esmenta el català. Comprova que la visita es faci de debò en català. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R2)."
