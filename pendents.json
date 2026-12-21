@@ -40,7 +40,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52TVD6] L'acte es fa 104 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
   },
   {
-    "id": "2026-12-21-visite-guidee-histoire",
+    "id": "2026-12-21-visita-guiada-historia",
     "titol": "Visita guiada: història d'una terra catalana",
     "data_inici": "2026-12-21",
     "data_fi": "2026-12-21",
@@ -52,9 +52,9 @@
     "descripcio_ca": "Palau del Vidre s'identifica amb la història agrícola de milers d'anys que explica la riquesa del verger rossellonès, a les terres al·luvials del Tech. La visita és també una recerca sobre el topònim, que vol dir literalment «palau del vidre». Darrere del nom, el poble i el Fort s'expliquen entre templers, «arts del foc» i soterranis llegendaris. Es recomana a partir de 10 anys.",
     "descripcio_fr": "Palau del Vidre s'identifie à l'histoire agricole de plusieurs millénaires qui raconte la richesse du verger roussillonnais, sur les terres alluviales du Tech. La visite est aussi une enquête sur le toponyme, qui signifie littéralement « palau del vidre ». Derrière le nom, le village et le Fort se racontent entre Templiers, « arts du feu » et souterrains légendaires. Elle est recommandée à partir de 10 ans.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Visite-guidee-Palau-del-Vidre-Bettina-Bauer--3-.jpg-1200px.JPG?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797864873/Visite-guidee-Palau-del-Vidre-Bettina-Bauer--3-.jpg-1200px_kdyutu.webp",
     "font_url": "https://www.tourisme-pyrenees-mediterranee.com/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.490Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52V8GH] L'acte es fa 35 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Visita comentada (R4): es queda perquè el text esmenta el català. Comprova que la visita es faci de debò en català. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R4)."
