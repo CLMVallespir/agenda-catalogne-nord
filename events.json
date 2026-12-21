@@ -3278,5 +3278,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.572Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-28-grand-orchestre-des",
+    "titol": "Grand Orchestre des Nin's",
+    "data_inici": "2026-12-28",
+    "data_fi": "2026-12-28",
+    "hora": "18:00",
+    "lloc": "Avenue Gén de Gaulle",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "El Grand Orchestre des Nin's posa en primer pla els joves músics en una trobada musical. L'acte permet conèixer el plaer de tocar junts i la música com a mitjà d'expressió i de trobada. S'hi destaca l'energia que aquests joves talents aporten a l'escena.",
+    "descripcio_fr": "Le Grand Orchestre des Nin's met à l'honneur les jeunes musiciens lors d'une rencontre musicale. L'acte permet de découvrir le plaisir de jouer ensemble et la musique comme moyen d'expression et de rencontre. Il met en valeur l'énergie que ces jeunes talents apportent à la scène.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867397/saxophone-546303-1280-10_dyzqu3.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.531Z",
+    "periodicitat": ""
   }
 ]
