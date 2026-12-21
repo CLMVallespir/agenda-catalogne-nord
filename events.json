@@ -3126,5 +3126,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.466Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-27-venda-de-segona",
+    "titol": "Venda de segona mà",
+    "data_inici": "2026-12-27",
+    "data_fi": "2026-12-27",
+    "hora": "06:00",
+    "lloc": "Parking d'OmégaSainte Marie plageFront de mer",
+    "municipi": "Santa Maria la Mar",
+    "comarca": "Rosselló",
+    "categoria": "Mercat",
+    "descripcio_ca": "Cada diumenge al matí hi ha nombroses parades instal·lades al gran aparcament a la vora del mar. Es tracta d'una venda d'objectes de segona mà.",
+    "descripcio_fr": "Chaque dimanche matin, de nombreux stands sont installés sur le grand parking au bord de la mer. Il s'agit d'une vente d'objets d'occasion.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867297/vide-grenier-29_icggnd.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.468Z",
+    "periodicitat": ""
   }
 ]
