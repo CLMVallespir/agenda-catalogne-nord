@@ -2900,7 +2900,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZWAN] Categoria per tema infantil; RechercheTYPE deia: Taller Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2026-12-29-sortie-decouverte-faune",
+    "id": "2026-12-29-sortida-de-descoberta",
     "titol": "Sortida de descoberta de la fauna i la flora",
     "data_inici": "2026-12-29",
     "data_fi": "2026-12-29",
@@ -2912,9 +2912,9 @@
     "descripcio_ca": "És una passejada familiar i lúdica per descobrir la fauna i la flora de la muntanya. Durant la sortida es descobreixen les traces dels animals i la vegetació, i es coneix la vida del medi de muntanya. Està pensada per a famílies amb infants a partir de 3 anys i cal fer-hi reserva prèvia. Ofereix sorpreses tant per als petits com per als grans.",
     "descripcio_fr": "Il s'agit d'une balade familiale et ludique pour découvrir la faune et la flore de la montagne. Pendant la sortie, on découvre les traces des animaux et la végétation, et on apprend à connaître la vie du milieu montagnard. Elle est destinée aux familles avec enfants à partir de 3 ans et une réservation préalable est nécessaire. Elle réserve des surprises aux petits comme aux grands.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Balade-familiale-et-ludique.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867602/Balade-familiale-et-ludique_xzfyp3.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.555Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZWEC] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
