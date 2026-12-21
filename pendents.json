@@ -680,7 +680,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52YL11] L'acte es fa 7 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2027-01-10-theatre-des-aspres",
+    "id": "2027-01-10-monstre-rose",
     "titol": "Monstre Rose",
     "data_inici": "2027-01-10",
     "data_fi": "2027-01-10",
@@ -692,9 +692,9 @@
     "descripcio_ca": "Monstre Rose és diferent: és rosa on els altres són verds i suau on els altres són rugosos, però no li importa gaire i és com és. Un dia, cansat de les etiquetes, puja a la bicicleta i travessa muntanyes i oceans en un vaixell de paper fins a trobar un lloc on tothom és molt diferent i feliç. L'espectacle, inspirat en l'àlbum il·lustrat Monstre Rose de l'il·lustradora espanyola Olga de Dios, és un manifest contra la conformitat, inventiu, acolorit i tendre, amb robòtica, escenografia, vestuari i música; la companyia catalana Zum-Zum Teatre el porta a escena pensant en els més petits, sense subestimar-ne mai la intel·ligència. S'adreça als infants i també als seus pares.",
     "descripcio_fr": "Monstre Rose est différent : il est rose là où les autres sont verts, doux là où les autres sont rugueux, mais cela ne lui importe guère, il est comme il est. Un jour, las des étiquettes, il monte sur son vélo et traverse montagnes et océans sur un bateau en papier jusqu'à un lieu où tout le monde est très différent et heureux. Le spectacle, inspiré de l'album illustré Monstre Rose de l'illustratrice espagnole Olga de Dios, est un manifeste contre la conformité, inventif, coloré et tendre, avec robotique, scénographie, costumes et musique ; la compagnie catalane Zum-Zum Teatre le met en scène pour les plus petits, sans jamais sous-estimer leur intelligence. Il s'adresse aux enfants et aussi à leurs parents.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Aspres-thuir-monstre-rose.JPG?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887459/Aspres-thuir-monstre-rose_swclr4.webp",
     "font_url": "https://thuir.fr/le-theatre-des-aspres/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.288Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52YXX6] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
