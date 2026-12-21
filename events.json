@@ -5520,5 +5520,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.241Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-15-la-belle-au",
+    "titol": "La Belle au bois dormant - Boitaclous",
+    "data_inici": "2027-01-15",
+    "data_fi": "2027-01-15",
+    "hora": "20:00",
+    "lloc": "Palais des CongrèsPlace Armand Lanoux",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "La Belle au bois dormant és un ballet de Tchaïkovski, coreografiat per Marius Petipa a partir del conte de Perrault i dels germans Grimm, i considerat un dels ballets clàssics més populars. La princesa Aurora, dotada de totes les qualitats gràcies a les seves padrines, les fades bones, és condemnada per la fada Carabosse a un son etern el dia dels seus setze anys. La partitura de Tchaïkovski acompanya les variacions, les danses de caràcter i el gran pas de deux final.",
+    "descripcio_fr": "La Belle au bois dormant est un ballet de Tchaïkovski, chorégraphié par Marius Petipa d'après le conte de Perrault et des frères Grimm, et considéré comme l'un des ballets classiques les plus populaires. La princesse Aurore, douée de toutes les qualités grâce à ses marraines, les bonnes fées, est condamnée par la méchante fée Carabosse à un sommeil éternel le jour de ses seize ans. La partition de Tchaïkovski accompagne les variations, les danses de caractère et le grand pas de deux final.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887643/La-Belle-au-Bois-au-Dormant-1_vqmskv.webp",
+    "font_url": "https://www.boitaclous.com/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.271Z",
+    "periodicitat": ""
   }
 ]
