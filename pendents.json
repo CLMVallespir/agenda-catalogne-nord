@@ -780,7 +780,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52WPZ6] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2027-01-11-apres-midi-jeux",
+    "id": "2027-01-11-tarda-de-jocs",
     "titol": "Tarda de jocs de societat",
     "data_inici": "2027-01-11",
     "data_fi": "2027-01-11",
@@ -792,15 +792,15 @@
     "descripcio_ca": "Es proposa una animació oberta a tothom al voltant de jocs de societat, com a moment de distensió per retrobar-se i jugar junts en un ambient cordial. Hi ha també una cita el divendres.",
     "descripcio_fr": "L'animation, ouverte à tous, se déroule autour de jeux de société. Elle offre un moment de détente pour se retrouver et jouer ensemble dans une ambiance chaleureuse. Un rendez-vous est également prévu le vendredi.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/clickerhappy-board-761586-11.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887485/clickerhappy-board-761586-11_pijtvx.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.274Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52X6CZ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2027-01-11-atelier-memoire",
+    "id": "2027-01-11-taller-de-memoria",
     "titol": "Taller de memòria",
     "data_inici": "2027-01-11",
     "data_fi": "2027-01-11",
@@ -812,9 +812,9 @@
     "descripcio_ca": "Es tracta d'un taller de memòria pensat per mantenir i estimular les capacitats cognitives en un ambient distès i cordial. Mitjançant exercicis lúdics, jocs de reflexió i intercanvis, es treballen la concentració, la memòria i l'agilitat mental. L'activitat permet compartir un moment agradable amb altres participants.",
     "descripcio_fr": "Il s'agit d'un atelier de mémoire conçu pour entretenir et stimuler les capacités cognitives dans une ambiance détendue et bienveillante. Au moyen d'exercices ludiques, de jeux de réflexion et d'échanges, on travaille la concentration, la mémoire et l'agilité mentale. L'activité permet de partager un moment agréable avec d'autres participants.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Image-d-illustration--5-.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887488/Image-d-illustration--5-_qxvwcc.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.274Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52X6WP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
