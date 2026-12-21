@@ -4940,7 +4940,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52X6CT] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
   },
   {
-    "id": "2027-01-07-halte-relais-mensuelle",
+    "id": "2027-01-07-halte-relais-mensual",
     "titol": "Halte Relais® mensual France-Alzheimer",
     "data_inici": "2027-01-07",
     "data_fi": "2027-01-07",
@@ -4952,9 +4952,9 @@
     "descripcio_ca": "La vila de Sant Cebrià de Rosselló, socia de la carta Ville aidante Alzheimer, posa a disposició de la mediateca un espai on es fa una trobada mensual per a cuidadors i familiars. Hi haurà activitats, un grup de conversa i un berenar, dirigits per una professional i una voluntària formades per France-Alzheimer. Es tracta d'un espai tranquil i distès destinat als cuidadors i als seus familiars, que es proposa una vegada al mes.",
     "descripcio_fr": "La commune de Sant Cebrià de Rosselló, partenaire de la charte Ville aidante Alzheimer, met à disposition de la médiathèque un espace où se tient une rencontre mensuelle destinée aux aidants et aux proches. Des activités, un groupe de discussion et un goûter y seront animés par une professionnelle et une bénévole formées par France-Alzheimer. Il s'agit d'un espace convivial et tranquille, proposé une fois par mois.",
     "associacio": "Mediatheque Prosper Merimee",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/event-FMALAR066V52ZOJQ-1793789422960.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797870836/event-FMALAR066V52ZOJQ-1793789422960_v3m5sx.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.528Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZOJQ] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
