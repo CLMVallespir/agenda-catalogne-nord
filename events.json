@@ -5729,5 +5729,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.346Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-17-teatre-gener",
+    "titol": "Teatre - gener",
+    "data_inici": "2027-01-17",
+    "data_fi": "2027-01-17",
+    "hora": "17:00",
+    "lloc": "5 Rue du 14 Juillet",
+    "municipi": "Banyuls de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "La Cie Tururut Théâtre presenta Boulevard, de Roger Payrot, amb direcció escènica de François Noell. L'obra són vuit monòlegs interpretats per cinc actrius i un actor, que fan una desena de personatges d'entre dotze i setanta-dos anys. Tots parlen sols, a partir d'una comèdia de boulevard a la qual han assistit o participat sense arribar a conèixer-se, i sobre la solitud i la humiliació.",
+    "descripcio_fr": "La Cie Tururut Théâtre présente Boulevard, de Roger Payrot, dans une mise en scène de François Noell. La pièce se compose de huit monologues interprétés par cinq comédiennes et un comédien, qui jouent une dizaine de personnages âgés de douze à soixante-douze ans. Tous parlent seuls, à partir d'une comédie de boulevard à laquelle ils ont assisté ou participé sans jamais se rencontrer, et sur la solitude et l'humiliation.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887788/17-01-27-Piece-Boulevard-FNCTA66_tdhjud.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.239Z",
+    "periodicitat": ""
   }
 ]
