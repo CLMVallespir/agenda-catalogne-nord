@@ -3460,7 +3460,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52H2RR] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2026-12-31-nouvel-an",
+    "id": "2026-12-31-cap-dany",
     "titol": "Cap d'any",
     "data_inici": "2026-12-31",
     "data_fi": "2026-12-31",
@@ -3472,9 +3472,9 @@
     "descripcio_ca": "Hi ha previst un concert anomenat «la bringue». A més, s'hi farà un espectacle de focs artificials.",
     "descripcio_fr": "Un concert intitulé «la bringue» est prévu. Un feu d'artifice est également programmé.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/feu-31122026-2.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797871318/feu-31122026-2_djg4ne.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.487Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52UZUP] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
