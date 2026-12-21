@@ -4800,7 +4800,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52C7N4] L'acte es fa 7 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2027-01-06-lheure-du-jeu",
+    "id": "2027-01-06-lhora-del-joc",
     "titol": "L'hora del joc",
     "data_inici": "2027-01-06",
     "data_fi": "2027-01-06",
@@ -4812,15 +4812,15 @@
     "descripcio_ca": "Es tracta d'una trobada destinada a infants a partir de 8 anys i a persones adultes, per divertir-se i descobrir jocs nous. Està obert a tothom.",
     "descripcio_fr": "Il s'agit d'une rencontre destinée aux enfants à partir de 8 ans et aux adultes, pour s'amuser et découvrir de nouveaux jeux. Elle est ouverte à tous.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/-1049008.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869407/-1049008_xadsk2.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.479Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52TPA4] L'acte es fa 9 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2027-01-06-apres-midi-jeux",
+    "id": "2027-01-06-tarda-de-jocs",
     "titol": "Tarda de jocs de societat",
     "data_inici": "2027-01-06",
     "data_fi": "2027-01-06",
@@ -4832,9 +4832,9 @@
     "descripcio_ca": "Es tracta d'un espai de distensió al voltant de jocs de societat, obert a tothom. Serveix per retrobar-se i jugar junts en un ambient cordial.",
     "descripcio_fr": "Il s'agit d'un moment de détente autour de jeux de société, ouvert à tous. Il permet de se retrouver et de jouer ensemble dans une ambiance conviviale.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/clickerhappy-board-761586-11.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869409/clickerhappy-board-761586-11_yxywt4.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.499Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52X6D7] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
