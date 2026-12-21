@@ -3772,5 +3772,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.572Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-sardanes-de-cap",
+    "titol": "Sardanes de Cap d'Any",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "11:00",
+    "lloc": "6 Boulevard Maréchal Joffre",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Teatre",
+    "descripcio_ca": "Hi haurà sardanes amb la Cobla Principal del Rossello. Tot seguit s'hi servirà un aperitiu ofert per la vila de Ceret.",
+    "descripcio_fr": "Il y aura des sardanes avec la Cobla Principal del Rossello. Un apéritif offert par la ville de Ceret sera ensuite servi.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797868782/Ville-de-Ceret-107_xfir2e.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.565Z",
+    "periodicitat": ""
   }
 ]
