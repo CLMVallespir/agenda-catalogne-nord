@@ -5824,5 +5824,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.347Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-18-taller-descriptura-niki",
+    "titol": "Taller d'escriptura: «Niki de Saint Phalle, bonne année!»",
+    "data_inici": "2027-01-18",
+    "data_fi": "2027-01-18",
+    "hora": "14:00",
+    "lloc": "",
+    "municipi": "Eus",
+    "comarca": "Conflent",
+    "categoria": "Taller",
+    "descripcio_ca": "Es tracta d'un taller d'escriptura creativa en grup petit, en una casa de poble amb terrassa i vista al Canigó. Hi ha guia a través de mini-conferències, debats, textos llegits i compartits i imatges, en un ambient d'escolta respectuosa i sense jutjaments ni objectius a assolir. L'activitat permet descobrir la part poètica pròpia i conèixer autors i artistes. Cal portar material per escriure: bolígraf, retolador o llapis, i una llibreta o un quadern.",
+    "descripcio_fr": "Il s'agit d'un atelier d'écriture créative en petit groupe, dans une maison de village avec terrasse et vue sur le Canigó. Le groupe est guidé à travers des mini-conférences, des discussions, des textes lus et partagés et des images, dans une écoute respectueuse, sans jugement ni objectif à atteindre. L'atelier permet de découvrir sa part poétique et de rencontrer des auteur·e·s et artistes. Il faut prévoir de quoi écrire : stylo, feutre ou crayon, et un carnet ou un cahier.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887853/Niki-de-Saint-Phalle---Janvier-2027---Eus---A4_m5a5cu.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.252Z",
+    "periodicitat": ""
   }
 ]
