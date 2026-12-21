@@ -2613,5 +2613,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.541Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-23-vetllada-blind-test",
+    "titol": "Vetllada blind test",
+    "data_inici": "2026-12-23",
+    "data_fi": "2026-12-23",
+    "hora": "18:30",
+    "lloc": "Place de l'Obélisque",
+    "municipi": "Portvendres",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "Aquesta vetllada és una competició de blind test, novetat d'aquesta edició, en què poden participar fins a 24 equips d'entre 1 i 5 jugadors, cadascun amb el seu nom. El joc es desenvolupa en tres rondes amb comandament a distància sobre una pantalla gran, i una final amb polsadors decideix els millors. Hi ha una copa i premis per als guanyadors, i l'activitat es proposa a qui conegui bé els èxits musicals o a qui vulgui competir entre amics per posar a prova els seus coneixements i compartir un bon moment.",
+    "descripcio_fr": "Cette soirée est une compétition de blind test, nouveauté de cette édition, à laquelle peuvent participer jusqu'à 24 équipes de 1 à 5 joueurs, chacune avec son propre nom. Le jeu se déroule en trois manches à la télécommande sur grand écran, et une finale aux buzzers départage les meilleurs. Une coupe et des lots récompensent les gagnants, et l'activité s'adresse à ceux qui connaissent bien les grands tubes ainsi qu'à ceux qui souhaitent simplement défier leurs amis, afin de tester leurs connaissances et de partager un moment convivial.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865879/pexels-freestockpro-12945042_ffa1v7.webp",
+    "font_url": "https://www.noel-portvendres.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.541Z",
+    "periodicitat": ""
   }
 ]
