@@ -4608,5 +4608,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.532Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-31-revetlla-de-sant",
+    "titol": "Revetlla de Sant Silvestre – Cerbère Festivités",
+    "data_inici": "2026-12-31",
+    "data_fi": "2026-12-31",
+    "hora": "20:00",
+    "lloc": "1 Route d'Espagne",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "L'associació Cerbère Festivités organitza una revetlla de Sant Silvestre, amb sopar en una taula refinada entre amics o en família i ball a la pista fins a l'entrada del nou any. El menú inclou aperitiu, plats de marisc i de carn, i postres. Hi ha vi i cava a discreció, i la participació és amb inscripció prèvia.",
+    "descripcio_fr": "L'association Cerbère Festivités organise une soirée de réveillon de la Saint-Sylvestre, avec un dîner autour d'une table raffinée entre amis ou en famille et de la danse sur la piste jusqu'à l'entrée de la nouvelle année. Le menu comprend un apéritif, des plats de fruits de mer et de viande, et des desserts. Vin et champagne à volonté, et la participation se fait sur inscription préalable.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797871377/Nouvel-An--Pexels-1283521-1280_xlg9qw.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.532Z",
+    "periodicitat": ""
   }
 ]
