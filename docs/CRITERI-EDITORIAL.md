@@ -4,6 +4,11 @@
 la importació de tardor 2026. Aquest document és la capa estable: si un cas nou no
 hi encaixa, s'hi afegeix una regla, no s'hi fa una excepció silenciosa.*
 
+*Des del 21 de desembre de 2026 (D-22), l'Action passa aquest document sencer
+al model a cada traducció de l'ADT66, i el model en treu un veredicte que només
+marca la fila (`nota_curador`), no n'exclou cap. Un canvi aquí canvia el
+veredicte de la passada següent, sense tocar cap codi.*
+
 ## El principi
 
 El 95 % de la vida pública de Catalunya Nord es fa en francès. Un criteri que
