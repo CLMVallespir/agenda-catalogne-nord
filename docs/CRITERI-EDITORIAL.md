@@ -255,7 +255,10 @@ gratuïtes.
 passa la major part de l'oferta del flux, l'exigència és la més alta: un acte
 de Perpinyà ha de ser més clarament català que el d'un poble per entrar. Elna
 té el mateix grau d'exigència que Perpinyà (vegeu també les exclusions per
-criteri polític).
+criteri polític). Un poble que publica molt al flux també rep un criteri més
+estricte que un poble petit i aïllat: Sant Cebrià de Rosselló hi és
+sobrerepresentat, i una exposició o un taller de Sant Cebrià sense res de
+català no entra.
 
 **Programació municipal de Perpinyà.** La música religiosa en un espai
 patrimonial durant les festes religioses, o el pessebre gegant a la via
