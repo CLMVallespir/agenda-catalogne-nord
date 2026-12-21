@@ -5330,5 +5330,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.340Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-12-riflette",
+    "titol": "Riflette",
+    "data_inici": "2027-01-12",
+    "data_fi": "2027-01-12",
+    "hora": "14:00",
+    "lloc": "",
+    "municipi": "Cornellà de Conflent",
+    "comarca": "Conflent",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L'acte consta de quinze partides i d'una consolació, amb bons de compra. Hi és obert tothom.",
+    "descripcio_fr": "L'acte comprend quinze parties et une consolante, avec des bons d'achat. Il est ouvert à tous.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887536/Visuel-FMA-rifle-loto_vevahj.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.343Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2027-01-13-tarda-de-jocs",
+    "titol": "Tarda de jocs de societat",
+    "data_inici": "2027-01-13",
+    "data_fi": "2027-01-13",
+    "hora": "14:00",
+    "lloc": "1 rue de la Riviera",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Es tracta d'una activitat oberta a tothom per retrobar-se i jugar junts a jocs de societat, en un ambient càlid i distès. Els divendres també hi ha una trobada per jugar.",
+    "descripcio_fr": "Il s'agit d'une activité ouverte à tous pour se retrouver et jouer ensemble à des jeux de société, dans une ambiance chaleureuse et détendue. Le vendredi, une rencontre est également prévue pour jouer.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887538/clickerhappy-board-761586-11_ihfo9p.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.274Z",
+    "periodicitat": ""
   }
 ]
