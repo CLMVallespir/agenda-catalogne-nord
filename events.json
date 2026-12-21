@@ -2157,5 +2157,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.463Z",
     "periodicitat": "cada setmana"
+  },
+  {
+    "id": "2026-12-22-mercat-de-la",
+    "titol": "Mercat de la plaça Cassanyes",
+    "data_inici": "2026-12-22",
+    "data_fi": "2026-12-22",
+    "hora": "07:00",
+    "lloc": "MARCHÉ PLACE CASSANYESPlace Joseph Cassanyes",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Mercat",
+    "descripcio_ca": "El mercat de la plaça Cassanyes és una institució de Perpinyà, on la clientela cosmopolita continua sent fidel. És un mercat molt acolorit, amb nombrosos comerços d'alimentació, de roba, de cosmètica, de calçat i de bijuteria.",
+    "descripcio_fr": "Le marché de la place Cassanyes est une véritable institution à Perpignan, où la clientèle cosmopolite reste toujours fidèle. Très coloré, il réunit de nombreux commerces d'alimentation, de vêtements, de cosmétiques, de chaussures et de bijoux.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865167/marche-cassanyes-2_evcezj.webp",
+    "font_url": "https://www.mairie-perpignan.fr/proximite-securite/les-marches",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.470Z",
+    "periodicitat": "cada setmana"
   }
 ]
