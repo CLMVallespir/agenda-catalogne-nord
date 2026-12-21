@@ -3050,5 +3050,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.518Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-26-el-cami-de",
+    "titol": "El Cami de Nadal - Pessebre Rocatin",
+    "data_inici": "2026-12-26",
+    "data_fi": "2026-12-26",
+    "hora": "20:00",
+    "lloc": "Place de la République",
+    "municipi": "La Roca d'Albera",
+    "comarca": "Rosselló",
+    "categoria": "",
+    "descripcio_ca": "El Pessebre és una representació viva que dona vida als personatges del Naixement, inspirada en els pessebres tradicionals. Pastors, artesans i altres figures emblemàtiques del pessebre conviden a retrobar l'ambient dels Nadals d'antany. A La Roca d'Albera, aquesta tradició pren la forma d'una desfilada col·lectiva pels carrers del poble, on es poden veure els santons i diferents escenes. Es tracta d'un únic pas del seguici, i els espectadors són convidats a seguir-lo des de la sortida.",
+    "descripcio_fr": "Le Pessebre est une représentation vivante qui donne vie aux personnages de la Nativité, inspirée des crèches traditionnelles. Bergers, artisans et autres figures emblématiques de la crèche invitent à retrouver l'ambiance des Noëls d'autrefois. À La Roca d'Albera, cette tradition prend la forme d'un défilé collectif dans les rues du village, où l'on peut voir les santons et différentes scènes. Il s'agit d'un passage unique du cortège, et les spectateurs sont invités à suivre le défilé dès son départ.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867032/2007-Pessebre-015-2_bdeqcv.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.523Z",
+    "periodicitat": ""
   }
 ]
