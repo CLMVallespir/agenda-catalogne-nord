@@ -4572,9 +4572,9 @@
     "descripcio_ca": "Concert d'any nou a Rodès amb Alain Moglia, primer violí de l'orquestra de l'Opéra de Paris. Hi intervé un quartet de corda que interpreta Les quatre saisons de Vivaldi.",
     "descripcio_fr": "Concert du nouvel an à Rodès avec Alain Moglia, premier violon de l'orchestre de l'Opéra de Paris. Un quatuor à cordes y interprète Les quatre saisons de Vivaldi.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/03-01.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797869332/03-01_e3rbbs.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.569Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZYVV] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R5)."
