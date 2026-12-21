@@ -2385,5 +2385,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.474Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-23-mercat-setmanal-de",
+    "titol": "Mercat setmanal de productors",
+    "data_inici": "2026-12-23",
+    "data_fi": "2026-12-23",
+    "hora": "08:00",
+    "lloc": "Parc de la Mairie",
+    "municipi": "Arles de Tec",
+    "comarca": "Vallespir",
+    "categoria": "Mercat",
+    "descripcio_ca": "Es tracta del mercat de productors, que es fa cada setmana durant tot l'any. S'hi presenta com un espai autèntic i de convivència, d'ambient proper i càlid.",
+    "descripcio_fr": "Il s'agit du marché de producteurs, qui a lieu chaque semaine toute l'année. Il s'y présente comme un espace authentique et convivial, à l'ambiance proche et chaleureuse.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797865545/marche-15-2_l4rptb.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.493Z",
+    "periodicitat": ""
   }
 ]
