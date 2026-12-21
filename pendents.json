@@ -3100,7 +3100,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52VA9O] Categoria per tema infantil; RechercheTYPE deia: Teatre Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2026-12-30-visite-contee-du",
+    "id": "2026-12-30-visita-contada-del",
     "titol": "Visita contada del castell",
     "data_inici": "2026-12-30",
     "data_fi": "2026-12-30",
@@ -3112,9 +3112,9 @@
     "descripcio_ca": "Visita contada pel castell de Castelnou dels Aspres, a càrrec de Jordi i Bruno, que porten el públic per l'interior del recinte a través de tres contes fantàstics i novel·lescs. És una visita musical, amb cants en català. El castell reobre les portes per a les festes de final d'any.",
     "descripcio_fr": "Visite contée du château de Castelnou dels Aspres, menée par Jordi et Bruno, qui conduisent le public à travers l'intérieur du site au fil de trois contes fantastiques et romanesques. Il s'agit d'une visite musicale, avec des chants en catalan. Le château rouvre ses portes pour les fêtes de fin d'année.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Pa-d-Ocell-C1.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867678/Pa-d-Ocell-C1_al9d4j.webp",
     "font_url": "https://www.ledepartement66.fr/dossier/le-chateau-de-castelnou/",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.491Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52VEDP] Visita comentada (R4): es queda perquè el text esmenta el català. Comprova que la visita es faci de debò en català. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R4)."
