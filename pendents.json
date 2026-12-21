@@ -960,7 +960,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZY0T] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R2)."
   },
   {
-    "id": "2027-01-12-cafe-tricote",
+    "id": "2027-01-12-cafe-de-tricot",
     "titol": "Cafè de tricot",
     "data_inici": "2027-01-12",
     "data_fi": "2027-01-12",
@@ -972,9 +972,9 @@
     "descripcio_ca": "L'activitat és per a principiants i per a persones amb experiència en el tricot. Cadascú hi porta la seva llana i les seves idees, i l'organització s'encarrega de les begudes calentes.",
     "descripcio_fr": "L'activité s'adresse aux débutant(e)s comme aux personnes confirmées. Chacun y apporte sa laine et ses idées, et l'organisation se charge des boissons chaudes.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Cafe-tricote.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887530/Cafe-tricote_e7vfpu.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.340Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZY2G] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
