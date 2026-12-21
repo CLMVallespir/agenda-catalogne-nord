@@ -4855,5 +4855,43 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.343Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-06-taller-creatiu-boule",
+    "titol": "Taller creatiu Boule de neige",
+    "data_inici": "2027-01-06",
+    "data_fi": "2027-01-06",
+    "hora": "14:00",
+    "lloc": "2 Rue du Commerce",
+    "municipi": "Ceret",
+    "comarca": "Vallespir",
+    "categoria": "Taller",
+    "descripcio_ca": "Es tracta d'un taller creatiu a partir de 8 anys. La inscripció es fa prèviament per telèfon o directament a la mediateca.",
+    "descripcio_fr": "Il s'agit d'un atelier créatif à partir de 8 ans. L'inscription se fait à l'avance par téléphone ou sur place, à la médiathèque.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887319/affiche-atelier-creatif--steph-6-janvier-page-0001_c4nrci.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.338Z",
+    "periodicitat": ""
+  },
+  {
+    "id": "2027-01-07-taller-bebes-lectors",
+    "titol": "Taller bebès lectors",
+    "data_inici": "2027-01-07",
+    "data_fi": "2027-01-07",
+    "hora": "09:30",
+    "lloc": "Médiathèque Claude Blazy",
+    "municipi": "Torrelles de la Salanca",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "És un moment de lectura i de llibres pensat per a infants de 0 a 3 anys acompanyats d'un adult. L'animació és gratuïta, dura uns 30 minuts i es fa a la mediateca. Cal fer la inscripció prèvia.",
+    "descripcio_fr": "Il s'agit d'un moment privilégié autour du livre et de la lecture destiné aux enfants de 0 à 3 ans accompagnés d'un adulte. L'animation est gratuite, dure environ 30 minutes et se déroule à la médiathèque. L'inscription est obligatoire.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887321/flyer-bebes-lecteurs-2024-borne--1-_s6msfl.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.256Z",
+    "periodicitat": ""
   }
 ]
