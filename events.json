@@ -2841,5 +2841,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.554Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-24-rifa-de-laperitiu",
+    "titol": "Rifa de l'aperitiu",
+    "data_inici": "2026-12-24",
+    "data_fi": "2026-12-24",
+    "hora": "18:00",
+    "lloc": "",
+    "municipi": "Talteüll",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L'acte és una rifa que es fa a la sala Jo Maso de Talteüll, amb un aperitiu per compartir durant les festes de final d'any. Els premis són vint quines, dos cartrons plens, quatre quilos d'assortiment de graellades, ampolles de vi i pernils, i també hi ha una tómbola al lloc. Els cartrons es venen en diverses fórmules, i la vetllada es presenta com un moment festiu per compartir en família o entre amics.",
+    "descripcio_fr": "L'acte est une loterie qui se déroule à la salle Jo Maso de Talteüll, avec un apéritif à partager pendant les fêtes de fin d'année. Les lots sont vingt quines, deux cartons pleins, quatre kilos d'assortiment de grillades, des bouteilles de vin et des jambons, et une tombola est également organisée sur place. Les cartons sont proposés en plusieurs formules, et la soirée est présentée comme un moment festif à partager en famille ou entre amis.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866167/Affiche-de-Noel---Rifle-de-l-Apero-24-decembre_vv0fun.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.555Z",
+    "periodicitat": ""
   }
 ]
