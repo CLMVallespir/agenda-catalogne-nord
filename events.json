@@ -3221,5 +3221,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.530Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-27-concert-jo-la",
+    "titol": "Concert Jo La Loose",
+    "data_inici": "2026-12-27",
+    "data_fi": "2026-12-27",
+    "hora": "19:30",
+    "lloc": "Avenue Gén de Gaulle",
+    "municipi": "Cervera de la Marenda",
+    "comarca": "Rosselló",
+    "categoria": "Activitat infantil",
+    "descripcio_ca": "L'acte és un concert del grup Jo La Loose, que s'inscriu en la continuació de les festivitats. Es presenta com un espectacle de música en viu, a l'abast de qui vol descobrir el grup o simplement passar una vetllada agradable en un ambient festiu.",
+    "descripcio_fr": "Il s'agit d'un concert du groupe Jo La Loose, qui s'inscrit dans la suite des festivités. Il est présenté comme un spectacle de musique en direct, accessible à qui souhaite découvrir le groupe ou simplement passer une soirée agréable dans une ambiance festive.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867352/Concert--Image-par-congerdesign-de-Pixabay_ucjqtc.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.531Z",
+    "periodicitat": ""
   }
 ]
