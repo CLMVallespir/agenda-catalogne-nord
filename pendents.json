@@ -1700,7 +1700,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V50KQBR] L'acte es fa 79 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. L'enllaç de l'organitzador no era cap adreça web (http o https): queda buit. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
   },
   {
-    "id": "2026-12-26-marche-du-samedi",
+    "id": "2026-12-26-mercat-del-dissabte",
     "titol": "Mercat del dissabte",
     "data_inici": "2026-12-26",
     "data_fi": "2026-12-26",
@@ -1712,9 +1712,9 @@
     "descripcio_ca": "El mercat de Sant Pau de Fenollet es fa cada dissabte amb comerciants ambulants que venen fruita seca, menjar preparat, peix, verdura, els serveis d'una costurera i articles de bazar. També hi ha productors locals amb crocants, formatge i mel. L'activitat queda subjecta a condicions climàtiques favorables.",
     "descripcio_fr": "Le marché de Sant Pau de Fenollet se tient chaque samedi avec des commerçants ambulants qui vendent des fruits secs, des plats préparés, du poisson, des légumes, les services d'une couturière et des articles de bazar. Des producteurs locaux proposent aussi des croquants, du fromage et du miel. L'activité est subordonnée à des conditions climatiques favorables.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/marche-samedi-st-paul.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866744/marche-samedi-st-paul_t3mzgo.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.469Z",
     "periodicitat": "cada setmana",
     "nota_curador": "[ADT66 id: FMALAR066V52GLHD] L'acte es fa 51 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
