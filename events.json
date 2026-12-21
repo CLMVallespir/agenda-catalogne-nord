@@ -3335,5 +3335,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.535Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2026-12-28-rifla-dels-gegants",
+    "titol": "Rifla dels gegants",
+    "data_inici": "2026-12-28",
+    "data_fi": "2026-12-28",
+    "hora": "21:00",
+    "lloc": "21 Rue Saint-Jean",
+    "municipi": "Vilafranca de Conflent",
+    "comarca": "Conflent",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L'Associació dels Gegants de Vilafranca de Conflent organitza una rifa amb lots tradicionals, lots sorpresa i una cistella guarnida, gràcies a la contribució de comerciants i artesans. La vetllada permet provar la sort i compartir un moment festiu abans de Nadal.",
+    "descripcio_fr": "L'Association des Gegants de Vilafranca de Conflent organise une rifle avec des lots traditionnels, des lots surprises et une bourriche garnie, grâce aux commerçants et artisans. La soirée permet de tenter sa chance et de partager un moment festif avant Noël.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797867424/G2022-rifles-affiche_towfo2.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T13:18:34.536Z",
+    "periodicitat": ""
   }
 ]
