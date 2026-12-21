@@ -368,6 +368,11 @@ protocol de coordinació.
   almenys la meitat de les rebutjades porten «fora» o «dubte» (llindars fixats
   per Miquel abans de cap resultat). Cost: uns 4.500 tokens més d'entrada per
   crida, 0,14 $ per passada (§5.5). Decisió del propietari del 21 de desembre.
+  El vespre del mateix dia, després de dues passades curades (entra 90 %
+  publicades, fora 0 de 4, però «dubte» en 6 files de cada 10 i publicades a
+  mitges), «dubte» queda reservat als casos que el criteri deixa al curador, i
+  la manca de dades ja no ho és. `eines/reavalua-veredictes.js` (d'un sol ús,
+  amb el seu workflow) ho mesura sobre les files ja decidides.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
