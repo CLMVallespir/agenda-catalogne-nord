@@ -4893,5 +4893,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.256Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-08-quintet-de-vent",
+    "titol": "Quintet de vent",
+    "data_inici": "2027-01-08",
+    "data_fi": "2027-01-08",
+    "hora": "12:30",
+    "lloc": "THÉÂTRE DE L'ARCHIPEL Avenue Général Leclerc",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Música",
+    "descripcio_ca": "El quintet de vent Quintessence presenta un programa que travessa estils i territoris: músiques catalanes, peces clàssiques de Haendel i de Pachelbel, repertoris contemporanis i inspiracions populars. La formació combina tenora, fiscorns, trompeta i tuba, i cada peça es reinventa per posar en valor la bellesa dels timbres i la complementarietat dels instruments. El programa transita entre tradicions locals i influències llunyanes.",
+    "descripcio_fr": "Le quintette à vent Quintessence présente un programme qui traverse les styles et les territoires : musiques catalanes, pages classiques de Haendel et de Pachelbel, répertoires contemporains et inspirations populaires. La formation réunit tenora, bugles, trompette et tuba, et chaque pièce est réinventée pour mettre en valeur la beauté des timbres et la complémentarité des instruments. Le programme circule entre traditions locales et influences lointaines.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887331/Quintette-a-vent_zaf19s.webp",
+    "font_url": "https://www.theatredelarchipel.org/a-lagenda/larchipel/dub",
+    "estat": "publicat",
+    "data_entrada": "2026-12-21T17:42:54.278Z",
+    "periodicitat": ""
   }
 ]
