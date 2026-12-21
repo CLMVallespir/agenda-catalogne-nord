@@ -1720,7 +1720,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52GLHD] L'acte es fa 51 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R6)."
   },
   {
-    "id": "2026-12-26-pessebre-ille-sur",
+    "id": "2026-12-26-pessebre",
     "titol": "Pessebre",
     "data_inici": "2026-12-26",
     "data_fi": "2026-12-26",
@@ -1732,9 +1732,9 @@
     "descripcio_ca": "El cor L'Estudiantina, molt conegut, hi presentarà la tradició del pessebre vivent a Catalunya. L'acte es fa a Illa.",
     "descripcio_fr": "Le chœur L'Estudiantina, très connu, y présentera la tradition du pessebre vivant en Catalogne. L'acte a lieu à Illa.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Pessebre-vivant-St-Michel---Noel---creche--02-E-Fondecave.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797866752/Pessebre-vivant-St-Michel---Noel---creche--02-E-Fondecave_vvohst.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T13:18:34.511Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52YTMG] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
