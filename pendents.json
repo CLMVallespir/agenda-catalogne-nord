@@ -100,7 +100,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZT5Q] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte (R3)."
   },
   {
-    "id": "2026-12-26-jeux-en-bois",
+    "id": "2026-12-26-jocs-de-fusta",
     "titol": "Jocs de fusta",
     "data_inici": "2026-12-26",
     "data_fi": "2026-12-26",
@@ -112,9 +112,9 @@
     "descripcio_ca": "La Case du Jeu proposa una estona lúdica i de convivència per descobrir o redescobrir els jocs de fusta tradicionals. Hi ha proves de destresa i desafiaments entre els participants, en família o entre amics. L'activitat s'adreça a petits i grans.",
     "descripcio_fr": "La Case du Jeu propose un moment ludique et convivial pour découvrir ou redécouvrir les jeux en bois traditionnels. Des épreuves d'adresse et des défis entre participants sont proposés, en famille ou entre amis. L'activité s'adresse aux petits comme aux grands.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/jeux-picard-1.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797887247/jeux-picard-1_xsl0gu.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-21T17:42:54.298Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZJQ1] L'acte es fa 2 dies escampats: només se'n publica la propera ocurrència, i els altres dies no hi surten. Ve marcada «Jeux» sense cap patró de joc de club al títol: la categoria queda buida. Si és un joc d'entitat, és Vida associativa; si és un negoci, la fila no hi entra. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: dubte."
