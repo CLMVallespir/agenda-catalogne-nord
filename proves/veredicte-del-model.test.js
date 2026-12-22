@@ -142,6 +142,14 @@ test('el missatge porta el criteri sencer al davant i la fitxa amb el context', 
   assert.ok(missatge.indexOf('ORGANITZADOR: Comité des fêtes') > missatge.indexOf('FITXA:'));
   assert.ok(missatge.indexOf('LLOC: Salle des fêtes') > missatge.indexOf('FITXA:'));
   assert.ok(missatge.indexOf('CATEGORIA: Música') > missatge.indexOf('FITXA:'));
+  assert.ok(missatge.indexOf('IMATGE: no') > missatge.indexOf('FITXA:'));
+});
+
+test('IMATGE diu «sí» quan la fila porta imatge', function () {
+  var fila = filaFrancesa('CONCERT');
+  fila.imatge_url = 'https://res.cloudinary.com/x/image/upload/cartell.webp';
+  var missatge = passada.construeixMissatge(fila, 'criteri');
+  assert.ok(missatge.indexOf('IMATGE: sí') > missatge.indexOf('FITXA:'));
 });
 
 test('el criteri és el document del repositori', function () {
