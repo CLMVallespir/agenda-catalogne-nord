@@ -258,7 +258,9 @@ té el mateix grau d'exigència que Perpinyà (vegeu també les exclusions per
 criteri polític). Un poble que publica molt al flux també rep un criteri més
 estricte que un poble petit i aïllat: Sant Cebrià de Rosselló hi és
 sobrerepresentat, i una exposició o un taller de Sant Cebrià sense res de
-català no entra.
+català no entra. Tuïr també publica molt i rep el mateix tracte. A les viles
+grans i dinàmiques (Perpinyà, Sant Cebrià, Tuïr), **una fitxa sense imatge
+perd punts**: entre entrar i no entrar, decanta cap a fora.
 
 **Programació municipal de Perpinyà.** La música religiosa en un espai
 patrimonial durant les festes religioses, o el pessebre gegant a la via
@@ -269,12 +271,27 @@ institucional, no és el país fent-se.
 **Cinema.** Només si és documental, si hi ha els autors o productors, si
 tracta del país o si és en català. La resta de cinema, fora.
 
-**Rifles.** Només si són associatives o en català. Una rifa comercial, fora.
-
 **Festes de temporada (Halloween, Nadal, Cap d'Any…).** Només si porten una
 dimensió catalana concreta: una xocolatada, fer cagar el tió, un grup local
 (la banda Els Tirons a Ceret). Unes «animacions de Nadal» sense res d'això,
-fora.
+fora: no aporten res a la catalanitat. Halloween, fora: arriba de fora i ocupa
+el lloc de les tradicions catalanes d'aquells dies (Tots Sants, la castanyada).
+Una cursa o una activitat de Nadal per a infants pot entrar a títol d'infants
+i famílies.
+
+**Revetlla de Cap d'Any.** És una festa de tot el món, sense cap tradició
+forana que n'esborri una de catalana, i per això entra **quan és pública**:
+la revetlla del poble, del comitè de festes o d'una associació. **Fora els
+sopars i revetlles de restaurant**, encara que la carta del restaurant sigui
+molt catalana: el menú de Cap d'Any és el de la temporada, no el país, i és un
+acte privat.
+
+**Rifles.** No són una activitat catalana, però les rifles de final d'any són
+una característica del territori i una manera de fer diners de les
+associacions locals. Entren les associatives; una rifa comercial, fora.
+
+**Donació de sang.** Entra. No té res de català, però és una necessitat
+social: falten donants.
 
 **Mercats.** Els mercats que no són de temporada entren tots (R6). Els de
 temporada (de Nadal, d'estiu…) queden fora si no tenen una activitat o una

@@ -407,7 +407,7 @@ var PROMPT_TRADUCCIO = [
   '1. Respon NOMÉS amb un objecte JSON vàlid. Cap text abans ni després. Cap explicació. Cap bloc de codi markdown.',
   '2. L\'objecte conté exactament aquestes 5 claus, totes presents sempre, en aquest ordre: titol, descripcio_ca, descripcio_fr, veredicte, regla.',
   '3. Tots els valors són cadenes de text. Cap altra clau, mai.',
-  '4. No et demano cap altre camp. La data, l\'hora, el lloc, la categoria i l\'organitzador ja són decidits: no els toquis ni els esmentis. El MUNICIPI i la COMARCA te\'ls dono només com a context, i el bloc «EL MUNICIPI ÉS CONTEXT, NO MATÈRIA» diu exactament per a què serveixen i per a què no. La CATEGORIA, el LLOC i l\'ORGANITZADOR de la fitxa són context només per al veredicte: no els posis a la traducció.',
+  '4. No et demano cap altre camp. La data, l\'hora, el lloc, la categoria i l\'organitzador ja són decidits: no els toquis ni els esmentis. El MUNICIPI i la COMARCA te\'ls dono només com a context, i el bloc «EL MUNICIPI ÉS CONTEXT, NO MATÈRIA» diu exactament per a què serveixen i per a què no. La CATEGORIA, el LLOC, l\'ORGANITZADOR i IMATGE (si la fitxa porta imatge) són context només per al veredicte: no els posis a la traducció.',
   '',
   'ELS TRES CAMPS',
   '- titol: el títol de l\'acte en català, en caixa normal —majúscula inicial i prou, mai tot en majúscules. Sense preus, sense hores, sense dates i sense el nom del poble. Amb els noms propis, fes el que digui la regla de sota: n\'hi ha molts, als títols d\'aquest flux.',
@@ -1269,7 +1269,7 @@ function llegeixCriteriEditorial(ruta) {
 // d'aquest camp i no la del text original, que ve en francès. Vegeu la regla
 // dels noms propis a PROMPT_TRADUCCIO. La categoria, el lloc i l'organitzador
 // són context només per al veredicte (D-22): R3 no es pot jutjar sense saber
-// qui organitza.
+// qui organitza. IMATGE diu només si n'hi ha (criteri de les viles grans).
 // ------------------------------------------------------------
 function construeixMissatge(fila, criteri) {
   var fitxa = 'MUNICIPI: ' + fila.municipi +
@@ -1277,10 +1277,22 @@ function construeixMissatge(fila, criteri) {
     '\nCATEGORIA: ' + fila.categoria +
     '\nLLOC: ' + fila.lloc +
     '\nORGANITZADOR: ' + fila.associacio +
+    '\nIMATGE: ' + teImatge(fila) +
     '\nTÍTOL: ' + fila.titol +
     '\nTEXT: ' + fila.descripcio_fr;
 
   return 'CRITERI:\n' + criteri + '\nFI DEL CRITERI\n\n' + PROMPT_TRADUCCIO + '\n' + fitxa;
+}
+
+// ------------------------------------------------------------
+// «sí» si la fila porta imatge, «no» si no. El criteri editorial en fa servir
+// la manca a les viles grans (D-22); el model no veu la imatge.
+// ------------------------------------------------------------
+function teImatge(fila) {
+  if (String(fila.imatge_url || '') === '') {
+    return 'no';
+  }
+  return 'sí';
 }
 
 // ------------------------------------------------------------
