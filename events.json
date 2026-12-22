@@ -5843,5 +5843,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-22T07:56:46.017Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-21-tarda-de-jocs",
+    "titol": "Tarda de jocs de societat",
+    "data_inici": "2027-01-21",
+    "data_fi": "2027-01-21",
+    "hora": "14:00",
+    "lloc": "1 rue de la Riviera",
+    "municipi": "Els Banys i Palaldà",
+    "comarca": "Vallespir",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "La Maison des Améliens proposa una tarda convivial al voltant de jocs de societat adaptats a tots els nivells. És un moment de descans, de convivència i de bon humor per intercanviar, divertir-se i passar una bona estona junts.",
+    "descripcio_fr": "La Maison des Améliens propose un après-midi convivial autour de jeux de société adaptés à tous les niveaux. Il s'agit d'un moment de détente, de partage et de bonne humeur pour échanger, s'amuser et passer un agréable moment ensemble.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797930389/clickerhappy-board-761586-11_zoos50.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-22T07:56:45.873Z",
+    "periodicitat": ""
   }
 ]
