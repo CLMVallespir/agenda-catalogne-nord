@@ -159,3 +159,22 @@ test('Palais des Congrès: un Candlelight fora de Perpinyà passa', function () 
   var o = oferta('CANDLELIGHT : VIVALDI', 'Concert à la bougie.', 'Céret', 'Église');
   assert.strictEqual(exclusioDe(o), '');
 });
+
+
+// --- Sessions del Dojo dels Banys (22 de desembre de 2026) -----------------
+
+test('Dojo: una sessió a la sala del Dojo dels Banys cau', function () {
+  var o = oferta('SÉANCE DE YOGA SUR CHAISE', 'Séance de yoga.', 'AMELIE-LES-BAINS-PALALDA', '');
+  o.COMMUNLIEU = 'Salle du Dojo (à côté du gymnase)';
+  assert.strictEqual(exclusioDe(o), 'Sessions del Dojo dels Banys');
+});
+
+test('Dojo: un altre acte dels Banys passa', function () {
+  var o = oferta('CONCERT DE NOËL', 'Concert de la chorale.', 'AMELIE-LES-BAINS-PALALDA', 'Église Saint-Quentin');
+  assert.strictEqual(exclusioDe(o), '');
+});
+
+test('Dojo: un dojo d\'un altre poble passa', function () {
+  var o = oferta('COURS DE JUDO', 'Cours de judo.', 'CERET', 'Dojo municipal');
+  assert.strictEqual(exclusioDe(o), '');
+});

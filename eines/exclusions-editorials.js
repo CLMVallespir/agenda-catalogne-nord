@@ -265,6 +265,23 @@ var EXCLUSIONS_EDITORIALS = [
       var titol = normalitzaPerExclusio(valorDelFlux(oferta, 'SyndicObjectName'));
       return conteAlgunaParaulaDeLlista(titol, PARAULES_GIRA_COMERCIAL);
     }
+  },
+  {
+    // Sessions del Dojo dels Banys i Palaldà: tota oferta dels Banys que es fa
+    // a la sala del Dojo (gimnàstica suau, ioga, reforç muscular). La resta
+    // d'actes dels Banys passen (decisió de Miquel, 22 de desembre de 2026).
+    nom: 'Sessions del Dojo dels Banys',
+    motiu: 'a petició de l\'organització, que no vol que s\'anunciïn (decisió de Miquel, 22 de desembre de 2026)',
+    data: '2026-12-22',
+    coincideix: function (oferta) {
+      var commune = normalitzaPerExclusio(valorDelFlux(oferta, 'Commune'));
+      if (!conteAlgunaSubcadena(commune, ['amelie les bains'])) {
+        return false;
+      }
+      var lloc = normalitzaPerExclusio(valorDelFlux(oferta, 'COMMUNLIEU'));
+      var adreca = normalitzaPerExclusio(valorDelFlux(oferta, 'DETAILADRESSE'));
+      return conteAlgunaParaulaSencera(lloc + ' ' + adreca, ['dojo']);
+    }
   }
 ];
 
