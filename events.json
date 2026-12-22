@@ -5938,5 +5938,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-22T07:56:46.018Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-21-el-recorregut-permanent",
+    "titol": "El recorregut permanent i l'estat de les obres del museu, amb Claire Muchir",
+    "data_inici": "2027-01-21",
+    "data_fi": "2027-01-21",
+    "hora": "18:00",
+    "lloc": "13 Rue Jules Michelet",
+    "municipi": "Cotlliure",
+    "comarca": "Rosselló",
+    "categoria": "Conferència",
+    "descripcio_ca": "La conferència mostra les reflexions sobre el futur recorregut permanent del museu de Cotlliure i fa el balanç de l'avenç de les obres de renovació de l'edifici. Es planteja què explica un museu a través de les seves col·leccions i com es construeix i evoluciona el seu recorregut permanent. La condueix Claire Muchir.",
+    "descripcio_fr": "La conférence présente les réflexions sur le futur parcours permanent du musée de Cotlliure et fait le point sur l'avancée des travaux de rénovation du bâtiment. Elle pose la question de ce qu'un musée raconte à travers ses collections, et de la manière dont son parcours permanent se construit et évolue. Elle est animée par Claire Muchir.",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797930480/nouveau-parcours_eepzvf.webp",
+    "font_url": "",
+    "estat": "publicat",
+    "data_entrada": "2026-12-22T07:56:46.026Z",
+    "periodicitat": ""
   }
 ]
