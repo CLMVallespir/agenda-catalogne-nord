@@ -240,7 +240,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZT99] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R2)."
   },
   {
-    "id": "2027-01-21-expo-lazaro-barande",
+    "id": "2027-01-21-exposicio-lazaro-barande",
     "titol": "Exposició: Lazaro - Barande",
     "data_inici": "2027-01-21",
     "data_fi": "2027-01-21",
@@ -252,9 +252,9 @@
     "descripcio_ca": "Exposició d'obres de Rosy Barande i Joseph Lazaro. Barande, que va començar amb el dibuix i la pintura, es dedica sobretot a l'escultura, on la matèria sense forma d'un bloc de terra n'és el centre. S'inspira en la natura, les formes humanes i la mitologia greco-romana. Lazaro, fill d'immigrants espanyols arribats a França, és un pintor autodidacte que practica una pintura de deixar anar el control: deixa que l'obra es faci sola, sense forma prefixada.",
     "descripcio_fr": "Exposition d'œuvres de Rosy Barande et Joseph Lazaro. Barande, qui a commencé par le dessin et la peinture, se consacre surtout à la sculpture, où la matière sans forme d'un bloc de terre en est le centre. Elle s'inspire de la nature, des formes humaines et de la mythologie gréco-romaine. Lazaro, fils d'immigrés espagnols arrivés en France, est un peintre autodidacte qui pratique une peinture de lâcher-prise : il laisse l'œuvre se faire d'elle-même, sans forme préétablie.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/Expo-janvier-27.png?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797930442/Expo-janvier-27_nt2rsw.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-22T07:56:45.983Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZTUE] L'enllaç de l'organitzador no era cap adreça web (http o https): queda buit. Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R5)."
