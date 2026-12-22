@@ -226,6 +226,7 @@ cap crida al model, i totes són de paraules: cap model no hi decideix res.
 | Concurs de bellesa | «Miss» al títol amb gala, elecció, concurs, coronació, ambaixadora o bellesa: Gala Miss Excellence Roussillon | Un film que es digui «Little Miss…» | Reprodueix estereotips de gènere que no deixen créixer lliures les nenes |
 | Le Noël de Perlimpinpin | La sèrie de Nadal de la Loge de Mer, pel títol | Els altres actes de la Loge de Mer: la Festa del Tió | Programa comercial repetit, sense dimensió associativa, sempre amb el mateix cartell |
 | Gira comercial al Palais des Congrès | Candlelight o Disney al títol, a Perpinyà, al Palais des Congrès | El ballet, la simfònica, tot l'Archipel i El Médiator: Casse-Noisette, la masterclass Ableton | R3, «concerts de gran sala». L'oferta d'alt nivell que només es fa en aquests espais la decideix el curador |
+| Sessions del Dojo dels Banys *(22 de desembre)* | Les sessions de la sala del Dojo dels Banys i Palaldà: gimnàstica suau, ioga sobre cadira, reforç muscular | Els altres actes dels Banys | L'organització no vol que s'anunciïn |
 
 **Les grans institucions de Perpinyà no s'exclouen per lloc.** Entre l'Archipel,
 El Médiator i el Palais des Congrès, el curador n'havia publicat cinc i rebutjat
