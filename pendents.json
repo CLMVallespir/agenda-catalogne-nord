@@ -20,7 +20,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V5300CF] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: fora (R3)."
   },
   {
-    "id": "2026-12-29-mediatheque-passa-programme",
+    "id": "2026-12-29-programa-del-mes",
     "titol": "Programa del mes de desembre de la mediateca",
     "data_inici": "2026-12-29",
     "data_fi": "2026-12-29",
@@ -32,9 +32,9 @@
     "descripcio_ca": "La mediateca programa per al desembre diverses activitats de Nadal per a famílies i infants. Entre elles hi ha un calendari de l'Advent creat pels infants, que es pot veure a la mediateca, i un arbre de Nadal on el públic pot penjar un desig escrit en un paper. Hi ha també un taller de teatre per a infants de 8 anys o més, un espectacle de contes musicals de Nadal per a infants a partir de 4 anys, amb inscripció prèvia, a càrrec de Céline Bertault, i una partida de Scrabble.",
     "descripcio_fr": "La médiathèque propose pour le mois de décembre plusieurs activités de Noël destinées aux familles et aux enfants. Parmi elles figurent un calendrier de l'Avent créé par les enfants, visible à la médiathèque, et un sapin de Noël où le public peut accrocher un vœu écrit sur un papier. Il y a aussi un atelier théâtre pour les enfants de 8 ans ou plus, un spectacle de contes musicaux de Noël pour les enfants à partir de 4 ans, sur inscription, présenté par Céline Bertault, et une partie de Scrabble.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/aSPRES-PASSA-PROGDEC.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797930344/aSPRES-PASSA-PROGDEC_jbroai.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-22T07:56:45.928Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZJR1] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
