@@ -140,7 +140,7 @@
     "nota_curador": "[ADT66 id: FMALAR066V52ZYUF] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
   },
   {
-    "id": "2027-01-21-apres-midi-jeux",
+    "id": "2027-01-21-tarda-de-jocs",
     "titol": "Tarda de jocs de societat",
     "data_inici": "2027-01-21",
     "data_fi": "2027-01-21",
@@ -152,9 +152,9 @@
     "descripcio_ca": "La Maison des Améliens proposa una tarda convivial al voltant de jocs de societat adaptats a tots els nivells. És un moment de descans, de convivència i de bon humor per intercanviar, divertir-se i passar una bona estona junts.",
     "descripcio_fr": "La Maison des Améliens propose un après-midi convivial autour de jeux de société adaptés à tous les niveaux. Il s'agit d'un moment de détente, de partage et de bonne humeur pour échanger, s'amuser et passer un agréable moment ensemble.",
     "associacio": "",
-    "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/clickerhappy-board-761586-11.jpg?width=150&height=120",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797930389/clickerhappy-board-761586-11_zoos50.webp",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "publicat",
     "data_entrada": "2026-12-22T07:56:45.873Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52WTP8] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
@@ -174,7 +174,7 @@
     "associacio": "",
     "imatge_url": "http://cdt66.media.tourinsoft.eu/upload/flyer-rifle---2--2.jpg?width=150&height=120",
     "font_url": "",
-    "estat": "pendent",
+    "estat": "rebutjat",
     "data_entrada": "2026-12-22T07:56:45.937Z",
     "periodicitat": "",
     "nota_curador": "[ADT66 id: FMALAR066V52ZO8N] Títol i descripcions escrits per un model a partir del text francès de l'ADT66. Comprova'ls abans de publicar. Veredicte del model: entra (R3)."
