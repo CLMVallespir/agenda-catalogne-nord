@@ -5767,5 +5767,24 @@
     "estat": "publicat",
     "data_entrada": "2026-12-22T07:56:45.928Z",
     "periodicitat": ""
+  },
+  {
+    "id": "2027-01-01-exposicio-temporal-correfocs",
+    "titol": "Exposició temporal Correfocs",
+    "data_inici": "2027-01-01",
+    "data_fi": "2027-01-01",
+    "hora": "10:00",
+    "lloc": "",
+    "municipi": "Cabestany",
+    "comarca": "Rosselló",
+    "categoria": "Exposició",
+    "descripcio_ca": "L'exposició temporal «CORREFOCS» presenta el treball del fotògraf Greg Calvache. Té per títol «Créatures Nocturnes & Bestiaire Ardent».",
+    "descripcio_fr": "L'exposition temporaire « CORREFOCS » présente le travail du photographe Greg Calvache. Elle porte pour titre « Créatures Nocturnes & Bestiaire Ardent ».",
+    "associacio": "",
+    "imatge_url": "https://res.cloudinary.com/clm-agenda/image/upload/v1797930350/expo-les-maitres-de-Cabestany_xmiiz3.webp",
+    "font_url": "https://maitredecabestany.fr/",
+    "estat": "publicat",
+    "data_entrada": "2026-12-22T07:56:46.022Z",
+    "periodicitat": ""
   }
 ]
