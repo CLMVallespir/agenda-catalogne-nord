@@ -459,19 +459,38 @@ function creaCartell(esdeveniment) {
     return marc;
   }
 
+  // L'ADT66 dona una miniatura de 150 px (`?width=150&height=120`): la fitxa
+  // ensenya l'original, i torna a la miniatura només si l'original no carrega.
+  // Les mateixes variants que fa servir la còpia a Cloudinary en publicar.
+  var variants = variantsDeCartell(esdeveniment.imatge_url);
+
   var enllac = document.createElement('a');
-  enllac.href = esdeveniment.imatge_url;
+  enllac.href = variants[0];
   enllac.target = '_blank';
   enllac.rel = 'noopener';
 
   var imatge = document.createElement('img');
-  imatge.src = esdeveniment.imatge_url;
+  imatge.src = variants[0];
   imatge.alt = 'Cartell: ' + esdeveniment.titol;
   imatge.loading = 'lazy';
+  if (variants.length > 1) {
+    imatge.addEventListener('error', function () {
+      tornaALaMiniatura(imatge, enllac, variants[1]);
+    }, { once: true });
+  }
 
   enllac.appendChild(imatge);
   marc.appendChild(enllac);
   return marc;
+}
+
+// ------------------------------------------------------------
+// Quan l'original d'un cartell no carrega, la fitxa ensenya la
+// miniatura que hi havia a la fila.
+// ------------------------------------------------------------
+function tornaALaMiniatura(imatge, enllac, miniatura) {
+  imatge.src = miniatura;
+  enllac.href = miniatura;
 }
 
 // ------------------------------------------------------------
