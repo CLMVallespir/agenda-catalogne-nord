@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-30-lliurament-del-ix",
+    "titol": "Lliurament del IX Premi Llengua Nacional",
+    "data_inici": "2026-12-30",
+    "data_fi": "2026-12-30",
+    "hora": "18:00",
+    "lloc": "Casa de la Catalanitat",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "L'Associació Llengua Nacional lliura el IX Premi Llengua Nacional el dimecres 30 de desembre a les 18 h a la Casa de la Catalanitat, a Perpinyà. L'acte inclourà l'actuació musical del cantautor Pere Figueres. Hi haurà un pica-pica per als assistents.",
+    "descripcio_fr": "L'Association Llengua Nacional remettra le IXe Prix Llengua Nacional le mercredi 30 décembre à 18 h à la Casa de la Catalanitat, à Perpignan. La soirée comprendra une prestation musicale du chanteur-auteur Pere Figueres. Un pica-pica sera offert aux participants.",
+    "associacio": "Associació Llengua Nacional",
+    "imatge_url": "",
+    "font_url": "",
+    "estat": "pendent",
+    "data_entrada": "2026-12-23T21:22:44.126Z",
+    "periodicitat": "",
+    "nota_curador": ""
+  },
+  {
     "id": "2026-12-23-vernissage-de-lartiste",
     "titol": "Vernissatge de l'artista Caroline Cavalier",
     "data_inici": "2026-12-23",
