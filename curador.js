@@ -578,6 +578,11 @@ function creaFitxa(esdeveniment) {
     accions.appendChild(creaBotoAllarga(fitxa));
   }
 
+  // Un acte que dura no surt mai a la tria: no se li ofereix la casella.
+  if (!esActeQueDura(esdeveniment)) {
+    accions.appendChild(creaCasellaDestaca(false));
+  }
+
   var avisFitxa = document.createElement('span');
   avisFitxa.className = 'avis';
   avisFitxa.hidden = true;
@@ -601,6 +606,35 @@ function creaFitxa(esdeveniment) {
   fitxa.addEventListener('change', apuntaEdicio);
 
   return fitxa;
+}
+
+// ------------------------------------------------------------
+// La casella «Destaca a la tria de la setmana», amb la seva etiqueta. No
+// porta data-camp a posta: no és cap camp de l'acte, és la marca `destacat`.
+// ------------------------------------------------------------
+function creaCasellaDestaca(marcada) {
+  var etiqueta = document.createElement('label');
+  etiqueta.className = 'casella-destaca';
+
+  var casella = document.createElement('input');
+  casella.type = 'checkbox';
+  casella.checked = marcada;
+  casella.disabled = !potEscriure();
+  casella.setAttribute('data-destaca', '');
+  etiqueta.appendChild(casella);
+
+  var text = document.createElement('span');
+  text.textContent = 'Destaca a la tria de la setmana (cal cartell)';
+  etiqueta.appendChild(text);
+  return etiqueta;
+}
+
+// ------------------------------------------------------------
+// Diu si la fitxa té marcada la casella de destacar. Sense casella, no.
+// ------------------------------------------------------------
+function estaDestacada(fitxa) {
+  var casella = fitxa.querySelector('[data-destaca]');
+  return casella !== null && casella.checked === true;
 }
 
 // ------------------------------------------------------------
@@ -728,7 +762,9 @@ async function publica(fitxa, original) {
     return;
   }
 
-  var editat = recullFitxa(fitxa, original);
+  // Els camps de la fitxa, més les dues marques de la tria (D-23).
+  var editat = ambMarquesDeTria(recullFitxa(fitxa, original),
+    veDUnaEntitat(original), estaDestacada(fitxa));
 
   await encuaDecisio({
     mena: 'publica',
@@ -1223,6 +1259,10 @@ function recarregaLaCua() {
     carregaPublicats();
     return;
   }
+  if (!document.getElementById('seccio-tria').hidden) {
+    carregaTria();
+    return;
+  }
   carregaCua();
 }
 
@@ -1264,17 +1304,20 @@ function activaTestimoni() {
 // d'una en una i mai alhora que la cua d'escriptura (DESANT).
 
 // ------------------------------------------------------------
-// Mostra una de les dues pestanyes ('cua' o 'publicats') i amaga l'altra.
-// La primera vegada que s'obre la dels publicats, la carrega.
+// Mostra una de les tres pestanyes ('cua', 'publicats' o 'tria') i amaga
+// les altres. La dels publicats es carrega el primer cop que s'obre; la de
+// la tria, cada cop, perquè hi surti el que s'acaba de publicar.
 // ------------------------------------------------------------
 function mostraPestanya(nom) {
-  var esPublicats = (nom === 'publicats');
-  document.getElementById('seccio-cua').hidden = esPublicats;
-  document.getElementById('seccio-publicats').hidden = !esPublicats;
-  document.getElementById('pestanya-cua').setAttribute('aria-pressed', String(!esPublicats));
-  document.getElementById('pestanya-publicats').setAttribute('aria-pressed', String(esPublicats));
-  if (esPublicats && !PUBLICATS_CARREGATS) {
+  ['cua', 'publicats', 'tria'].forEach(function (pestanya) {
+    document.getElementById('seccio-' + pestanya).hidden = (pestanya !== nom);
+    document.getElementById('pestanya-' + pestanya).setAttribute('aria-pressed', String(pestanya === nom));
+  });
+  if (nom === 'publicats' && !PUBLICATS_CARREGATS) {
     carregaPublicats();
+  }
+  if (nom === 'tria') {
+    carregaTria();
   }
 }
 
@@ -1445,7 +1488,9 @@ async function desaPublicat(fitxa, original) {
     return null;
   }
 
-  var corregit = recullFitxa(fitxa, original);
+  // Corregir un acte no li ha de fer perdre les marques de la tria (D-23).
+  var corregit = ambMarquesDeTria(recullFitxa(fitxa, original),
+    original.origen === 'entitat', original.destacat === 'si');
   var problema = errorDeDates(corregit);
   if (problema !== '') {
     avisaFitxa(fitxa, problema, 'error', false);
@@ -1501,10 +1546,134 @@ async function despublica(fitxa, original) {
   mostraAvis('Despublicat: ' + original.titol, 'fet');
 }
 
+
+// --- Pestanya «Tria de la setmana» (D-23) --------------------------------------
+// Els actes ja publicats que poden sortir a la tria, amb una casella per
+// destacar-los. Quins hi surten ho decideix seleccio.js, el mateix fitxer que
+// fa servir el web: aquí no hi ha cap regla de la tria.
+
+// ------------------------------------------------------------
+// Llegeix events.json i pinta la pestanya de la tria.
+// ------------------------------------------------------------
+async function carregaTria() {
+  var missatge = document.getElementById('missatge-tria');
+  document.getElementById('llista-tria').innerHTML = '';
+  missatge.textContent = 'Carregant els actes…';
+
+  try {
+    var fitxer = await llegeixFitxer(FITXER_EVENTS);
+    pintaTria(fitxer.dades);
+  } catch (error) {
+    missatge.textContent = 'No he pogut carregar els actes.';
+    mostraAvis(error.message, 'error');
+  }
+}
+
+// ------------------------------------------------------------
+// Pinta els actes que es poden destacar i diu quins surten avui al web.
+// ------------------------------------------------------------
+function pintaTria(events) {
+  var llista = document.getElementById('llista-tria');
+  var avui = analitzaData(avuiLocal());
+  var actes = actesPerDestacar(events, avui);
+  var triats = triaSeleccio(events, avui);
+
+  llista.innerHTML = '';
+  for (var i = 0; i < actes.length; i++) {
+    llista.appendChild(creaFilaTria(actes[i], triats.indexOf(actes[i]) !== -1));
+  }
+  document.getElementById('missatge-tria').textContent =
+    actes.length + ' actes amb cartell en ' + DIES_PER_DESTACAR + ' dies. ' +
+    triats.length + ' surten avui a la tria del web.';
+}
+
+// ------------------------------------------------------------
+// Una fila de la pestanya de la tria: cartell, títol, quan i on, si surt
+// avui al web, i la casella. Marcar-la o desmarcar-la es desa de seguida.
+// ------------------------------------------------------------
+function creaFilaTria(acte, surtAvui) {
+  var fila = document.createElement('article');
+  fila.className = 'fitxa fila-tria';
+  fila.appendChild(creaCartell(acte));
+
+  var cos = document.createElement('div');
+  cos.className = 'cos';
+
+  var titol = document.createElement('p');
+  titol.className = 'titol-tria';
+  titol.textContent = acte.titol;
+  cos.appendChild(titol);
+
+  var detalls = [acte.data_inici, acte.hora, acte.municipi, acte.categoria, acte.associacio];
+  var quan = document.createElement('p');
+  quan.className = 'detall-tria';
+  quan.textContent = detalls.filter(function (text) {
+    return text !== '';
+  }).join(' · ');
+  cos.appendChild(quan);
+
+  if (surtAvui) {
+    var surt = document.createElement('p');
+    surt.className = 'surt-tria';
+    surt.textContent = 'Avui surt a la tria del web';
+    cos.appendChild(surt);
+  }
+
+  var etiqueta = creaCasellaDestaca(acte.destacat === 'si');
+  cos.appendChild(etiqueta);
+
+  var avisFila = document.createElement('span');
+  avisFila.className = 'avis';
+  avisFila.hidden = true;
+  avisFila.setAttribute('data-avis-fitxa', '');
+  cos.appendChild(avisFila);
+
+  etiqueta.addEventListener('change', function () {
+    desaDestacat(fila, acte, estaDestacada(fila));
+  });
+
+  fila.appendChild(cos);
+  return fila;
+}
+
+// ------------------------------------------------------------
+// Posa o treu la marca `destacat` d'un acte publicat, en un commit que només
+// toca events.json, i repinta la llista amb el que s'ha escrit. Si falla, la
+// casella torna a dir el que hi ha al web.
+// ------------------------------------------------------------
+async function desaDestacat(fila, acte, destacat) {
+  if (!potEscriure()) {
+    return;
+  }
+
+  var casella = fila.querySelector('[data-destaca]');
+  casella.disabled = true;
+  avisaFitxa(fila, 'Desant…', '', true);
+
+  var marcat = ambMarquesDeTria(acte, acte.origen === 'entitat', destacat);
+  var missatge = 'Treu de destacats ' + acte.titol;
+  if (destacat) {
+    missatge = 'Destaca ' + acte.titol;
+  }
+
+  try {
+    var events = await escriuEventsSol(function (llegits) {
+      return substitueixPublicat(llegits, acte, marcat);
+    }, missatge);
+    pintaTria(events);
+    mostraAvis(missatge + ': desat.', 'fet');
+  } catch (error) {
+    casella.checked = !destacat;
+    casella.disabled = false;
+    avisaFitxa(fila, 'No s’ha desat: ' + error.message, 'error', false);
+  }
+}
+
 // ------------------------------------------------------------
 // Escriu events.json amb una transformació, quan la cua d'escriptura no
 // escriu res, i reté la cua mentrestant (DESANT): dues escriptures alhora
 // toparien (409). En acabar, si s'hi han acumulat decisions, les engega.
+// Torna la llista que ha escrit.
 // ------------------------------------------------------------
 async function escriuEventsSol(transforma, missatgeCommit) {
   while (DESANT) {
@@ -1512,7 +1681,7 @@ async function escriuEventsSol(transforma, missatgeCommit) {
   }
   DESANT = true;
   try {
-    await desaAmbReintent(FITXER_EVENTS, transforma, missatgeCommit);
+    return await desaAmbReintent(FITXER_EVENTS, transforma, missatgeCommit);
   } finally {
     DESANT = false;
     if (DECISIONS_EN_ESPERA.length > 0) {
@@ -1553,6 +1722,9 @@ function inicia() {
   });
   document.getElementById('pestanya-publicats').addEventListener('click', function () {
     mostraPestanya('publicats');
+  });
+  document.getElementById('pestanya-tria').addEventListener('click', function () {
+    mostraPestanya('tria');
   });
   document.getElementById('camp-testimoni').addEventListener('keydown', function (event) {
     if (event.key === 'Enter') {

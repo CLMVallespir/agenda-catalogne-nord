@@ -225,7 +225,7 @@ protocol de coordinació.
   públic») s'entén amb aquesta excepció. L'esquema no creix: cap camp de
   llengua de l'acte, de preu ni d'infants, i cap efemèride. La tria manual de
   la selecció (`seleccio.json`, un tercer fitxer d'estat) queda fora fins a una
-  decisió pròpia. Va néixer de la inspecció d'All City Athens (5 de desembre).
+  decisió pròpia (és D-23, sense fitxer nou). Va néixer de la inspecció d'All City Athens (5 de desembre).
 - **D-15 · 6 de desembre.** La llista per dies del web públic surt tallada:
   d'entrada, una setmana d'actes puntuals (`DIES_PER_BLOC` = 7), i menys si
   n'hi ha més de `MAX_ACTES_PER_BLOC` = 30 (triat pel propietari el 7 de
@@ -379,6 +379,23 @@ protocol de coordinació.
   de sang, rifles i revetlles associatives de poble, concerts de Canet i
   tallers de Sant Cebrià: el criteri s'ha d'aclarir abans de tornar-ho a
   mirar a la passada següent.
+- **D-23 · 23 de desembre.** «La tria de la setmana» posa al davant, per aquest
+  ordre: els actes que el curador destaca, les organitzacions preferides, els
+  actes que ens fa arribar una persona o una entitat, i les categories de
+  sempre per omplir. Dues marques opcionals a `events.json`, `destacat` i
+  `origen` (`CLAUDE.md` §4), i no `seleccio.json`: un tercer fitxer d'estat
+  trencava el §3. No entren a l'esquema de divuit camps, i per això ni el
+  Worker ni el prompt no es toquen. Els destacats no tenen el sostre de dos per
+  comarca, però hi compten; el cartell, els set dies i el mínim de tres actes
+  valen per a tothom. Si no es destaca res, la tria és automàtica. Es destaca
+  en publicar (una casella a la fitxa) o a la pestanya «Tria de la setmana»
+  del curador (dues setmanes d'actes, `actesPerDestacar()`). «El més català» ho
+  diu el curador i no cap regla: cap camp no diu la llengua d'un acte, i
+  endevinar-la pel text no és fiable. Els actes publicats abans no porten
+  `origen` i no s'han reomplert: el 23 de desembre l'únic puntual que no venia
+  de l'ADT66 era la rifla d'Aire Nou, que ja entra per la llista. Aquell dia la
+  llista no reconeixia ni Aire Nou de Baó ni Òmnium Cultural per la grafia: una
+  entitat nova s'hi afegeix tal com surt a `associacio`.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -1092,7 +1109,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-022 (el 016 es va fondre amb el 015).
+següent és l'ENC-024 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1118,6 +1135,7 @@ següent és l'ENC-022 (el 016 es va fondre amb el 015).
 | 020 | 2026-12-10 | Els canals RSS de les entitats (D-20) | `eines/fonts-entitats.js`, segon pas de l'Action; memòria per `font_url`; prompt d'extracció sense tocar, imatges per URL; 22 proves a `proves/lector-rss.test.js` amb un tros del canal d'Aire Nou; cap canvi al Worker |
 | 021 | 2026-12-11 | Exclusions editorials noves de l'ADT66 (D-21) | cinc entrades noves a `EXCLUSIONS_EDITORIALS` i el Tast eixamplat; 18 proves a `proves/criteri-editorial.test.js`; esperat de la passada regenerat a posta: hi cauen el Mas Gregori i l'escape game de les Caves Byrrh, i res més |
 | 022 | 2026-12-21 | El veredicte editorial d'Haiku (D-22) | dues claus noves a l'esquema de la traducció, el criteri editorial sencer al missatge, una frase fixa a `nota_curador` i cap fila apartada; 10 proves a `proves/veredicte-del-model.test.js`; esperat de la passada regenerat a posta: només els recomptes nous de l'informe, cap fila canviada. Les 302 files `pendent` de l'ADT66 tretes de la cua perquè la passada següent les torni a oferir amb veredicte |
+| 023 | 2026-12-23 | La tria: destacats, entitats i categories (D-23) | marques `destacat` i `origen` a `events.json`, cinc nivells a `seleccio.js`, casella en publicar i tercera pestanya al curador; 9 proves noves |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

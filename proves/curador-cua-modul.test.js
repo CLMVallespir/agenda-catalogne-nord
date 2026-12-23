@@ -44,12 +44,12 @@ test('el mòdul exporta exactament el que la pàgina veu com a globals', async f
   assert.equal(pag.ctx.JA_PUBLICAT, cua.JA_PUBLICAT);
   assert.deepEqual(Object.keys(cua).sort(), [
     'DIES_AVIS_FI', 'DIES_QUE_DUREN', 'JA_NO_ES_PUBLICAT', 'JA_NO_HI_ES', 'JA_PUBLICAT',
-    'MESOS_ALLARGADA', 'actesQueDuren', 'afegeixAPublicats', 'avisDeFinal', 'combinaTransformacions',
+    'MESOS_ALLARGADA', 'TAG_ADT66', 'actesQueDuren', 'afegeixAPublicats', 'ambMarquesDeTria', 'avisDeFinal', 'combinaTransformacions',
     'creaFilaPublicada', 'darrerDiaDeLActe', 'datesAllargades', 'diesFinsAlFinal', 'errorDeDates',
     'esActeQueDura', 'esCaducada', 'esData', 'esDelNostreCloudinary', 'esRecurrentSenseDates',
     'filesPendents', 'idJaPublicat', 'marcaRebutjadaALaCua', 'missatgeDeLot',
     'podaEventsPassats', 'substitueixPerPublicada', 'substitueixPublicat', 'sumaMesos', 'treuDeLaCua',
-    'treuPublicat', 'trobaIndex', 'variantsDeCartell'
+    'treuPublicat', 'trobaIndex', 'variantsDeCartell', 'veDUnaEntitat'
   ]);
 });
 

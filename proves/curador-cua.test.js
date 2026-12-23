@@ -936,3 +936,83 @@ test('publicats: «+3 mesos» omple les dates de la fitxa, la marca com a editad
   assert.match(fitxa.avis.textContent, /Encara no s’ha desat res/);
   assert.deepEqual(p.diposit.registre, []);
 });
+
+
+// --- Les marques de la tria de la setmana (D-23) --------------------------------
+
+test('publica: una fila sense tag de l’ADT66 porta origen «entitat» a events.json, i mai a pendents.json', async function () {
+  var fila = filaPendent({ nota_curador: 'Correu amb 1 acte' });
+  var p = await preparaPagina([fila], []);
+  await p.pag.ctx.publica(pagina.creaFitxaFalsa(pagina.campsEditables(fila)), fila);
+
+  var publicat = p.diposit.dades('events.json')[0];
+  assert.deepEqual(Object.keys(publicat), CAMPS_PUBLICS.concat(['origen']));
+  assert.equal(publicat.origen, 'entitat');
+  assert.deepEqual(Object.keys(p.diposit.dades('pendents.json')[0]), pagina.CAMPS_DE_CUA);
+});
+
+test('publica: amb la casella marcada, l’acte porta destacat «si»', async function () {
+  var f = tresFiles();
+  var p = await preparaPagina([f.mig], []);
+  var fitxa = pagina.creaFitxaFalsa(pagina.campsEditables(f.mig));
+  fitxa.destaca = { checked: true };
+  await p.pag.ctx.publica(fitxa, f.mig);
+
+  var publicat = p.diposit.dades('events.json')[0];
+  assert.deepEqual(Object.keys(publicat), CAMPS_PUBLICS.concat(['destacat']));
+  assert.equal(publicat.destacat, 'si');
+});
+
+test('publicats: corregir un acte no li fa perdre les marques', async function () {
+  var d = dosPublicats();
+  d.expo.origen = 'entitat';
+  d.expo.destacat = 'si';
+  var p = await preparaPagina([], [d.expo]);
+  await p.pag.ctx.desaPublicat(pagina.creaFitxaFalsa(campsDe(d.expo, { hora: '10:00' })), d.expo);
+  var desat = p.diposit.dades('events.json')[0];
+  assert.equal(desat.hora, '10:00');
+  assert.equal(desat.origen, 'entitat');
+  assert.equal(desat.destacat, 'si');
+});
+
+test('tria: la pestanya ensenya els actes puntuals amb cartell de les dues setmanes que venen', async function () {
+  var cartell = 'https://res.cloudinary.com/clm-agenda/image/upload/x.webp';
+  var d = dosPublicats();
+  var aviat = filaEvent({ titol: 'Aviat', data_inici: '2026-10-20', data_fi: '2026-10-20', imatge_url: cartell });
+  var p = await preparaPagina([], [d.expo, d.puntual, aviat]);
+  await p.pag.ctx.carregaTria();
+  assert.equal(p.pag.element('llista-tria').fills.length, 1);
+  assert.equal(p.pag.element('missatge-tria').textContent,
+    '1 actes amb cartell en 14 dies. 0 surten avui a la tria del web.');
+  assert.deepEqual(p.diposit.registre, ['GET events.json']);
+});
+
+test('tria: destacar i desfer-ho escriu només events.json, al mateix lloc, i conserva l’origen', async function () {
+  var d = dosPublicats();
+  d.puntual.origen = 'entitat';
+  var abans = textDe([d.expo, d.puntual]);
+  var p = await preparaPagina([], [d.expo, d.puntual]);
+  var fila = pagina.creaFitxaFalsa({});
+  fila.destaca = { checked: true };
+
+  await p.pag.ctx.desaDestacat(fila, d.puntual, true);
+  var destacat = p.diposit.dades('events.json')[1];
+  assert.equal(destacat.destacat, 'si');
+  assert.equal(destacat.origen, 'entitat');
+
+  await p.pag.ctx.desaDestacat(fila, destacat, false);
+  assert.equal(p.diposit.text('events.json'), abans);
+  assert.deepEqual(p.diposit.commits, ['Destaca Ball', 'Treu de destacats Ball']);
+  assert.deepEqual(p.diposit.dades('pendents.json'), []);
+});
+
+test('tria: si l’acte ha canviat mentrestant, no s’escriu res i la casella torna enrere', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.expo]);
+  var fila = pagina.creaFitxaFalsa({});
+  fila.destaca = { checked: true };
+  await p.pag.ctx.desaDestacat(fila, d.puntual, true);
+  assert.deepEqual(p.diposit.commits, []);
+  assert.equal(fila.destaca.checked, false);
+  assert.match(fila.avis.textContent, /ja no era a events.json/);
+});

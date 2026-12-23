@@ -1,34 +1,42 @@
 // =========================================================================
-// SELECCIO — «La tria de la setmana», pas 1: la tria automàtica (ENC-013)
+// SELECCIO — «La tria de la setmana»: la tria automàtica (ENC-013), amb els
+// actes que el curador destaca i els que envien les entitats al davant (D-23)
 //
 // Fins a sis actes dels set dies que venen, triats al navegador amb una
 // preferència per les associacions i per la vida cultural del país. Cap
-// fitxer d'estat: la tria surt d'events.json i de la data d'avui, i és
+// fitxer d'estat propi: la tria surt d'events.json i de la data d'avui, i és
 // determinista (mateixes dades i mateix dia, mateix resultat). No depèn
 // dels filtres; només es mostra quan no n'hi ha cap d'actiu.
 //
 // Regles de triaSeleccio(), en aquest ordre:
 //   1. candidats: actes de la llista per dies (ni llarga durada ni
 //      `periodicitat`), que comencen entre avui i avui + 6, i amb cartell;
-//   2. nivell 1: l'associació conté un nom d'ORGANITZACIONS_PREFERIDES;
-//      nivell 2: la categoria és a CATEGORIES_PREFERIDES (per ordre de la
-//      llista); la resta (nivell 3) no hi entra mai: una plaça que els dos
-//      nivells no omplen queda buida (decisió del propietari, 6 de desembre);
+//   2. nivell 1: el curador l'ha destacat (`destacat: 'si'`);
+//      nivell 2: l'associació conté un nom d'ORGANITZACIONS_PREFERIDES;
+//      nivell 3: no ve de l'ADT66, l'ha fet arribar una persona o una
+//      entitat (`origen: 'entitat'`);
+//      nivell 4: la categoria és a CATEGORIES_PREFERIDES (per ordre de la
+//      llista); la resta (nivell 5) no hi entra mai: una plaça que els
+//      altres nivells no omplen queda buida (decisió del propietari, 6 de
+//      desembre);
 //   3. a igualtat, el més proper en data (i després l'hora i el títol);
 //   4. es reparteix sense passar de MAX_PER_COMARCA per comarca, fins a
-//      MAX_SELECCIO; si en queden menys de MIN_SELECCIO, no es mostra res.
+//      MAX_SELECCIO; els destacats no tenen sostre de comarca, però hi
+//      compten. Si en queden menys de MIN_SELECCIO, no es mostra res.
 // La fila es pinta en ordre de calendari (ordenaPerData), no de preferència.
 //
 // Els dos camins de càrrega són el mateix fitxer (el patró d'agenda-logica.js):
 //   navegador   <script src="seleccio.js"> després d'agenda-logica.js i
-//               abans d'app.js; app.js crida pintaSeleccio() a pintaTot()
+//               abans d'app.js; app.js crida pintaSeleccio() a pintaTot().
+//               curador.html també el carrega, per a la pestanya «Tria de la
+//               setmana»: hi ensenya la mateixa tria que el web
 //   Node        require('./seleccio.js'), per `module.exports` del final
 //
 // Depèn d'agenda-logica.js (analitzaData, esLlargaDurada, etiquetaDiaCa,
 // etiquetaDiaFr, hiHaFiltres): al navegador són globals; a Node, require.
 //
-// Fora d'abast, a posta: la tria manual del curador (seleccio.json, pas 2,
-// necessita una decisió pròpia) i llegir l'origen de la fila.
+// `destacat` i `origen` són marques opcionals que només escriu curador.html a
+// events.json (CLAUDE.md §4). Un acte sense marques es tria com sempre.
 //
 // Proves: proves/tria-setmana.test.js.
 // =========================================================================
@@ -51,7 +59,7 @@ if (typeof module !== 'undefined' && module.exports) {
 
 // ------------------------------------------------------------- constants
 
-// Organitzacions que passen al davant (nivell 1). És codi, no estat: la
+// Organitzacions que passen al davant (nivell 2). És codi, no estat: la
 // llista la dona el propietari (6 de desembre de 2026). Es busca cada nom
 // dins d'`associacio` com a paraules senceres, sense accents, majúscules
 // ni signes de puntuació. El que va entre parèntesis és una segona forma
@@ -76,7 +84,7 @@ var ORGANITZACIONS_PREFERIDES = [
   'APLEC'
 ];
 
-// Categories que passen al davant (nivell 2), per aquest ordre. Han de ser
+// Categories que passen al davant (nivell 4), per aquest ordre. Han de ser
 // valors de CATEGORIES (app.js): la prova de seleccio ho comprova.
 var CATEGORIES_PREFERIDES = [
   'Patrimoni i tradicions',
@@ -91,6 +99,14 @@ var MAX_SELECCIO = 6;      // actes com a màxim
 var MAX_PER_COMARCA = 2;   // actes com a màxim d'una mateixa comarca
 var DIES_SELECCIO = 7;     // d'avui a avui + 6
 var MIN_SELECCIO = 3;      // amb menys, la selecció no es mostra
+var DIES_PER_DESTACAR = 14; // el que el curador veu per destacar: dues setmanes
+
+// Els nivells de la tria, de més fort a més fluix. Vegeu nivellDe().
+var NIVELL_DESTACAT = 1;
+var NIVELL_ORGANITZACIO = 2;
+var NIVELL_ENTITAT = 3;
+var NIVELL_CATEGORIA = 4;
+var NIVELL_FORA = 5;
 
 
 // ------------------------------------------------------------------ tria
@@ -144,21 +160,27 @@ function esOrganitzacioPreferida(associacio) {
   });
 }
 
-// El nivell d'un acte: 1 organització preferida, 2 categoria preferida,
-// 3 la resta (que no entra a la selecció).
+// El nivell d'un acte: destacat pel curador, organització preferida, enviat
+// per una entitat, categoria preferida, o la resta (que no entra a la selecció).
 function nivellDe(e) {
+  if (e.destacat === 'si') {
+    return NIVELL_DESTACAT;
+  }
   if (esOrganitzacioPreferida(e.associacio)) {
-    return 1;
+    return NIVELL_ORGANITZACIO;
+  }
+  if (e.origen === 'entitat') {
+    return NIVELL_ENTITAT;
   }
   if (CATEGORIES_PREFERIDES.indexOf(e.categoria) !== -1) {
-    return 2;
+    return NIVELL_CATEGORIA;
   }
-  return 3;
+  return NIVELL_FORA;
 }
 
 // Diu si un acte pot entrar a la selecció: de la llista per dies, amb
-// cartell, i que comença entre avui i avui + DIES_SELECCIO - 1.
-function esCandidat(e, avui) {
+// cartell, i que comença entre avui i avui + nombreDies - 1.
+function esCandidat(e, avui, nombreDies) {
   if (!e.imatge_url) {
     return false;
   }
@@ -170,10 +192,18 @@ function esCandidat(e, avui) {
     return false;
   }
   var dies = Math.round((inici.getTime() - avui.getTime()) / MS_PER_DIA);
-  return dies >= 0 && dies < DIES_SELECCIO;
+  return dies >= 0 && dies < nombreDies;
 }
 
-// Ordre de la selecció: nivell, posició de la categoria (al nivell 2),
+// Els actes que el curador pot destacar: els candidats de les dues setmanes
+// que venen, de qualsevol nivell, en ordre de calendari.
+function actesPerDestacar(esdeveniments, avui) {
+  return ordenaPerData(esdeveniments.filter(function (e) {
+    return esCandidat(e, avui, DIES_PER_DESTACAR);
+  }));
+}
+
+// Ordre de la selecció: nivell, posició de la categoria (al seu nivell),
 // data, hora i títol. Explícit amb if, com la resta de comparacions.
 function comparaPerPreferencia(a, b) {
   var nivellA = nivellDe(a);
@@ -181,7 +211,7 @@ function comparaPerPreferencia(a, b) {
   if (nivellA !== nivellB) {
     return nivellA - nivellB;
   }
-  if (nivellA === 2) {
+  if (nivellA === NIVELL_CATEGORIA) {
     var posicioA = CATEGORIES_PREFERIDES.indexOf(a.categoria);
     var posicioB = CATEGORIES_PREFERIDES.indexOf(b.categoria);
     if (posicioA !== posicioB) {
@@ -204,7 +234,7 @@ function comparaPerPreferencia(a, b) {
 // mitjanit). Torna [] si en surten menys de MIN_SELECCIO.
 function triaSeleccio(esdeveniments, avui) {
   var candidats = esdeveniments.filter(function (e) {
-    return esCandidat(e, avui) && nivellDe(e) <= 2;
+    return esCandidat(e, avui, DIES_SELECCIO) && nivellDe(e) !== NIVELL_FORA;
   });
   candidats.sort(comparaPerPreferencia);
 
@@ -215,7 +245,7 @@ function triaSeleccio(esdeveniments, avui) {
       return;
     }
     var jaNhiHa = perComarca[e.comarca] || 0;
-    if (jaNhiHa >= MAX_PER_COMARCA) {
+    if (jaNhiHa >= MAX_PER_COMARCA && nivellDe(e) !== NIVELL_DESTACAT) {
       return;
     }
     perComarca[e.comarca] = jaNhiHa + 1;
@@ -356,6 +386,7 @@ if (typeof module !== 'undefined' && module.exports) {
     MAX_PER_COMARCA: MAX_PER_COMARCA,
     DIES_SELECCIO: DIES_SELECCIO,
     MIN_SELECCIO: MIN_SELECCIO,
+    DIES_PER_DESTACAR: DIES_PER_DESTACAR,
     treuAccentsISignes: treuAccentsISignes,
     normalitzaNom: normalitzaNom,
     formesDeNom: formesDeNom,
@@ -364,6 +395,7 @@ if (typeof module !== 'undefined' && module.exports) {
     esOrganitzacioPreferida: esOrganitzacioPreferida,
     nivellDe: nivellDe,
     esCandidat: esCandidat,
+    actesPerDestacar: actesPerDestacar,
     comparaPerPreferencia: comparaPerPreferencia,
     triaSeleccio: triaSeleccio,
     ordenaPerData: ordenaPerData

@@ -170,6 +170,13 @@ descriu la fila i no surt mai de la cua.
 18. `nota_curador` — avisos per a qui revisa la fila; `""` per defecte, i
     l'únic dels divuit que **no** arriba a `events.json` (vegeu més avall)
 
+**Dues marques opcionals, només a `events.json`** (D-23): `origen: "entitat"`
+(l'acte no ve de l'ADT66; es dedueix en publicar, de l'absència del tag a
+`nota_curador`) i `destacat: "si"` (el curador el vol a «La tria de la setmana»).
+Les escriu només `curador.html` (`ambMarquesDeTria()`) i les llegeix només
+`seleccio.js`. No són camps de l'esquema: quan no toquen **no hi són**, no van mai
+a `pendents.json`, i ni el model ni el Worker ni l'Action no les coneixen.
+
 **Comarques:** Rosselló · Conflent · Vallespir · Capcir · Cerdanya
 **Categories (13):** Música · Teatre · Dansa i ball · Conferència · Exposició ·
 Mercat · Cinema · Taller · Activitat infantil · Patrimoni i tradicions ·
