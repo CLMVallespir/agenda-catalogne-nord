@@ -150,6 +150,10 @@ test('organitzacions: accents, majúscules, signes, articles i sigles', function
   var si = [
     'Els Angelets de la terra',
     'OMNIUM CATALUNYA-NORD',
+    'Òmnium Cultural Catalunya Nord',
+    'Aire Nou de Bao',
+    'Aire Nou de Baó',
+    'Airenou de Bao',
     'Association Casa Macia',
     'Centre Cultural Catala del Vallespir',
     'CCCV',

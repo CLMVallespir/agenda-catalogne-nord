@@ -54,16 +54,16 @@ if (typeof module !== 'undefined' && module.exports) {
 // Organitzacions que passen al davant (nivell 1). És codi, no estat: la
 // llista la dona el propietari (6 de desembre de 2026). Es busca cada nom
 // dins d'`associacio` com a paraules senceres, sense accents, majúscules
-// ni signes de puntuació. Una sigla entre parèntesis és una segona forma
-// del mateix nom (formesDeNom); una forma tota en majúscules (CCCV, APLEC)
+// ni signes de puntuació. El que va entre parèntesis és una segona forma
+// del mateix nom, una sigla o una altra grafia (formesDeNom); una forma tota en majúscules (CCCV, APLEC)
 // només es troba en majúscules, perquè «aplec» és també una paraula.
 var ORGANITZACIONS_PREFERIDES = [
   'Angelets de la Terra',
-  'Òmnium Catalunya Nord',
+  'Òmnium Cultural Catalunya Nord (Òmnium Catalunya Nord)',
   'Cireres de Ceret',
   'Casa Macià',
   'Casal del Conflent',
-  'Airenou de Bao',
+  'Aire Nou de Baó (Airenou de Bao)',
   'Centre Cultural Català del Vallespir (CCCV)',
   'Mariners Cebrianencs',
   'Xarxa Cebrianenca',
@@ -108,7 +108,7 @@ function normalitzaNom(text) {
 }
 
 // Les formes d'un nom de la llista: el nom sense el parèntesi i, si n'hi
-// ha, la sigla de dins. "Centre … Vallespir (CCCV)" → ["Centre … Vallespir", "CCCV"].
+// ha, la segona forma de dins. "Centre … Vallespir (CCCV)" → ["Centre … Vallespir", "CCCV"].
 function formesDeNom(preferida) {
   var parentesi = /\(([^)]*)\)/.exec(preferida);
   var formes = [preferida.replace(/\([^)]*\)/g, '').trim()];
