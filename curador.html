@@ -302,6 +302,14 @@
   --------------------------------------------------------------------- */
   .pestanyes { display: flex; gap: 0.5rem; margin: 1rem 0; }
   .pestanya[aria-pressed="true"] { background: var(--tinta); color: var(--fons); }
+  .casella-destaca { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; cursor: pointer; }
+  .fitxa .casella-destaca input { width: auto; flex: none; }
+  .fitxa .casella-destaca span { white-space: normal; }
+  .fila-tria { align-items: center; }
+  .fila-tria .cartell { width: 90px; height: 90px; }
+  .titol-tria { margin: 0; font-family: var(--tipo-titol); font-weight: 700; }
+  .detall-tria, .surt-tria { margin: 0.2rem 0 0.4rem; font-size: 0.85rem; color: var(--tinta-suau); }
+  .surt-tria { font-weight: 600; color: var(--tinta); }
   .explica-publicats { color: var(--tinta-suau); font-size: 0.9rem; }
 
   .nota-curador {
@@ -352,6 +360,8 @@
     .fitxa { flex-direction: column; }
     .cartell { width: 100%; height: 220px; }
     .graella { grid-template-columns: minmax(0, 1fr); }
+    .fitxa.fila-tria { flex-direction: row; }
+    .fila-tria .cartell { width: 90px; height: 90px; }
   }
   </style>
 </head>
@@ -378,11 +388,13 @@
   </section>
 
   <main class="contingut">
-    <!-- Dues pestanyes: la cua (pendents.json) i les activitats recurrents
-         (events.json, curador.js: carregaPublicats). -->
+    <!-- Tres pestanyes: la cua (pendents.json), les activitats recurrents
+         (events.json, curador.js: carregaPublicats) i la tria de la setmana
+         (events.json, curador.js: carregaTria). -->
     <nav class="pestanyes" aria-label="Pestanyes">
       <button type="button" id="pestanya-cua" class="boto pestanya" aria-pressed="true">Cua</button>
       <button type="button" id="pestanya-publicats" class="boto pestanya" aria-pressed="false">Activitats recurrents</button>
+      <button type="button" id="pestanya-tria" class="boto pestanya" aria-pressed="false">Tria de la setmana</button>
     </nav>
 
     <section id="seccio-cua">
@@ -396,10 +408,18 @@
       <p id="missatge-publicats" class="missatge-estat"></p>
       <div id="llista-publicats"></div>
     </section>
+
+    <section id="seccio-tria" hidden>
+      <p class="explica-publicats">Marca els actes que vols a «La tria de la setmana»: els més catalans. Passen al davant de tots, el dia que els toca. Després hi van les entitats de la llista, els actes que ens envien i, per omplir, les categories. Cada canvi es desa de seguida.</p>
+      <p id="missatge-tria" class="missatge-estat"></p>
+      <div id="llista-tria"></div>
+    </section>
   </main>
 
 <script src="curador-cua.js"></script>
 <script src="url-segura.js"></script>
+<script src="agenda-logica.js"></script>
+<script src="seleccio.js"></script>
 <script src="curador.js"></script>
 </body>
 </html>

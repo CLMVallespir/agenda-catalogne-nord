@@ -26,7 +26,8 @@
 //   - Publicar tampoc: la fila de pendents.json es SUBSTITUEIX a la mateixa
 //     posició per la publicada (estat «publicat», nota_curador intacta).
 //   - La cua només pinta `estat === 'pendent'`, literalment això.
-//   - Una fila de pendents.json en porta divuit camps; una d'events.json, disset.
+//   - Una fila de pendents.json en porta divuit camps; una d'events.json,
+//     disset, més les marques opcionals `origen` i `destacat` (D-23).
 //   - events.json només guarda actes que no han passat (D-08): cada
 //     publicació en treu els passats.
 //
@@ -602,6 +603,48 @@ function esRecurrentSenseDates(fila) {
   return !esData(fila.data_inici) || !esData(fila.data_fi);
 }
 
+// ------------------------------------------------------------
+// LES MARQUES DE LA TRIA DE LA SETMANA (D-23)
+//
+// Dues marques opcionals d'events.json que només llegeix seleccio.js:
+//   origen: 'entitat'   l'acte no ve de l'ADT66; l'ha fet arribar algú
+//   destacat: 'si'      el curador el vol a la tria de la setmana
+// Quan no toca, la marca no hi és. No van mai a pendents.json
+// (creaFilaPublicada() no les copia) ni les omple cap model.
+// ------------------------------------------------------------
+
+// El començament del tag que porten a nota_curador les files de l'ADT66.
+var TAG_ADT66 = '[ADT66 id: ';
+
+// ------------------------------------------------------------
+// Diu si una fila de la cua la va fer arribar una persona o una entitat:
+// correu, formulari, web de l'entitat o càrrega a mà. Són les que no porten
+// el tag de l'ADT66 a nota_curador.
+// ------------------------------------------------------------
+function veDUnaEntitat(fila) {
+  if (typeof fila.nota_curador !== 'string') {
+    return true;
+  }
+  return fila.nota_curador.indexOf(TAG_ADT66) === -1;
+}
+
+// ------------------------------------------------------------
+// Torna una còpia de l'acte amb les dues marques posades al dia. Una marca
+// que no toca es treu, no es deixa buida.
+// ------------------------------------------------------------
+function ambMarquesDeTria(acte, esDUnaEntitat, esDestacat) {
+  var copia = JSON.parse(JSON.stringify(acte));
+  delete copia.origen;
+  delete copia.destacat;
+  if (esDUnaEntitat) {
+    copia.origen = 'entitat';
+  }
+  if (esDestacat) {
+    copia.destacat = 'si';
+  }
+  return copia;
+}
+
 
 // --- Per a Node -------------------------------------------------------------
 
@@ -641,6 +684,9 @@ if (typeof module !== 'undefined' && module.exports) {
     actesQueDuren: actesQueDuren,
     errorDeDates: errorDeDates,
     substitueixPublicat: substitueixPublicat,
-    treuPublicat: treuPublicat
+    treuPublicat: treuPublicat,
+    TAG_ADT66: TAG_ADT66,
+    veDUnaEntitat: veDUnaEntitat,
+    ambMarquesDeTria: ambMarquesDeTria
   };
 }

@@ -102,7 +102,7 @@ test('candidats: d’avui a avui + 6, ni ahir ni d’aquí a set dies', function
 
 // --- Nivells -----------------------------------------------------------------
 
-test('nivell 2: categoria preferida per ordre de la llista; la resta no hi entra', function () {
+test('categories: categoria preferida per ordre de la llista; la resta no hi entra', function () {
   var llista = [
     acte({ titol: 'exposició', categoria: 'Exposició', data_inici: '2026-06-01', data_fi: '2026-06-01', comarca: 'Capcir' }),
     acte({ titol: 'música', categoria: 'Música', data_inici: '2026-06-02', data_fi: '2026-06-02', comarca: 'Vallespir' }),
@@ -110,10 +110,10 @@ test('nivell 2: categoria preferida per ordre de la llista; la resta no hi entra
     acte({ titol: 'conferència', categoria: 'Conferència', data_inici: '2026-06-03', data_fi: '2026-06-03', comarca: 'Conflent' })
   ];
   assert.deepEqual(titols(tria(llista)), ['patrimoni', 'música', 'conferència']);
-  assert.deepEqual(llista.map(seleccio.nivellDe), [3, 2, 2, 2]);
+  assert.deepEqual(llista.map(seleccio.nivellDe), [5, 4, 4, 4]);
 });
 
-test('nivell 3 mai: una plaça que els nivells 1 i 2 no omplen queda buida', function () {
+test('la resta, mai: una plaça que els altres nivells no omplen queda buida', function () {
   var llista = [
     acte({ titol: 'música', categoria: 'Música', comarca: 'Vallespir' }),
     acte({ titol: 'teatre', categoria: 'Teatre', comarca: 'Rosselló' }),
@@ -122,7 +122,7 @@ test('nivell 3 mai: una plaça que els nivells 1 i 2 no omplen queda buida', fun
     acte({ titol: 'sense categoria', categoria: '', comarca: 'Cerdanya' })
   ];
   assert.deepEqual(titols(tria(llista)).sort(), ['ball', 'música', 'teatre']);
-  // dos de nivell 2 i tres de nivell 3: menys de 3, res
+  // dos de categoria preferida i dos de la resta: menys de 3, res
   assert.deepEqual(tria(llista.slice(1)), []);
 });
 
@@ -135,7 +135,7 @@ test('a igualtat de nivell i categoria, el més proper en data (i després hora 
   assert.deepEqual(titols(tria(llista)), ['A', 'B', 'C']);
 });
 
-test('nivell 1: una organització preferida passa al davant, de qualsevol categoria', function () {
+test('organitzacions: una organització preferida passa al davant, de qualsevol categoria', function () {
   var llista = [
     acte({ titol: 'patrimoni', categoria: 'Patrimoni i tradicions', comarca: 'Rosselló', data_inici: '2026-06-02', data_fi: '2026-06-02' }),
     acte({ titol: 'òmnium', categoria: 'Taller', comarca: 'Vallespir', data_inici: '2026-06-06', data_fi: '2026-06-06',
@@ -143,7 +143,43 @@ test('nivell 1: una organització preferida passa al davant, de qualsevol catego
     acte({ titol: 'música', categoria: 'Música', comarca: 'Conflent' })
   ];
   assert.deepEqual(titols(tria(llista)), ['òmnium', 'patrimoni', 'música']);
-  assert.equal(seleccio.nivellDe(llista[1]), 1);
+  assert.equal(seleccio.nivellDe(llista[1]), 2);
+});
+
+test('nivells: destacat, organització, enviat per una entitat, categoria', function () {
+  var llista = [
+    acte({ titol: 'patrimoni', categoria: 'Patrimoni i tradicions', comarca: 'Rosselló', data_inici: '2026-06-01', data_fi: '2026-06-01' }),
+    acte({ titol: 'enviat', categoria: 'Taller', comarca: 'Conflent', origen: 'entitat' }),
+    acte({ titol: 'aire nou', categoria: 'Taller', comarca: 'Capcir', associacio: 'Aire Nou de Baó', origen: 'entitat' }),
+    acte({ titol: 'destacat', categoria: 'Cinema', comarca: 'Vallespir', destacat: 'si', data_inici: '2026-06-07', data_fi: '2026-06-07' })
+  ];
+  assert.deepEqual(titols(tria(llista)), ['destacat', 'aire nou', 'enviat', 'patrimoni']);
+  // una marca amb un valor inesperat no val res
+  assert.equal(seleccio.nivellDe(acte({ categoria: 'Taller', destacat: 'no', origen: 'adt66' })), 5);
+});
+
+test('destacats: sense sostre de comarca, però hi compten; i el cartell i la setmana manen igual', function () {
+  var llista = [
+    acte({ titol: 'd1', destacat: 'si', hora: '10:00' }),
+    acte({ titol: 'd2', destacat: 'si', hora: '11:00' }),
+    acte({ titol: 'd3', destacat: 'si', hora: '12:00' }),
+    acte({ titol: 'automàtic del Vallespir' }),
+    acte({ titol: 'automàtic del Conflent', comarca: 'Conflent' }),
+    acte({ titol: 'sense cartell', destacat: 'si', imatge_url: '' }),
+    acte({ titol: 'massa lluny', destacat: 'si', data_inici: '2026-06-08', data_fi: '2026-06-08' })
+  ];
+  assert.deepEqual(titols(tria(llista)), ['d1', 'd2', 'd3', 'automàtic del Conflent']);
+});
+
+test('actesPerDestacar: dues setmanes, amb cartell, de qualsevol categoria, en ordre de calendari', function () {
+  var llista = [
+    acte({ titol: 'avui + 13', data_inici: '2026-06-14', data_fi: '2026-06-14' }),
+    acte({ titol: 'avui + 14', data_inici: '2026-06-15', data_fi: '2026-06-15' }),
+    acte({ titol: 'cinema', categoria: 'Cinema' }),
+    acte({ titol: 'recurrent', periodicitat: 'cada dissabte' }),
+    acte({ titol: 'sense cartell', imatge_url: '' })
+  ];
+  assert.deepEqual(titols(seleccio.actesPerDestacar(llista, data(AVUI))), ['cinema', 'avui + 13']);
 });
 
 test('organitzacions: accents, majúscules, signes, articles i sigles', function () {

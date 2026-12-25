@@ -179,6 +179,7 @@ function creaFitxaFalsa(camps) {
   });
 
   fitxa.avis = avis;
+  fitxa.destaca = null;
   fitxa.botons = botons;
   fitxa.querySelectorAll = function (selector) {
     if (selector === '[data-camp]') {
@@ -192,6 +193,10 @@ function creaFitxaFalsa(camps) {
   fitxa.querySelector = function (selector) {
     if (selector === '[data-avis-fitxa]') {
       return avis;
+    }
+    // La casella de destacar: null si la prova no en posa cap a `destaca`.
+    if (selector === '[data-destaca]') {
+      return fitxa.destaca;
     }
     throw new Error('Selector no previst a la fitxa falsa: ' + selector);
   };
