@@ -130,9 +130,33 @@ test('la nota amb veredicte passa per filaSegura() sense cap canvi', async funct
 
 // --- El missatge i el criteri -----------------------------------------------
 
+// El missatge sencer d'una fila, tal com el llegeix el model: un bloc darrere
+// l'altre.
+function textDelMissatge(fila, criteri) {
+  return passada.construeixMissatge(fila, criteri)
+    .map(function (bloc) { return bloc.text; })
+    .join('');
+}
+
+test('el bloc que Anthropic desa és idèntic per a dues files diferents', function () {
+  var altra = filaFrancesa('EXPOSITION');
+  altra.municipi = 'Prada';
+  altra.imatge_url = 'https://res.cloudinary.com/x/image/upload/cartell.webp';
+  altra.descripcio_fr = 'Une autre description.';
+
+  var primer = passada.construeixMissatge(filaFrancesa('CONCERT'), 'criteri');
+  var segon = passada.construeixMissatge(altra, 'criteri');
+
+  assert.equal(primer.length, 2);
+  assert.deepEqual(primer[0], segon[0]);
+  assert.deepEqual(primer[0].cache_control, { type: 'ephemeral' });
+  assert.equal(primer[1].cache_control, undefined);
+  assert.notEqual(primer[1].text, segon[1].text);
+});
+
 test('el missatge porta el criteri sencer al davant i la fitxa amb el context', function () {
   var criteri = passada.llegeixCriteriEditorial(passada.RUTA_CRITERI_EDITORIAL);
-  var missatge = passada.construeixMissatge(filaFrancesa('CONCERT'), criteri);
+  var missatge = textDelMissatge(filaFrancesa('CONCERT'), criteri);
 
   assert.equal(missatge.indexOf('CRITERI:\n'), 0);
   assert.ok(missatge.indexOf(criteri) > 0);
@@ -148,7 +172,7 @@ test('el missatge porta el criteri sencer al davant i la fitxa amb el context', 
 test('IMATGE diu «sí» quan la fila porta imatge', function () {
   var fila = filaFrancesa('CONCERT');
   fila.imatge_url = 'https://res.cloudinary.com/x/image/upload/cartell.webp';
-  var missatge = passada.construeixMissatge(fila, 'criteri');
+  var missatge = textDelMissatge(fila, 'criteri');
   assert.ok(missatge.indexOf('IMATGE: sí') > missatge.indexOf('FITXA:'));
 });
 
