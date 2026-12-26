@@ -283,6 +283,33 @@ test('una resposta sense la llista: la crida falla, res a la cua, i en vermell',
   assert.equal(lector.passadaEnVermell(r.informe), true);
 });
 
+test('un article que el model no pot llegir deixa una fila de memòria; una fallada d’una estona, no', async function () {
+  async function passadaQueFalla(definitiu) {
+    var escrites = [];
+    var informe = await lector.llegeixFonts({
+      avui: AVUI, pausaMs: 0, fonts: [FONT], pendents: [],
+      baixa: function () { return Promise.resolve(CANAL); },
+      cridaClaude: function () {
+        var error = new Error('Claude ha respost amb codi 400. imatge');
+        error.definitiu = definitiu;
+        return Promise.reject(error);
+      },
+      escriu: function (files) { escrites = files; return Promise.resolve(); }
+    });
+    return { informe: informe, escrites: escrites };
+  }
+
+  var dolent = await passadaQueFalla(true);
+  assert.equal(dolent.escrites.length, 1);
+  assert.equal(dolent.escrites[0].titol, '');
+  assert.notEqual(dolent.escrites[0].font_url, '');
+  assert.match(dolent.escrites[0].nota_curador, /El model no ha pogut llegir l'article/);
+  assert.equal(lector.passadaEnVermell(dolent.informe), true);
+
+  var passatger = await passadaQueFalla(undefined);
+  assert.equal(passatger.escrites.length, 0);
+});
+
 test('cap article nou: en verd i sense crida', async function () {
   var r = await passada({ resposta: { esdeveniments: [] }, pendents: [filaDeLaCua('rebutjat', LINK_RIFLA)] });
   assert.equal(r.crides.length, 0);

@@ -442,6 +442,48 @@ test('adreça: sense cap filtre l’adreça queda neta', async function () {
   assert.deepEqual(p.adreces, ['/']);
 });
 
+test('adreça: un canvi de filtre en treu el salt de dia, i cap altra marca', async function () {
+  var p = await paginaAmbCerca('');
+  p.ctx.window.location.hash = '#d-2026-06-10';
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(p.adreces[0], '/?comarca=Vallespir');
+  p.ctx.window.location.hash = '#mapa';
+  pagina.triaComarca(p, '');
+  assert.equal(p.adreces[1], '/#mapa');
+});
+
+test('adreça: el botó enrere torna a posar els filtres de l’adreça; amb els mateixos, no repinta', async function () {
+  var p = await paginaAmbCerca('?comarca=Vallespir');
+  var sencera = titolsDeTotaLaLlista(p);
+  function enrere(cerca) {
+    p.ctx.window.location.search = cerca;
+    p.ctx.window.escoltes.popstate.forEach(function (funcio) { funcio(); });
+  }
+  var targeta = p.element('llista-esdeveniments').fills[0];
+  enrere('?comarca=Vallespir');
+  assert.equal(p.element('llista-esdeveniments').fills[0], targeta);
+
+  enrere('?categoria=M%C3%BAsica');
+  assert.deepEqual(comarquesActives(p), ['']);
+  assert.equal(p.element('selector-categoria').value, 'Música');
+  assert.notDeepEqual(titolsDeTotaLaLlista(p), sencera);
+  assert.deepEqual(p.adreces, []);
+});
+
+test('dates: tocar un altre filtre no reescriu un camp de data que ja diu el mateix', async function () {
+  var p = await paginaAmbCerca('');
+  var camp = p.element('data-des');
+  var escriptures = 0;
+  Object.defineProperty(camp, 'value', {
+    get: function () { return ''; }, // una data a mig teclejar val ''
+    set: function () { escriptures++; }
+  });
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(escriptures, 0);
+  p.element('boto-esborra-filtres').dispara('click');
+  assert.equal(escriptures, 1);
+});
+
 
 // --- La llista per dies, el recompte i «Esborra els filtres» (ENC-010) -------
 

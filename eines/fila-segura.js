@@ -106,6 +106,9 @@ var SOSTRE_ADRECA = 2000;
 
 var PATRO_DATA = /^\d{4}-\d{2}-\d{2}$/;
 
+// Una hora escrita com l'escriu la gent: «21:00», «9.30», «21h30», «21 h».
+var PATRO_HORA = /^(\d{1,2})(?:\s*[:.hH]\s*(\d{2})|\s*[hH])$/;
+
 // El tag d'ancoratge al davant de la nota, amb la forma que li dona
 // creaTagIdentificador() a eines/adt66-identificador.js.
 var PATRO_TAG_AL_DAVANT = /^\[ADT66 id: [^\s\]]+\]/;
@@ -132,6 +135,7 @@ function filaSegura(campsBruts, origen) {
 
   fila.data_inici = dataSegura(fila.data_inici, 'La data d\'inici', avisos);
   fila.data_fi = dataSegura(fila.data_fi, 'La data de fi', avisos);
+  fila.hora = horaSegura(fila.hora, avisos);
   fila.comarca = valorPermes(fila.comarca, COMARCA_VALUES);
   fila.categoria = valorPermes(fila.categoria, CATEGORIA_VALUES);
   fila.imatge_url = adrecaSegura(fila.imatge_url, 'El cartell', avisos);
@@ -221,6 +225,29 @@ function dataSegura(valor, quina, avisos) {
 
   avisos.push(quina + ' no tenia la forma AAAA-MM-DD i queda buida: poseu-la a mà.');
   return '';
+}
+
+// ------------------------------------------------------------
+// L'hora en la forma HH:MM. Una que no s'entén no es buida: el formulari no
+// té arxiu, i «de 10 a 12» encara diu alguna cosa al curador. Es deixa tal com
+// ha arribat, amb un avís, i curador.js no la deixa publicar així.
+// ------------------------------------------------------------
+function horaSegura(valor, avisos) {
+  if (valor === '') {
+    return '';
+  }
+
+  var trobat = PATRO_HORA.exec(valor);
+  if (trobat !== null) {
+    var hores = Number(trobat[1]);
+    var minuts = Number(trobat[2] || '0');
+    if (hores <= 23 && minuts <= 59) {
+      return String(hores).padStart(2, '0') + ':' + String(minuts).padStart(2, '0');
+    }
+  }
+
+  avisos.push('L\'hora no té la forma HH:MM: corregiu-la, o deixeu-la buida.');
+  return valor;
 }
 
 // ------------------------------------------------------------

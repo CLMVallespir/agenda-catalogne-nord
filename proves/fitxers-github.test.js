@@ -176,6 +176,13 @@ test('canviar: el missatge pot ser una funció, i es crida després de transform
   assert.deepEqual(diposit.missatges, ['Tard']);
 });
 
+test('canviar: un títol d’un tercer no esmenta ningú ni tanca res a GitHub', async function (t) {
+  var diposit = githubFals(t, [], []);
+  await fitxers.canviaFitxerGitHub('pendents.json', afegeix('X'),
+    'Publica Concert @cobla, closes #12 · Any #1', configuracio());
+  assert.deepEqual(diposit.missatges, ['Publica Concert @ cobla, closes # 12 · Any # 1']);
+});
+
 test('canviar: en conflicte de sha, torna a llegir i no perd el que ha escrit l’altre', async function (t) {
   var diposit = githubFals(t, [{ titol: 'A' }], [null, { abans: function (d) {
     d.canvia([{ titol: 'Altre' }, { titol: 'A' }]);

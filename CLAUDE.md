@@ -91,8 +91,7 @@ Públic: la ciutadania nord-catalana en general. To: obert, cultural, acollidor 
   dependències). Viuen a `proves/` i s'executen una per una:
   `node --test proves/<nom>.test.js`. La majoria de mòduls d'`eines/` porten
   també una bateria pròpia (`node eines/<nom>.js`), però **no executis mai la
-  carpeta sencera**: `eines/adt66-sincronitza.js` i `eines/proves-7bis.js` baixen
-  el flux.
+  carpeta sencera**: `eines/adt66-sincronitza.js` baixa el flux.
   Un fitxer de `proves/` que fa `require` d'un mòdul d'`eines/` no pot dur al nom
   el nom de cap mòdul d'`eines/`: les guardes de les bateries miren
   `process.argv[1]` per subcadena i s'engegarien. `proves/passada-action.test.js`
@@ -120,7 +119,7 @@ Públic: la ciutadania nord-catalana en general. To: obert, cultural, acollidor 
   `worker/worker-concatenat.js` a l'editor del tauler de Cloudflare. És un fitxer
   generat: `postal-mime.js` sense el seu `export`, un bàner, i `worker/worker.js`
   sense l'`import`. Es toca `worker.js`, es regenera el concatenat al mateix
-  commit i s'enganxa sencer; mai al revés. Abans d'enganxar-lo,
+  commit (`node eines/genera-worker-concatenat.js`) i s'enganxa sencer; mai al revés. Abans d'enganxar-lo,
   `node eines/verifica-worker-concatenat.js` i
   `node eines/verifica-copies-worker.js` (les còpies literals de mòduls de Node
   que porta el Worker) han de sortir en verd. El Git Build
@@ -152,7 +151,9 @@ descriu la fila i no surt mai de la cua.
 4. `data_fi` — `YYYY-MM-DD`; igual a `data_inici` si és d'un sol dia.
     Mai anterior a `data_inici` (D-05): a l'ADT66 no es pot produir; a les portes
     manuals el Worker ho avisa a `nota_curador`.
-5. `hora` — `HH:MM` 24 h; buit si tot el dia o desconegut
+5. `hora` — `HH:MM` 24 h; buit si tot el dia o desconegut. A les portes,
+    `horaSegura()` hi porta «21h30» o «9:30»; el que no s'entén es queda amb un
+    avís, i el curador no publica res que no sigui `HH:MM` o buit
 6. `lloc` — nom del local
 7. `municipi` — poble, en forma catalana quan es coneix (Perpinyà, Prada, Ceret)
 8. `comarca` — una de les 5 exactes, si no `""`
@@ -197,7 +198,7 @@ Regles de què depèn el codi:
 - **La fila d'una porta surt per `filaSegura(campsBruts, origen)`**
   (`eines/fila-segura.js`): els divuit camps en ordre i tots cadenes, un sostre
   de caràcters per camp de text (amb avís si talla), el títol en una sola línia
-  (va al missatge dels commits), dates `AAAA-MM-DD` o `""` amb avís, les dues
+  (va al missatge dels commits), dates `AAAA-MM-DD` o `""` amb avís, l'hora `HH:MM`, les dues
   llistes, adreces http(s), `id`/`estat`/`data_entrada` del sistema, i cap
   claudàtor a `nota_curador` fora del tag `[ADT66 id: …]` del davant. Només
   sanitza: no decideix res d'entrar (D-04). Es crida a la porta, **abans de cap
@@ -302,7 +303,7 @@ Justificació completa: `NOTES.md` §5.2.
 
 ## 4 bis. On viu l'enum — la llista completa
 
-**Un valor nou de `comarca` o de `categoria` s'ha d'afegir als dotze llocs de la
+**Un valor nou de `comarca` o de `categoria` s'ha d'afegir als deu llocs de la
 taula el mateix dia**, o el sistema el buida sol: `valorPermes()` retorna `""`
 per a tot el que no és a la seva llista, i tant `curador.html` com el Worker el
 criden en desar.
@@ -321,9 +322,9 @@ prompt del Worker que hagi deixat de ser literal. **Executa'l sempre que toquis
 un enum, i abans de desplegar el Worker.** El germà per al joc de camps és
 `node eines/verifica-camps.js`.
 
-`node eines/verifica-enum.js` llista les dotze còpies vives (vuit fitxers: prompt mestre, Worker i
-el seu concatenat, `app.js`, `curador.js`, `eines/dedup-esdeveniments.js`, `eines/fila-segura.js`,
-`_local/prova-local.html`) i les compara.
+`node eines/verifica-enum.js` llista les deu còpies vives (set fitxers: prompt mestre, Worker i
+el seu concatenat, `app.js`, `curador-fitxa.js`, `eines/dedup-esdeveniments.js`,
+`eines/fila-segura.js`) i les compara.
 
 **Els dos documents que també l'escriuen** i que queden desfasats si no es
 toquen: aquest fitxer (§4) i `docs/pas-5-typebot-questionari.md`.
@@ -475,10 +476,11 @@ i no toca cap dada, D-24.)
 **Quant pot entrar (D-09) — un sostre per context, i cap criteri:**
 
 - **Al Worker, `admetEntrada()`** (`eines/admet-entrada.js`, en còpia literal
-  com `filaSegura()`): 20 files per dia entre correu i formulari, i 20 000
-  caràcters de cada correu al model. Les dues portes llegeixen la cua i
+  com `filaSegura()`): 20 files per dia entre correu i formulari (les dels
+  webs de les entitats no hi compten), i 20 000 caràcters de cada correu al model. Les dues portes llegeixen la cua i
   decideixen **abans** de cridar Claude (`decideixAdmissio()`); un correu no
-  admès és igualment a l'arxiu, el formulari respon 429.
+  admès és igualment a l'arxiu i deixa a la cua un avís, un de sol per dia; el
+  formulari respon 429.
 - **A l'Action**, el pressupost de crides és també el sostre de files: només
   s'encua el que Claude ha traduït. La baixada del flux té un minut i 20 MB
   (`textAmbSostre()`), i cada crida a Claude, dos minuts. La traducció plega als
@@ -508,7 +510,8 @@ Detall i per què l'Action no trenca el §3: `NOTES.md` §2.
 darrers 45 dies (`FINESTRA_DIES`), cinc per canal com a molt, que cap fila de
 `pendents.json`, de cap estat, no porti a `font_url`: aquesta és tota la memòria.
 Un acte per fila per `filaSegura(…, 'entitat')`; un article sense cap acte deixa una
-fila buida amb l'adreça, que el curador rebutja i fa de memòria; un acte passat no
+fila buida amb l'adreça, que el curador rebutja i fa de memòria (igual si el model
+no el pot llegir mai: `errorDefinitiu()`, i el run surt en vermell); un acte passat no
 s'encua. El cartell va tal qual a `imatge_url` i el curador el copia en publicar
 (D-07). En sec també crida Claude i no escriu res.
 
@@ -545,6 +548,11 @@ Tot el que és al repositori (web públic, curador, Worker, prompts, `docs/`) é
   Web Analytics, D-11): **cap codi en línia** ni cap atribut `on…=`; el codi va a un `.js`. La del
   curador només deixa parlar amb `api.github.com` i `api.cloudinary.com`, i la pàgina no arrenca
   dins d'un marc (`estaDinsDUnMarc()`).
+- **La fitxa d'un acte al curador és una de sola,** `creaFitxaDActe()` a `curador-fitxa.js`, per publicar
+  i per corregir; `curador.js` hi posa els botons i els avisos. Abans d'escriure, totes dues passen
+  per `errorPerPublicar()` (`curador-cua.js`).
+- **Un filtre del web públic només es canvia amb `canviaFiltres()`** (`app.js`): estat, controls, adreça i
+  pintat, sempre junts. La CSP d'`index.html` només deixa imatges pròpies i de Cloudinary (D-07).
 - **`url-segura.js`** és la regla única de quines adreces poden anar a un enllaç (`http:` o `https:`);
   el Worker en porta una còpia literal.
 - **`img/_disseny/` comença amb `_` a posta:** Pages no publica aquestes carpetes, i els `.dc.html`

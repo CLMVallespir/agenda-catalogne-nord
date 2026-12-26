@@ -6875,30 +6875,16 @@ class PostalMime {
 // worker.js. Si concatenes aquest fitxer dins worker.js, esborra-la.
 // ------------------------------------------------------------
 
-// ============================================================
+
 // ============================================================
 //
 //   FI DE LA DEPENDÈNCIA VENDORITZADA — COMENÇA EL WORKER
 //
-//   Tot el que hi ha a SOBRE d'aquesta línia és postal-mime
-//   4.2.1, copiat tal qual de worker/postal-mime.js (CLAUDE.md
-//   §3). No l'editis: si algun dia cal actualitzar-lo, es torna
-//   a generar aquest fitxer sencer, no es pedaça aquí.
+//   Tot el que hi ha a SOBRE d'aquesta línia és worker/postal-mime.js
+//   copiat tal qual (CLAUDE.md §3), i tot el de SOTA, worker/worker.js.
+//   No editis aquest fitxer: es genera amb
+//   `node eines/genera-worker-concatenat.js`.
 //
-//   Tot el que hi ha a SOTA és worker/worker.js, idèntic llevat
-//   de tres línies: se n'ha tret l'`import PostalMime from
-//   './postal-mime.js'` i les dues línies en blanc que l'envolten.
-//   L'import no cal perquè la classe ja és definida més amunt, al
-//   mateix fitxer. Ho comprova eines/verifica-worker-concatenat.js.
-//
-//   AQUEST FITXER ÉS EL QUE S'ENGANXA AL TAULER DE CLOUDFLARE.
-//   És generat, no escrit a mà: no és la font de veritat. Els
-//   canvis es fan a worker/worker.js i després es torna a
-//   generar aquest.
-//
-// ============================================================
-// ============================================================
-
 // ============================================================
 
 // ============================================================
@@ -7029,6 +7015,10 @@ var TEMPS_MAXIM_GITHUB_MS = 15000;
 
 // --- El correu que no es pot acceptar: el que llegeix el remitent ---
 var TEXT_REBUIG = 'L\'agenda no ha pogut acceptar aquest correu; torna a enviar-lo més tard. · L\'agenda n\'a pas pu accepter ce message ; merci de le renvoyer plus tard.';
+
+// El començament de l'avís que queda a la cua el dia que el sostre de D-09
+// tanca la porta. També és el que diu si l'avís d'avui ja hi és.
+var AVIS_PORTA_TANCADA = 'La porta del correu s\'ha tancat per avui: ja hi han entrat massa files';
 
 // --- L'API de Claude (Anthropic) ---
 // Es paga amb el crèdit mensual de l'organització, que ha de tenir un límit de despesa a la consola:
@@ -7511,12 +7501,38 @@ async function deixaAvisALaCua(avis, env) {
   try {
     var decisio = await decideixAdmissio('', env.GITHUB_TOKEN);
     if (!decisio.admesa) {
-      console.log('deixaAvisALaCua(): sense avís: ' + decisio.motiu);
+      console.log('deixaAvisALaCua(): sense avís propi: ' + decisio.motiu);
+      await avisaPortaTancada(decisio, env);
       return;
     }
     await afegeixAPendents([fila], env.GITHUB_TOKEN, 'correu');
   } catch (error) {
     console.log('deixaAvisALaCua(): l\'avís tampoc no s\'ha pogut escriure: ' + error.message);
+  }
+}
+
+// ------------------------------------------------------------
+// Diu al curador, un sol cop al dia, que el sostre de D-09 ha tancat la porta i
+// que hi ha correus que només són a l'arxiu. Una fila i prou: una riuada no ha
+// d'omplir la cua per aquí. No llança mai i no torna res.
+// ------------------------------------------------------------
+async function avisaPortaTancada(decisio, env) {
+  var avui = new Date().toISOString().slice(0, 10);
+  for (var i = 0; i < decisio.cua.length; i++) {
+    var vella = decisio.cua[i] || {};
+    if (String(vella.data_entrada).slice(0, 10) === avui &&
+        String(vella.nota_curador).indexOf(AVIS_PORTA_TANCADA) === 0) {
+      return;
+    }
+  }
+
+  var fila = filaSegura(construeixFila({}, ''), 'correu');
+  afegeixNota(fila, AVIS_PORTA_TANCADA + ' (' + MAX_FILES_PORTES_PER_DIA +
+    ' files). Els correus que arribin fins demà només són a l\'arxiu: mira\'ls allà.');
+  try {
+    await afegeixAPendents([fila], env.GITHUB_TOKEN, 'correu');
+  } catch (error) {
+    console.log('avisaPortaTancada(): no he pogut escriure l\'avís: ' + error.message);
   }
 }
 
@@ -7557,6 +7573,7 @@ async function processaCorreu(correu, env, arxivat) {
   var decisio = await decideixAdmissio(textCorreu, env.GITHUB_TOKEN);
   if (decisio.admesa === false) {
     console.log('processaCorreu(): no admès: ' + decisio.motiu + ' Sense fila.');
+    await avisaPortaTancada(decisio, env);
     return false;
   }
 
@@ -7566,7 +7583,9 @@ async function processaCorreu(correu, env, arxivat) {
   // orfes a Cloudinary: és el preu acceptat.
   var urlsCartells = await pujaCartells(adjunts, env.CLOUDINARY_CLOUD_NAME);
 
-  var avui = new Date().toISOString().slice(0, 10);
+  // L'avui de París i no el d'UTC: entre mitjanit i les dues, «dissabte» o
+  // «demà» caurien un dia abans.
+  var avui = dataDeParis(new Date());
   var resposta = await demanaExtraccioClaude(decisio.text, urlsCartells, env.ANTHROPIC_API_KEY, avui);
   var elements = elementsDeLaResposta(resposta);
 
@@ -8616,6 +8635,9 @@ var SOSTRE_ADRECA = 2000;
 
 var PATRO_DATA = /^\d{4}-\d{2}-\d{2}$/;
 
+// Una hora escrita com l'escriu la gent: «21:00», «9.30», «21h30», «21 h».
+var PATRO_HORA = /^(\d{1,2})(?:\s*[:.hH]\s*(\d{2})|\s*[hH])$/;
+
 // El tag d'ancoratge al davant de la nota, amb la forma que li dona
 // creaTagIdentificador() a eines/adt66-identificador.js.
 var PATRO_TAG_AL_DAVANT = /^\[ADT66 id: [^\s\]]+\]/;
@@ -8639,6 +8661,7 @@ function filaSegura(campsBruts, origen) {
 
   fila.data_inici = dataSegura(fila.data_inici, 'La data d\'inici', avisos);
   fila.data_fi = dataSegura(fila.data_fi, 'La data de fi', avisos);
+  fila.hora = horaSegura(fila.hora, avisos);
   fila.comarca = valorPermes(fila.comarca, COMARCA_VALUES);
   fila.categoria = valorPermes(fila.categoria, CATEGORIA_VALUES);
   fila.imatge_url = adrecaSegura(fila.imatge_url, 'El cartell', avisos);
@@ -8716,6 +8739,29 @@ function dataSegura(valor, quina, avisos) {
 
   avisos.push(quina + ' no tenia la forma AAAA-MM-DD i queda buida: poseu-la a mà.');
   return '';
+}
+
+// ------------------------------------------------------------
+// L'hora en la forma HH:MM. Una que no s'entén no es buida: el formulari no
+// té arxiu, i «de 10 a 12» encara diu alguna cosa al curador. Es deixa tal com
+// ha arribat, amb un avís, i curador.js no la deixa publicar així.
+// ------------------------------------------------------------
+function horaSegura(valor, avisos) {
+  if (valor === '') {
+    return '';
+  }
+
+  var trobat = PATRO_HORA.exec(valor);
+  if (trobat !== null) {
+    var hores = Number(trobat[1]);
+    var minuts = Number(trobat[2] || '0');
+    if (hores <= 23 && minuts <= 59) {
+      return String(hores).padStart(2, '0') + ':' + String(minuts).padStart(2, '0');
+    }
+  }
+
+  avisos.push('L\'hora no té la forma HH:MM: corregiu-la, o deixeu-la buida.');
+  return valor;
 }
 
 // ------------------------------------------------------------
@@ -8844,7 +8890,8 @@ function admetEntrada(text, filesAvui) {
 
 // ------------------------------------------------------------
 // Quantes files de la cua han entrat avui per les portes manuals: data_entrada
-// d'avui (AAAA-MM-DD en UTC, com la marca ISO) i cap tag de l'ADT66 al davant.
+// d'avui (AAAA-MM-DD en UTC, com la marca ISO), cap tag de l'ADT66 al davant i
+// cap `font_url`: les files dels webs de les entitats (D-20) no compten.
 // ------------------------------------------------------------
 function filesDeLesPortesDAvui(cua, avui) {
   var quantes = 0;
@@ -8853,7 +8900,8 @@ function filesDeLesPortesDAvui(cua, avui) {
     var fila = cua[i] || {};
     var entrada = typeof fila.data_entrada === 'string' ? fila.data_entrada : '';
     var nota = typeof fila.nota_curador === 'string' ? fila.nota_curador : '';
-    if (entrada.slice(0, 10) === avui && nota.indexOf(MARCA_ADT66) !== 0) {
+    var font = typeof fila.font_url === 'string' ? fila.font_url : '';
+    if (entrada.slice(0, 10) === avui && nota.indexOf(MARCA_ADT66) !== 0 && font === '') {
       quantes++;
     }
   }
@@ -9185,7 +9233,7 @@ async function llegeixUnCop(nomFitxer, config) {
 async function escriuUnCop(nomFitxer, text, sha, missatge, config) {
   var url = 'https://api.github.com/repos/' + config.repositori + '/contents/' + nomFitxer;
   var cos = {
-    message: missatge,
+    message: senseMencions(missatge),
     content: codificaBase64(text),
     sha: sha,
     branch: config.branca
@@ -9197,6 +9245,15 @@ async function escriuUnCop(nomFitxer, text, sha, missatge, config) {
     return resposta.content.sha;
   }
   return '';
+}
+
+// ------------------------------------------------------------
+// El missatge d'un commit sense mencions ni referències de GitHub. Hi van
+// títols d'actes escrits per tercers, i GitHub llegeix «@nom» com un avís a una
+// persona i «closes #12» com l'ordre de tancar-ho. Un espai ho desfà.
+// ------------------------------------------------------------
+function senseMencions(missatge) {
+  return missatge.replace(/([@#])(?=[A-Za-z0-9])/g, '$1 ');
 }
 
 // ------------------------------------------------------------

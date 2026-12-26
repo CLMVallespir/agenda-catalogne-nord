@@ -13,11 +13,11 @@
 // ON ES FA SERVIR, a les dues bandes:
 //   a l'entrada   eines/mapeja-adt66.js buida l'adreça que no passa, amb un
 //                 avís a nota_curador
-//   a la sortida  app.js, prova-local.html i curador.html no fan cap enllaç
+//   a la sortida  app.js i curador-fitxa.js no fan cap enllaç
 //                 amb una adreça que no passa, vingui d'on vingui
 //
-// El Worker no la fa servir: no posa mai cap `font_url`, i la seva
-// `imatge_url` ja ha de començar per https://res.cloudinary.com/<cloud>/.
+// El Worker en porta una còpia literal (eines/verifica-copies-worker.js), per
+// a filaSegura().
 //
 // Els dos camins de càrrega són el mateix fitxer, com a `curador-cua.js`:
 //   navegador   <script src="url-segura.js"> abans del codi que la crida

@@ -55,6 +55,7 @@ var TEMPS_MAXIM_CLAUDE_MS = 120000;
 //              gastat, també si la resposta després no serveix
 //
 // Llança si la crida falla o si la resposta no és un objecte JSON llegible.
+// L'error porta `definitiu` = cert si la mateixa petició tornaria a fallar.
 //
 // AMB PENSAMENT, I A ESFORÇ ALT. Sense pensar (la primera prova, del 23
 // d'octubre de 2026), Haiku saltava les regles del prompt en 15 de 19 files. El
@@ -88,12 +89,27 @@ async function demanaAClaude(peticio) {
 
   if (!resposta.ok) {
     var detall = await resposta.text();
-    throw new Error('Claude ha respost amb codi ' + resposta.status + '. ' + detall);
+    var motiu = 'Claude ha respost amb codi ' + resposta.status + '. ' + detall;
+    // Un 400 o un 413 és culpa d'aquesta petició (una imatge que no es pot
+    // baixar, massa text), llevat del 400 que vol dir quota.
+    if ((resposta.status === 400 || resposta.status === 413) && !esDeQuota(motiu)) {
+      throw errorDefinitiu(motiu);
+    }
+    throw new Error(motiu);
   }
 
   var dades = await resposta.json();
   sumaTokens(peticio.tokens, dades.usage);
   return analitzaJson(textDeLaResposta(dades));
+}
+
+// ------------------------------------------------------------
+// Un Error que no val la pena de reintentar: la petició mateixa no va bé.
+// ------------------------------------------------------------
+function errorDefinitiu(text) {
+  var error = new Error(text);
+  error.definitiu = true;
+  return error;
 }
 
 // ------------------------------------------------------------
@@ -134,11 +150,11 @@ function descriuTokens(tokens) {
 // ------------------------------------------------------------
 function textDeLaResposta(dades) {
   if (dades.stop_reason === 'max_tokens') {
-    throw new Error('la resposta de Claude s\'ha tallat (max_tokens): apuja CLAUDE_MAX_TOKENS.');
+    throw errorDefinitiu('la resposta de Claude s\'ha tallat (max_tokens): apuja CLAUDE_MAX_TOKENS.');
   }
 
   if (dades.stop_reason === 'refusal') {
-    throw new Error('Claude ha declinat la petició (stop_reason: refusal).');
+    throw errorDefinitiu('Claude ha declinat la petició (stop_reason: refusal).');
   }
 
   var blocs = Array.isArray(dades.content) ? dades.content : [];

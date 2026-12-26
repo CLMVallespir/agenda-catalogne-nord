@@ -96,7 +96,7 @@ function ElementFals(etiqueta) {
   this.atributs = {};
   this.classes = [];
   this.textContent = '';
-  this.innerHTML = '';
+  this.htmlPropi = '';
   this.valorDelCamp = '';
   this.hidden = false;
   this.disabled = false;
@@ -155,6 +155,17 @@ Object.defineProperty(ElementFals.prototype, 'value', {
   }
 });
 
+// Posar innerHTML treu els fills que hi havia, com al navegador.
+Object.defineProperty(ElementFals.prototype, 'innerHTML', {
+  get: function () {
+    return this.htmlPropi;
+  },
+  set: function (html) {
+    this.htmlPropi = html;
+    this.fills = [];
+  }
+});
+
 ElementFals.prototype.appendChild = function (fill) {
   this.fills.push(fill);
   return fill;
@@ -181,11 +192,47 @@ ElementFals.prototype.clica = function () {
 ElementFals.prototype.remove = function () {
   this.retirat = true;
 };
-ElementFals.prototype.querySelectorAll = function () {
-  return [];
+// Els descendents que compleixen un selector: `.classe`, `[atribut]` o
+// `[atribut="valor"]`, sols o encadenats amb un espai («.accions .boto»).
+ElementFals.prototype.querySelectorAll = function (selector) {
+  var peces = selector.split(' ');
+  var trobats = [this];
+  peces.forEach(function (peca) {
+    var seguents = [];
+    trobats.forEach(function (element) {
+      element.recorre(function (fill) {
+        if (fill.compleix(peca) && seguents.indexOf(fill) === -1) {
+          seguents.push(fill);
+        }
+      });
+    });
+    trobats = seguents;
+  });
+  return trobats;
 };
-ElementFals.prototype.querySelector = function () {
-  return null;
+ElementFals.prototype.querySelector = function (selector) {
+  return this.querySelectorAll(selector)[0] || null;
+};
+// Crida `feina` amb cada descendent viu, de dalt a baix.
+ElementFals.prototype.recorre = function (feina) {
+  this.fills.forEach(function (fill) {
+    if (!fill.retirat) {
+      feina(fill);
+      fill.recorre(feina);
+    }
+  });
+};
+// Diu si l'element compleix un selector d'una sola peça.
+ElementFals.prototype.compleix = function (peca) {
+  if (peca.charAt(0) === '.') {
+    return this.classes.indexOf(peca.slice(1)) !== -1;
+  }
+  var atribut = /^\[([\w-]+)(?:="([^"]*)")?\]$/.exec(peca);
+  if (atribut === null) {
+    throw new Error('Selector no previst: ' + peca);
+  }
+  var valor = this.getAttribute(atribut[1]);
+  return valor !== null && (atribut[2] === undefined || valor === atribut[2]);
 };
 
 // Una fitxa feta a mà, amb el que `publica()` i `rebutja()` li demanen:

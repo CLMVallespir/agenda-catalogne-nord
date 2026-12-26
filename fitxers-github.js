@@ -245,7 +245,7 @@ async function llegeixUnCop(nomFitxer, config) {
 async function escriuUnCop(nomFitxer, text, sha, missatge, config) {
   var url = 'https://api.github.com/repos/' + config.repositori + '/contents/' + nomFitxer;
   var cos = {
-    message: missatge,
+    message: senseMencions(missatge),
     content: codificaBase64(text),
     sha: sha,
     branch: config.branca
@@ -257,6 +257,15 @@ async function escriuUnCop(nomFitxer, text, sha, missatge, config) {
     return resposta.content.sha;
   }
   return '';
+}
+
+// ------------------------------------------------------------
+// El missatge d'un commit sense mencions ni referències de GitHub. Hi van
+// títols d'actes escrits per tercers, i GitHub llegeix «@nom» com un avís a una
+// persona i «closes #12» com l'ordre de tancar-ho. Un espai ho desfà.
+// ------------------------------------------------------------
+function senseMencions(missatge) {
+  return missatge.replace(/([@#])(?=[A-Za-z0-9])/g, '$1 ');
 }
 
 // ------------------------------------------------------------

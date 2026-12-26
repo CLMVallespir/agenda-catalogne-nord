@@ -46,11 +46,24 @@ test('el mòdul exporta exactament el que la pàgina veu com a globals', async f
     'DIES_AVIS_FI', 'DIES_QUE_DUREN', 'JA_NO_ES_PUBLICAT', 'JA_NO_HI_ES', 'JA_PUBLICAT',
     'MESOS_ALLARGADA', 'TAG_ADT66', 'actesQueDuren', 'afegeixAPublicats', 'ambMarquesDeTria', 'avisDeFinal', 'combinaTransformacions',
     'creaFilaPublicada', 'darrerDiaDeLActe', 'datesAllargades', 'diesFinsAlFinal', 'errorDeDates',
-    'esActeQueDura', 'esCaducada', 'esData', 'esDelNostreCloudinary', 'esRecurrentSenseDates',
+    'errorPerPublicar', 'esActeQueDura', 'esCaducada', 'esData', 'esDelNostreCloudinary', 'esRecurrentSenseDates',
     'filesPendents', 'idJaPublicat', 'marcaRebutjadaALaCua', 'missatgeDeLot',
     'podaEventsPassats', 'substitueixPerPublicada', 'substitueixPublicat', 'sumaMesos', 'treuDeLaCua',
     'treuPublicat', 'trobaIndex', 'variantsDeCartell', 'veDUnaEntitat'
   ]);
+});
+
+test('errorPerPublicar: dates que existeixen, hora HH:MM o buida, i cap acte passat', function () {
+  var avui = '2026-10-29';
+  var bo = { data_inici: '2026-10-29', data_fi: '2026-10-29', hora: '' };
+  function amb(canvis) { return cua.errorPerPublicar(Object.assign({}, bo, canvis), avui); }
+  assert.equal(amb({}), '');
+  assert.equal(amb({ hora: '09:05' }), '');
+  assert.match(amb({ hora: '9h' }), /HH:MM/);
+  assert.match(amb({ hora: '24:10' }), /HH:MM/);
+  assert.match(amb({ data_fi: '2027-02-29' }), /no existeix/);
+  assert.equal(amb({ data_fi: '2028-02-29' }), '');
+  assert.match(amb({ data_inici: '2026-10-28', data_fi: '2026-10-28' }), /ja ha passat/);
 });
 
 test('esCaducada: l’últim dia és data_fi, o data_inici si és buida; avui encara no ha passat', function () {

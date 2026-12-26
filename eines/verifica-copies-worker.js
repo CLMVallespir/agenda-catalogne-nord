@@ -49,9 +49,9 @@ var COPIES = [
   {
     original: 'eines/fila-segura.js',
     noms: [
-      'CAMPS', 'SOSTRES', 'SOSTRE_ADRECA', 'PATRO_DATA', 'PATRO_TAG_AL_DAVANT',
+      'CAMPS', 'SOSTRES', 'SOSTRE_ADRECA', 'PATRO_DATA', 'PATRO_HORA', 'PATRO_TAG_AL_DAVANT',
       'filaSegura', 'textDelCamp', 'tallaAlsSostres', 'talla', 'dataSegura',
-      'adrecaSegura', 'notaSenseTagsFalsos', 'ajuntaAvisos',
+      'horaSegura', 'adrecaSegura', 'notaSenseTagsFalsos', 'ajuntaAvisos',
       'valorPermes', 'creaId'
     ]
   },
@@ -75,7 +75,7 @@ var COPIES = [
     noms: [
       'llegeixFitxerGitHub', 'canviaFitxerGitHub', 'ambReintents',
       'esConflicteDeSha', 'esFalladaPassatgera', 'pausa', 'versioRecordada',
-      'recordaVersio', 'oblidaVersio', 'llegeixUnCop', 'escriuUnCop',
+      'recordaVersio', 'oblidaVersio', 'llegeixUnCop', 'escriuUnCop', 'senseMencions',
       'demanaAGitHub', 'errorDeGitHub', 'capcaleresGitHub', 'textDelFitxer',
       'codificaBase64', 'descodificaBase64'
     ]

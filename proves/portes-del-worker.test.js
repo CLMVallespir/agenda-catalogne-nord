@@ -382,17 +382,39 @@ function filesManualsDAvui(quantes) {
 
 var MAX_FILES = require('../eines/admet-entrada.js').MAX_FILES_PORTES_PER_DIA;
 
-test('correu: al sostre del dia no es crida Claude ni s’escriu res, i és arxivat', async function (t) {
+test('correu: al sostre del dia no es crida Claude, és arxivat, i la cua ho diu un sol cop', async function (t) {
   var registre = simulaServeis(t, { cua: filesManualsDAvui(MAX_FILES), extraccio: extraccio() });
   var worker = await carregaWorker();
   var missatge = correu('Concert', 'Concert de la cobla.');
 
   await worker.email(missatge, entorn(), {});
 
+
   assert.equal(missatge.reenviat, true);
-  assert.equal(registre.lectures, 1);
   assert.equal(registre.claude, 0);
+  assert.equal(registre.escriptures.length, 1);
+  var ambAvis = registre.escriptures[0].dades;
+  assert.equal(ambAvis.length, MAX_FILES + 1);
+  assert.match(ambAvis[0].nota_curador, /^La porta del correu s'ha tancat per avui.*només són a l'arxiu/);
+
+  // Amb l'avís ja a la cua, el correu següent no n'hi posa cap més.
+  t.mock.restoreAll();
+  registre = simulaServeis(t, { cua: ambAvis, extraccio: extraccio() });
+  await worker.email(correu('Un altre', 'Un altre concert.'), entorn(), {});
   assert.equal(registre.escriptures.length, 0);
+});
+
+test('correu: les files dels webs de les entitats no compten al sostre', async function (t) {
+  var cua = filesManualsDAvui(MAX_FILES).map(function (fila) {
+    fila.font_url = 'https://www.example.org/article';
+    return fila;
+  });
+  var registre = simulaServeis(t, { cua: cua, extraccio: extraccio() });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Concert', 'Concert de la cobla.'), entorn(), {});
+
+  assert.equal(registre.claude, 1);
 });
 
 test('correu: les files de l’ADT66 d’avui no compten al sostre', async function (t) {
@@ -669,7 +691,7 @@ test('correu: sense text però amb un cartell, queda un avís; buit del tot, res
   assert.match(registre.escriptures[0].dades[0].nota_curador, /no porta cap text, només adjunts\).*«\(sense assumpte\)»/);
 });
 
-test('correu: al sostre del dia, un correu trencat no hi deixa cap avís', async function (t) {
+test('correu: al sostre del dia, un correu trencat hi deixa l’avís de la porta i no el seu', async function (t) {
   var registre = simulaServeis(t, { cua: filesManualsDAvui(MAX_FILES), extraccio: extraccio() });
   var worker = await carregaWorker();
   var missatge = correuAmbAdjunts('Cartell', '', [{ nom: 'cartell.jpg', tipus: 'image/jpeg' }]);
@@ -677,7 +699,19 @@ test('correu: al sostre del dia, un correu trencat no hi deixa cap avís', async
   await worker.email(missatge, entorn(), {});
 
   assert.equal(missatge.reenviat, true);
-  assert.equal(registre.escriptures.length, 0);
+  assert.equal(registre.escriptures.length, 1);
+  assert.match(registre.escriptures[0].dades[0].nota_curador, /^La porta del correu/);
+});
+
+test('correu: el model rep l’avui de París, també passada la mitjanit', async function (t) {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-07-10T22:30:00Z') });
+  var registre = simulaServeis(t, { cua: [], extraccio: extraccio() });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Concert', 'Concert demà.'), entorn(), {});
+
+  assert.match(registre.textAClaude, /2026-07-11/);
+  assert.doesNotMatch(registre.textAClaude, /2026-07-10/);
 });
 
 test('correu: un HTML ple de «<» o d’estils sense tancar no encalla el Worker', async function (t) {

@@ -37,9 +37,8 @@
 //
 // EL QUE AQUEST GUIÓ NO MIRA, i queda dit perquè no s'hi confiï de més:
 //
-//   - Les files de prova en línia de `prova-local.html` i els fitxers de
-//     dades (`events.json`, `pendents.json`, `events-exemple.json`): són
-//     dades, no esquemes. Una fila a qui li falti un camp es comporta com si
+//   - Els fitxers de dades (`events.json`, `pendents.json`,
+//     `events-exemple.json`): són dades, no esquemes. Una fila a qui li falti un camp es comporta com si
 //     el tingués buit.
 //   - Els numerals escrits en prosa dins dels comentaris («els disset
 //     camps»). Sí que es mira, en canvi, el numeral del prompt («aquestes 16
@@ -99,8 +98,8 @@ var LLOCS = [
   { punt: '5', fitxer: 'worker/worker.js', que: 'construeixFilaFormulari()', mena: 'public', com: 'objecte', dins: 'construeixFilaFormulari', obre: 'return {' },
   { punt: '6', fitxer: 'worker/worker-concatenat.js', que: 'construeixFila()', mena: 'public', com: 'objecte', dins: 'construeixFila', obre: 'return {' },
   { punt: '7', fitxer: 'worker/worker-concatenat.js', que: 'construeixFilaFormulari()', mena: 'public', com: 'objecte', dins: 'construeixFilaFormulari', obre: 'return {' },
-  { punt: '8', fitxer: 'curador.js', que: 'recullFitxa()', mena: 'public', com: 'objecte', dins: 'recullFitxa', obre: 'return {' },
-  { punt: '9', fitxer: 'curador.js', que: 'creaGraella() — camps editables (les dues pestanyes)', mena: 'editable', com: 'fitxa', dins: 'creaGraella' },
+  { punt: '8', fitxer: 'curador-fitxa.js', que: 'recullFitxa()', mena: 'public', com: 'objecte', dins: 'recullFitxa', obre: 'return {' },
+  { punt: '9', fitxer: 'curador-fitxa.js', que: 'creaGraella() — camps editables (les dues pestanyes)', mena: 'editable', com: 'fitxa', dins: 'creaGraella' },
   { punt: '12', fitxer: 'eines/fila-segura.js', que: 'CAMPS', mena: 'cua', com: 'array', nom: 'CAMPS' },
   { punt: '13', fitxer: 'eines/mapeja-adt66.js', que: 'mapejaOfertaADT66()', mena: 'cua', com: 'objecte', dins: 'mapejaOfertaADT66', obre: 'var fila = {' },
 
@@ -108,11 +107,10 @@ var LLOCS = [
   { punt: '16', fitxer: 'eines/dedup-esdeveniments.js', que: 'CAMPS', mena: 'cua', com: 'array', nom: 'CAMPS' },
 
   // --- Els ajudants de prova (§5) -----------------------------------------
-  // Aquests tres són deute tècnic: llistes de
+  // Aquests dos són deute tècnic: llistes de
   // camps escrites a mà dins d'un ajudant de prova, sense ningú que les
   // compari amb la mestra. Aquest guió és aquell ningú.
   { punt: '§5', fitxer: 'eines/adt66-identificador.js', que: 'camps de filaDeProva()', mena: 'cua', com: 'array', nom: 'camps', dins: 'filaDeProva' },
-  { punt: '§5', fitxer: 'eines/deteccio-retirades.js', que: 'camps de filaDeProva()', mena: 'cua', com: 'array', nom: 'camps', dins: 'filaDeProva' },
   { punt: '§5', fitxer: 'eines/dedup-contra-fitxers.js', que: 'filaDeProva()', mena: 'cua', com: 'objecte', dins: 'filaDeProva', obre: 'var fila = {' },
 ];
 
