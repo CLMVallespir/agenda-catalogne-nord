@@ -312,8 +312,7 @@ function esDelNostreCloudinary(url, nomCloud) {
 }
 
 // ------------------------------------------------------------
-// Les adreces que val la pena provar per a un cartell, en ordre. La mateixa
-// regla que variantsDeCartell() d'eines/puja-cartell.js, que és la mestra:
+// Les adreces que val la pena provar per a un cartell, en ordre:
 // per a l'ADT66, l'original primer i la miniatura després (hi ha cartells
 // que només existeixen retallats); per a tothom més, l'adreça tal com és.
 // ------------------------------------------------------------

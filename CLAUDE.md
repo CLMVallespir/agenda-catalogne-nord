@@ -91,8 +91,8 @@ Públic: la ciutadania nord-catalana en general. To: obert, cultural, acollidor 
   dependències). Viuen a `proves/` i s'executen una per una:
   `node --test proves/<nom>.test.js`. La majoria de mòduls d'`eines/` porten
   també una bateria pròpia (`node eines/<nom>.js`), però **no executis mai la
-  carpeta sencera**: `eines/cartells-a-cloudinary.js` reescriu `pendents.json`
-  si no se li passa `--prova`, i `eines/adt66-sincronitza.js` baixa el flux.
+  carpeta sencera**: `eines/adt66-sincronitza.js` i `eines/proves-7bis.js` baixen
+  el flux.
   Un fitxer de `proves/` que fa `require` d'un mòdul d'`eines/` no pot dur al nom
   el nom de cap mòdul d'`eines/`: les guardes de les bateries miren
   `process.argv[1]` per subcadena i s'engegarien. `proves/passada-action.test.js`
@@ -293,7 +293,7 @@ cua. Als dos llocs el costat segur és el que no fa desaparèixer informació
 sense que ningú ho vegi.
 
 **`nota_curador` és un camp de servei: descriu la fila, no l'acte.** L'escriuen només els agents de
-darrere (`mapejaOfertaADT66()`, la passada de l'Action, `pujaCartell()`, la fusió de dedup, el
+darrere (`mapejaOfertaADT66()`, la passada de l'Action, la fusió de dedup, el
 Worker); ni el model, ni el Typebot, ni cap persona. El frontend públic no la llegeix mai.
 `curador.html` la mostra com un avís groc, no editable (sense `data-camp`). **No arriba mai a
 `events.json`, i és deliberat** (29 d'agost de 2026; no l'«arreglis»): `recullFitxa()` construeix
@@ -404,8 +404,7 @@ publicitària.
   publica: mai no surt al web el cartell d'un tercer (D-07). Mai des de
   l'Action. **El web demana les miniatures a 300 px** (`cartell-petit.js`, D-28)
   escrivint la mida dins l'adreça; `events.json` hi té sempre la del cartell
-  sencer. `node eines/cartells-a-cloudinary.js` encara copia a mà els de
-  tota la cua, però ja no cal després de cada passada.
+  sencer. Cap altra peça no hi puja els cartells de la cua.
 - **GitHub** — lectura i escriptura de `pendents.json` i `events.json` **sempre
   via l'API de continguts** (mai llegint de Pages, que serveix còpies de CDN
   endarrerides), i **sempre amb `fitxers-github.js`** (D-25): GET per obtenir

@@ -127,7 +127,7 @@
 // 3. **L'`imatge_url` surt amb el `?width=150&height=120` que hi posa
 //    l'ADT66.** 150 px no serveix per a un cartell, i això ja se sap. Aquí
 //    l'`src` es copia tal com ve, sense tocar-lo: qui desfà el retall és
-//    variantsDeCartell(), a eines/puja-cartell.js, que prova l'adreça sense
+//    variantsDeCartell(), a curador-cua.js, que prova l'adreça sense
 //    paràmetres i, si no hi és, la del retall. Era la pregunta oberta 5 del §5
 //    de NOTES.md, resolta el 31 d'agost de 2026.
 //
@@ -1230,7 +1230,7 @@ function adrecaDeEnllac(camp) {
 //
 // L'adreça es copia TAL COM VE, amb el `?width=150&height=120` inclòs. No
 // s'hi toca res a posta: qui desfà el retall és variantsDeCartell(), a
-// eines/puja-cartell.js, que sap que l'adreça sense paràmetres dona
+// curador-cua.js, que sap que l'adreça sense paràmetres dona
 // l'original. Aquí no es decideix res sobre imatges.
 // ------------------------------------------------------------
 function adrecaDeImatge(camp) {

@@ -124,7 +124,9 @@ protocol de coordinació.
   (`variantsDeCartell()`), i si Cloudinary no en pot copiar cap **no publica**:
   el curador ho torna a provar o buida el camp. Mai no es publica un cartell
   d'un tercer. De retruc, una fila rebutjada ja no deixa cap còpia a
-  Cloudinary. L'Action continua sense tocar Cloudinary.
+  Cloudinary. L'Action continua sense tocar Cloudinary. La còpia a mà
+  (`cartells-a-cloudinary.js` i els seus dos mòduls, 1 805 línies) es va
+  esborrar el 26 de desembre: Miquel ja no la feia servir.
 - **D-08 · 29 d'octubre.** `events.json` només guarda actes que no han
   passat. Cada publicació del curador en treu, al mateix commit, els que
   tenen l'últim dia (`data_fi`, o `data_inici` si és buida) anterior a avui
@@ -798,7 +800,7 @@ pantalla fins que es recarrega.
 
 - **L'escriuen només els agents de darrere:** `mapejaOfertaADT66()` (el tag
   `[ADT66 id: …]`, sempre el primer, i els avisos del mapeig), la passada de
-  l'Action, `pujaCartell()`, la fusió de `eines/dedup-esdeveniments.js` i el
+  l'Action, la fusió de `eines/dedup-esdeveniments.js` i el
   Worker (`afegeixNota()`). Ni el model d'extracció, ni el Typebot, ni cap
   persona hi escriuen: el prompt no el coneix i el formulari no el demana.
 - **El frontend públic no el llegeix mai.** `index.html` i `app.js` llegeixen
@@ -938,7 +940,7 @@ URL de tercers, mira què hi ha a les dues bandes: un paràmetre pot ser decorac
 la mida de la imatge o l'única cosa que la fa existir (`?itok=` de Drupal).
 
 **«Camp ple» no vol dir «ja és nostre».** *31 d'agost.* La guarda de
-`pujaCartell()` mira el domini, no si `imatge_url` és buit. Quan una guarda
+la còpia de cartells (`esDelNostreCloudinary()`) mira el domini, no si `imatge_url` és buit. Quan una guarda
 sembla que buidi la peça de feina, pregunta quina propietat volies protegir.
 
 **Una etiqueta de camp i una frase que hi sembla s'escriuen igual.** *31
@@ -1047,8 +1049,8 @@ Cos idèntic als dos contextos llevat de l'esquema: `model`, `max_tokens`, `thin
 ### 5.6 Proves, eines i verificadors
 
 **`eines/` no és una carpeta de proves.** *31 d'agost.* `for f in eines/*.js`
-dispara `cartells-a-cloudinary.js`, que reescriu `pendents.json` si no se li
-passa `--prova`. Les proves s'executen una per una. Un guió nou que escriu ho fa
+va disparar una eina que reescrivia `pendents.json` si no se li passava
+`--prova` (ja esborrada), i encara baixa el flux. Les proves s'executen una per una. Un guió nou que escriu ho fa
 només amb una bandera, mai per omissió.
 
 **«En sec» no vol dir «sense xarxa».** `eines/proves-7bis.js` no crida el model
@@ -1234,7 +1236,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-028 (el 016 es va fondre amb el 015).
+següent és l'ENC-029 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1265,6 +1267,7 @@ següent és l'ENC-028 (el 016 es va fondre amb el 015).
 | 025 | 2026-12-26 | Les errades de la revisió d'arquitectura (D-25, D-26) | `fitxers-github.js` als quatre escriptors; avís a la cua quan un correu falla; l'Action plega als 65 minuts, no corre dos cops alhora i es posa en vermell amb un flux escapçat; el curador comprova les dates i acaba una publicació a mitges; el web torna a carregar una pestanya d'ahir i torna als resultats en filtrar; la vista prèvia de l'enllaç (`og:` a `index.html`). Esperat de la passada regenerat a posta: el nom de la pestanya als avisos i un comptador nou |
 | 026 | 2026-12-26 | El digest provat, les crides a Claude en un sol mòdul (D-27) i quatre retocs del web | 17 proves del digest, que van trobar les permanents anunciades abans de començar; `eines/crides-claude.js` amb 13 proves; `events.json` només es torna a baixar si ha canviat; la tria desplega l'acte tocat i no els que tenen el mateix títol; el mapa només recorda el que tria el visitant; CSP a `qui-som.html` i `mencions-legals.html`. Esperat de la passada regenerat a posta: el comptador de tokens |
 | 027 | 2026-12-26 | Cartells petits a les miniatures (D-28) | `cartell-petit.js`, cridat des de `creaBotoCartell()` i `creaTargetaSeleccio()`; primera pantalla d'1,37 a 0,37 MB de cartells en mòbil i d'1,35 a 0,36 en escriptori; 3 proves a `proves/miniatures.test.js`; cap canvi a `events.json`, al curador ni al Worker |
+| 028 | 2026-12-26 | Fora la còpia manual de cartells (D-07) | esborrats `cartells-a-cloudinary.js`, `puja-cartell.js` i `cloudinary-adapter.js` d'`eines/` (1 805 línies); el curador ja copia cada cartell en publicar; cap canvi al que s'executa |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
