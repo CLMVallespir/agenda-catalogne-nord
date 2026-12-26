@@ -70,8 +70,8 @@ jobs:
   sincronitza:
     name: Baixa el flux i encua el que sigui nou
     runs-on: ubuntu-latest
-    # El gruix del temps és la traducció: una passada plena, de 300 crides, dura
-    # entre 59 i 74 minuts. Als 90 GitHub mata el run, i un run mort no escriu
+    # El gruix del temps és la traducció: una passada plena, de 300 crides, ha de
+    # durar entre 37 i 52 minuts (calculat; fins al 26/12/2026, entre 59 i 74). Als 90 GitHub mata el run, i un run mort no escriu
     # res. Per això la traducció plega sola als 65 (TEMPS_MAXIM_PAS_TRADUCCIO_MS
     # a eines/sincronitza-programada.js) i escriu el que té. Si es canvia una de
     # les dues xifres, s'ha de mirar l'altra.

@@ -68,6 +68,7 @@ s'executa i para.
 | `worker/worker-concatenat.js` | **Generat.** Els dos fitxers de dalt en un de sol: és el que s'enganxa al tauler |
 | `prompts/extract-event.txt` | El prompt d'extracció mestre per a Claude |
 | `.github/workflows/sincronitza-adt66.yml`, `eines/sincronitza-programada.js` | L'Action: la sincronització del flux de l'ADT66 |
+| `eines/crides-claude.js` | Com l'Action parla amb Claude: la petició, el ritme, el pressupost i quan plega |
 | `.github/workflows/proves.yml` | Les proves i els verificadors, sols a cada push de codi; no escriu res |
 | `eines/` | Els mòduls que crida l'Action, els verificadors (`verifica-*.js`) i `cartells-a-cloudinary.js`, que puja a mà els cartells de la cua |
 | `proves/` | Les proves amb `node:test`, una per fitxer |
