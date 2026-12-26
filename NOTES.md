@@ -441,6 +441,16 @@ protocol de coordinació.
   davant i amb `cache_control`, i el registre del run diu quants tokens han
   sortit de la memòria. El text que llegeix el model és el mateix, byte per byte.
   El Worker no hi entra: fa una crida per correu, i no pot fer `require`.
+- **D-28 · 26 de desembre.** Les miniatures del web demanen a Cloudinary una
+  còpia quadrada de 300 px (`cartell-petit.js`), i el visor, el cartell sencer.
+  Abans, la primera pantalla baixava 1,37 MB de cartells de fins a 800 px per
+  ensenyar-los a 136 com a màxim; ara, 0,37. La mida s'escriu dins l'adreça en
+  pintar, i `events.json` no canvia. Una sola mida per a tots els llocs, perquè
+  cada mida és una transformació més per cartell. Compte del cost: el pla
+  gratuït de Cloudinary té 25 crèdits, i un crèdit són 1 000 transformacions;
+  uns 300 cartells nous al mes són 0,3 crèdits. Una còpia ja feta no torna a
+  comptar per més visites que tingui. Si la còpia no arriba, l'`<img>` torna a
+  provar amb el cartell sencer.
 
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
@@ -1254,6 +1264,7 @@ següent és l'ENC-028 (el 016 es va fondre amb el 015).
 | 024 | 2026-12-26 | Les proves, soles a cada push (D-24) | `.github/workflows/proves.yml`: 17 fitxers de proves, 4 verificadors i 7 bateries; la fila 9 de `verifica-camps.js` mira `creaGraella()`; cap canvi al codi de producció |
 | 025 | 2026-12-26 | Les errades de la revisió d'arquitectura (D-25, D-26) | `fitxers-github.js` als quatre escriptors; avís a la cua quan un correu falla; l'Action plega als 65 minuts, no corre dos cops alhora i es posa en vermell amb un flux escapçat; el curador comprova les dates i acaba una publicació a mitges; el web torna a carregar una pestanya d'ahir i torna als resultats en filtrar; la vista prèvia de l'enllaç (`og:` a `index.html`). Esperat de la passada regenerat a posta: el nom de la pestanya als avisos i un comptador nou |
 | 026 | 2026-12-26 | El digest provat, les crides a Claude en un sol mòdul (D-27) i quatre retocs del web | 17 proves del digest, que van trobar les permanents anunciades abans de començar; `eines/crides-claude.js` amb 13 proves; `events.json` només es torna a baixar si ha canviat; la tria desplega l'acte tocat i no els que tenen el mateix títol; el mapa només recorda el que tria el visitant; CSP a `qui-som.html` i `mencions-legals.html`. Esperat de la passada regenerat a posta: el comptador de tokens |
+| 027 | 2026-12-26 | Cartells petits a les miniatures (D-28) | `cartell-petit.js`, cridat des de `creaBotoCartell()` i `creaTargetaSeleccio()`; primera pantalla d'1,37 a 0,37 MB de cartells en mòbil i d'1,35 a 0,36 en escriptori; 3 proves a `proves/miniatures.test.js`; cap canvi a `events.json`, al curador ni al Worker |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

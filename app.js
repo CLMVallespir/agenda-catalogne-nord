@@ -1169,7 +1169,7 @@ function creaBotoCartell(e) {
   boto.setAttribute('aria-label', 'Veure el cartell sencer · Voir l’affiche en grand');
 
   var imatge = document.createElement('img');
-  imatge.src = e.imatge_url;
+  posaCartellPetit(imatge, e.imatge_url);
   imatge.alt = 'Cartell: ' + e.titol;
   imatge.loading = 'lazy';
   boto.appendChild(imatge);

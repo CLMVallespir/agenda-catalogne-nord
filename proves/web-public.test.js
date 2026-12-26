@@ -829,6 +829,7 @@ test('franja: cada fila porta una miniatura que obre el cartell; sense cartell, 
   var minis = pagina.cerca(p, 'llista-llarga-durada', 'div', 'mini-cartell');
   assert.equal(minis.length, 2);
   var boto = minis[0].fills[0];
+  assert.equal(boto.fills[0].src, 'https://res.cloudinary.com/clm-agenda/image/upload/c_lfill,h_300,w_300/a.webp');
   assert.equal(boto.classList.contains('obre-cartell'), true);
   boto.dispara('click');
   assert.equal(p.element('visor-cartell').hidden, false);
