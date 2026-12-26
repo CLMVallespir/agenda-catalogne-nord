@@ -247,6 +247,43 @@ test('ADT66: un 429 de debò atura la passada a la primera crida', async functio
   assert.equal(informe.traducio.limitDeQuota, 'rate_limit_error · Prou.');
 });
 
+test('ADT66: una crida que falla es torna a provar, gasta pressupost, i la fila no s’encua', async function (t) {
+  var peticions = simulaClaude(t, 529, { type: 'error', error: { type: 'overloaded_error', message: 'Ple.' } });
+
+  var informe = await passadaAmbClaude(6);
+
+  assert.equal(peticions.length, 6);
+  assert.equal(informe.traducio.fallades, 3);
+  assert.equal(informe.traducio.retalladesPerPressupost, informe.traducio.aTraduir - 3);
+  assert.deepEqual(informe.noves, []);
+});
+
+test('ADT66: amb el pressupost just, entren els actes que comencen abans', async function (t) {
+  simulaClaude(t, 200, resposta(JSON.stringify({
+    titol: 'Títol', descripcio_ca: 'Text.', descripcio_fr: 'Texte.', veredicte: 'entra', regla: 'R6'
+  })));
+
+  // Una fila sense data va al final, com a comparaPerDataInici().
+  function dates(informe) {
+    return informe.noves.map(function (fila) { return fila.data_inici || 'sense data'; }).sort();
+  }
+  var totes = dates(await passadaAmbClaude(300));
+  var primeres = dates(await passadaAmbClaude(5));
+  assert.ok(totes.length > 5);
+  assert.deepEqual(primeres, totes.slice(0, 5));
+});
+
+test('ADT66: mitja traducció no és cap traducció', async function (t) {
+  simulaClaude(t, 200, resposta(JSON.stringify({
+    titol: 'Títol', descripcio_ca: 'Text.', descripcio_fr: '', veredicte: 'entra', regla: 'R6'
+  })));
+
+  var informe = await passadaAmbClaude(4);
+  assert.equal(informe.traducio.traduides, 0);
+  assert.equal(informe.traducio.senseMateria, 4);
+  assert.deepEqual(informe.noves, []);
+});
+
 // Una passada dels webs de les entitats amb tres articles nous, en sec.
 function passadaDeFonts(opcions) {
   var items = [1, 2, 3].map(function (n) {

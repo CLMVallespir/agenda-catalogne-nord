@@ -4,14 +4,11 @@
 // Una sola feina: escriure el `SyndicObjectID` d'una oferta de l'ADT66 dins
 // de `nota_curador`, i tornar-lo a treure d'allà quan calgui. Res més.
 //
-// PER QUÈ EXISTEIX. eines/deteccio-retirades.js ja sap dir quines ofertes han
-// caigut del flux, però necessita que qui la cridi li passi `filesAncorades`:
-// quina fila ve de quina oferta. I avui no ho sap ningú, perquè el
-// `SyndicObjectID` no viatja enlloc. NOTES.md, «El flux de l'ADT66»,
-// tanca la porta a resoldre-ho amb un camp nou —l'esquema del §4 de CLAUDE.md
-// són 16 camps públics + `periodicitat` (17 a events.json) + `nota_curador`
-// (18 a pendents.json), i no en creix cap dinovè— i el §2
-// ter d'aquella secció demostra que `font_url` tampoc no el pot portar de manera útil.
+// PER QUÈ EXISTEIX. Cada passada de l'Action ha de saber quina fila ve de quina
+// oferta, per no tornar-la a oferir i per veure si un acte publicat ha canviat
+// o ha caigut del flux (D-17). NOTES.md, «El flux de l'ADT66», tanca la porta
+// a resoldre-ho amb un camp nou, i demostra que `font_url` tampoc no el pot
+// portar de manera útil.
 //
 // Queda `nota_curador`, i hi encaixa per disseny, no per manca de lloc millor.
 // El §4 de CLAUDE.md diu que és un camp de servei: **l'escriuen només els
@@ -21,12 +18,11 @@
 // `events.json`, i que ningú de fora no el vegi.
 //
 // AQUEST FITXER NO CONSTRUEIX CAP FILA. No sap què és una oferta de l'ADT66,
-// no llegeix el flux WCF i no crida cap API. Entra text, en surt text. El
-// mapatge ADT66 -> fila de producció ENCARA NO EXISTEIX: vegeu el contracte
-// de sota, escrit per a qui l'escrigui.
+// no llegeix el flux WCF i no crida cap API. Entra text, en surt text. La
+// fila la fa mapejaOfertaADT66() (eines/mapeja-adt66.js), amb aquest contracte.
 //
 //
-// --- CONTRACTE PER A QUI ESCRIGUI EL MAPATGE ADT66 -> FILA -----------------
+// --- CONTRACTE DEL MAPATGE ADT66 -> FILA ------------------------------------
 //
 // EN EL MOMENT DE CREAR LA FILA, ABANS QUE CAP ALTRE AGENT TOQUI
 // `nota_curador`, CAL CRIDAR `creaTagIdentificador(syndicObjectID)` I
@@ -75,10 +71,7 @@
 // --- Constants --------------------------------------------------------------
 
 // L'etiqueta del tag, amb el mateix patró de claudàtors que les altres peces:
-// [Suggeriment editorial: …], [Verificació: …], [Cartell: …],
-// [ADT66: retirat — …]. El prefix és «ADT66 id: » i no «ADT66: » a posta: la
-// nota de retirada d'eines/deteccio-retirades.js ja ocupa «ADT66: », i dues
-// coses diferents no poden compartir marca si després s'han de distingir.
+// [Suggeriment editorial: …], [Verificació: …], [Cartell: …].
 var MARCA_IDENTIFICADOR = '[ADT66 id: ';
 
 // El tag sencer, tal com queda escrit i tal com es torna a llegir. El grup és
@@ -237,8 +230,6 @@ module.exports = {
 // Tot el que ve a partir d'aquí és per poder exercitar les funcions a mà. No
 // forma part de la peça i no s'ha de copiar enlloc. Cap prova no toca la
 // xarxa.
-
-var retirades = require('./deteccio-retirades.js');
 
 // ------------------------------------------------------------
 // Una fila de producció de prova, amb els divuit camps buits menys els que
@@ -513,67 +504,6 @@ function bateria() {
           return 'una llista absent ha de donar un ancoratge buit';
         }
         return '';
-      }
-    },
-
-    {
-      nom: 'el resultat de construeixAncoratge encaixa a detectaRetirades() tal com surt',
-      comprova: function () {
-        var fila = filaDeProva({
-          titol: 'Ball de Prats',
-          nota_curador: creaTagIdentificador('FMALAR066BBBBBBB') +
-                        ' [Suggeriment editorial: NUCLI — R1] Sardanes.'
-        });
-
-        var resultat = construeixAncoratge([fila]);
-
-        var llista = retirades.detectaRetirades(
-          [{ SyndicObjectID: 'FMALAR066BBBBBBB' }],
-          [],
-          resultat,
-          '2026-08-30'
-        );
-
-        if (llista.length !== 1) {
-          return 'esperava 1 retirada, en tinc ' + llista.length;
-        }
-        if (llista[0].fila_afectada === null) {
-          return 'amb ancoratge, fila_afectada no pot ser null';
-        }
-        if (llista[0].fila_afectada.titol !== 'Ball de Prats') {
-          return 'la fila ancorada no és la que toca';
-        }
-
-        var esperada = '[ADT66 id: FMALAR066BBBBBBB] ' +
-                       '[Suggeriment editorial: NUCLI — R1] Sardanes. ' +
-                       '[ADT66: retirat — ja no apareix al flux complet de 30/08/2026]';
-        if (llista[0].fila_afectada.nota_curador !== esperada) {
-          return 'la nota final no és la que toca: «' +
-                 llista[0].fila_afectada.nota_curador + '»';
-        }
-        return '';
-      }
-    },
-
-    {
-      nom: 'el Map sol també encaixa a detectaRetirades()',
-      comprova: function () {
-        var fila = filaDeProva({ titol: 'Concert a Ceret' });
-        var mapa = new Map();
-        mapa.set('FMALAR066BBBBBBB', fila);
-
-        var llista = retirades.detectaRetirades(
-          [{ SyndicObjectID: 'FMALAR066BBBBBBB' }],
-          [],
-          mapa,
-          '2026-08-30'
-        );
-
-        if (llista.length !== 1 || llista[0].fila_afectada === null) {
-          return 'un Map sol ha de donar la fila ancorada';
-        }
-        return llista[0].fila_afectada.titol === 'Concert a Ceret' ? '' :
-          'la fila ancorada no és la que toca';
       }
     }
   ];

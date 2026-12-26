@@ -7,7 +7,7 @@
 //
 // PER QUÈ EXISTEIX AQUEST FITXER. El projecte no té cap sistema de mòduls
 // —vegeu el §3 de CLAUDE.md—, o sigui que cada punt d'entrada porta la seva
-// còpia de la llista a mà. N'hi ha dotze de `categoria` en vuit fitxers. Cap
+// còpia de la llista a mà. N'hi ha deu de `categoria` en set fitxers. Cap
 // compilador no en pot comparar cap parell, perquè no hi ha compilador.
 //
 // El 29 d'agost de 2026 es va afegir `Concentració` a l'enum i es va posar
@@ -18,13 +18,13 @@
 // Aquest guió és el que hauria cridat aquell dia.
 //
 // D'ON SURT LA LLISTA BONA. **No d'aquí.** Aquest fitxer NO declara cap enum,
-// a posta: si en declarés un, seria la còpia número tretze i tindria el mateix
+// a posta: si en declarés un, seria la còpia número onze i tindria el mateix
 // problema que vol resoldre. La llista bona la llegeix de
 // `prompts/extract-event.txt`, que el §7 de CLAUDE.md ja diu que és el mestre,
 // i tots els altres llocs es comparen contra aquell.
 //
 // Això vol dir que per afegir una categoria es comença sempre pel prompt. Si
-// algú la posa només al prompt, aquest guió marcarà els altres onze llocs
+// algú la posa només al prompt, aquest guió marcarà els altres nou llocs
 // com a incorrectes, que és exactament el que ha de dir.
 //
 // Ús des del terminal (Node 18 o superior, cap dependència):
@@ -90,12 +90,7 @@ var LLOCS = [
   { fitxer: 'eines/dedup-esdeveniments.js', que: 'CATEGORIES', enumeracio: 'categoria', com: 'array', nom: 'CATEGORIES' },
   { fitxer: 'eines/dedup-esdeveniments.js', que: 'COMARQUES', enumeracio: 'comarca', com: 'array', nom: 'COMARQUES' },
   { fitxer: 'eines/fila-segura.js', que: 'CATEGORIA_VALUES', enumeracio: 'categoria', com: 'array', nom: 'CATEGORIA_VALUES' },
-  { fitxer: 'eines/fila-segura.js', que: 'COMARCA_VALUES', enumeracio: 'comarca', com: 'array', nom: 'COMARCA_VALUES' },
-
-  // 11-12. El mirall offline del web públic.
-  { fitxer: '_local/prova-local.html', que: 'CATEGORIES (filtre)', enumeracio: 'categoria', com: 'bilingue', nom: 'CATEGORIES' },
-  { fitxer: '_local/prova-local.html', que: 'CATEGORIA_ICONES', enumeracio: 'categoria', com: 'icones', nom: 'CATEGORIA_ICONES' },
-  { fitxer: '_local/prova-local.html', que: 'COMARQUES', enumeracio: 'comarca', com: 'array', nom: 'COMARQUES' }
+  { fitxer: 'eines/fila-segura.js', que: 'COMARCA_VALUES', enumeracio: 'comarca', com: 'array', nom: 'COMARCA_VALUES' }
 ];
 
 // Els fitxers que porten una còpia LITERAL del prompt mestre. No n'hi ha prou
