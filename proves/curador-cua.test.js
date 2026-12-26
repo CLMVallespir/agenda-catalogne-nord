@@ -286,7 +286,11 @@ test('publica: si events.json no es pot escriure, no es toca pendents.json i l�
 
   await p.pag.ctx.publica(fitxa, f.mig);
 
-  assert.deepEqual(p.diposit.registre, ['GET events.json', 'PUT events.json']);
+  // Un 500 és d'una estona: es reintenta, com un conflicte (D-25).
+  assert.deepEqual(p.diposit.registre, [
+    'GET events.json', 'PUT events.json', 'GET events.json', 'PUT events.json',
+    'GET events.json', 'PUT events.json', 'GET events.json', 'PUT events.json'
+  ]);
   assert.equal(p.diposit.text('pendents.json'), abans);
   assert.equal(fitxa.retirat, false);
   assert.equal(fitxa.avis.textContent,
@@ -325,7 +329,7 @@ test('publica: publicat a events.json però la marca a pendents.json falla, s’
   var abans = p.diposit.text('pendents.json');
 
   p.diposit.fallaPut = function (nom) {
-    return nom === 'pendents.json' ? 500 : null;
+    return nom === 'pendents.json' ? 403 : null;
   };
 
   await p.pag.ctx.publica(fitxa, f.mig);
@@ -338,7 +342,7 @@ test('publica: publicat a events.json però la marca a pendents.json falla, s’
   assert.equal(fitxa.retirat, false);
   assert.equal(fitxa.avis.textContent,
     'Publicat a events.json, però no l’he pogut marcar com a publicada a la cua: ' +
-    'GitHub ha rebutjat l\'escriptura de pendents.json (codi 500). error simulat ' +
+    'GitHub ha rebutjat l\'escriptura de pendents.json (codi 403). error simulat ' +
     'Torna a carregar la cua i rebutja aquesta fila.');
   assert.equal(fitxa.avis.className, 'avis error');
   assert.equal(p.pag.element('avis-global').textContent,
