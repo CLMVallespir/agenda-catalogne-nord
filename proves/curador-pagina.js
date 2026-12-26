@@ -96,7 +96,7 @@ function ElementFals(etiqueta) {
   this.classes = [];
   this.textContent = '';
   this.innerHTML = '';
-  this.value = '';
+  this.valorDelCamp = '';
   this.hidden = false;
   this.disabled = false;
   this.retirat = false;
@@ -135,6 +135,21 @@ Object.defineProperty(ElementFals.prototype, 'className', {
     this.classes = text.split(' ').filter(function (nom) {
       return nom !== '';
     });
+  }
+});
+
+// El valor d'un camp sempre és text, com al navegador: posar-hi `undefined`
+// hi escriu la paraula «undefined», i `null` el buida.
+Object.defineProperty(ElementFals.prototype, 'value', {
+  get: function () {
+    return this.valorDelCamp;
+  },
+  set: function (valor) {
+    if (valor === null) {
+      this.valorDelCamp = '';
+      return;
+    }
+    this.valorDelCamp = String(valor);
   }
 });
 

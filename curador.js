@@ -67,6 +67,7 @@ var DESANT = false;
 // que GitHub hi ha tornat: { 'pendents.json': { dades, sha }, ... }. La
 // següent escriptura del mateix fitxer en parteix sense tornar-lo a
 // llegir: l'API de lectura pot servir una còpia de fa fins a 60 segons.
+// Dura fins que la pàgina torna a llegir el fitxer (llegeixFitxer()).
 var DARRERA_ESCRIPTURA = {};
 
 // Les pauses abans de cada reintent quan GitHub diu que el fitxer ha
@@ -173,6 +174,11 @@ async function llegeixFitxer(nomFitxer) {
     var blob = await respostaBlob.json();
     fitxer.content = blob.content;
   }
+
+  // Qui llegeix el fitxer sencer en vol la versió d'ara: la recordada ja no
+  // val. Si es quedés, la pàgina ensenyaria les files noves i les buscaria a
+  // la còpia vella, on no hi són.
+  delete DARRERA_ESCRIPTURA[nomFitxer];
 
   return {
     dades: JSON.parse(descodificaBase64(fitxer.content)),
@@ -326,6 +332,18 @@ function mostraAvis(text, mena) {
 }
 
 // ------------------------------------------------------------
+// El valor d'un camp per posar-lo a la fitxa: el text, o "" si l'acte no
+// porta la clau. Sense això el navegador hi escriu la paraula «undefined»,
+// i en desar aniria al web (set actes vells no porten `periodicitat`).
+// ------------------------------------------------------------
+function textDelValor(valor) {
+  if (valor === undefined || valor === null) {
+    return '';
+  }
+  return String(valor);
+}
+
+// ------------------------------------------------------------
 // Construeix un camp de text amb la seva etiqueta. Torna l'element
 // embolcall, amb l'<input> accessible per data-camp.
 // ------------------------------------------------------------
@@ -342,7 +360,7 @@ function creaCamp(nomCamp, etiqueta, valor, ample) {
 
   var entrada = document.createElement('input');
   entrada.type = 'text';
-  entrada.value = valor;
+  entrada.value = textDelValor(valor);
   entrada.setAttribute('data-camp', nomCamp);
   entrada.disabled = !potEscriure();
   etiquetaEl.appendChild(entrada);
@@ -396,7 +414,7 @@ function creaArea(nomCamp, etiqueta, valor) {
   embolcall.appendChild(etiquetaEl);
 
   var area = document.createElement('textarea');
-  area.value = valor;
+  area.value = textDelValor(valor);
   area.setAttribute('data-camp', nomCamp);
   area.disabled = !potEscriure();
   etiquetaEl.appendChild(area);
