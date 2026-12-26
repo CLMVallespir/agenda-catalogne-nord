@@ -557,17 +557,28 @@ function avisaFitxa(fitxa, text, mena, ocupada) {
 }
 
 // ------------------------------------------------------------
-// Bloqueja (o desbloqueja) els dos botons d'una fitxa. Es crida abans
-// de qualsevol await, perquè un segon clic no pugui engegar una
-// segona escriptura mentre la primera encara vola.
+// Bloqueja (o desbloqueja) els botons i els camps d'una fitxa. Es crida
+// abans de qualsevol await, perquè un segon clic no pugui engegar una
+// segona escriptura mentre la primera encara vola. Els camps també: el que
+// s'hi escrivís mentre es desa quedaria a la pantalla i no a l'acte desat.
 //
-// Desbloquejar sempre és segur: aquí només s'hi arriba des de
-// publica() i rebutja(), que surten abans si no hi ha testimoni.
+// Desbloquejar sempre és segur: aquí només s'hi arriba des d'accions que
+// surten abans si no hi ha testimoni.
 // ------------------------------------------------------------
 function bloquejaAccions(fitxa, bloquejada) {
   var botons = fitxa.querySelectorAll('.accions .boto');
   for (var i = 0; i < botons.length; i++) {
     botons[i].disabled = bloquejada;
+  }
+
+  var camps = fitxa.querySelectorAll('[data-camp]');
+  for (var j = 0; j < camps.length; j++) {
+    camps[j].disabled = bloquejada;
+  }
+
+  var casella = fitxa.querySelector('[data-destaca]');
+  if (casella !== null) {
+    casella.disabled = bloquejada;
   }
 }
 
@@ -623,6 +634,10 @@ function potLlencarEdicions() {
 // No escriu res tot sola: posa la decisió a la cua d'escriptura
 // (encuaDecisio) i torna quan s'ha desat o ha fallat. Mentrestant el
 // curador pot seguir amb la fitxa següent.
+//
+// Abans comprova les dates, igual que en corregir un acte publicat
+// (errorDeDates): sense data d'inici no sortiria mai al web, i sense data de
+// fi o amb una d'impossible no se n'aniria mai d'events.json.
 // ------------------------------------------------------------
 async function publica(fitxa, original) {
   if (!potEscriure()) {
@@ -632,6 +647,12 @@ async function publica(fitxa, original) {
   // Els camps de la fitxa, més les dues marques de la tria (D-23).
   var editat = ambMarquesDeTria(recullFitxa(fitxa, original),
     veDUnaEntitat(original), estaDestacada(fitxa));
+
+  var problema = errorDeDates(editat);
+  if (problema !== '') {
+    avisaFitxa(fitxa, 'No s’ha publicat. ' + problema, 'error', false);
+    return;
+  }
 
   await encuaDecisio({
     mena: 'publica',
@@ -669,6 +690,57 @@ async function rebutja(fitxa, original) {
     original: original,
     errorPendents: null
   }, 'Rebutjant…', 'En cua per rebutjar…');
+}
+
+// ------------------------------------------------------------
+// Acaba una publicació que s'ha quedat a mitges: l'acte ja és a
+// events.json i la fila encara surt com a pendent. Només escriu la marca a
+// pendents.json, amb la fila publicada `editat`. Rebutjar-la no seria el
+// mateix: els avisos de l'ADT66 (D-17) busquen la fila «publicat».
+// ------------------------------------------------------------
+async function marcaPublicada(fitxa, original, editat) {
+  if (!potEscriure()) {
+    return;
+  }
+
+  await encuaDecisio({
+    mena: 'marca',
+    fitxa: fitxa,
+    original: original,
+    editat: editat,
+    errorPendents: null
+  }, 'Marcant com a publicada…', 'En cua per marcar…');
+}
+
+// ------------------------------------------------------------
+// Posa a la fitxa el botó «Marca com a publicada», un sol cop. Si
+// `jaEsPublica` és cert, l'acte s'acaba de publicar des d'aquesta mateixa
+// fitxa i el botó de publicar s'amaga: tornar-lo a prémer amb el títol
+// corregit publicaria l'acte dues vegades.
+// ------------------------------------------------------------
+function ofereixMarcar(decisio, jaEsPublica) {
+  var fitxa = decisio.fitxa;
+  var accions = fitxa.querySelector('.accions');
+
+  if (jaEsPublica) {
+    fitxa.querySelector('.boto-publica').hidden = true;
+  }
+
+  // Un botó d'un intent anterior portaria els camps d'aquell intent.
+  var vell = fitxa.querySelector('[data-marca]');
+  if (vell !== null) {
+    vell.remove();
+  }
+
+  var boto = document.createElement('button');
+  boto.type = 'button';
+  boto.className = 'boto';
+  boto.textContent = 'Marca com a publicada';
+  boto.setAttribute('data-marca', '');
+  boto.addEventListener('click', function () {
+    marcaPublicada(fitxa, decisio.original, decisio.editat);
+  });
+  accions.appendChild(boto);
 }
 
 
@@ -755,10 +827,10 @@ async function desaLot(lot) {
     await desaPublicacions(publicables);
   }
 
-  // A pendents.json hi van els rebuigs i les publicacions que ja són a
-  // events.json; una publicació que hi ha fallat no s'hi marca.
+  // A pendents.json hi van els rebuigs, les marques soles i les publicacions
+  // que ja són a events.json; una publicació que hi ha fallat no s'hi marca.
   var aLaCua = lot.filter(function (decisio) {
-    return decisio.mena === 'rebutja' || decisio.errorEvents === null;
+    return decisio.mena !== 'publica' || decisio.errorEvents === null;
   });
 
   if (aLaCua.length > 0) {
@@ -768,6 +840,8 @@ async function desaLot(lot) {
   for (var i = 0; i < lot.length; i++) {
     if (lot[i].mena === 'publica') {
       acabaPublicacio(lot[i]);
+    } else if (lot[i].mena === 'marca') {
+      acabaMarca(lot[i]);
     } else {
       acabaRebuig(lot[i]);
     }
@@ -925,12 +999,12 @@ async function desaPublicacions(publicacions) {
 }
 
 // ------------------------------------------------------------
-// Escriu a pendents.json, en un sol commit, les marques de publicada i
-// els rebuigs del lot. Deixa a cada decisió el seu `errorPendents`.
+// Escriu a pendents.json, en un sol commit, les marques de publicada (les
+// d'una publicació i les soles) i els rebuigs del lot. Deixa a cada decisió el seu `errorPendents`.
 // ------------------------------------------------------------
 async function desaALaCua(decisions) {
   var combinada = combinaTransformacions(decisions.map(function (decisio) {
-    if (decisio.mena === 'publica') {
+    if (decisio.mena !== 'rebutja') {
       return substitueixPerPublicada(decisio.original,
         creaFilaPublicada(decisio.editat, decisio.original));
     }
@@ -940,7 +1014,7 @@ async function desaALaCua(decisions) {
   var missatge = function () {
     return missatgeDeLot('Cua del curador: ' + decisions.length + ' decisions',
       liniesBones(decisions, combinada.errors, function (decisio) {
-        if (decisio.mena === 'publica') {
+        if (decisio.mena !== 'rebutja') {
           return 'Marca com a publicada ' + decisio.editat.titol;
         }
         return 'Rebutja ' + decisio.original.titol;
@@ -999,11 +1073,22 @@ function acabaPublicacio(decisio) {
     // No s'ha escrit res i la fila segueix a la cua, tant si l'id ja hi
     // era com si l'escriptura ha fallat. El que canvia és què cal fer-hi.
     if (error.message.indexOf(JA_PUBLICAT) === 0) {
-      // La fila es queda a la cua perquè el curador decideixi: rebutjar-la,
-      // o canviar-li la data o el títol si de debò és un acte diferent que
-      // ha topat amb el mateix id.
-      avisaFitxa(fitxa, error.message + ' Rebutja la fila si sobra.', '', false);
+      // La fila es queda a la cua perquè el curador decideixi: marcar-la, si
+      // és el mateix acte i una publicació s'havia quedat a mitges; rebutjar-la,
+      // si és un duplicat; o canviar-li la data o el títol, si és un acte
+      // diferent que ha topat amb el mateix id.
+      avisaFitxa(fitxa, error.message + ' Si és aquest mateix acte, marca’l com a publicat; ' +
+        'si és un duplicat, rebutja’l.', '', false);
+      ofereixMarcar(decisio, false);
       mostraAvis(error.message, '');
+      return;
+    }
+    if (error.codi === 0) {
+      // Sense resposta no se sap si l'acte ha arribat a events.json. Tornar a
+      // publicar sense tocar res ho aclareix: si ja hi era, ho diu.
+      avisaFitxa(fitxa, 'No sé si s’ha publicat. ' + error.message +
+        ' Torna a clicar «Publica» sense canviar res: si ja hi era, t’ho dirà.', 'error', false);
+      mostraAvis('GitHub no respon. Mira el missatge de la fitxa.', 'error');
       return;
     }
     avisaFitxa(fitxa, 'No s’ha publicat. ' + error.message, 'error', false);
@@ -1016,7 +1101,8 @@ function acabaPublicacio(decisio) {
   var errorCua = decisio.errorPendents;
   if (errorCua && errorCua.message !== JA_NO_HI_ES) {
     avisaFitxa(fitxa, 'Publicat a events.json, però no l’he pogut marcar com a publicada a la cua: ' +
-      errorCua.message + ' Torna a carregar la cua i rebutja aquesta fila.', 'error', false);
+      errorCua.message + ' Clica «Marca com a publicada» per acabar.', 'error', false);
+    ofereixMarcar(decisio, true);
     mostraAvis('Publicat a mitges: mira el missatge de la fitxa.', 'error');
     return;
   }
@@ -1035,6 +1121,23 @@ function acabaPublicacio(decisio) {
   }
 
   mostraAvis('Publicat: ' + editat.titol, 'fet');
+}
+
+// ------------------------------------------------------------
+// Diu a la fitxa i a dalt de tot com ha anat una marca sola, i la treu de
+// la pantalla si s'ha desat.
+// ------------------------------------------------------------
+function acabaMarca(decisio) {
+  if (decisio.errorPendents) {
+    avisaFitxa(decisio.fitxa, 'No s’ha marcat. ' + decisio.errorPendents.message, 'error', false);
+    mostraAvis('La marca ha fallat. Mira el missatge de la fitxa.', 'error');
+    return;
+  }
+
+  decisio.fitxa.remove();
+  CUA = treuDeLaCua(CUA, decisio.original);
+  actualitzaRecompte();
+  mostraAvis('Marcat com a publicat: ' + decisio.editat.titol, 'fet');
 }
 
 // ------------------------------------------------------------

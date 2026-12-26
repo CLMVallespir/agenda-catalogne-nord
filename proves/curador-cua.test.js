@@ -92,6 +92,14 @@ function titolsDeLaCua(pag) {
 
 // --- carregaCua: només es pinta el que és pendent ---------------------------
 
+// Clica «Marca com a publicada» i espera que la cua d'escriptura s'acabi.
+async function clicaIEspera(p, fitxa) {
+  fitxa.botoMarca().clica();
+  while (p.pag.ctx.DESANT) {
+    await new Promise(function (resol) { setImmediate(resol); });
+  }
+}
+
 test('carregaCua pinta només les files amb estat «pendent»', async function () {
   var files = [
     filaPendent({ titol: 'Pendent 1' }),
@@ -169,28 +177,14 @@ test('publica: un id que ja és a events.json no s’escriu res i la fila es que
   assert.deepEqual(p.diposit.commits, []);
   assert.equal(fitxa.retirat, false);
   assert.equal(fitxa.avis.textContent,
-    JA_PUBLICAT + ' Identificador: 2026-11-07-ball-a-prats. Rebutja la fila si sobra.');
+    JA_PUBLICAT + ' Identificador: 2026-11-07-ball-a-prats. Si és aquest mateix acte, marca’l com a publicat; ' +
+    'si és un duplicat, rebutja’l.');
   assert.equal(fitxa.avis.className, 'avis');
   assert.equal(fitxa.botons[0].disabled, false);
   assert.equal(fitxa.botons[1].disabled, false);
   assert.equal(p.pag.element('avis-global').textContent,
     JA_PUBLICAT + ' Identificador: 2026-11-07-ball-a-prats.');
   assert.equal(p.pag.element('avis-global').className, 'avis');
-});
-
-test('publica: un id buit no identifica ningú, i no bloqueja un acte sense data', async function () {
-  var sensePata = filaPendent({ id: '', titol: 'Sense data', data_inici: '', data_fi: '' });
-  var jaHiEra = filaEvent({ id: '', titol: 'Un altre sense data', data_inici: '', data_fi: '' });
-  var p = await preparaPagina([sensePata], [jaHiEra]);
-  var fitxa = pagina.creaFitxaFalsa(pagina.campsEditables(sensePata));
-
-  await p.pag.ctx.publica(fitxa, sensePata);
-
-  assert.deepEqual(p.diposit.registre, [
-    'GET events.json', 'PUT events.json', 'GET pendents.json', 'PUT pendents.json'
-  ]);
-  assert.equal(p.diposit.dades('events.json').length, 2);
-  assert.equal(fitxa.retirat, true);
 });
 
 test('publica: al mateix commit treu d’events.json els actes que ja han passat, i el missatge ho diu', async function () {
@@ -343,11 +337,102 @@ test('publica: publicat a events.json però la marca a pendents.json falla, s’
   assert.equal(fitxa.avis.textContent,
     'Publicat a events.json, però no l’he pogut marcar com a publicada a la cua: ' +
     'GitHub ha rebutjat l\'escriptura de pendents.json (codi 403). error simulat ' +
-    'Torna a carregar la cua i rebutja aquesta fila.');
+    'Clica «Marca com a publicada» per acabar.');
   assert.equal(fitxa.avis.className, 'avis error');
   assert.equal(p.pag.element('avis-global').textContent,
     'Publicat a mitges: mira el missatge de la fitxa.');
   assert.equal(p.pag.ctx.CUA.length, 3);
+
+  // «Publica» ja no hi és: amb el títol corregit, publicaria l'acte dos cops.
+  assert.equal(fitxa.botons[0].hidden, true);
+
+  // La marca torna a fallar: es diu, i el botó continua actiu.
+  await clicaIEspera(p, fitxa);
+  assert.match(fitxa.avis.textContent, /^No s’ha marcat\. /);
+  assert.equal(fitxa.botoMarca().disabled, false);
+
+  // I quan GitHub torna, una sola escriptura acaba la feina.
+  p.diposit.fallaPut = null;
+  p.diposit.registre.length = 0;
+  await clicaIEspera(p, fitxa);
+  assert.deepEqual(p.diposit.registre, ['GET pendents.json', 'PUT pendents.json']);
+  assert.equal(p.diposit.commits[p.diposit.commits.length - 1], 'Marca com a publicada Ball a Prats');
+  assert.equal(p.diposit.dades('events.json').length, 1);
+  assert.equal(p.diposit.dades('pendents.json')[1].estat, 'publicat');
+  assert.equal(p.diposit.dades('pendents.json')[1].nota_curador, f.mig.nota_curador);
+  assert.equal(fitxa.retirat, true);
+  assert.equal(p.pag.ctx.CUA.length, 2);
+  assert.equal(p.pag.element('avis-global').textContent, 'Marcat com a publicat: Ball a Prats');
+});
+
+test('publica: si GitHub no respon, no diu que no s’ha publicat; tornar-hi ho aclareix i es pot marcar', async function () {
+  var f = tresFiles();
+  var p = await preparaPagina([f.mig], []);
+  var fitxa = pagina.creaFitxaFalsa(pagina.campsEditables(f.mig));
+
+  // El PUT arriba a GitHub però la resposta es perd, i després no hi ha xarxa.
+  var deDebo = p.pag.ctx.fetch;
+  var tallada = false;
+  p.pag.ctx.fetch = async function (url, opcions) {
+    if (!tallada && opcions.method === 'PUT') {
+      await deDebo(url, opcions);
+      tallada = true;
+    }
+    if (tallada) {
+      throw new Error('Failed to fetch');
+    }
+    return await deDebo(url, opcions);
+  };
+
+  await p.pag.ctx.publica(fitxa, f.mig);
+  assert.match(fitxa.avis.textContent, /^No sé si s’ha publicat\. .*Torna a clicar «Publica» sense canviar res/);
+  assert.equal(p.diposit.dades('events.json').length, 1);
+
+  p.pag.ctx.fetch = deDebo;
+  await p.pag.ctx.publica(fitxa, f.mig);
+  assert.equal(fitxa.avis.textContent.indexOf(JA_PUBLICAT), 0);
+  assert.equal(fitxa.botons[0].hidden, false);
+
+  await clicaIEspera(p, fitxa);
+  assert.equal(p.diposit.dades('events.json').length, 1);
+  assert.equal(p.diposit.dades('pendents.json')[0].estat, 'publicat');
+  assert.equal(fitxa.retirat, true);
+});
+
+test('publica: sense dates bones no escriu res, i diu què falta', async function () {
+  var f = tresFiles();
+  var p = await preparaPagina([f.mig], []);
+  var casos = [
+    { data_inici: '', data_fi: '', diu: 'No s’ha publicat. Falta la data d’inici (AAAA-MM-DD): sense, l’acte no surt al web.' },
+    { data_inici: '2026-11-07', data_fi: '', diu: 'No s’ha publicat. Falta la data de fi (AAAA-MM-DD): sense, l’acte no s’acaba mai.' },
+    { data_inici: '2026-11-07', data_fi: '2026-11-01', diu: 'No s’ha publicat. La data de fi és anterior a la d’inici.' }
+  ];
+
+  for (var i = 0; i < casos.length; i++) {
+    var camps = pagina.campsEditables(f.mig);
+    camps.data_inici = casos[i].data_inici;
+    camps.data_fi = casos[i].data_fi;
+    var fitxa = pagina.creaFitxaFalsa(camps);
+    await p.pag.ctx.publica(fitxa, f.mig);
+    assert.equal(fitxa.avis.textContent, casos[i].diu);
+    assert.equal(fitxa.botons[0].disabled, false);
+  }
+  assert.deepEqual(p.diposit.registre, []);
+});
+
+test('mentre es desa, els camps de la fitxa també es bloquegen, i tornen si falla', async function () {
+  var f = tresFiles();
+  var p = await preparaPagina([f.mig], []);
+  var fitxa = pagina.creaFitxaFalsa(pagina.campsEditables(f.mig));
+  var bloquejats = function () {
+    return fitxa.entrades.filter(function (entrada) { return entrada.disabled; }).length;
+  };
+  p.diposit.fallaPut = function () { return 403; };
+
+  var feta = p.pag.ctx.publica(fitxa, f.mig);
+  assert.equal(bloquejats(), fitxa.entrades.length);
+  await feta;
+  assert.equal(bloquejats(), 0);
 });
 
 test('publica: si la fila ja no és a pendents.json, l’acte queda publicat i es diu en veu alta', async function () {
