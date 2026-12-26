@@ -239,5 +239,4 @@ palanca (*leverage*), localitat. **Vocabulari de domini:** `CLAUDE.md` §4, §4 
 
 El registre dels encàrrecs és el §7 de `NOTES.md`. El coordinador hi afegeix la
 fila del seu encàrrec al final, dins el commit de l'encàrrec; en un fil, dins la
-PR de l'encàrrec. El següent és
-l'ENC-008.
+PR de l'encàrrec. El número següent és el que ve després de la darrera fila.

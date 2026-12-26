@@ -396,6 +396,15 @@ protocol de coordinació.
   de l'ADT66 era la rifla d'Aire Nou, que ja entra per la llista. Aquell dia la
   llista no reconeixia ni Aire Nou de Baó ni Òmnium Cultural per la grafia: una
   entitat nova s'hi afegeix tal com surt a `associacio`.
+- **D-24 · 26 de desembre.** Les proves s'executen soles a cada push de codi
+  (`.github/workflows/proves.yml`). El perquè: `verifica-camps.js` va ser en
+  vermell des del 7 de desembre, quan els camps de la fitxa van passar de
+  `creaFitxa()` a `creaGraella()`, i més de vint PR es van fusionar sense que res ho
+  digués. Avisa i no bloqueja: ni impedeix fusionar una PR ni atura Pages. Un
+  commit que només toca `events.json` o `pendents.json` no l'engega. No és cap
+  tercer context d'execució: permís de lectura, cap secret i cap crida a fora.
+  Els verificadors i les bateries hi van pel nom, mai `eines/*.js`, perquè
+  n'hi ha que baixen el flux o reescriuen la cua.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -1136,6 +1145,7 @@ següent és l'ENC-024 (el 016 es va fondre amb el 015).
 | 021 | 2026-12-11 | Exclusions editorials noves de l'ADT66 (D-21) | cinc entrades noves a `EXCLUSIONS_EDITORIALS` i el Tast eixamplat; 18 proves a `proves/criteri-editorial.test.js`; esperat de la passada regenerat a posta: hi cauen el Mas Gregori i l'escape game de les Caves Byrrh, i res més |
 | 022 | 2026-12-21 | El veredicte editorial d'Haiku (D-22) | dues claus noves a l'esquema de la traducció, el criteri editorial sencer al missatge, una frase fixa a `nota_curador` i cap fila apartada; 10 proves a `proves/veredicte-del-model.test.js`; esperat de la passada regenerat a posta: només els recomptes nous de l'informe, cap fila canviada. Les 302 files `pendent` de l'ADT66 tretes de la cua perquè la passada següent les torni a oferir amb veredicte |
 | 023 | 2026-12-23 | La tria: destacats, entitats i categories (D-23) | marques `destacat` i `origen` a `events.json`, cinc nivells a `seleccio.js`, casella en publicar i tercera pestanya al curador; 9 proves noves |
+| 024 | 2026-12-26 | Les proves, soles a cada push (D-24) | `.github/workflows/proves.yml`: 17 fitxers de proves, 4 verificadors i 7 bateries; la fila 9 de `verifica-camps.js` mira `creaGraella()`; cap canvi al codi de producció |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
