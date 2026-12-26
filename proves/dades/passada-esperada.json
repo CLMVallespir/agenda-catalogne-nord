@@ -94,6 +94,7 @@
       "senseMateria": 0,
       "motiusDeFallada": [],
       "retalladesPerPressupost": 0,
+      "retalladesPerTemps": 0,
       "exhauridesPerQuota": 0,
       "motiuDeQuota": "",
       "limitDeQuota": "",
@@ -125,7 +126,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "cada setmana",
-          "nota_curador": "[ADT66 id: FMALAR066V52GOKQ] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52GOKQ] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-05-09-de-la-pols",
@@ -145,7 +146,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52WB19] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52WB19] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-05-11-la-terra-i",
@@ -165,7 +166,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52WG0M] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52WG0M] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-05-23-mites-i-llegendes",
@@ -185,7 +186,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52VECI] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52VECI] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-06-20-maria-lluis-art",
@@ -205,7 +206,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52WOQV] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52WOQV] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-06-27-picabia-mediterrania",
@@ -225,7 +226,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52XT0O] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52XT0O] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-08-18-convivencia-dels-sagrats",
@@ -245,7 +246,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52XO78] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52XO78] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-10-24-fira-de-sant",
@@ -265,7 +266,7 @@
           "estat": "pendent",
           "data_entrada": "2026-10-06T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52V6KG] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52V6KG] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         }
       ],
       "frenat": true
@@ -633,6 +634,7 @@
       "senseMateria": 0,
       "motiusDeFallada": [],
       "retalladesPerPressupost": 0,
+      "retalladesPerTemps": 0,
       "exhauridesPerQuota": 0,
       "motiuDeQuota": "",
       "limitDeQuota": "",
@@ -664,7 +666,7 @@
           "estat": "pendent",
           "data_entrada": "2026-11-15T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52WG0M] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52WG0M] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-05-23-mites-i-llegendes",
@@ -684,7 +686,7 @@
           "estat": "pendent",
           "data_entrada": "2026-11-15T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52VECI] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52VECI] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-06-27-picabia-mediterrania",
@@ -704,7 +706,7 @@
           "estat": "pendent",
           "data_entrada": "2026-11-15T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52XT0O] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52XT0O] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         },
         {
           "id": "2026-10-24-fira-de-sant",
@@ -724,7 +726,7 @@
           "estat": "pendent",
           "data_entrada": "2026-11-15T08:00:00.000Z",
           "periodicitat": "",
-          "nota_curador": "[ADT66 id: FMALAR066V52V6KG] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+          "nota_curador": "[ADT66 id: FMALAR066V52V6KG] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
         }
       ],
       "frenat": false
@@ -928,7 +930,7 @@
         "estat": "pendent",
         "data_entrada": "2026-11-15T08:00:00.000Z",
         "periodicitat": "",
-        "nota_curador": "[ADT66 id: FMALAR066V52WG0M] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+        "nota_curador": "[ADT66 id: FMALAR066V52WG0M] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
       },
       {
         "id": "2026-05-23-mites-i-llegendes",
@@ -948,7 +950,7 @@
         "estat": "pendent",
         "data_entrada": "2026-11-15T08:00:00.000Z",
         "periodicitat": "",
-        "nota_curador": "[ADT66 id: FMALAR066V52VECI] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+        "nota_curador": "[ADT66 id: FMALAR066V52VECI] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
       },
       {
         "id": "2026-06-27-picabia-mediterrania",
@@ -968,7 +970,7 @@
         "estat": "pendent",
         "data_entrada": "2026-11-15T08:00:00.000Z",
         "periodicitat": "",
-        "nota_curador": "[ADT66 id: FMALAR066V52XT0O] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+        "nota_curador": "[ADT66 id: FMALAR066V52XT0O] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
       },
       {
         "id": "2026-10-24-fira-de-sant",
@@ -988,7 +990,7 @@
         "estat": "pendent",
         "data_entrada": "2026-11-15T08:00:00.000Z",
         "periodicitat": "",
-        "nota_curador": "[ADT66 id: FMALAR066V52V6KG] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Publicats que duren» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
+        "nota_curador": "[ADT66 id: FMALAR066V52V6KG] RETIRADA ADT66 · l'oferta ja no és al flux: pot ser una anul·lació, o que la font l'ha acabat abans. Aplica-ho a «Activitats recurrents» i rebutja aquest avís; si no vols el canvi, rebutja'l i no tornarà. No el publiquis: seria un duplicat."
       }
     ],
     "podadesRebutjades": [

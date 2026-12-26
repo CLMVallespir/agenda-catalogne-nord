@@ -68,7 +68,7 @@ async function passadaEnSec(entrades) {
     });
 
     var informe = await sincronitzaProgramada({
-      enSec: true, avui: avui, pausaMs: 0, cridaClaude: traduccioSimulada
+      enSec: true, avui: avui, pausaMs: 0, minimOfertes: 0, cridaClaude: traduccioSimulada
     });
     return JSON.parse(JSON.stringify(informe));
   } finally {

@@ -83,8 +83,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           fallades=0
-          for nom in adt66-identificador comarca-per-poble dedup-contra-fitxers dedup-esdeveniments filtra-candidats mapeja-adt66 neteja-text; do
+          for nom in adt66-identificador avisos-de-publicats comarca-per-poble dedup-contra-fitxers dedup-esdeveniments filtra-candidats mapeja-adt66 neteja-text; do
             echo "=== eines/$nom.js"
             node "eines/$nom.js" || { echo "::error file=eines/$nom.js::Falla la bateria d'eines/$nom.js"; fallades=1; }
           done
+          # Aquesta és l'única que demana un interruptor: sense, faria una passada.
+          echo "=== eines/sincronitza-programada.js --proves"
+          node eines/sincronitza-programada.js --proves || { echo "::error::Falla la bateria d'eines/sincronitza-programada.js"; fallades=1; }
           exit $fallades

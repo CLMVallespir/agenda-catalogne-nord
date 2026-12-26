@@ -3,7 +3,7 @@
 //
 // Una sola feina: mirar si el flux de l'ADT66 diu una altra cosa que un acte
 // ja publicat, i preparar-ne un AVÍS per a la cua. No aplica res: qui aplica
-// el canvi és el curador, a la pestanya «Publicats que duren» (D-16).
+// el canvi és el curador, a la pestanya «Activitats recurrents» (D-16).
 //
 //   - Codi pur. No llegeix ni escriu cap fitxer i no crida cap API: les
 //     llistes les passa la passada de l'Action (sincronitza-programada.js),
@@ -75,7 +75,7 @@ var MARCA_ACTUALITZACIO = 'ACTUALITZACIÓ ADT66';
 var MARCA_RETIRADA = 'RETIRADA ADT66';
 
 // El que el curador ha de fer amb l'avís, al final de cada nota.
-var INSTRUCCIO = 'Aplica-ho a «Publicats que duren» i rebutja aquest avís; ' +
+var INSTRUCCIO = 'Aplica-ho a «Activitats recurrents» i rebutja aquest avís; ' +
   'si no vols el canvi, rebutja\'l i no tornarà. No el publiquis: seria un duplicat.';
 
 // Els disset camps públics, en l'ordre del §4.
