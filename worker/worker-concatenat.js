@@ -6944,13 +6944,16 @@ class PostalMime {
 //                                   amb un avís al curador
 //   5. pendents.json              → filaSegura(), com el correu
 //
-// LA INVARIANT: cap correu no es perd mai. El reenviament a l'arxiu
-// es fa ABANS de qualsevol altra cosa i no llança mai. Tot el que ve
-// després pot fallar tant com vulgui: l'original ja és a l'arxiu i
-// l'error queda al registre. I si no hi ha on arxivar-lo —falta la
-// variable ADRECA_ARXIU—, el correu es REBUTJA: el remitent rep un
-// avís de no-entrega i el pot tornar a enviar. Empassar-se un correu
-// en silenci és l'única cosa que no ens podem permetre.
+// LA INVARIANT: cap correu no es perd mai, i cap no es perd DE VISTA
+// (D-26). El reenviament a l'arxiu es fa ABANS de qualsevol altra cosa i
+// no llança mai. Tot el que ve després pot fallar: l'original ja és a
+// l'arxiu, i a la cua hi queda una fila d'avís perquè el curador hi vagi.
+// Si el correu no ha arribat ni a l'arxiu ni a la cua —o si falta la
+// variable ADRECA_ARXIU—, es REBUTJA: el remitent rep un avís de
+// no-entrega i el pot tornar a enviar. L'única excepció és el sostre de
+// files del dia (D-09): un correu arxivat que no hi cap no deixa fila.
+// Empassar-se un correu en silenci és l'única cosa que no ens podem
+// permetre.
 // Res no arriba mai al web públic sense passar pel curador.
 //
 // EL CAMÍ DEL DIGEST, en ordre:
@@ -7017,6 +7020,16 @@ var GITHUB_BRANCH = 'main';
 var FITXER_PENDENTS = 'pendents.json';
 var FITXER_EVENTS = 'events.json';
 
+// Les pauses abans de cada reintent quan GitHub falla o algú altre acaba
+// d'escriure, i quant s'espera cada resposta. Curtes, perquè el Typebot
+// espera la resposta del formulari 60 segons i la traducció ja n'hi pot
+// gastar 30.
+var ESPERES_GITHUB_MS = [1000, 2000, 4000];
+var TEMPS_MAXIM_GITHUB_MS = 15000;
+
+// --- El correu que no es pot acceptar: el que llegeix el remitent ---
+var TEXT_REBUIG = 'L\'agenda no ha pogut acceptar aquest correu; torna a enviar-lo més tard. · L\'agenda n\'a pas pu accepter ce message ; merci de le renvoyer plus tard.';
+
 // --- L'API de Claude (Anthropic) ---
 // Es paga amb el crèdit mensual de l'organització, que ha de tenir un límit de despesa a la consola:
 // quan s'acaba, les crides fallen en lloc de cobrar res (§3 de
@@ -7068,6 +7081,12 @@ var CLAUS_TRADUCCIO_FORMULARI = ['titol', 'traduccio'];
 // docs/pas-fase3a-worker-formulari.md). Passat aquest temps la fila
 // entra sense traducció i amb l'avís.
 var TEMPS_MAXIM_TRADUCCIO_MS = 30000;
+
+// Quant s'espera cada intent d'extreure un correu, i la pausa abans del
+// segon. Sense temps màxim, una crida penjada s'emportaria el correu sense
+// deixar cap avís a la cua (D-26).
+var TEMPS_MAXIM_EXTRACCIO_MS = 90000;
+var PAUSA_SEGON_INTENT_MS = 3000;
 
 // Els avisos que la traducció deixa a nota_curador.
 var AVIS_TRADUIT_DEL_FRANCES = 'Descripció catalana traduïda per un model a partir del francès de l\'associació. Comprova-la abans de publicar.';
@@ -7298,8 +7317,8 @@ var PROMPT_TRADUCCIO_FORMULARI = [
 export default {
   // ------------------------------------------------------------
   // Un correu rebut a agenda@clm.cat. Arxiva primer, analitza
-  // després. No torna res i no llança mai: si alguna cosa peta,
-  // queda al registre i el correu ja és a l'arxiu.
+  // després. No torna res i no llança mai: si alguna cosa peta, el
+  // correu ja és a l'arxiu i a la cua en queda un avís (D-26).
   // ------------------------------------------------------------
   async email(message, env, ctx) {
     // Sense adreça d'arxiu no hi ha manera de desar l'original, i
@@ -7311,20 +7330,21 @@ export default {
     // persona — per això el text li diu què fer.
     if (!env.ADRECA_ARXIU) {
       console.log('email(): falta la variable ADRECA_ARXIU. Rebutjo el correu en comptes d\'empassar-me\'l.');
-      message.setReject('L\'agenda no ha pogut acceptar aquest correu; torna a enviar-lo més tard. · L\'agenda n\'a pas pu accepter ce message ; merci de le renvoyer plus tard.');
+      message.setReject(TEXT_REBUIG);
       return;
     }
 
     // PRIMER de tot, l'arxiu. Aquest ordre és la invariant de la
     // Fase 2: si reenviéssim al final, un error a mig camí (o un
     // límit de CPU) deixaria el correu sense cap còpia enlloc.
-    await reenviaAArxiu(message, env);
+    var arxivat = await reenviaAArxiu(message, env);
+    var encuat = await encuaCorreu(message, env, arxivat);
 
-    // A partir d'aquí res no és crític: l'original ja està desat.
-    try {
-      await processaCorreu(message, env);
-    } catch (error) {
-      console.log('email(): no he pogut fer la fila d\'aquest correu: ' + error.message);
+    // Ni a l'arxiu ni a la cua: ningú no en sabria res. El remitent ho ha
+    // de saber, i és l'únic que el pot tornar a enviar.
+    if (!arxivat && !encuat) {
+      console.log('email(): ni arxivat ni encuat. Rebutjo el correu perquè el remitent ho sàpiga.');
+      message.setReject(TEXT_REBUIG);
     }
   },
 
@@ -7454,35 +7474,89 @@ function avisaDatesInvertides(fila) {
 }
 
 // ------------------------------------------------------------
-// El correu, de MIME cru a files a la cua: una per acte (D-13).
-// Llança si res del camí falla; qui el crida ja ho recull. No torna
-// res.
+// Passa un correu a la cua. Si res del camí falla —el model, GitHub, el
+// MIME—, hi deixa una fila d'avís perquè el curador vagi a l'arxiu
+// (D-26). No llança mai. Torna cert si el contingut del correu és a la cua,
+// o si no hi havia res per encuar-hi.
+//
+// Un correu que no s'ha pogut arxivar no deixa cap avís: no hi hauria cap
+// original per anar a mirar. email() el rebutja.
 // ------------------------------------------------------------
-async function processaCorreu(message, env) {
-  var correu = await PostalMime.parse(message.raw);
-  var textCorreu = textDelCorreu(correu);
+async function encuaCorreu(message, env, arxivat) {
+  var assumpte = '(no s\'ha pogut llegir)';
+  try {
+    var correu = await PostalMime.parse(message.raw);
+    assumpte = assumpteNet(correu);
+    return await processaCorreu(correu, env, arxivat);
+  } catch (error) {
+    console.log('encuaCorreu(): no he pogut fer la fila d\'aquest correu: ' + error.message);
+    if (arxivat) {
+      await deixaAvisALaCua('Aquest correu no s\'ha pogut passar a la cua (' + motiuCurt(error) +
+        '). Mira l\'original a l\'arxiu: «' + assumpte + '». Si és un acte, entra\'l pel formulari.', env);
+    }
+    return false;
+  }
+}
 
-  // Un correu sense gens de text no es pot analitzar: seria una
-  // crida a Claude llençada i una fila buida a la cua. L'original
-  // ja és a l'arxiu, que és l'únic que importa.
+// ------------------------------------------------------------
+// Una fila buida a la cua amb un avís per al curador. No llança mai: si
+// tampoc no s'hi pot escriure, queda al registre. No torna res.
+// ------------------------------------------------------------
+async function deixaAvisALaCua(avis, env) {
+  var fila = filaSegura(construeixFila({}, ''), 'correu');
+  afegeixNota(fila, avis);
+  try {
+    await afegeixAPendents([fila], env.GITHUB_TOKEN, 'correu');
+  } catch (error) {
+    console.log('deixaAvisALaCua(): l\'avís tampoc no s\'ha pogut escriure: ' + error.message);
+  }
+}
+
+// ------------------------------------------------------------
+// La primera frase d'un error, per a una nota: pendents.json és públic, i el
+// detall sencer que torna un servei no hi ha d'anar. Sense claudàtors, com
+// tota nota_curador. Torna el text.
+// ------------------------------------------------------------
+function motiuCurt(error) {
+  var frase = String(error.message).split('. ')[0];
+  frase = frase.replace(/[\[\]]/g, '').replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+  return talla(frase, 120);
+}
+
+// ------------------------------------------------------------
+// El correu, ja llegit, a files a la cua: una per acte (D-13). Llança si
+// res del camí falla; encuaCorreu() ho recull. Torna cert si el contingut
+// és a la cua o no hi havia res per encuar, i fals si el correu no s'ha
+// admès (D-09).
+// ------------------------------------------------------------
+async function processaCorreu(correu, env, arxivat) {
+  var textCorreu = textDelCorreu(correu);
+  var adjunts = cartellsAdjunts(correu);
+
+  // Un correu sense gens de text no es pot analitzar: seria una crida a
+  // Claude llençada. Si porta un cartell, el curador l'ha d'anar a mirar;
+  // si no porta res, no hi ha res a mirar.
   if (textCorreu === '') {
-    console.log('processaCorreu(): correu sense text. Arxivat, sense fila.');
-    return;
+    if (adjunts.length === 0) {
+      console.log('processaCorreu(): correu buit. Sense fila.');
+      return true;
+    }
+    throw new Error('no porta cap text, només adjunts.');
   }
 
   // LA PORTA, ABANS DE PAGAR RES (D-09): llegir la cua, admetre, i
   // només llavors cridar Claude. Un correu no admès ja és a l'arxiu.
   var decisio = await decideixAdmissio(textCorreu, env.GITHUB_TOKEN);
   if (decisio.admesa === false) {
-    console.log('processaCorreu(): no admès: ' + decisio.motiu + ' Arxivat, sense fila.');
-    return;
+    console.log('processaCorreu(): no admès: ' + decisio.motiu + ' Sense fila.');
+    return false;
   }
 
   // Els cartells PRIMER, Claude després (D-13): el model els ha de
   // veure per saber quin va amb quin acte, i els veu per l'URL de
   // Cloudinary. Si l'extracció falla, els cartells pujats queden
   // orfes a Cloudinary: és el preu acceptat.
-  var urlsCartells = await pujaCartells(cartellsAdjunts(correu), env.CLOUDINARY_CLOUD_NAME);
+  var urlsCartells = await pujaCartells(adjunts, env.CLOUDINARY_CLOUD_NAME);
 
   var avui = new Date().toISOString().slice(0, 10);
   var resposta = await demanaExtraccioClaude(decisio.text, urlsCartells, env.ANTHROPIC_API_KEY, avui);
@@ -7498,7 +7572,9 @@ async function processaCorreu(message, env) {
     afegeixAvisosDelCorreu(buida, decisio.avis, urlsCartells, []);
     await afegeixAPendents([buida], env.GITHUB_TOKEN, 'correu');
     console.log('processaCorreu(): cap acte trobat. Fila buida afegida a la cua.');
-    return;
+    // La fila buida envia el curador a l'arxiu: si l'original no hi és, el
+    // contingut del correu no és enlloc.
+    return arxivat;
   }
 
   // Cada acte surt per filaSegura(): divuit camps, els sostres, el
@@ -7523,7 +7599,7 @@ async function processaCorreu(message, env) {
   var triades = triaFilesDelCorreu(files, decisio.cua, decisio.lloc, avui);
   if (triades.files.length === 0) {
     console.log('processaCorreu(): ' + triades.motiu + ' Cap fila nova.');
-    return;
+    return true;
   }
 
   for (var j = 0; j < triades.files.length; j++) {
@@ -7539,9 +7615,13 @@ async function processaCorreu(message, env) {
   // Els avisos que són del correu i no de cap acte (el text tallat, els
   // cartells que no han anat enlloc) van a la primera fila i prou.
   afegeixAvisosDelCorreu(triades.files[0], decisio.avis, urlsCartells, cartellsUsats);
+  if (!arxivat) {
+    afegeixNota(triades.files[0], 'L\'original NO és a l\'arxiu: el reenviament ha fallat.');
+  }
 
   await afegeixAPendents(triades.files, env.GITHUB_TOKEN, 'correu');
   console.log('processaCorreu(): ' + triades.files.length + ' files afegides a la cua.');
+  return true;
 }
 
 // ------------------------------------------------------------
@@ -7641,7 +7721,7 @@ function triaFilesDelCorreu(files, cua, lloc, avui) {
       passades++;
     } else if (canvis !== '' && !jaHiEs(files[i], queden)) {
       afegeixNota(files[i], 'Possible canvi d\'un acte publicat: ' + canvis + '. ' +
-        'Corregeix l\'acte publicat (els que duren, a «Publicats que duren») i ' +
+        'Corregeix l\'acte publicat (els que duren, a «Activitats recurrents») i ' +
         'rebutja aquesta fila. No la publiquis: seria un duplicat.');
       queden.push(files[i]);
     } else if (jaHiEs(files[i], cua) || jaHiEs(files[i], queden)) {
@@ -8024,12 +8104,13 @@ function textDelCorreu(correu) {
 function textDeHtml(html) {
   var text = html;
   // El contingut de <script> i <style> no és text del correu.
-  text = text.replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ');
+  text = senseBlocs(senseBlocs(text, 'script'), 'style');
   // Les etiquetes que de debò fan salt de línia.
   text = text.replace(/<br\s*\/?>/gi, '\n');
   text = text.replace(/<\/(p|div|li|tr|h1|h2|h3|h4|table)>/gi, '\n');
-  // La resta d'etiquetes, fora.
-  text = text.replace(/<[^>]*>/g, ' ');
+  // La resta d'etiquetes, fora. El `<` de dins dels claudàtors hi és a
+  // posta: sense, milers de `<` seguits costen segons de CPU.
+  text = text.replace(/<[^<>]*>/g, ' ');
   // Les entitats que surten de debò en un correu (les altres, si en
   // queda alguna, el model ja les entén pel context).
   text = text.replace(/&nbsp;/gi, ' ');
@@ -8042,6 +8123,36 @@ function textDeHtml(html) {
   text = text.replace(/[ \t]+/g, ' ');
   text = text.replace(/\n[ \t]*\n[\s]*\n+/g, '\n\n');
   return text.trim();
+}
+
+// ------------------------------------------------------------
+// L'HTML sense els blocs d'una etiqueta (`<style …>…</style>`), cadascun
+// canviat per un espai. Un bloc sense tancar es queda. Recorre el text un sol
+// cop: una expressió regular que ho fes tot el recorreria sencer per cada
+// etiqueta oberta. Torna el text.
+// ------------------------------------------------------------
+function senseBlocs(html, etiqueta) {
+  var obertura = new RegExp('<' + etiqueta, 'gi');
+  var tancament = new RegExp('</' + etiqueta + '>', 'gi');
+  var trossos = [];
+  var posicio = 0;
+
+  while (true) {
+    obertura.lastIndex = posicio;
+    var obre = obertura.exec(html);
+    if (obre === null) {
+      break;
+    }
+    tancament.lastIndex = obre.index;
+    var tanca = tancament.exec(html);
+    if (tanca === null) {
+      break;
+    }
+    trossos.push(html.slice(posicio, obre.index));
+    posicio = tancament.lastIndex;
+  }
+  trossos.push(html.slice(posicio));
+  return trossos.join(' ');
 }
 
 // ------------------------------------------------------------
@@ -8142,8 +8253,8 @@ async function pujaCartellCloudinary(adjunt, cloudName) {
 // d'extracció, i torna la resposta ja convertida en objecte:
 // { esdeveniments: [{ cartell, acte }] } (D-13). Els cartells van
 // davant del text, com a imatges per URL de Cloudinary, en l'ordre de
-// `urlsCartells`: el primer és el cartell 1. Llança si la crida falla
-// o la resposta no és JSON.
+// `urlsCartells`: el primer és el cartell 1. Fa fins a dos intents, com
+// l'Action. Llança si el segon també falla o no torna JSON.
 // ------------------------------------------------------------
 async function demanaExtraccioClaude(textCorreu, urlsCartells, apiKey, avui) {
   var cartells = 'cap';
@@ -8164,7 +8275,13 @@ async function demanaExtraccioClaude(textCorreu, urlsCartells, apiKey, avui) {
   }
   contingut.push({ type: 'text', text: prompt + textCorreu });
 
-  return await cridaClaude(contingut, esquemaExtraccio(), apiKey, null);
+  try {
+    return await cridaClaude(contingut, esquemaExtraccio(), apiKey, AbortSignal.timeout(TEMPS_MAXIM_EXTRACCIO_MS));
+  } catch (error) {
+    console.log('demanaExtraccioClaude(): primer intent fallit: ' + error.message);
+  }
+  await pausa(PAUSA_SEGON_INTENT_MS);
+  return await cridaClaude(contingut, esquemaExtraccio(), apiKey, AbortSignal.timeout(TEMPS_MAXIM_EXTRACCIO_MS));
 }
 
 // ------------------------------------------------------------
@@ -8224,7 +8341,7 @@ async function demanaTraduccioClaude(fila, llenguaOriginal, original, apiKey) {
 // Una crida a Claude amb un sol missatge `user` i la resposta obligada
 // a aquest esquema JSON. `contingut` és el text del missatge, o una
 // llista de blocs (imatges i text). `senyal` és un AbortSignal per
-// tallar-la a temps, o null per esperar el que calgui. Torna
+// tallar-la a temps. Torna
 // l'objecte. Llança si la crida falla o la resposta no és JSON.
 // ------------------------------------------------------------
 async function cridaClaude(contingut, esquema, apiKey, senyal) {
@@ -8261,11 +8378,9 @@ async function cridaClaude(contingut, esquema, apiKey, senyal) {
       'x-api-key': apiKey,
       'anthropic-version': CLAUDE_VERSIO_API
     },
-    body: JSON.stringify(cos)
+    body: JSON.stringify(cos),
+    signal: senyal
   };
-  if (senyal !== null) {
-    peticio.signal = senyal;
-  }
 
   var resposta = await fetch(CLAUDE_URL, peticio);
 
@@ -8805,11 +8920,7 @@ function esData(valor) {
 // `lloc`, quantes files poden entrar encara avui.
 // ------------------------------------------------------------
 async function decideixAdmissio(text, token) {
-  if (!token) {
-    throw new Error('falta el secret GITHUB_TOKEN.');
-  }
-
-  var actual = await llegeixFitxerGitHub(FITXER_PENDENTS, token);
+  var actual = await llegeixFitxerGitHub(FITXER_PENDENTS, configuracioGitHub(token));
   if (!Array.isArray(actual.dades)) {
     throw new Error(FITXER_PENDENTS + ' no conté una llista.');
   }
@@ -8823,22 +8934,16 @@ async function decideixAdmissio(text, token) {
 }
 
 // ------------------------------------------------------------
-// Afegeix una o més files a pendents.json, en un sol commit. Llegeix
-// el fitxer fresc, hi posa les files al DAVANT i en el seu ordre (el
-// curador vol veure primer el que acaba d'arribar, i curador.html
-// pinta la cua en l'ordre del fitxer) i l'escriu. Si el sha ha canviat
-// perquè algú altre ha escrit al mateix moment, torna a llegir i
-// reintenta un cop. No torna res.
+// Afegeix una o més files a pendents.json, en un sol commit: al DAVANT i en
+// el seu ordre, perquè el curador vol veure primer el que acaba d'arribar i
+// curador.html pinta la cua en l'ordre del fitxer. Els reintents són de
+// canviaFitxerGitHub(). No torna res.
 //
 // La comparteixen els dos camins d'entrada: `origen` ('correu' o
 // 'formulari') només serveix per al missatge del commit, que és
 // l'única traça de per quina porta ha entrat cada fila.
 // ------------------------------------------------------------
 async function afegeixAPendents(files, token, origen) {
-  if (!token) {
-    throw new Error('falta el secret GITHUB_TOKEN.');
-  }
-
   var titols = [];
   for (var i = 0; i < files.length; i++) {
     var titol = files[i].titol;
@@ -8852,129 +8957,317 @@ async function afegeixAPendents(files, token, origen) {
     missatgeCommit = files.length + ' files noves a la cua (' + origen + '): ' + titols.join(' · ');
   }
 
-  var intents = 0;
-  while (intents < 2) {
-    var actual = await llegeixFitxerGitHub(FITXER_PENDENTS, token);
-    if (!Array.isArray(actual.dades)) {
+  await canviaFitxerGitHub(FITXER_PENDENTS, function (cua) {
+    if (!Array.isArray(cua)) {
       throw new Error(FITXER_PENDENTS + ' no conté una llista.');
     }
-    var cua = files.concat(actual.dades);
+    return files.concat(cua);
+  }, missatgeCommit, configuracioGitHub(token));
+}
 
+// ------------------------------------------------------------
+// La configuració de les dues funcions de fitxers-github.js per al Worker.
+// Llança si falta el token: sense, el Worker no pot escriure res.
+// ------------------------------------------------------------
+function configuracioGitHub(token) {
+  if (!token) {
+    throw new Error('falta el secret GITHUB_TOKEN.');
+  }
+  return {
+    repositori: GITHUB_OWNER + '/' + GITHUB_REPO,
+    branca: GITHUB_BRANCH,
+    testimoni: token,
+    agent: 'quefas-worker',
+    esperes: ESPERES_GITHUB_MS,
+    tempsMaximMs: TEMPS_MAXIM_GITHUB_MS,
+    memoria: null
+  };
+}
+
+// ============================================================
+// ELS FITXERS DE GITHUB — CÒPIA LITERAL
+// ============================================================
+//
+// Tot el que ve fins al digest és una còpia LITERAL de fitxers-github.js:
+// com es llegeix i com s'escriu un fitxer JSON del repositori, i què es
+// reintenta (D-25). El bàner d'aquell fitxer ho explica tot.
+//
+// NO ES TOCA AQUÍ. Es toca l'original, es copia aquí, i
+// `node eines/verifica-copies-worker.js` ha de sortir en verd.
+
+// --- Les dues portes --------------------------------------------------------
+
+// ------------------------------------------------------------
+// Llegeix un fitxer JSON del repositori. Torna { dades, sha }.
+// ------------------------------------------------------------
+async function llegeixFitxerGitHub(nomFitxer, config) {
+  var llegit = await ambReintents(function () {
+    return llegeixUnCop(nomFitxer, config);
+  }, config);
+
+  oblidaVersio(nomFitxer, config);
+  return llegit;
+}
+
+// ------------------------------------------------------------
+// Canvia un fitxer JSON del repositori en un sol commit. Torna
+// { dades, sha, reintents }.
+// ------------------------------------------------------------
+async function canviaFitxerGitHub(nomFitxer, transforma, missatge, config) {
+  // El text d'un PUT que no sabem com ha acabat, o null.
+  var textDubtos = null;
+
+  return await ambReintents(async function (reintents) {
+    var actual = versioRecordada(nomFitxer, config);
+    if (actual === null) {
+      actual = await llegeixUnCop(nomFitxer, config);
+    }
+
+    // El PUT d'abans no va respondre, però el commit s'havia fet.
+    if (textDubtos !== null && textDelFitxer(actual.dades) === textDubtos) {
+      recordaVersio(nomFitxer, actual.dades, actual.sha, config);
+      return { dades: actual.dades, sha: actual.sha, reintents: reintents };
+    }
+
+    var noves = transforma(actual.dades);
+    if (noves === actual.dades) {
+      return { dades: actual.dades, sha: actual.sha, reintents: reintents };
+    }
+
+    var textMissatge = missatge;
+    if (typeof missatge === 'function') {
+      textMissatge = missatge();
+    }
+
+    var text = textDelFitxer(noves);
     try {
-      await escriuFitxerGitHub(FITXER_PENDENTS, cua, actual.sha, missatgeCommit, token);
-      return;
+      var sha = await escriuUnCop(nomFitxer, text, actual.sha, textMissatge, config);
+      recordaVersio(nomFitxer, noves, sha, config);
+      return { dades: noves, sha: sha, reintents: reintents };
     } catch (error) {
-      intents++;
-      // Un conflicte de sha és l'únic error que val la pena reintentar.
-      var esConflicte = error.message.indexOf('codi 409') !== -1 ||
-        error.message.indexOf('codi 422') !== -1;
-      if (!esConflicte || intents >= 2) {
+      // La versió recordada pot no ser la de GitHub: l'intent següent llegeix.
+      oblidaVersio(nomFitxer, config);
+      if (esFalladaPassatgera(error)) {
+        textDubtos = text;
+      }
+      throw error;
+    }
+  }, config);
+}
+
+
+// --- Els reintents ----------------------------------------------------------
+
+// ------------------------------------------------------------
+// Fa una feina i, si falla d'una manera que es pot arreglar esperant, la
+// repeteix després de cada pausa de `config.esperes`. La feina rep quants
+// reintents es porten. Torna el que torna la feina, o llança l'últim error.
+// ------------------------------------------------------------
+async function ambReintents(feina, config) {
+  var reintents = 0;
+
+  while (true) {
+    try {
+      return await feina(reintents);
+    } catch (error) {
+      var esPotReintentar = esConflicteDeSha(error) || esFalladaPassatgera(error);
+      if (!esPotReintentar || reintents >= config.esperes.length) {
         throw error;
       }
+      await pausa(config.esperes[reintents]);
+      reintents++;
     }
   }
 }
 
 // ------------------------------------------------------------
-// Les capçaleres de cada crida a l'API de GitHub. El User-Agent hi
-// és perquè l'API el demana sempre: sense ell respon 403 (al
-// navegador el posa el navegador, aquí l'hem de posar nosaltres).
+// Diu si GitHub ha rebutjat el PUT perquè el sha ja no és el d'ara.
 // ------------------------------------------------------------
-function capcaleresGitHub(token) {
-  return {
-    'Accept': 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'quefas-worker',
-    'Authorization': 'Bearer ' + token
-  };
+function esConflicteDeSha(error) {
+  return error.codi === 409 || error.codi === 422;
 }
 
 // ------------------------------------------------------------
-// Llegeix un fitxer JSON del repositori per l'API de continguts.
-// Sempre per l'API, mai de Pages, que serveix còpies de CDN
-// endarrerides. Torna { dades, sha } o llança un error clar.
+// Diu si l'error és d'una estona: cap resposta (codi 0), massa peticions
+// (429) o una fallada de GitHub (5xx). Un error que no ve de GitHub no porta
+// `codi`, i no ho és mai.
 // ------------------------------------------------------------
-async function llegeixFitxerGitHub(nomFitxer, token) {
-  var url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
-    '/contents/' + nomFitxer + '?ref=' + GITHUB_BRANCH;
+function esFalladaPassatgera(error) {
+  return error.codi === 0 || error.codi === 429 || error.codi >= 500;
+}
 
-  var resposta = await fetch(url, {
-    method: 'GET',
-    headers: capcaleresGitHub(token)
-  });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('no he pogut llegir ' + nomFitxer + ' (codi ' + resposta.status + '). ' + detall);
+// ------------------------------------------------------------
+// Espera els mil·lisegons que se li diguin. Amb 0 no espera gens.
+// ------------------------------------------------------------
+function pausa(ms) {
+  if (!(ms > 0)) {
+    return Promise.resolve();
   }
+  return new Promise(function (resol) { setTimeout(resol, ms); });
+}
 
-  var fitxer = await resposta.json();
 
-  // Per damunt d'1 MB l'API de continguts torna `content` buit
-  // (encoding "none"): el contingut es demana a l'API de blobs.
+// --- La versió recordada ----------------------------------------------------
+
+// ------------------------------------------------------------
+// L'última versió escrita del fitxer, { dades, sha }, o null si no se'n
+// recorda cap.
+// ------------------------------------------------------------
+function versioRecordada(nomFitxer, config) {
+  if (config.memoria === null || !config.memoria[nomFitxer]) {
+    return null;
+  }
+  return config.memoria[nomFitxer];
+}
+
+// ------------------------------------------------------------
+// Recorda el que s'acaba d'escriure. Sense sha no es recorda res: no
+// serviria per escriure-hi al damunt.
+// ------------------------------------------------------------
+function recordaVersio(nomFitxer, dades, sha, config) {
+  if (config.memoria === null) {
+    return;
+  }
+  if (sha === '') {
+    delete config.memoria[nomFitxer];
+    return;
+  }
+  config.memoria[nomFitxer] = { dades: dades, sha: sha };
+}
+
+// ------------------------------------------------------------
+// Oblida la versió recordada: la propera escriptura tornarà a llegir.
+// ------------------------------------------------------------
+function oblidaVersio(nomFitxer, config) {
+  if (config.memoria !== null) {
+    delete config.memoria[nomFitxer];
+  }
+}
+
+
+// --- Les peticions ----------------------------------------------------------
+
+// ------------------------------------------------------------
+// Un GET del fitxer, sense reintents. Torna { dades, sha }. El paràmetre `t`
+// no el llegeix GitHub: fa que cada adreça sigui nova i cap memòria cau
+// entremig no torni una lectura anterior.
+// ------------------------------------------------------------
+async function llegeixUnCop(nomFitxer, config) {
+  var url = 'https://api.github.com/repos/' + config.repositori + '/contents/' + nomFitxer +
+    '?ref=' + config.branca + '&t=' + Date.now();
+  var fitxer = await demanaAGitHub(url, { method: 'GET' },
+    'No he pogut llegir ' + nomFitxer, config);
+  var contingut = fitxer.content;
+
+  // Per damunt d'1 MB l'API de continguts torna `content` buit (encoding
+  // "none"): el contingut es demana a l'API de blobs.
   if (fitxer.encoding === 'none') {
-    var respostaBlob = await fetch(fitxer.git_url, {
-      method: 'GET',
-      headers: capcaleresGitHub(token)
-    });
-    if (!respostaBlob.ok) {
-      throw new Error('no he pogut llegir el blob de ' + nomFitxer + ' (codi ' + respostaBlob.status + ').');
-    }
-    var blob = await respostaBlob.json();
-    fitxer.content = blob.content;
+    var blob = await demanaAGitHub(fitxer.git_url, { method: 'GET' },
+      'No he pogut llegir el blob de ' + nomFitxer, config);
+    contingut = blob.content;
   }
 
-  return {
-    dades: JSON.parse(descodificaBase64(fitxer.content)),
-    sha: fitxer.sha
-  };
+  return { dades: JSON.parse(descodificaBase64(contingut)), sha: fitxer.sha };
 }
 
 // ------------------------------------------------------------
-// Escriu un fitxer JSON al repositori amb un sol PUT. Cal el sha
-// actual: l'API el demana per acceptar la substitució. No torna res
-// i llança un error amb el codi a dins (el reintent el llegeix).
+// Un PUT del fitxer, sense reintents. Cal el sha d'ara: l'API el demana per
+// acceptar la substitució. Torna el sha nou, o '' si la resposta no en porta.
 // ------------------------------------------------------------
-async function escriuFitxerGitHub(nomFitxer, dades, sha, missatgeCommit, token) {
-  var url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
-    '/contents/' + nomFitxer;
-
+async function escriuUnCop(nomFitxer, text, sha, missatge, config) {
+  var url = 'https://api.github.com/repos/' + config.repositori + '/contents/' + nomFitxer;
   var cos = {
-    message: missatgeCommit,
-    content: codificaBase64(JSON.stringify(dades, null, 2) + '\n'),
+    message: missatge,
+    content: codificaBase64(text),
     sha: sha,
-    branch: GITHUB_BRANCH
+    branch: config.branca
   };
+  var resposta = await demanaAGitHub(url, { method: 'PUT', body: JSON.stringify(cos) },
+    'GitHub ha rebutjat l\'escriptura de ' + nomFitxer, config);
 
-  var resposta = await fetch(url, {
-    method: 'PUT',
-    headers: capcaleresGitHub(token),
-    body: JSON.stringify(cos)
-  });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('GitHub ha rebutjat l\'escriptura de ' + nomFitxer +
-      ' (codi ' + resposta.status + '). ' + detall);
+  if (resposta && resposta.content && typeof resposta.content.sha === 'string') {
+    return resposta.content.sha;
   }
+  return '';
 }
 
 // ------------------------------------------------------------
-// Text UTF-8 a base64, que és com l'API de GitHub vol el contingut.
-// Es passa per bytes perquè btoa sol no sap res dels accents.
+// Una petició a l'API de GitHub, amb temps màxim. Torna la resposta ja
+// convertida. Llança errorDeGitHub() si no respon, si respon amb un error o si
+// la resposta arriba tallada; `queFeia` és el començament del text.
+// ------------------------------------------------------------
+async function demanaAGitHub(url, peticio, queFeia, config) {
+  peticio.headers = capcaleresGitHub(config);
+  peticio.signal = AbortSignal.timeout(config.tempsMaximMs);
+
+  var resposta = null;
+  var detall = '';
+  try {
+    resposta = await fetch(url, peticio);
+    if (resposta.ok) {
+      return await resposta.json();
+    }
+    detall = await resposta.text();
+  } catch (error) {
+    throw errorDeGitHub(queFeia + ': GitHub no respon (' + error.message + ').', 0);
+  }
+
+  throw errorDeGitHub(queFeia + ' (codi ' + resposta.status + '). ' + detall.slice(0, 300),
+    resposta.status);
+}
+
+// ------------------------------------------------------------
+// Un Error amb el text i el codi HTTP (0 si no hi ha hagut resposta).
+// ------------------------------------------------------------
+function errorDeGitHub(text, codi) {
+  var error = new Error(text);
+  error.codi = codi;
+  return error;
+}
+
+// ------------------------------------------------------------
+// Les capçaleres de cada petició a l'API de GitHub.
+// ------------------------------------------------------------
+function capcaleresGitHub(config) {
+  var capcaleres = {
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  if (config.agent !== '') {
+    capcaleres['User-Agent'] = config.agent;
+  }
+  if (config.testimoni !== '') {
+    capcaleres['Authorization'] = 'Bearer ' + config.testimoni;
+  }
+  return capcaleres;
+}
+
+
+// --- El text del fitxer -----------------------------------------------------
+
+// ------------------------------------------------------------
+// El text exacte amb què es desa una llista: dos espais i un salt al final.
+// ------------------------------------------------------------
+function textDelFitxer(dades) {
+  return JSON.stringify(dades, null, 2) + '\n';
+}
+
+// ------------------------------------------------------------
+// Text UTF-8 a base64. Es passa per bytes perquè btoa sol no sap res dels
+// accents, i a trossos perquè caràcter a caràcter costa set vegades més.
 // ------------------------------------------------------------
 function codificaBase64(text) {
   var bytes = new TextEncoder().encode(text);
-  var binari = '';
-  for (var i = 0; i < bytes.length; i++) {
-    binari += String.fromCharCode(bytes[i]);
+  var trossos = [];
+  for (var i = 0; i < bytes.length; i += 8192) {
+    trossos.push(String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)));
   }
-  return btoa(binari);
+  return btoa(trossos.join(''));
 }
 
 // ------------------------------------------------------------
-// Base64 a text UTF-8. El contingut que torna GitHub ve amb salts
-// de línia cada 60 caràcters: es treuen abans de descodificar.
+// Base64 a text UTF-8. El que torna GitHub ve amb salts de línia cada 60
+// caràcters: es treuen abans de descodificar.
 // ------------------------------------------------------------
 function descodificaBase64(base64) {
   var binari = atob(base64.replace(/\n/g, ''));
@@ -9125,11 +9418,7 @@ async function enviaDigestSetmanal(env, ara) {
 // hora, potser buides. Torna { setmana, permanents }.
 // ------------------------------------------------------------
 async function llegeixEsdevenimentsDeLaSetmana(token, avui, final) {
-  if (!token) {
-    throw new Error('falta el secret GITHUB_TOKEN.');
-  }
-
-  var actual = await llegeixFitxerGitHub(FITXER_EVENTS, token);
+  var actual = await llegeixFitxerGitHub(FITXER_EVENTS, configuracioGitHub(token));
   var tots = actual.dades;
   if (!Array.isArray(tots)) {
     throw new Error(FITXER_EVENTS + ' no conté una llista.');
@@ -9335,7 +9624,7 @@ async function enviaDigestComarca(fila, actes, actesPermanents, env, apiKey, jaE
     } catch (error) {
       console.log('enviaDigestComarca(): un contacte de ' + fila.comarca + ' no ha rebut el digest: ' + error.message);
     }
-    await dorm(PAUSA_ENTRE_CORREUS_MS);
+    await pausa(PAUSA_ENTRE_CORREUS_MS);
   }
 
   console.log('enviaDigestComarca(): ' + fila.comarca + ' — ' + destinataris.length + ' contactes, ' +
@@ -9464,16 +9753,6 @@ async function enviaCorreuTransaccional(apiKey, adreca, assumpte, html, etiqueta
     var detall = await resposta.text();
     throw new Error('Brevo (enviament) ha respost amb codi ' + resposta.status + '. ' + detall);
   }
-}
-
-// ------------------------------------------------------------
-// Espera els mil·lisegons que se li diguin. Serveix per no engegar
-// els correus l'un darrere l'altre sense respirar.
-// ------------------------------------------------------------
-function dorm(milisegons) {
-  return new Promise(function (resol) {
-    setTimeout(resol, milisegons);
-  });
 }
 
 // ------------------------------------------------------------

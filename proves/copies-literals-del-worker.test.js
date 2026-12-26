@@ -17,12 +17,12 @@ var childProcess = require('child_process');
 
 var ARREL = path.join(__dirname, '..');
 var VERIFICADOR = path.join(ARREL, 'eines', 'verifica-copies-worker.js');
-var FITXERS = ['worker/worker.js', 'eines/fila-segura.js', 'eines/admet-entrada.js', 'url-segura.js', 'curador-cua.js'];
+var FITXERS = ['worker/worker.js', 'eines/fila-segura.js', 'eines/admet-entrada.js', 'url-segura.js', 'curador-cua.js', 'fitxers-github.js'];
 
 
 // --- Ajudants ---------------------------------------------------------------
 
-// Copia els cinc fitxers a una arrel temporal nova i en torna el camí.
+// Copia els fitxers a una arrel temporal nova i en torna el camí.
 function copiaArrel() {
   var arrel = fs.mkdtempSync(path.join(os.tmpdir(), 'copies-worker-'));
   FITXERS.forEach(function (cami) {
@@ -75,4 +75,12 @@ test('un comentari de més al Worker no compta', function () {
   var arrel = copiaArrel();
   canviaWorker(arrel, 'function talla(text, sostre) {', 'function talla(text, sostre) {\n  // Un comentari que només té el Worker.');
   assert.equal(verifica(arrel).codi, 0);
+});
+
+test('també compara les funcions async', function () {
+  var arrel = copiaArrel();
+  canviaWorker(arrel, 'if (noves === actual.dades) {', 'if (false) {');
+  var resultat = verifica(arrel);
+  assert.equal(resultat.codi, 1);
+  assert.match(resultat.sortida, /canviaFitxerGitHub: diferent/);
 });
