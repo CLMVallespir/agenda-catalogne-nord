@@ -660,6 +660,20 @@ cua: les que s'acumulen surten en un sol commit per fitxer, cada escriptura
 parteix del SHA que ha tornat el PUT anterior, i en conflicte rellegeix (amb un
 paràmetre `t` contra la memòria cau) fins a tres cops, a 1, 2 i 4 s.
 
+**La còpia recordada no pot ser més vella que la pantalla.** *26 de desembre.*
+Des del 22 d'octubre la pàgina recorda l'última versió que ha escrit de cada
+fitxer. «Torna a carregar la cua» en llegia una de nova per pintar-la, però la
+recordada es quedava: rebutjar una fila que acabava d'entrar deia sempre «ja no
+era a la cua», i publicar-la la posava al web i la deixava `pendent`. El reintent
+no ho arreglava, perquè la cerca fallava abans de cap PUT. Ara
+`llegeixFitxer()` esborra la recordada.
+
+**Un camp que falta no és un camp buit.** *26 de desembre.* Set actes
+d'`events.json` anteriors al camp `periodicitat` no en porten la clau. El
+navegador converteix `undefined` en la paraula «undefined», i corregir-ne un a
+«Activitats recurrents» l'hauria enviada al web en lloc de les dates. El document
+fals de les proves no feia aquesta conversió, i per això no es veia: ara sí.
+
 **Publicar marca, no treu.** *1 d'octubre.* `events.json` no conserva
 `nota_curador`, on viu el tag `[ADT66 id: …]`: si publicar treia la fila, la
 sincronització ja no reconeixia l'oferta i la tornava a encuar. Ara la fila

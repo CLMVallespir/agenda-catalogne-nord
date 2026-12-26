@@ -698,6 +698,29 @@ test('cua d’escriptura: si un altre escriptor s’hi ha avançat, la versió r
   }), ['rebutjat', 'rebutjat', 'pendent', 'pendent']);
 });
 
+test('cua d’escriptura: després de tornar a carregar, una fila que acaba d’entrar es pot rebutjar i publicar', async function () {
+  var f = tresFiles();
+  var p = await preparaPagina([f.abans], []);
+  await p.pag.ctx.rebutja(pagina.creaFitxaFalsa(pagina.campsEditables(f.abans)), f.abans);
+
+  // Arriba un correu amb dos actes, i el curador torna a carregar la cua.
+  p.diposit.canvia('pendents.json', [f.mig, f.despres].concat(p.diposit.dades('pendents.json')));
+  await p.pag.ctx.carregaCua();
+  assert.deepEqual(titolsDeLaCua(p.pag), ['Ball a Prats', 'Mercat a Arles']);
+
+  var rebutjada = pagina.creaFitxaFalsa(pagina.campsEditables(f.mig));
+  await p.pag.ctx.rebutja(rebutjada, f.mig);
+  assert.equal(rebutjada.retirat, true);
+
+  var publicada = pagina.creaFitxaFalsa(pagina.campsEditables(f.despres));
+  await p.pag.ctx.publica(publicada, f.despres);
+  assert.equal(publicada.retirat, true);
+
+  var estats = p.diposit.dades('pendents.json').map(function (fila) { return fila.estat; });
+  assert.deepEqual(estats, ['rebutjat', 'publicat', 'rebutjat']);
+  assert.equal(p.diposit.dades('events.json').length, 1);
+});
+
 test('cua d’escriptura: mentre es desa, la cua no es pot tornar a carregar', async function () {
   var f = tresFiles();
   var p = await preparaPagina([f.mig], []);
@@ -822,6 +845,20 @@ function campsDe(acte, canvis) {
   return camps;
 }
 
+// Els valors dels camps editables d'un element que ha pintat la pàgina:
+// { nom del camp: valor }, buscats per `data-camp` a tots els fills.
+function valorsPintats(element) {
+  var valors = {};
+  element.fills.forEach(function (fill) {
+    var nom = fill.getAttribute('data-camp');
+    if (nom !== null) {
+      valors[nom] = fill.value;
+    }
+    Object.assign(valors, valorsPintats(fill));
+  });
+  return valors;
+}
+
 test('publicats: la pestanya pinta només els actes que duren', async function () {
   var d = dosPublicats();
   var p = await preparaPagina([], [d.puntual, d.expo]);
@@ -847,6 +884,50 @@ test('publicats: «Desa els canvis» substitueix l’acte al seu lloc, en un sol
   assert.equal(p.diposit.text('events.json'), textDe([d.puntual, esperat]));
   assert.deepEqual(desat, esperat);
   assert.equal(fitxa.avis.textContent, 'Desat.');
+});
+
+test('publicats: un acte vell sense la clau periodicitat es corregeix i la deixa buida, mai «undefined»', async function () {
+  var vell = dosPublicats().expo;
+  delete vell.periodicitat;
+  var p = await preparaPagina([], [vell]);
+
+  // Els camps, tal com els pinta la pàgina de debò.
+  var camps = valorsPintats(p.pag.ctx.creaFitxaPublicat(vell));
+  assert.equal(camps.periodicitat, '');
+
+  camps.data_fi = '2027-03-31';
+  await p.pag.ctx.desaPublicat(pagina.creaFitxaFalsa(camps), vell);
+
+  assert.equal(p.diposit.dades('events.json')[0].data_fi, '2027-03-31');
+  assert.equal(p.diposit.dades('events.json')[0].periodicitat, '');
+});
+
+test('els camps de la fitxa: un valor que falta surt buit, també a les descripcions', async function () {
+  var p = await preparaPagina([], []);
+  assert.deepEqual(valorsPintats(p.pag.ctx.creaCamp('hora', 'Hora', undefined)), { hora: '' });
+  assert.deepEqual(valorsPintats(p.pag.ctx.creaArea('descripcio_fr', 'Francès', undefined)), { descripcio_fr: '' });
+});
+
+test('publicats: després de tornar a llegir events.json, es corregeix un acte que hi ha afegit un altre', async function () {
+  var d = dosPublicats();
+  var p = await preparaPagina([], [d.expo]);
+  await p.pag.ctx.carregaPublicats();
+  var primera = pagina.creaFitxaFalsa(campsDe(d.expo, { titol: 'Expo corregida' }));
+  await p.pag.ctx.desaPublicat(primera, d.expo);
+
+  // Una altra pestanya publica una expo nova, i el curador torna a carregar.
+  var nova = filaEvent({
+    id: '2026-11-05-expo-a-prada', titol: 'Expo a Prada', data_inici: '2026-11-05',
+    data_fi: '2027-01-31', categoria: 'Exposició'
+  });
+  p.diposit.canvia('events.json', p.diposit.dades('events.json').concat([nova]));
+  await p.pag.ctx.carregaPublicats();
+
+  var fitxa = pagina.creaFitxaFalsa(campsDe(nova, { hora: '10:00' }));
+  await p.pag.ctx.desaPublicat(fitxa, nova);
+
+  assert.equal(fitxa.avis.textContent, 'Desat.');
+  assert.equal(p.diposit.dades('events.json')[1].hora, '10:00');
 });
 
 test('publicats: unes dates dolentes no s’escriuen', async function () {
