@@ -96,7 +96,9 @@ Públic: la ciutadania nord-catalana en general. To: obert, cultural, acollidor 
   el nom de cap mòdul d'`eines/`: les guardes de les bateries miren
   `process.argv[1]` per subcadena i s'engegarien. `proves/passada-action.test.js`
   és la xarxa de la passada de l'Action: una refactorització no en pot canviar la
-  sortida.
+  sortida. A cada push de codi, `.github/workflows/proves.yml` les executa totes,
+  amb els quatre verificadors i set bateries d'`eines/` (D-24): avisa, no
+  bloqueja res. Una prova nova hi entra sola; un verificador nou s'hi afegeix.
 
 ## 3. Restriccions innegociables
 
@@ -423,7 +425,8 @@ publicitària.
 ## 7 bis. Els dos contextos d'execució, i quina configuració viu a cadascun
 
 Hi ha **dos** llocs on s'executa codi sol, i no es poden configurar al mateix
-lloc.
+lloc. (`proves.yml` no és cap tercer: només comprova el codi, sense cap secret,
+i no toca cap dada, D-24.)
 
 | | **El Worker** (Cloudflare) | **L'Action** (GitHub Actions) |
 |---|---|---|

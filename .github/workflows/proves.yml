@@ -1,0 +1,90 @@
+# ---------------------------------------------------------------------------
+# LES PROVES, SOLES
+#
+# A cada push de codi, a qualsevol branca, executa el que abans s'havia de
+# recordar d'executar a mà: les proves de `proves/`, les bateries dels mòduls
+# de l'ingest i els quatre verificadors. El resultat surt al costat de cada
+# commit i de cada PR: verd, o vermell amb el nom del que falla (D-24).
+#
+#   - NO ESCRIU RES I NO FA CAP CRIDA A FORA. El permís és només de lectura i
+#     no rep cap secret. No és cap tercer context d'execució (§7 bis de
+#     CLAUDE.md): no toca cap dada.
+#   - NO S'EXECUTA PER A LES DADES. Un commit que només toca `events.json` o
+#     `pendents.json` (el curador, el Worker, la sincronització) no l'engega.
+#   - NO BLOQUEJA RES. Una PR en vermell encara es pot fusionar, i un push a
+#     `main` surt al web igualment: avisa i prou.
+#
+# UNA PROVA NOVA a `proves/<nom>.test.js` hi entra sola. Un verificador o una
+# bateria nova d'`eines/` s'ha d'afegir a la seva llista, aquí sota. No s'hi
+# posa mai `eines/*.js`: n'hi ha que baixen el flux o reescriuen la cua.
+# ---------------------------------------------------------------------------
+
+name: Proves
+
+on:
+  push:
+    paths-ignore:
+      - "events.json"
+      - "pendents.json"
+  # També a mà, des de la pestanya Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Si arriba un push nou a la mateixa branca, el run vell ja no interessa.
+concurrency:
+  group: proves-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proves:
+    name: Proves i verificadors
+    runs-on: ubuntu-latest
+    # En local triguen uns segons; deu minuts tallen una prova penjada.
+    timeout-minutes: 10
+
+    steps:
+      - name: Recull el repositori
+        # Fixat a un commit, com a sincronitza-adt66.yml.
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Prepara Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # La mateixa versió que la sincronització: es prova el que s'executa.
+          node-version: "20"
+
+      # Cada pas ho executa tot encara que una cosa falli, per veure d'un cop
+      # tot el que està trencat, i surt en vermell al final si res ha fallat.
+
+      - name: Proves
+        run: |
+          fallades=0
+          for prova in proves/*.test.js; do
+            echo "=== $prova"
+            node --test "$prova" || { echo "::error file=$prova::Falla $prova"; fallades=1; }
+          done
+          exit $fallades
+
+      - name: Verificadors
+        if: ${{ !cancelled() }}
+        run: |
+          fallades=0
+          for nom in verifica-camps verifica-enum verifica-copies-worker verifica-worker-concatenat; do
+            echo "=== eines/$nom.js"
+            node "eines/$nom.js" || { echo "::error file=eines/$nom.js::Falla eines/$nom.js"; fallades=1; }
+          done
+          exit $fallades
+
+      - name: Bateries dels mòduls de l'ingest
+        if: ${{ !cancelled() }}
+        run: |
+          fallades=0
+          for nom in adt66-identificador comarca-per-poble dedup-contra-fitxers dedup-esdeveniments filtra-candidats mapeja-adt66 neteja-text; do
+            echo "=== eines/$nom.js"
+            node "eines/$nom.js" || { echo "::error file=eines/$nom.js::Falla la bateria d'eines/$nom.js"; fallades=1; }
+          done
+          exit $fallades

@@ -100,7 +100,7 @@ var LLOCS = [
   { punt: '6', fitxer: 'worker/worker-concatenat.js', que: 'construeixFila()', mena: 'public', com: 'objecte', dins: 'construeixFila', obre: 'return {' },
   { punt: '7', fitxer: 'worker/worker-concatenat.js', que: 'construeixFilaFormulari()', mena: 'public', com: 'objecte', dins: 'construeixFilaFormulari', obre: 'return {' },
   { punt: '8', fitxer: 'curador.js', que: 'recullFitxa()', mena: 'public', com: 'objecte', dins: 'recullFitxa', obre: 'return {' },
-  { punt: '9', fitxer: 'curador.js', que: 'creaFitxa() — camps editables', mena: 'editable', com: 'fitxa', dins: 'creaFitxa' },
+  { punt: '9', fitxer: 'curador.js', que: 'creaGraella() — camps editables (les dues pestanyes)', mena: 'editable', com: 'fitxa', dins: 'creaGraella' },
   { punt: '12', fitxer: 'eines/fila-segura.js', que: 'CAMPS', mena: 'cua', com: 'array', nom: 'CAMPS' },
   { punt: '13', fitxer: 'eines/mapeja-adt66.js', que: 'mapejaOfertaADT66()', mena: 'cua', com: 'objecte', dins: 'mapejaOfertaADT66', obre: 'var fila = {' },
 
