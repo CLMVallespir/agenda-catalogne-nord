@@ -180,9 +180,12 @@ function desaFiltresALURL() {
   window.history.replaceState(null, '', adreca);
 }
 
-// Un filtre ha canviat: el desa a l'adreça, torna a pintar i, si calia, torna
-// als resultats.
-function aplicaCanviDeFiltre() {
+// L'única porta per canviar un filtre. `canvis` porta només els camps que
+// canvien ({ comarca: 'Conflent' }). Posa els controls d'acord amb l'estat, el
+// desa a l'adreça, torna a pintar i, si calia, torna als resultats.
+function canviaFiltres(canvis) {
+  Object.assign(estatFiltres, canvis);
+  sincronitzaControls();
   desaFiltresALURL();
   pintaTot();
   tornaAlsResultats();
@@ -205,44 +208,64 @@ function tornaAlsResultats() {
   }
 }
 
-// Posa els controls de la barra d'acord amb estatFiltres (després d'un canvi
-// que no ve del control mateix, com «Esborra els filtres»).
+// El valor que ha de tenir un filtre quan se'n toca un: el tocat, o cap si ja
+// era el triat (tornar-hi el treu).
+function alterna(actual, tocat) {
+  if (actual === tocat) {
+    return '';
+  }
+  return tocat;
+}
+
+// Posa tots els controls de la barra d'acord amb estatFiltres.
 function sincronitzaControls() {
   marcaBotoActiu();
   document.getElementById('selector-categoria').value = estatFiltres.categoria;
-  document.getElementById('data-des').value = estatFiltres.des;
-  document.getElementById('data-fins').value = estatFiltres.fins;
+  escriuCampDeData('data-des', estatFiltres.des);
+  escriuCampDeData('data-fins', estatFiltres.fins);
   actualitzaBotoEsborraDates();
+}
+
+// Escriu un camp de data només si diu una altra cosa: una data a mig teclejar
+// val '', i tornar-hi a escriure '' n'esborraria el que ja s'hi ha posat.
+function escriuCampDeData(id, valor) {
+  var camp = document.getElementById(id);
+  if (camp.value !== valor) {
+    camp.value = valor;
+  }
 }
 
 // S'ha tocat un poble al mapa: el filtra, o treu el filtre si ja era el triat.
 function triaPoble(nom) {
   if (mateixPoble(nom, estatFiltres.municipi, INDEX_POBLES)) {
-    estatFiltres.municipi = '';
+    canviaFiltres({ municipi: '' });
   } else {
-    estatFiltres.municipi = nom;
+    canviaFiltres({ municipi: nom });
   }
-  aplicaCanviDeFiltre();
 }
 
 // S'ha tocat una comarca al mapa: la filtra (i treu el poble, perquè la
 // tria es fa més ampla), o treu el filtre si ja era la triada.
 function triaComarcaDelMapa(nom) {
-  if (estatFiltres.comarca === nom) {
-    estatFiltres.comarca = '';
-  } else {
-    estatFiltres.comarca = nom;
-  }
-  estatFiltres.municipi = '';
-  marcaBotoActiu();
-  aplicaCanviDeFiltre();
+  canviaFiltres({ comarca: alterna(estatFiltres.comarca, nom), municipi: '' });
+}
+
+// Buida els dos camps de data, també una data a mig teclejar.
+function buidaCampsDeData() {
+  document.getElementById('data-des').value = '';
+  document.getElementById('data-fins').value = '';
+}
+
+// Treu el filtre de dates.
+function treuLesDates() {
+  buidaCampsDeData();
+  canviaFiltres({ des: '', fins: '' });
 }
 
 // Treu tots els filtres d'un cop.
 function esborraTotsElsFiltres() {
-  estatFiltres = filtresBuits();
-  sincronitzaControls();
-  aplicaCanviDeFiltre();
+  buidaCampsDeData();
+  canviaFiltres(filtresBuits());
 }
 
 // Prepara el botó «Esborra els filtres» del missatge de cap coincidència.
@@ -291,9 +314,7 @@ function construeixFiltres() {
       boto.classList.add('actiu');
     }
     boto.addEventListener('click', function () {
-      estatFiltres.comarca = nom;
-      marcaBotoActiu();
-      aplicaCanviDeFiltre();
+      canviaFiltres({ comarca: nom });
     });
     grup.appendChild(boto);
   });
@@ -311,8 +332,7 @@ function construeixFiltres() {
   });
   selector.value = estatFiltres.categoria;
   selector.addEventListener('change', function () {
-    estatFiltres.categoria = selector.value;
-    aplicaCanviDeFiltre();
+    canviaFiltres({ categoria: selector.value });
   });
 }
 
@@ -320,32 +340,20 @@ function construeixFiltres() {
 function construeixFiltreDates() {
   var campDes = document.getElementById('data-des');
   var campFins = document.getElementById('data-fins');
-  var botoEsborra = document.getElementById('boto-esborra-dates');
 
   campDes.value = estatFiltres.des;
   campFins.value = estatFiltres.fins;
   actualitzaBotoEsborraDates();
 
   campDes.addEventListener('change', function () {
-    estatFiltres.des = campDes.value;
-    actualitzaBotoEsborraDates();
-    aplicaCanviDeFiltre();
+    canviaFiltres({ des: campDes.value });
   });
 
   campFins.addEventListener('change', function () {
-    estatFiltres.fins = campFins.value;
-    actualitzaBotoEsborraDates();
-    aplicaCanviDeFiltre();
+    canviaFiltres({ fins: campFins.value });
   });
 
-  botoEsborra.addEventListener('click', function () {
-    campDes.value = '';
-    campFins.value = '';
-    estatFiltres.des = '';
-    estatFiltres.fins = '';
-    actualitzaBotoEsborraDates();
-    aplicaCanviDeFiltre();
-  });
+  document.getElementById('boto-esborra-dates').addEventListener('click', treuLesDates);
 }
 
 // Construeix la fila d'icones de categoria de pantalla ampla (ENC-018): un
@@ -376,22 +384,10 @@ function construeixIconesCategoria() {
     fr.textContent = cat.curtFr;
     boto.appendChild(fr);
     boto.addEventListener('click', function () {
-      triaCategoriaDIcona(cat.ca);
+      canviaFiltres({ categoria: alterna(estatFiltres.categoria, cat.ca) });
     });
     grup.appendChild(boto);
   });
-}
-
-// S'ha pitjat una icona de categoria: la filtra, o treu el filtre si ja era
-// la triada.
-function triaCategoriaDIcona(nom) {
-  if (estatFiltres.categoria === nom) {
-    estatFiltres.categoria = '';
-  } else {
-    estatFiltres.categoria = nom;
-  }
-  sincronitzaControls();
-  aplicaCanviDeFiltre();
 }
 
 // Marca la icona de la categoria triada i posa a cada botó el seu recompte
@@ -440,15 +436,10 @@ function construeixDreceres() {
 function triaDrecera(nom) {
   var avui = avuiAMitjanit();
   if (esDreceraActiva(nom, estatFiltres, avui)) {
-    estatFiltres.des = '';
-    estatFiltres.fins = '';
-  } else {
-    var interval = intervalDeDrecera(nom, avui);
-    estatFiltres.des = interval.des;
-    estatFiltres.fins = interval.fins;
+    treuLesDates();
+    return;
   }
-  sincronitzaControls();
-  aplicaCanviDeFiltre();
+  canviaFiltres(intervalDeDrecera(nom, avui));
 }
 
 // Avui, a les 00:00 locals.
@@ -532,26 +523,23 @@ function pintaFiltresActius() {
   }
   if (estatFiltres.comarca !== '') {
     bloc.appendChild(creaXipActiu(estatFiltres.comarca, '', function () {
-      estatFiltres.comarca = '';
+      canviaFiltres({ comarca: '' });
     }));
   }
   if (estatFiltres.municipi !== '') {
     bloc.appendChild(creaXipActiu(estatFiltres.municipi, '', function () {
-      estatFiltres.municipi = '';
+      canviaFiltres({ municipi: '' });
     }));
   }
   if (estatFiltres.categoria !== '') {
     var cat = categoriaPerNom(estatFiltres.categoria);
     bloc.appendChild(creaXipActiu(cat.ca, cat.fr, function () {
-      estatFiltres.categoria = '';
+      canviaFiltres({ categoria: '' });
     }));
   }
   if (estatFiltres.des !== '' || estatFiltres.fins !== '') {
     var interval = textIntervalDeLEstat();
-    bloc.appendChild(creaXipActiu(interval.ca, interval.fr, function () {
-      estatFiltres.des = '';
-      estatFiltres.fins = '';
-    }));
+    bloc.appendChild(creaXipActiu(interval.ca, interval.fr, treuLesDates));
   }
   var esborra = document.createElement('button');
   esborra.type = 'button';
@@ -575,7 +563,7 @@ function textIntervalDeLEstat() {
   return textIntervalDates(estatFiltres.des, estatFiltres.fins);
 }
 
-// Crea un xip de filtre actiu; en pitjar-lo, `treu` canvia l'estat i es repinta.
+// Crea un xip de filtre actiu; en pitjar-lo es crida `treu`.
 // textFr pot ser '' (una comarca es diu igual en les dues llengües).
 function creaXipActiu(textCa, textFr, treu) {
   var xip = document.createElement('button');
@@ -594,11 +582,7 @@ function creaXipActiu(textCa, textFr, treu) {
   creu.setAttribute('aria-hidden', 'true');
   creu.textContent = '×';
   xip.appendChild(creu);
-  xip.addEventListener('click', function () {
-    treu();
-    sincronitzaControls();
-    aplicaCanviDeFiltre();
-  });
+  xip.addEventListener('click', treu);
   return xip;
 }
 
