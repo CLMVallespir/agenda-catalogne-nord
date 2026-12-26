@@ -229,7 +229,8 @@ var HORA_DIGEST_PARIS = 15;
 // persona: si fos per dia, la segona despertada no enviaria res.
 var MAX_ENVIAMENTS_PER_EXECUCIO = 40;
 
-// Quants dies endavant mira el digest, avui inclòs.
+// Fins a quants dies després d'avui mira el digest. Amb set, els actes
+// del dimarts següent també hi surten.
 var DIES_FINESTRA = 7;
 
 // El sostre diari de correus transaccionals del pla gratuït de Brevo
@@ -2520,7 +2521,7 @@ async function enviaDigestSetmanal(env, ara) {
 // «setmana» — els actes publicats que comencen entre dues dates, totes
 // dues incloses — i «permanents» — els actes publicats amb
 // `periodicitat` no buida i `data_fi >= avui`, tinguin o no ocurrència
-// aquella setmana. Cada acte es torna a muntar camp a camp perquè tots
+// aquella setmana, menys les que encara no han començat. Cada acte es torna a muntar camp a camp perquè tots
 // els valors siguin cadenes. Totes dues llistes, ordenades per data i
 // hora, potser buides. Torna { setmana, permanents }.
 // ------------------------------------------------------------
@@ -2560,7 +2561,7 @@ async function llegeixEsdevenimentsDeLaSetmana(token, avui, final) {
       periodicitat: periodicitat
     };
 
-    if (periodicitat !== '' && dataFi >= avui) {
+    if (periodicitat !== '' && dataFi >= avui && !encaraNoHaComencat(muntat, avui)) {
       permanents.push(muntat);
     }
 
@@ -2574,6 +2575,19 @@ async function llegeixEsdevenimentsDeLaSetmana(token, avui, final) {
   setmana.sort(comparaPerDataIHora);
   permanents.sort(comparaPerDataIHora);
   return { setmana: setmana, permanents: permanents };
+}
+
+// ------------------------------------------------------------
+// Diu si una permanent encara no ha començat. El bloc de permanents no
+// porta cap data: uns assajos de gener anunciats al desembre com
+// «dimarts, 19 h» farien venir gent on no hi ha ningú. La que comença
+// aquesta setmana ja surt a la llista, el dia que toca.
+//
+// Només val si porta un interval. Un mercat setmanal de l'ADT66 porta
+// una sola data, la de la propera ocurrència, i ja fa temps que es fa.
+// ------------------------------------------------------------
+function encaraNoHaComencat(acte, avui) {
+  return acte.data_inici > avui && acte.data_fi !== acte.data_inici;
 }
 
 // ------------------------------------------------------------

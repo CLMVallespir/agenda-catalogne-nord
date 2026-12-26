@@ -113,7 +113,7 @@
 //     a la cua de la vegada següent. Cap tercer fitxer d'estat, cap marca, res
 //     a recordar (§3 de CLAUDE.md: l'estat viu en dos JSON i prou).
 //   QUOTA EXHAURIDA (un 429, un 402, o el 400 del límit de despesa o del saldo
-//     de crèdit: vegeu esQuotaExhaurida()) -> exactament igual que el
+//     de crèdit: vegeu crides-claude.js) -> exactament igual que el
 //     pressupost exhaurit. El primer que arriba atura les crides, sense
 //     reintent: ni aquella fila ni cap de les que venen darrere no s'escriuen,
 //     i totes tornen la propera passada.
@@ -142,7 +142,8 @@
 // EL PRESSUPOST són 300 crides per passada, i des del pas a Claude és un sostre
 // de despesa, no un repartiment de quota. Vegeu PRESSUPOST_CRIDES_CLAUDE.
 //
-// EL RITME és una pausa entre crides (PAUSA_ENTRE_CRIDES_MS). Es tradueix per
+// EL RITME és un temps mínim entre l'inici de dues crides
+// (PAUSA_ENTRE_CRIDES_MS). Es tradueix per
 // ordre d'IMMINÈNCIA, no per ordre del flux: el que es queda fora del
 // pressupost ha de ser el que passa més tard, que encara serà dins la finestra
 // de 30 dies la propera vegada.
@@ -213,6 +214,9 @@ var segura = require('./fila-segura.js');
 var fitxersGitHub = require('../fitxers-github.js');
 var llegeixFitxerGitHub = fitxersGitHub.llegeixFitxerGitHub;
 var canviaFitxerGitHub = fitxersGitHub.canviaFitxerGitHub;
+
+// La crida a Claude, el ritme de les crides i quan cal plegar (D-27).
+var claude = require('./crides-claude.js');
 
 var fs = require('fs');
 var path = require('path');
@@ -291,24 +295,6 @@ var DATA_AL_FINAL = '9999-99-99';
 // el nom del model a dins és cicle de vida normal d'Anthropic: mira quin Haiku
 // hi ha vigent i canvia la constant (§7 de CLAUDE.md).
 var CLAUDE_MODEL_TRADUCCIO = 'claude-haiku-5-5';
-var CLAUDE_URL = 'https://api.anthropic.com/v1/messages';
-
-// La versió de l'API, que viatja a la capçalera `anthropic-version`. Fixa a
-// posta: una versió nova pot canviar el que torna l'API, i es canvia a mà.
-var CLAUDE_VERSIO_API = '2026-10-21';
-
-// Tres camps curts en dues llengües, que en fan menys de 1 024; la resta és
-// per al pensament, que també compta dins d'aquest sostre (vegeu
-// demanaTraduccioClaude()). Si el pensament s'hi menja tot, la crida peta amb
-// `max_tokens` i la fila s'encua en francès. Els tokens que no s'usen no es
-// paguen.
-var CLAUDE_MAX_TOKENS = 8192;
-
-// El temps màxim d'una crida, en mil·lisegons. Sense, una crida penjada
-// aturava la passada sencera fins que GitHub matava el run. Dos minuts són
-// molts per a tres camps, amb pensament i tot; la crida que s'hi passa compta
-// com una fallada i té el seu reintent, com qualsevol altra.
-var TEMPS_MAXIM_CLAUDE_MS = 120000;
 
 // Els valors que pot dir el model al veredicte editorial (D-22), i les regles
 // de docs/CRITERI-EDITORIAL.md que hi pot citar. `exclusio` vol dir una de les
@@ -357,13 +343,14 @@ var PRESSUPOST_CRIDES_CLAUDE = 300;
 // la passada continua.
 var INTENTS_PER_FILA = 2;
 
-// La pausa ENTRE crides: 4,5 s, tot i que Claude en dona molts
-// més: una organització nova a Anthropic pot
-// començar en un nivell amb límits per sota dels publicats, i un 429 atura la
-// passada (vegeu esQuotaExhaurida()). Amb 4,5 s no se'n fan mai més de tretze
-// per minut, i una passada setmanal no té pressa.
+// El temps mínim entre l'INICI d'una crida i l'inici de la següent: 4,5 s, tot i
+// que Claude en dona molts més: una organització nova a Anthropic pot començar
+// en un nivell amb límits per sota dels publicats, i un 429 atura la passada.
+// Amb 4,5 s no se'n fan mai més de tretze per minut.
 //
-// Amb la latència del model, una passada plena dura entre 59 i 74 minuts.
+// La crida mateixa ja triga entre 7 i 10 s, o sigui que gairebé mai no s'espera
+// res. Fins al 26 de desembre de 2026 la pausa s'hi sumava, i una passada plena
+// durava entre 59 i 74 minuts; sense, el compte en dona entre 37 i 52.
 var PAUSA_ENTRE_CRIDES_MS = 4500;
 
 // El temps que té la traducció, en mil·lisegons: 65 minuts. El workflow mata el
@@ -923,7 +910,7 @@ function comparaPerDataInici(a, b) {
 //   retalladesPerTemps  igual, perquè s'havia acabat el temps de la traducció
 //                (TEMPS_MAXIM_PAS_TRADUCCIO_MS). També tornen
 //   exhauridesPerQuota  files que no s'escriuen perquè Claude ha dit prou —un
-//                429, el crèdit o el límit de despesa (esQuotaExhaurida())—:
+//                429, el crèdit o el límit de despesa—:
 //                la que ha rebut l'error i totes les que venien darrere.
 //                Tampoc no són cap descart, i es compten a part del
 //                pressupost: l'un és nostre, l'altre és d'Anthropic
@@ -931,11 +918,13 @@ function comparaPerDataInici(a, b) {
 //                hagut cap
 //   limitDeQuota quin límit diu Anthropic que s'ha acabat, llegit del cos de
 //                l'error; '' si no n'hi ha hagut cap. Vegeu
-//                descriuLimitDeQuota()
+//                descriuLimitDeQuota(), a crides-claude.js
 //   veredictes   { entra, dubte, fora, senseVeredicte }: el veredicte del
 //                model de les files traduïdes (D-22). Només compta, no
 //                n'aparta cap
 //   titolsFora   els títols de les traduïdes que el model diu «fora»
+//   tokens       el que han gastat les crides de debò (nouComptador() de
+//                crides-claude.js), o null amb una crida injectada o sense
 //
 // PER QUÈ `fallades` I `senseMateria` VAN SEPARADES. La fila acaba igual —no
 // s'escriu—, però la causa no té res a veure i el que se n'ha de fer, tampoc.
@@ -964,7 +953,8 @@ async function tradueixLot(files, config) {
     motiuDeQuota: '',
     limitDeQuota: '',
     veredictes: { entra: 0, dubte: 0, fora: 0, senseVeredicte: 0 },
-    titolsFora: []
+    titolsFora: [],
+    tokens: config.tokens || null
   };
 
   // Sense crida no es tradueix res, i per tant no s'escriu res (D-10). En sec
@@ -980,40 +970,35 @@ async function tradueixLot(files, config) {
   ordenades.sort(comparaPerDataInici);
 
   var escrites = [];
-  var quotaExhaurida = false;
-  var inici = Date.now();
+  var tanda = claude.obreTanda({
+    pressupost: config.pressupost,
+    pausaMs: config.pausaMs,
+    tempsMs: config.tempsMs
+  });
 
   for (var i = 0; i < ordenades.length; i++) {
-    // Un cop Claude ha dit que la quota s'ha acabat, ja no es crida més: les
-    // files que queden no s'escriuen i tornaran la propera passada.
-    if (quotaExhaurida === true) {
+    // Una fila que no arriba a tenir crida no s'escriu, i el flux la tornarà a
+    // oferir. Es compta segons el que ha fet plegar.
+    var prou = tanda.prou();
+    if (prou === 'quota') {
       informe.exhauridesPerQuota++;
       continue;
     }
-
-    // El pressupost es mira ABANS de la crida. Una fila que no arriba a tenir
-    // crida no s'escriu, i el flux la tornarà a oferir.
-    if (informe.crides >= config.pressupost) {
+    if (prou === 'pressupost') {
       informe.retalladesPerPressupost++;
       continue;
     }
-
-    // El temps, també abans de la crida: el que ja s'ha traduït s'ha de poder
-    // escriure abans que GitHub mati el run.
-    if (Date.now() - inici >= config.tempsMs) {
+    if (prou === 'temps') {
       informe.retalladesPerTemps++;
       continue;
     }
 
-    var sortida = await tradueixUnaFila(ordenades[i], config, informe);
+    var sortida = await tradueixUnaFila(ordenades[i], config, tanda);
 
     // La fila que ha rebut l'error de quota es tracta com si no hagués tingut
     // crida.
-    if (sortida.quota === true) {
-      quotaExhaurida = true;
+    if (tanda.prou() === 'quota') {
       informe.exhauridesPerQuota++;
-      informe.motiuDeQuota = String(sortida.motiu).slice(0, MAX_MOTIU_FALLADA);
-      informe.limitDeQuota = descriuLimitDeQuota(sortida.motiu);
       continue;
     }
 
@@ -1022,6 +1007,11 @@ async function tradueixLot(files, config) {
     }
   }
 
+  informe.crides = tanda.crides();
+  if (tanda.motiuDeQuota() !== '') {
+    informe.motiuDeQuota = tanda.motiuDeQuota().slice(0, MAX_MOTIU_FALLADA);
+    informe.limitDeQuota = claude.descriuLimitDeQuota(tanda.motiuDeQuota());
+  }
   informe.motiusDeFallada = motiusOrdenats(informe.motiusDeFallada);
   return { files: escrites, informe: informe };
 }
@@ -1044,135 +1034,36 @@ function motiusOrdenats(comptes) {
 }
 
 // ------------------------------------------------------------
-// Fa la crida d'una fila i torna { ok, camps, motiu, quota }:
+// Fa la crida d'una fila i torna { ok, camps, motiu }:
 //
 //   ok      cert si el model ha respost amb un objecte llegible
 //   camps   l'objecte tal com l'ha dit el model, sense mirar-ne cap camp
 //   motiu   el missatge de l'últim error, quan `ok` és fals
-//   quota   cert si Claude ha dit prou per a tota la passada
-//           (esQuotaExhaurida()). Llavors no es reintenta: el reintent
-//           tornaria a topar amb el mateix error
 //
 // NO LLANÇA MAI. Una crida que peta és una fila no escrita, no un run aturat.
+// Qui la crida ja ha mirat que hi cap una crida.
 //
 // CADA INTENT GASTA PRESSUPOST, també el reintent: el pressupost compta crides
-// a Claude, no files. Si el reintent no hi cap, no es fa i la fila surt amb el
-// motiu del primer error.
+// a Claude, no files. Si el reintent ja no hi cap —pressupost, temps o quota—,
+// no es fa i la fila surt amb el motiu del primer error.
 // ------------------------------------------------------------
-async function tradueixUnaFila(fila, config, informe) {
-  var motiu = 'pressupost exhaurit abans del primer intent';
+async function tradueixUnaFila(fila, config, tanda) {
+  var motiu = '';
 
   for (var intent = 0; intent < INTENTS_PER_FILA; intent++) {
-    if (informe.crides >= config.pressupost) {
-      return { ok: false, camps: null, motiu: motiu, quota: false };
+    if (intent > 0 && tanda.prou() !== '') {
+      break;
     }
-
-    // La pausa va ENTRE crides: abans de la primera de la passada no hi ha res
-    // a espaiar.
-    if (informe.crides > 0) {
-      await espera(config.pausaMs);
-    }
-
-    informe.crides++;
 
     try {
-      var camps = await config.cridaClaude(fila);
-      return { ok: true, camps: camps, motiu: '', quota: false };
+      var camps = await tanda.crida(function () { return config.cridaClaude(fila); });
+      return { ok: true, camps: camps, motiu: '' };
     } catch (error) {
       motiu = error.message;
-      if (esQuotaExhaurida(motiu)) {
-        return { ok: false, camps: null, motiu: motiu, quota: true };
-      }
     }
   }
 
-  return { ok: false, camps: null, motiu: motiu, quota: false };
-}
-
-// ------------------------------------------------------------
-// Diu si el missatge d'una crida fallida vol dir que Claude ha dit prou per a
-// tota la passada, i no només per a aquesta fila. demanaTraduccioClaude() posa
-// el codi al davant del missatge («codi 429»), i els casos són tres:
-//
-//   429  el límit per minut, o el sostre de despesa mensual del nivell de
-//        l'organització
-//   402  un problema de facturació (`billing_error`)
-//   400  NOMÉS si el missatge parla del límit de despesa que hi hem posat
-//        nosaltres («You have reached your specified … API usage limits») o
-//        del saldo de crèdit («credit balance»: així ho ha dit l'API quan el
-//        crèdit s'acaba, encara que la documentació d'avui ja no ho esmenti).
-//        Qualsevol altre 400 és una petició mal feta, i això sí que és una
-//        fallada de la fila.
-//
-// El 400 es reconeix pel text perquè l'API no hi posa cap codi propi.
-// ------------------------------------------------------------
-function esQuotaExhaurida(motiu) {
-  var text = String(motiu);
-
-  if (text.indexOf('codi 429') !== -1 || text.indexOf('codi 402') !== -1) {
-    return true;
-  }
-
-  if (text.indexOf('codi 400') !== -1) {
-    return text.indexOf('API usage limits') !== -1 || text.indexOf('credit balance') !== -1;
-  }
-
-  return false;
-}
-
-// ------------------------------------------------------------
-// Diu quin límit d'Anthropic s'ha acabat, llegit del cos de l'error: el tipus
-// (`rate_limit_error`, `billing_error`, `invalid_request_error`), el codi
-// d'`error.details.error_code` si n'hi ha —`enforced_spend_limit_reached` és
-// el sostre de despesa del nivell— i el missatge, que diu fins quan. NOMÉS ÉS
-// PER AL REGISTRE DEL RUN: el tall per quota fa el mateix sigui quin sigui el
-// límit. Si el cos no es pot llegir, ho diu així i no ho endevina.
-// ------------------------------------------------------------
-function descriuLimitDeQuota(motiu) {
-  var error = errorDelCos(motiu);
-
-  if (error === null || typeof error.type !== 'string') {
-    return 'Anthropic no diu quin límit és';
-  }
-
-  var parts = [error.type];
-
-  if (error.details && typeof error.details.error_code === 'string') {
-    parts.push(error.details.error_code);
-  }
-
-  if (typeof error.message === 'string') {
-    parts.push(error.message);
-  }
-
-  return parts.join(' · ');
-}
-
-// ------------------------------------------------------------
-// L'objecte `error` del cos JSON que porta el motiu d'una crida fallida, o null
-// si el cos no és JSON o no en porta cap.
-// ------------------------------------------------------------
-function errorDelCos(motiu) {
-  var text = String(motiu);
-  var inici = text.indexOf('{');
-  var fi = text.lastIndexOf('}');
-
-  if (inici === -1 || fi === -1 || fi < inici) {
-    return null;
-  }
-
-  var cos;
-  try {
-    cos = JSON.parse(text.substring(inici, fi + 1));
-  } catch (error) {
-    return null;
-  }
-
-  if (!cos || typeof cos.error !== 'object' || cos.error === null) {
-    return null;
-  }
-
-  return cos.error;
+  return { ok: false, camps: null, motiu: motiu };
 }
 
 // ------------------------------------------------------------
@@ -1302,25 +1193,9 @@ function cadenaDeModel(valor, camp) {
   return segura.campSegur(camp, valor);
 }
 
-// ------------------------------------------------------------
-// Espera els mil·lisegons que se li diguin. Amb 0 o menys no espera gens, que
-// és com les proves treuen el ritme i corren de seguida.
-// ------------------------------------------------------------
-function espera(ms) {
-  if (!(ms > 0)) {
-    return Promise.resolve();
-  }
-
-  return new Promise(function (resol) { setTimeout(resol, ms); });
-}
-
-
 // --- Les peces: la crida a Claude -------------------------------------------
-// El mateix patró que worker/worker.js, i a posta: la clau només a la capçalera
-// `x-api-key` —mai a l'URL, mai al registre—, JSON garantit per l'esquema
-// d'`output_config.format`, i la resposta tallada del primer «{» a l'últim «}»
-// abans de parsejar-la. Un `fetch` i prou: el §3 de CLAUDE.md no admet cap
-// paquet npm, i l'SDK d'Anthropic ho seria.
+// Què se li demana i com. La crida mateixa —el `fetch`, la clau, el temps màxim
+// i la lectura de la resposta— és a crides-claude.js.
 
 // ------------------------------------------------------------
 // Llegeix el criteri editorial que el model rep a cada crida (D-22). Es crida
@@ -1345,8 +1220,12 @@ function llegeixCriteriEditorial(ruta) {
 }
 
 // ------------------------------------------------------------
-// Construeix el missatge que rep el model per a una fila: el criteri editorial
-// al davant, el prompt i la fitxa.
+// Construeix el missatge que rep el model per a una fila, en dos blocs: el
+// criteri editorial i el prompt, que són iguals a totes les crides, i la fitxa.
+//
+// EL PRIMER BLOC PORTA `cache_control`: Anthropic en desa el text cinc minuts, i
+// la crida següent en paga la desena part. Només val si és idèntic lletra per
+// lletra: res que canviï d'una fila a l'altra no hi pot entrar.
 //
 // El municipi i la comarca hi van com a CONTEXT, no com a camps que hagi
 // d'escriure: el prompt li diu que la forma bona del nom del poble és la
@@ -1365,7 +1244,12 @@ function construeixMissatge(fila, criteri) {
     '\nTÍTOL: ' + fila.titol +
     '\nTEXT: ' + fila.descripcio_fr;
 
-  return 'CRITERI:\n' + criteri + '\nFI DEL CRITERI\n\n' + PROMPT_TRADUCCIO + '\n' + fitxa;
+  var instruccions = 'CRITERI:\n' + criteri + '\nFI DEL CRITERI\n\n' + PROMPT_TRADUCCIO + '\n';
+
+  return [
+    { type: 'text', text: instruccions, cache_control: { type: 'ephemeral' } },
+    { type: 'text', text: fitxa }
+  ];
 }
 
 // ------------------------------------------------------------
@@ -1384,100 +1268,17 @@ function teImatge(fila) {
 // torna l'objecte que hagi respost el model. NO en mira cap camp: qui decideix
 // què se n'escriu és aplicaTraduccio().
 //
-// Llança si la crida falla o si la resposta no és un objecte JSON llegible.
-// Llançar és el que toca: qui la crida és tradueixUnaFila(), que ho recull i
-// encua la fila amb l'avís.
+// Llança si la crida falla o si la resposta no és un objecte JSON llegible: ho
+// recull tradueixUnaFila(). `tokens` és el comptador de la passada.
 // ------------------------------------------------------------
-async function demanaTraduccioClaude(fila, clau, criteri) {
-
-  // AMB PENSAMENT, I A ESFORÇ ALT. Sense pensar (la primera prova, del 23
-  // d'octubre de 2026), Haiku saltava les regles del prompt en 15 de 19 files:
-  // dates i preus a la descripció, el poble al títol, noms propis traduïts.
-  // Això no és cap mancança de llengua sinó de seguir instruccions, que és el
-  // que el pensament i l'esforç `high` milloren. El pensament no torna cap
-  // text (es queda en un bloc `thinking` buit, que textDeClaude() salta) però
-  // es paga com a sortida i compta dins de CLAUDE_MAX_TOKENS. Cap
-  // `temperature`: la versió CLAUDE_VERSIO_API de l'API la rebutja.
-  var cos = {
+function demanaTraduccioClaude(fila, clau, criteri, tokens) {
+  return claude.demanaAClaude({
+    clau: clau,
     model: CLAUDE_MODEL_TRADUCCIO,
-    max_tokens: CLAUDE_MAX_TOKENS,
-    thinking: { type: 'adaptive' },
-    output_config: {
-      effort: 'high',
-      format: { type: 'json_schema', schema: ESQUEMA_TRADUCCIO }
-    },
-    messages: [
-      { role: 'user', content: construeixMissatge(fila, criteri) }
-    ]
-  };
-
-  var resposta = await fetch(CLAUDE_URL, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'x-api-key': clau,
-      'anthropic-version': CLAUDE_VERSIO_API
-    },
-    body: JSON.stringify(cos),
-    signal: AbortSignal.timeout(TEMPS_MAXIM_CLAUDE_MS)
+    contingut: construeixMissatge(fila, criteri),
+    esquema: ESQUEMA_TRADUCCIO,
+    tokens: tokens
   });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('Claude ha respost amb codi ' + resposta.status + '. ' + detall);
-  }
-
-  var dades = await resposta.json();
-  return analitzaJsonDeClaude(textDeClaude(dades));
-}
-
-// ------------------------------------------------------------
-// Treu el text de resposta de dins l'objecte que torna Claude. Llança un error
-// clar si ve tallada, declinada o sense text.
-//
-// EL TEXT ES BUSCA PER TIPUS DE BLOC, mai per posició: `content` és una llista
-// de blocs, i només el de `type === 'text'` és la resposta.
-// ------------------------------------------------------------
-function textDeClaude(dades) {
-  if (dades.stop_reason === 'max_tokens') {
-    throw new Error('la resposta de Claude s\'ha tallat (max_tokens): apuja CLAUDE_MAX_TOKENS.');
-  }
-
-  if (dades.stop_reason === 'refusal') {
-    throw new Error('Claude ha declinat la petició (stop_reason: refusal).');
-  }
-
-  var blocs = Array.isArray(dades.content) ? dades.content : [];
-
-  for (var i = 0; i < blocs.length; i++) {
-    if (blocs[i] && blocs[i].type === 'text' && typeof blocs[i].text === 'string') {
-      return blocs[i].text;
-    }
-  }
-
-  throw new Error('la resposta de Claude no conté text (stop_reason: ' + dades.stop_reason + ').');
-}
-
-// ------------------------------------------------------------
-// Converteix el text del model en objecte. Se li demana JSON i prou, però per
-// si de cas es talla del primer «{» a l'últim «}» abans de parsejar. Llança si
-// no hi ha objecte JSON.
-// ------------------------------------------------------------
-function analitzaJsonDeClaude(text) {
-  var inici = text.indexOf('{');
-  var fi = text.lastIndexOf('}');
-
-  if (inici === -1 || fi === -1 || fi < inici) {
-    throw new Error('la resposta del model no conté cap objecte JSON.');
-  }
-
-  var objecte = JSON.parse(text.substring(inici, fi + 1));
-
-  if (typeof objecte !== 'object' || objecte === null || Array.isArray(objecte)) {
-    throw new Error('la resposta del model no és un objecte JSON.');
-  }
-
-  return objecte;
 }
 
 
@@ -1553,14 +1354,16 @@ function configuracio(opcions) {
     tempsMs: esNombre(donades.tempsMs) ? donades.tempsMs : TEMPS_MAXIM_PAS_TRADUCCIO_MS,
     minimOfertes: esNombre(donades.minimOfertes) ? donades.minimOfertes : MINIM_OFERTES_FLUX,
     cridaClaude: traduccio.crida,
-    motiuSenseTraduccio: traduccio.motiu
+    motiuSenseTraduccio: traduccio.motiu,
+    tokens: traduccio.tokens
   };
 }
 
 // ------------------------------------------------------------
 // Decideix amb què es tradueix aquesta passada, o amb res. Torna
-// { crida, motiu }: `crida` a null vol dir que el pas 7 bis no es fa, i `motiu`
-// diu per què, per poder-ho escriure al registre del run.
+// { crida, motiu, tokens }: `crida` a null vol dir que el pas 7 bis no es fa, i
+// `motiu` diu per què, per poder-ho escriure al registre del run. `tokens` és el
+// comptador que omplen les crides de debò, o null si no n'hi haurà cap.
 //
 // TRES CAMINS, i l'ordre importa:
 //
@@ -1579,11 +1382,11 @@ function configuracio(opcions) {
 // ------------------------------------------------------------
 function decideixCrida(donades, enSec) {
   if (typeof donades.cridaClaude === 'function') {
-    return { crida: donades.cridaClaude, motiu: '' };
+    return { crida: donades.cridaClaude, motiu: '', tokens: null };
   }
 
   if (enSec && donades.ambClaude !== true) {
-    return { crida: null, motiu: 'en sec: no es crida Claude' };
+    return { crida: null, motiu: 'en sec: no es crida Claude', tokens: null };
   }
 
   var clau = donades.clauClaude || '';
@@ -1591,7 +1394,8 @@ function decideixCrida(donades, enSec) {
   if (clau === '') {
     return {
       crida: null,
-      motiu: 'ATENCIÓ: falta el secret ANTHROPIC_API_KEY. No s\'encua res.'
+      motiu: 'ATENCIÓ: falta el secret ANTHROPIC_API_KEY. No s\'encua res.',
+      tokens: null
     };
   }
 
@@ -1599,11 +1403,14 @@ function decideixCrida(donades, enSec) {
   // Si no hi és, llança, i la passada s'atura abans de baixar res.
   var criteri = llegeixCriteriEditorial(RUTA_CRITERI_EDITORIAL);
 
+  var tokens = claude.nouComptador();
+
   // La clau es queda tancada aquí dins i no viatja enlloc més: tradueixLot()
   // rep una funció, no un secret.
   return {
-    crida: function (fila) { return demanaTraduccioClaude(fila, clau, criteri); },
-    motiu: ''
+    crida: function (fila) { return demanaTraduccioClaude(fila, clau, criteri, tokens); },
+    motiu: '',
+    tokens: tokens
   };
 }
 
@@ -1699,7 +1506,7 @@ module.exports = {
 // quin dia s'executi deixa de provar res.
 var AVUI_DE_PROVA = '2026-09-30';
 
-// Un 429 de quota tal com el construeix demanaTraduccioClaude(): el codi, i el
+// Un 429 de quota tal com el construeix demanaAClaude(): el codi, i el
 // cos d'Anthropic del sostre de despesa a dins.
 var MOTIU_QUOTA_DE_PROVA =
   'Claude ha respost amb codi 429. {"type":"error","error":{"type":"rate_limit_error",' +
@@ -1756,6 +1563,17 @@ async function passadaAmbQuota() {
 
   var resultat = await tradueixLot(files, configDeProva(crida, ''));
   return { resultat: resultat, crides: comptador.crides };
+}
+
+// ------------------------------------------------------------
+// Diu si una crida que peta amb aquest motiu atura la passada: de dues files,
+// la segona ja no ha de tenir crida.
+// ------------------------------------------------------------
+async function aturaLaPassada(motiu) {
+  var crida = async function () { throw new Error(motiu); };
+  var files = [filaDeProva('2026-10-01'), filaDeProva('2026-10-02')];
+  var resultat = await tradueixLot(files, configDeProva(crida, ''));
+  return resultat.informe.exhauridesPerQuota === 2;
 }
 
 // ------------------------------------------------------------
@@ -2005,7 +1823,8 @@ function bateria() {
             '{"type":"error","error":{"type":"invalid_request_error","message":"max_tokens: invalid"}}' }
         ];
         for (var i = 0; i < casos.length; i++) {
-          if (esQuotaExhaurida(casos[i].motiu) !== casos[i].quota) {
+          var atura = await aturaLaPassada(casos[i].motiu);
+          if (atura !== casos[i].quota) {
             return 'el cas ' + (i + 1) + ' havia de donar ' + casos[i].quota;
           }
         }
@@ -2045,29 +1864,6 @@ function bateria() {
         }
         return 'files ' + resultat.files.length + ', fallades ' + resultat.informe.fallades +
           ', quota ' + resultat.informe.exhauridesPerQuota + ' (esperava 0, 1, 0)';
-      }
-    },
-
-    {
-      nom: 'textDeClaude: el text es busca per tipus de bloc, i max_tokens i refusal peten',
-      comprova: async function () {
-        var text = textDeClaude({
-          stop_reason: 'end_turn',
-          content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: '{"titol":"T"}' }]
-        });
-        if (text !== '{"titol":"T"}') {
-          return 'esperava el text del bloc de text, tinc «' + text + '»';
-        }
-        var motius = ['max_tokens', 'refusal'];
-        for (var i = 0; i < motius.length; i++) {
-          try {
-            textDeClaude({ stop_reason: motius[i], content: [{ type: 'text', text: '{' }] });
-            return 'amb stop_reason ' + motius[i] + ' havia de petar i no ha petat';
-          } catch (error) {
-            // Peta, que és el que toca: la fila s'encuarà amb l'avís.
-          }
-        }
-        return '';
       }
     },
 
@@ -2560,6 +2356,9 @@ function informeDeTraduccio(traducio) {
   }
   if (traducio.motiuDeQuota !== '') {
     console.log('      ' + traducio.motiuDeQuota);
+  }
+  if (traducio.tokens !== null) {
+    console.log('    tokens: ' + claude.descriuTokens(traducio.tokens));
   }
   informeDeVeredictes(traducio);
 }

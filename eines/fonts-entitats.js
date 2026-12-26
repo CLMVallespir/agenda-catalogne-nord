@@ -85,6 +85,9 @@ var fitxersGitHub = require('../fitxers-github.js');
 var llegeixFitxerGitHub = fitxersGitHub.llegeixFitxerGitHub;
 var canviaFitxerGitHub = fitxersGitHub.canviaFitxerGitHub;
 
+// La crida a Claude, el ritme de les crides i quan cal plegar (D-27).
+var claude = require('./crides-claude.js');
+
 // La comarca de cada poble, la mateixa taula que fa servir el mapeig de l'ADT66.
 var obtenComarca = require('./comarca-per-poble.js').obtenComarca;
 
@@ -121,20 +124,30 @@ var AGENT = 'agenda-catalunya-nord/1.0 (+https://agenda.clm.cat)';
 
 
 // --- Constants: Claude ------------------------------------------------------
-// Les mateixes del Worker i del pas de l'ADT66 (§7 de CLAUDE.md). El model
-// porta sufix perquè és d'aquest camí: es pot canviar sense tocar els altres.
+// El model porta sufix perquè és d'aquest camí: es pot canviar sense tocar els
+// altres. La resta —versió de l'API, sostre de tokens, temps màxim— és a
+// crides-claude.js.
 var CLAUDE_MODEL_FONTS = 'claude-haiku-5-5';
-var CLAUDE_URL = 'https://api.anthropic.com/v1/messages';
-var CLAUDE_VERSIO_API = '2026-10-21';
-var CLAUDE_MAX_TOKENS = 8192;
-var TEMPS_MAXIM_CLAUDE_MS = 120000;
 
 // Les crides d'una passada, com a molt: una per article. És un sostre de
 // despesa, a part dels 300 del pas de l'ADT66.
 var PRESSUPOST_CRIDES_FONTS = 20;
 
-// La pausa entre dues crides, la mateixa del pas de l'ADT66.
+// El temps mínim entre l'inici de dues crides, el mateix del pas de l'ADT66.
 var PAUSA_ENTRE_CRIDES_MS = 4500;
+
+// Passats deu minuts no es comença cap article més, i els que queden tornen la
+// passada següent. Aquest pas ve darrere de la traducció de l'ADT66, que en pot
+// durar 65, i als 90 GitHub mata el run.
+var TEMPS_MAXIM_PAS_FONTS_MS = 10 * 60 * 1000;
+
+// Per què un article s'ha quedat sense crida, per al registre: el que pot dir
+// prou() d'una tanda.
+var MOTIUS_DE_PLEGAR = {
+  quota: 'la quota de Claude s\'ha acabat',
+  pressupost: 'pressupost de crides exhaurit',
+  temps: 's\'ha acabat el temps del pas'
+};
 
 // Les imatges d'un article que veu el model, com a molt, i els caràcters del
 // text: els mateixos sostres que el correu (MAX_CARTELLS_PER_CORREU i
@@ -164,7 +177,7 @@ var TEMPS_MAXIM_GITHUB_MS = 30000;
 
 // ------------------------------------------------------------
 // Fa una passada sencera per tots els canals. `opcions` és { enSec, token,
-// clauClaude, repositori, avui, pressupost, pausaMs, fonts, baixa,
+// clauClaude, repositori, avui, pressupost, pausaMs, tempsMs, fonts, baixa,
 // cridaClaude, pendents, escriu }; les cinc últimes són per a les proves:
 //
 //   fonts        la llista de canals (per omissió, FONTS_ENTITATS)
@@ -175,7 +188,9 @@ var TEMPS_MAXIM_GITHUB_MS = 30000;
 //
 // Torna l'informe: { canals: [{ associacio, url, error, articles,
 // dinsFinestra, coneguts, aLlegir, ajornats }], articles: [{ titol, link,
-// motiu, files }], noves, aLlegir, llegits, escrit, motiuSenseClaude }.
+// motiu, files }], noves, aLlegir, llegits, escrit, motiuSenseClaude, tokens }.
+// `tokens` és el que han gastat les crides de debò, o null si no se n'ha pogut
+// fer cap.
 // ------------------------------------------------------------
 async function llegeixFonts(opcions) {
   var config = configuracio(opcions);
@@ -189,7 +204,8 @@ async function llegeixFonts(opcions) {
     aLlegir: 0,
     llegits: 0,
     escrit: false,
-    motiuSenseClaude: config.motiuSenseClaude
+    motiuSenseClaude: config.motiuSenseClaude,
+    tokens: null
   };
 
   // 1. Els canals, un per un. Un canal que falla no atura els altres.
@@ -222,9 +238,12 @@ async function llegeixFonts(opcions) {
 
   informe.aLlegir = pendentsDeLlegir.length;
 
-  // 2. Claude, un article per crida, fins al pressupost.
-  var crides = 0;
-  var quotaExhaurida = false;
+  // 2. Claude, un article per crida, fins que la tanda digui prou.
+  var tanda = claude.obreTanda({
+    pressupost: config.pressupost,
+    pausaMs: config.pausaMs,
+    tempsMs: config.tempsMs
+  });
   for (var k = 0; k < pendentsDeLlegir.length; k++) {
     var peca = pendentsDeLlegir[k];
     var registre = { titol: peca.article.titol, link: peca.article.link, motiu: '', files: 0 };
@@ -234,22 +253,16 @@ async function llegeixFonts(opcions) {
       registre.motiu = 'no llegit: ' + config.motiuSenseClaude;
       continue;
     }
-    if (quotaExhaurida) {
-      registre.motiu = 'no llegit: la quota de Claude s\'ha acabat';
+    var prou = tanda.prou();
+    if (prou !== '') {
+      registre.motiu = 'no llegit: ' + MOTIUS_DE_PLEGAR[prou];
       continue;
     }
-    if (crides >= config.pressupost) {
-      registre.motiu = 'no llegit: pressupost de crides exhaurit';
-      continue;
-    }
-
-    if (crides > 0) {
-      await espera(config.pausaMs);
-    }
-    crides++;
 
     try {
-      var resposta = await config.cridaClaude(peca.article, config.avui);
+      var resposta = await tanda.crida(function () {
+        return config.cridaClaude(peca.article, config.avui);
+      });
       var resultat = filesDeLArticle(resposta, peca.article, peca.font, config.avui);
       registre.files = resultat.files.length;
       registre.motiu = resultat.motiu;
@@ -259,11 +272,10 @@ async function llegeixFonts(opcions) {
       }
     } catch (error) {
       registre.motiu = 'crida fallida: ' + error.message.slice(0, 300);
-      if (esQuotaExhaurida(error.message)) {
-        quotaExhaurida = true;
-      }
     }
   }
+
+  informe.tokens = config.tokens;
 
   // 3. L'escriptura, una sola, i mai en sec.
   if (!config.enSec && informe.noves.length > 0) {
@@ -287,10 +299,12 @@ function configuracio(opcions) {
     avui: donades.avui || new Date().toISOString().slice(0, 10),
     pressupost: PRESSUPOST_CRIDES_FONTS,
     pausaMs: PAUSA_ENTRE_CRIDES_MS,
+    tempsMs: TEMPS_MAXIM_PAS_FONTS_MS,
     fonts: donades.fonts || FONTS_ENTITATS,
     baixa: donades.baixa || baixaCanal,
     pendents: donades.pendents || null,
     cridaClaude: null,
+    tokens: null,
     motiuSenseClaude: ''
   };
 
@@ -300,14 +314,18 @@ function configuracio(opcions) {
   if (typeof donades.pausaMs === 'number') {
     config.pausaMs = donades.pausaMs;
   }
+  if (typeof donades.tempsMs === 'number') {
+    config.tempsMs = donades.tempsMs;
+  }
 
   // La crida a Claude: la injectada, o la de debò si hi ha clau.
   var clau = donades.clauClaude || '';
   if (typeof donades.cridaClaude === 'function') {
     config.cridaClaude = donades.cridaClaude;
   } else if (clau !== '') {
+    config.tokens = claude.nouComptador();
     config.cridaClaude = function (article, avui) {
-      return demanaExtraccioClaude(article, avui, clau);
+      return demanaExtraccioClaude(article, avui, clau, config.tokens);
     };
   } else {
     config.motiuSenseClaude = 'falta el secret ANTHROPIC_API_KEY';
@@ -640,42 +658,20 @@ function contingutPerAClaude(article, avui) {
 // ------------------------------------------------------------
 // Demana a Claude els actes d'un article amb el prompt d'extracció, i torna la
 // resposta ja convertida en objecte: { esdeveniments: [{ cartell, acte }] }.
-// Llança si la crida falla o la resposta no és JSON. Mateix cos que
-// cridaClaude() del Worker: pensament adaptatiu, esforç alt, cap
-// `temperature` (§7 de CLAUDE.md).
+// Llança si la crida falla o la resposta no és JSON. `tokens` és el comptador
+// de la passada.
+//
+// SENSE `cache_control`, i no és cap descuit: les imatges, que canvien a cada
+// article, van davant del prompt, i són vint crides com a molt.
 // ------------------------------------------------------------
-async function demanaExtraccioClaude(article, avui, clau) {
-  var cos = {
+function demanaExtraccioClaude(article, avui, clau, tokens) {
+  return claude.demanaAClaude({
+    clau: clau,
     model: CLAUDE_MODEL_FONTS,
-    max_tokens: CLAUDE_MAX_TOKENS,
-    thinking: { type: 'adaptive' },
-    output_config: {
-      effort: 'high',
-      format: { type: 'json_schema', schema: esquemaExtraccio() }
-    },
-    messages: [
-      { role: 'user', content: contingutPerAClaude(article, avui) }
-    ]
-  };
-
-  var resposta = await fetch(CLAUDE_URL, {
-    method: 'POST',
-    headers: {
-      'content-type': 'application/json',
-      'x-api-key': clau,
-      'anthropic-version': CLAUDE_VERSIO_API
-    },
-    body: JSON.stringify(cos),
-    signal: AbortSignal.timeout(TEMPS_MAXIM_CLAUDE_MS)
+    contingut: contingutPerAClaude(article, avui),
+    esquema: esquemaExtraccio(),
+    tokens: tokens
   });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('Claude ha respost amb codi ' + resposta.status + '. ' + detall);
-  }
-
-  var dades = await resposta.json();
-  return analitzaJsonDeClaude(textDeClaude(dades));
 }
 
 // ------------------------------------------------------------
@@ -710,61 +706,6 @@ function esquemaExtraccio() {
     required: ['esdeveniments'],
     additionalProperties: false
   };
-}
-
-// ------------------------------------------------------------
-// El text de la resposta de Claude, buscat pel TIPUS de bloc, mai per la
-// posició. Llança si ve tallada, declinada o sense text.
-// ------------------------------------------------------------
-function textDeClaude(dades) {
-  if (dades.stop_reason === 'max_tokens') {
-    throw new Error('la resposta de Claude s\'ha tallat (max_tokens).');
-  }
-  if (dades.stop_reason === 'refusal') {
-    throw new Error('Claude ha declinat la petició (stop_reason: refusal).');
-  }
-
-  var blocs = Array.isArray(dades.content) ? dades.content : [];
-  for (var i = 0; i < blocs.length; i++) {
-    if (blocs[i] && blocs[i].type === 'text' && typeof blocs[i].text === 'string') {
-      return blocs[i].text;
-    }
-  }
-  throw new Error('la resposta de Claude no conté text (stop_reason: ' + dades.stop_reason + ').');
-}
-
-// ------------------------------------------------------------
-// Converteix el text del model en objecte, del primer «{» a l'últim «}».
-// Llança si no hi ha cap objecte JSON. Torna l'objecte.
-// ------------------------------------------------------------
-function analitzaJsonDeClaude(text) {
-  var inici = text.indexOf('{');
-  var fi = text.lastIndexOf('}');
-  if (inici === -1 || fi === -1 || fi < inici) {
-    throw new Error('la resposta del model no conté cap objecte JSON.');
-  }
-
-  var objecte = JSON.parse(text.substring(inici, fi + 1));
-  if (typeof objecte !== 'object' || objecte === null || Array.isArray(objecte)) {
-    throw new Error('la resposta del model no és un objecte JSON.');
-  }
-  return objecte;
-}
-
-// ------------------------------------------------------------
-// Diu si un error de Claude és de quota (429, 402, o el 400 del límit de
-// despesa o del saldo): llavors no es fa cap crida més a la passada. La
-// mateixa regla que esQuotaExhaurida() de sincronitza-programada.js.
-// ------------------------------------------------------------
-function esQuotaExhaurida(motiu) {
-  var text = String(motiu);
-  if (text.indexOf('codi 429') !== -1 || text.indexOf('codi 402') !== -1) {
-    return true;
-  }
-  if (text.indexOf('codi 400') !== -1) {
-    return text.indexOf('API usage limits') !== -1 || text.indexOf('credit balance') !== -1;
-  }
-  return false;
 }
 
 
@@ -947,13 +888,6 @@ async function escriuNoves(files, config) {
   }, 'Fonts de les entitats: ' + files.length + ' files noves', configuracioGitHub(config));
 }
 
-// ------------------------------------------------------------
-// Una pausa, en mil·lisegons.
-// ------------------------------------------------------------
-function espera(ms) {
-  return new Promise(function (resol) { setTimeout(resol, ms); });
-}
-
 
 // --- El registre del run ----------------------------------------------------
 
@@ -998,6 +932,9 @@ function escriuInforme(informe, enSec) {
   console.log('');
   console.log('Articles a llegir: ' + informe.aLlegir + ' · llegits: ' + informe.llegits +
     ' · files: ' + informe.noves.length + ' · escrit: ' + (informe.escrit ? 'sí' : 'no'));
+  if (informe.tokens !== null) {
+    console.log('Tokens: ' + claude.descriuTokens(informe.tokens));
+  }
 }
 
 // ------------------------------------------------------------

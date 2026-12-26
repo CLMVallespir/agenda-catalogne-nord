@@ -6,38 +6,23 @@
 // debò i cap servei de debò: GitHub i Claude són falsos i responen el que
 // cada prova els diu, i el que el Worker els envia queda apuntat.
 //
-// COM ES CARREGA EL WORKER. És un mòdul ES que importa './postal-mime.js'. Es
-// copien tots dos a una carpeta temporal amb l'extensió .mjs (i l'import
-// apuntant a la còpia), i s'importa la còpia. Cap fitxer del repositori no es
-// toca. Cada prova carrega un Worker nou.
+// Com es carrega el Worker, a proves/worker-a-node.js. Cada prova en carrega un
+// de nou.
 //
 // Ús: node --test proves/portes-del-worker.test.js
 // ---------------------------------------------------------------------------
 
 var test = require('node:test');
 var assert = require('node:assert/strict');
-var fs = require('fs');
-var os = require('os');
-var path = require('path');
-var url = require('url');
+var ajuda = require('./worker-a-node.js');
 
-var CARPETA_WORKER = path.join(__dirname, '..', 'worker');
+var carregaWorker = ajuda.carregaWorker;
+var respostaJson = ajuda.respostaJson;
+var base64 = ajuda.base64;
 var SECRET = 'secret-de-prova';
 
 
 // --- El Worker, a Node ------------------------------------------------------
-
-// Importa una còpia nova del Worker i en torna l'objecte exportat.
-async function carregaWorker() {
-  var carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'portes-worker-'));
-  var postal = fs.readFileSync(path.join(CARPETA_WORKER, 'postal-mime.js'), 'utf8');
-  var worker = fs.readFileSync(path.join(CARPETA_WORKER, 'worker.js'), 'utf8')
-    .replace("from './postal-mime.js'", "from './postal-mime.mjs'");
-  fs.writeFileSync(path.join(carpeta, 'postal-mime.mjs'), postal);
-  fs.writeFileSync(path.join(carpeta, 'worker.mjs'), worker);
-  var modul = await import(url.pathToFileURL(path.join(carpeta, 'worker.mjs')).href);
-  return modul.default;
-}
 
 // Les variables del tauler que fan falta a les portes.
 function entorn(extres) {
@@ -56,19 +41,6 @@ function entorn(extres) {
 
 
 // --- Els serveis falsos -----------------------------------------------------
-
-// Una resposta JSON com les de fetch().
-function respostaJson(codi, objecte) {
-  return new Response(JSON.stringify(objecte), {
-    status: codi,
-    headers: { 'Content-Type': 'application/json' }
-  });
-}
-
-// Base64 d'un text UTF-8, com el camp `content` de l'API de GitHub.
-function base64(text) {
-  return Buffer.from(text, 'utf8').toString('base64');
-}
 
 // El text d'un missatge a Claude: el contingut mateix, o el bloc de text si
 // és una llista de blocs (el correu hi posa els cartells davant).

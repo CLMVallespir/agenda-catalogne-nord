@@ -278,8 +278,11 @@ function configuraMapa(escoltaPoble, escoltaComarca, ambPoble) {
   enTriarComarca = escoltaComarca;
   var plec = document.getElementById('mapa');
   plec.open = mapaObertDEntrada(ambPoble, mapaDesat(), esPantallaAmpla());
-  plec.addEventListener('toggle', function () {
-    desaMapaObert(plec.open);
+  // Es desa el que tria el visitant, i per això s'escolta el toc (o la tecla)
+  // al resum i no l'esdeveniment `toggle`, que també salta quan el mapa s'obre
+  // sol d'entrada. En aquest moment el plec encara no ha canviat.
+  document.getElementById('mapa-resum').addEventListener('click', function () {
+    desaMapaObert(!plec.open);
   });
   var dibuix = document.getElementById('mapa-dibuix');
   dibuix.addEventListener('click', function (esdeveniment) {

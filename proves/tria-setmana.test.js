@@ -307,3 +307,21 @@ test('pintat: amb menys de 3 candidats no es mostra', async function () {
   var p = await pagina.carregaWebPublic({ avui: AVUI, dades: ACTES_PAGINA.slice(0, 2) });
   assert.equal(p.element('seleccio-setmana').hidden, true);
 });
+
+test('pintat: amb dos actes del mateix títol i dia, només se’n desplega el que s’ha tocat', async function () {
+  var rifes = ['Ceret', 'Prada'].map(function (municipi) {
+    return acte({ titol: 'Rifa de Nadal', municipi: municipi, comarca: municipi === 'Ceret' ? 'Vallespir' : 'Conflent',
+      categoria: 'Patrimoni i tradicions', data_inici: '2026-06-02', data_fi: '2026-06-02' });
+  });
+  var p = await pagina.carregaWebPublic({ avui: AVUI, dades: rifes.concat(ACTES_PAGINA) });
+  var targeta = pagina.cerca(p, 'llista-seleccio', 'a', 'targeta-seleccio').filter(function (una) {
+    return una.textContent.indexOf('Prada') !== -1 && una.textContent.indexOf('Rifa') !== -1;
+  })[0];
+  targeta.dispara('click');
+
+  var oberts = p.element('d-2026-06-02').querySelectorAll('.cos-esdeveniment').filter(function (cos) {
+    return cos.classList.contains('obert');
+  });
+  assert.equal(oberts.length, 1);
+  assert.match(oberts[0].textContent, /Prada/);
+});

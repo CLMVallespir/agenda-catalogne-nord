@@ -104,7 +104,8 @@
         "fora": 0,
         "senseVeredicte": 13
       },
-      "titolsFora": []
+      "titolsFora": [],
+      "tokens": null
     },
     "avisos": {
       "possibles": [
@@ -644,7 +645,8 @@
         "fora": 0,
         "senseVeredicte": 9
       },
-      "titolsFora": []
+      "titolsFora": [],
+      "tokens": null
     },
     "avisos": {
       "possibles": [

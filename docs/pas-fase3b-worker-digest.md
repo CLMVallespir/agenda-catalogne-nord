@@ -70,7 +70,7 @@ posta.
 ### 4. Les activitats permanents: passatgeres, no motor
 
 (Q4 de `NOTES.md`, «Activitats permanents».) El bloc de resum de les activitats permanents (`periodicitat` no
-buida, `data_fi >= avui`) **no fa enviar cap digest que altrament no
+buida, `data_fi >= avui`, i que ja hagi començat) **no fa enviar cap digest que altrament no
 s'enviaria**. Viatja de passatger: si una comarca ja té algun acte puntual dins
 de la finestra de set dies i, per tant, ja envia digest, el bloc de permanents
 hi va al damunt; si cap acte puntual no en desencadena cap, **no s'envia cap

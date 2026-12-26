@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // TEMA — aplica el tema desat ABANS de pintar, per evitar el parpelleig
 //
-// Es carrega al <head> d'index.html sense `defer` ni `async`, a posta: ha de
+// Es carrega al <head> de les tres pàgines públiques sense `defer` ni `async`, a posta: ha de
 // córrer abans que el navegador pinti res. El botó que canvia el tema és a
 // app.js; aquí només es llegeix el que hi ha desat.
 //

@@ -35,6 +35,7 @@ flux ADT66 ───────────────────────
                                                        només s'encua el que Claude ha traduït, D-10)
 webs de les entitats (RSS) ───────────────►         └─ eines/fonts-entitats.js (segon pas, D-20)
                                                       canal → articles nous (font_url) → Claude (text i imatges) → pendents.json
+                                                 (els dos passos criden Claude per eines/crides-claude.js, D-27)
                                                 │
                               curador.html (GitHub Pages) ──valida──► events.json
                                                 │
@@ -369,7 +370,9 @@ publicitària.
 - **Claude (Anthropic)** — **Una constant de model per camí, que no es mouen
   juntes**: al Worker, `CLAUDE_MODEL` = `claude-haiku-5-5`; a l'Action,
   `CLAUDE_MODEL_TRADUCCIO` = `claude-haiku-5-5` (ADT66) i `CLAUDE_MODEL_FONTS` =
-  `claude-haiku-5-5` (webs de les entitats, D-20). Tots amb
+  `claude-haiku-5-5` (webs de les entitats, D-20). A l'Action, la petició, el
+  ritme i el pressupost són a `eines/crides-claude.js` (D-27); el Worker té la seva
+  crida a part. Tots amb
   `CLAUDE_MAX_TOKENS` = 8192, perquè el pensament hi compta. Haiku i prou: el
   model següent costa vint vegades més i el pitjor mes ja no cap en el crèdit.
   Un `fetch` a `https://api.anthropic.com/v1/messages` i cap SDK (§3: cap npm).
@@ -441,7 +444,7 @@ i no toca cap dada, D-24.)
 | Crida models? | **sí** — Claude i Cloudinary | **sí, Claude i prou**. ADT66: fins a dos intents per fila (`INTENTS_PER_FILA`), i cada intent gasta pressupost, per traduir-la al català abans d'encuar-la (pas 7 bis); la que no es tradueix no s'encua (D-10). La mateixa crida llegeix `docs/CRITERI-EDITORIAL.md` sencer i torna un veredicte (entra, dubte, fora) i la regla, que el sistema escriu com a frase fixa a `nota_curador` i que no aparta cap fila (D-22). Entitats: una crida d'extracció per article nou, amb el prompt mestre i les imatges per URL, com a molt 20 (`PRESSUPOST_CRIDES_FONTS`). Cloudinary, mai |
 | Escriu | `pendents.json` | `pendents.json`, i res més (els dos passos) |
 | Es desplega | enganxant `worker/worker-concatenat.js` al tauler de Cloudflare | fent commit del `.yml`; no hi ha res a desplegar |
-| Fitxers | `worker/worker.js`, `worker/worker-concatenat.js` | `.github/workflows/sincronitza-adt66.yml` + `eines/sincronitza-programada.js` + `eines/fonts-entitats.js` |
+| Fitxers | `worker/worker.js`, `worker/worker-concatenat.js` | `.github/workflows/sincronitza-adt66.yml` + `eines/sincronitza-programada.js` + `eines/fonts-entitats.js` + `eines/crides-claude.js` |
 
 **On viu cada configuració — i no es comparteixen mai:**
 
@@ -483,7 +486,7 @@ i no toca cap dada, D-24.)
   65 minuts (`TEMPS_MAXIM_PAS_TRADUCCIO_MS`) i s'escriu el que hi ha: GitHub mata
   el run als 90, i un run mort no escriu res. Un flux de menys de 500 ofertes
   (`MINIM_OFERTES_FLUX`), o amb la majoria sense títol o sense data, o un canal sense cap article surten en vermell. Al pas dels webs de les
-  entitats, 20 crides per passada, cinc articles per canal i deu actes per article.
+  entitats, deu minuts (`TEMPS_MAXIM_PAS_FONTS_MS`), 20 crides per passada, cinc articles per canal i deu actes per article.
 
 **Un correu que falla deixa rastre (D-26).** Si el model o GitHub fallen, el
 Worker deixa a la cua una fila buida amb l'assumpte i el motiu; l'original és a
@@ -539,10 +542,10 @@ Tot el que és al repositori (web públic, curador, Worker, prompts, `docs/`) é
 - **No toquis el disseny** del web públic (blanc-i-negre, dos temes). Excepció acotada: les
   peces que llisten D-14, D-15, D-18 (el mapa) i D-19 (les icones de categoria) (`NOTES.md` §2),
   i cap altra.
-- **`index.html` i `curador.html` porten una CSP en `<meta>`** (`script-src 'self'` més Cloudflare
+- **Les quatre pàgines `.html` de l'arrel porten una CSP en `<meta>`** (`script-src 'self'` més Cloudflare
   Web Analytics, D-11): **cap codi en línia** ni cap atribut `on…=`; el codi va a un `.js`. La del
   curador només deixa parlar amb `api.github.com` i `api.cloudinary.com`, i la pàgina no arrenca
-  dins d'un marc (`estaDinsDUnMarc()`). La resta de pàgines encara no en porten (`NOTES.md` §6).
+  dins d'un marc (`estaDinsDUnMarc()`).
 - **`url-segura.js`** és la regla única de quines adreces poden anar a un enllaç (`http:` o `https:`);
   el Worker en porta una còpia literal.
 - **`img/_disseny/` comença amb `_` a posta:** Pages no publica aquestes carpetes, i els `.dc.html`

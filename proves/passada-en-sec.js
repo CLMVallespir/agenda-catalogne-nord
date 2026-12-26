@@ -26,8 +26,8 @@
 // Nota: `MockTimers` de `node:test` pot escriure un avís d'API experimental
 // segons la versió de Node. L'avís no vol dir cap error.
 //
-// Ús: el fan servir `proves/passada-action.test.js` i
-// `proves/regenera-esperat-passada.js`.
+// Ús: el fan servir `proves/passada-action.test.js`,
+// `proves/tanda-de-crides.test.js` i `proves/regenera-esperat-passada.js`.
 // ---------------------------------------------------------------------------
 
 var fs = require('fs');
@@ -47,6 +47,7 @@ var ESCENARIS = ['2026-10-06', '2026-11-15'];
 // --- La passada -------------------------------------------------------------
 
 // Fa una passada en sec amb les entrades congelades i en torna l'informe com a JSON pla.
+// `entrades.opcions`, si n'hi ha, van per damunt de les d'aquí.
 async function passadaEnSec(entrades) {
   if (typeof entrades.avui !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(entrades.avui)) {
     throw new Error('«avui» ha de ser una cadena amb el format AAAA-MM-DD.');
@@ -67,9 +68,9 @@ async function passadaEnSec(entrades) {
       return { ofertes: ofertes };
     });
 
-    var informe = await sincronitzaProgramada({
+    var informe = await sincronitzaProgramada(Object.assign({
       enSec: true, avui: avui, pausaMs: 0, minimOfertes: 0, cridaClaude: traduccioSimulada
-    });
+    }, entrades.opcions));
     return JSON.parse(JSON.stringify(informe));
   } finally {
     mock.timers.reset();

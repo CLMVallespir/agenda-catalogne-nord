@@ -74,7 +74,8 @@ fitxer, i `git show <commit>^:<ruta>` el torna a ensenyar.*
   els avisos de l'ADT66 sobre els actes que duren (D-17).
 - **25 i 26 de desembre.** Revisió de l'arquitectura sencera: quinze errades
   reproduïdes. Les proves passen soles a cada push (D-24), una sola peça llegeix
-  i desa els dos fitxers (D-25) i un correu que falla deixa rastre (D-26).
+  i desa els dos fitxers (D-25), un correu que falla deixa rastre (D-26) i les
+  crides a Claude de l'Action surten d'un sol mòdul (D-27).
 
 ---
 
@@ -429,6 +430,17 @@ protocol de coordinació.
   regla que ja valia quan falta `ADRECA_ARXIU`. Un correu sense arxivar però
   encuat no es rebutja, perquè el remitent el tornaria a enviar i entraria dos
   cops: ho diu la nota.
+- **D-27 · 26 de desembre.** Les crides a Claude de l'Action són feina d'un sol
+  mòdul, `eines/crides-claude.js`: la petició, la lectura de la resposta, el
+  ritme, el pressupost, el temps i quan s'ha de plegar (`obreTanda()`). Els dos
+  passos en portaven còpies germanes, i la del pas dels webs no tenia cap sostre
+  de temps: ara plega als deu minuts. El ritme es compta d'inici a inici: abans
+  s'esperaven 4,5 s després de cada resposta, i una passada plena durava entre
+  59 i 74 minuts; el compte en dona ara entre 37 i 52 (calculat, no mesurat). El
+  bloc que es repeteix a cada fila de l'ADT66 (el criteri i el prompt) va al
+  davant i amb `cache_control`, i el registre del run diu quants tokens han
+  sortit de la memòria. El text que llegeix el model és el mateix, byte per byte.
+  El Worker no hi entra: fa una crida per correu, i no pot fer `require`.
 - **D-28 · 26 de desembre.** Les miniatures del web demanen a Cloudinary una
   còpia quadrada de 300 px (`cartell-petit.js`), i el visor, el cartell sencer.
   Abans, la primera pantalla baixava 1,37 MB de cartells de fins a 800 px per
@@ -531,7 +543,9 @@ pel seu nom.
   dues són plenes i diferents, guanya la de la font de més rang
   (`JERARQUIA_FONTS`) i s'afegeix un avís amb `ajuntaNotes()`.
 - **Q4.** El bloc de permanents del digest porta les permanents vigents
-  (`data_fi >= avui`), tinguin o no data aquella setmana; `DIES_FINESTRA = 7`
+  (`data_fi >= avui`), tinguin o no data aquella setmana, menys les que encara
+  no han començat (`encaraNoHaComencat()`, 26 de desembre): dos assajos d'Aire
+  Nou que comencen el 12 de gener haurien sortit com a vigents el 29 de desembre; `DIES_FINESTRA = 7`
   només governa la llista per dies. Una sola lectura d'`events.json`, dues
   llistes. Va per comarca: una permanent sense comarca no surt a cap digest.
 - **Q5, no implementada.** El pas de traducció de l'Action hauria de traduir
@@ -809,7 +823,8 @@ una hora i escriu al final, amb un sol PUT. Un 502 d'un segon o el
 `timeout-minutes` del workflow llençaven tota la feina pagada, i el 21 de
 desembre una passada ja va durar 74 dels 90 minuts. Ara la traducció té un temps màxim propi, més curt
 que el del run, i l'escriptura reintenta uns dos minuts. Si es canvia el
-pressupost, la pausa o el `timeout-minutes`, s'han de mirar tots tres.
+pressupost, la pausa o el `timeout-minutes`, s'han de mirar tots tres, i també el temps del pas dels webs
+(`TEMPS_MAXIM_PAS_FONTS_MS`), que ve darrere: 65 i 10 minuts caben en 90.
 
 **Quan una API redirigeix, la metadata que val és la del destí.** *29
 d'agost.* Vam donar el flux de l'ADT66 per inservible llegint la metadata del
@@ -985,7 +1000,9 @@ d'entrada / sortida): una traducció al pitjor cas, 0,0047 $; una passada de
 300 crides, 1,42 $; un mes de cinc dimarts, 7,12 $; un correu mesurat, uns
 0,001 $. Des de D-22 (21 de desembre) cada traducció porta el criteri
 editorial sencer, uns 4.500 tokens més d'entrada: +0,14 $ per passada, i el
-pitjor mes passa a uns 7,80 $. Sonnet costa vint vegades més i el pitjor mes no hi cabria: **Haiku i
+pitjor mes passa a uns 7,80 $. Des de D-27 el criteri i el prompt surten de la
+memòria de l'API, que cobra 0,01 $ el milió en comptes de 0,10: uns 0,2 $ menys
+per passada plena (calculat; el registre del run en dona la xifra). Sonnet costa vint vegades més i el pitjor mes no hi cabria: **Haiku i
 prou.**
 
 **Amb pensament, no sense.** *23 d'octubre.* Les mateixes 19 files de l'ADT66
@@ -1157,10 +1174,8 @@ no la línia.
   activada» i falla al primer PUT, amb un 401.
 - `curador-cua.js` no comprova `Array.isArray` abans de transformar (el Worker
   sí): un JSON malformat dona un `TypeError` opac a mitja publicació.
-- **`qui-som.html`, `mencions-legals.html` i `prova-local.html` no porten cap
-  CSP**, i encara tenen el script del tema en línia (tres pàgines, quatre
-  blocs). Són al mateix origen que el curador: el dia que es toquin, que
-  carreguin `tema.js` i la mateixa `<meta>` que `index.html`.
+- **`_local/prova-local.html` no porta cap CSP** i té el codi en línia. No es
+  publica (el prefix `_`) i s'obre des del disc: no cal.
 - **El web públic es pot posar dins d'un marc**, a posta: no hi ha res a clicar
   que canviï res, i una associació podria voler-lo incrustar. El curador no.
 
@@ -1196,7 +1211,8 @@ no la línia.
 **Fora del repositori (Miquel)**
 
 - Enganxar el Worker al tauler de Cloudflare: porta el canvi del correu de D-17
-  (`canvisDUnPublicat()`), D-25 i D-26.
+  (`canvisDUnPublicat()`), D-25, D-26 i les permanents que encara no han
+  començat (Q4).
 
 - Revocar la clau de Gemini i treure qualsevol `GEMINI_API_KEY` dels Secrets de
   Cloudflare i dels d'Actions.
@@ -1247,6 +1263,7 @@ següent és l'ENC-028 (el 016 es va fondre amb el 015).
 | 023 | 2026-12-23 | La tria: destacats, entitats i categories (D-23) | marques `destacat` i `origen` a `events.json`, cinc nivells a `seleccio.js`, casella en publicar i tercera pestanya al curador; 9 proves noves |
 | 024 | 2026-12-26 | Les proves, soles a cada push (D-24) | `.github/workflows/proves.yml`: 17 fitxers de proves, 4 verificadors i 7 bateries; la fila 9 de `verifica-camps.js` mira `creaGraella()`; cap canvi al codi de producció |
 | 025 | 2026-12-26 | Les errades de la revisió d'arquitectura (D-25, D-26) | `fitxers-github.js` als quatre escriptors; avís a la cua quan un correu falla; l'Action plega als 65 minuts, no corre dos cops alhora i es posa en vermell amb un flux escapçat; el curador comprova les dates i acaba una publicació a mitges; el web torna a carregar una pestanya d'ahir i torna als resultats en filtrar; la vista prèvia de l'enllaç (`og:` a `index.html`). Esperat de la passada regenerat a posta: el nom de la pestanya als avisos i un comptador nou |
+| 026 | 2026-12-26 | El digest provat, les crides a Claude en un sol mòdul (D-27) i quatre retocs del web | 17 proves del digest, que van trobar les permanents anunciades abans de començar; `eines/crides-claude.js` amb 13 proves; `events.json` només es torna a baixar si ha canviat; la tria desplega l'acte tocat i no els que tenen el mateix títol; el mapa només recorda el que tria el visitant; CSP a `qui-som.html` i `mencions-legals.html`. Esperat de la passada regenerat a posta: el comptador de tokens |
 | 027 | 2026-12-26 | Cartells petits a les miniatures (D-28) | `cartell-petit.js`, cridat des de `creaBotoCartell()` i `creaTargetaSeleccio()`; primera pantalla d'1,37 a 0,37 MB de cartells en mòbil i d'1,35 a 0,36 en escriptori; 3 proves a `proves/miniatures.test.js`; cap canvi a `events.json`, al curador ni al Worker |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca

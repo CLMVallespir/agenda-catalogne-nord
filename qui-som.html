@@ -3,24 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Qui sem — Què fas? · Catalunya Nord</title>
   <meta name="description" content="L’agenda cultural de la Catalunya Nord: concerts, festes tradicionals, exposicions i tallers a les cinc comarques. · Sorties culturelles et fêtes catalanes dans les Pyrénées-Orientales.">
 
   <!-- Aplica el tema desat ABANS de pintar, per evitar el parpelleig. -->
-  <script>
-    (function () {
-      var tema = 'clar';
-      try {
-        var desat = localStorage.getItem('tema');
-        if (desat === 'fosc' || desat === 'clar') {
-          tema = desat;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          tema = 'fosc';
-        }
-      } catch (e) { /* sense localStorage: es queda en tema clar */ }
-      document.documentElement.setAttribute('data-tema', tema);
-    })();
-  </script>
+  <script src="tema.js"></script>
 
   <link rel="stylesheet" href="style.css">
 </head>

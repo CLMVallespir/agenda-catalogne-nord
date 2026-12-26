@@ -103,13 +103,15 @@ function fitxerDeDades() {
 
 // Carrega el fitxer de dades i pinta la llista; mostra error si falla. Si ja
 // hi ha una llista pintada, es queda a la vista mentre arriba la nova.
+// `no-cache` no vol dir «sense memòria»: el navegador en guarda una còpia, però
+// sempre pregunta si encara val, i només la torna a baixar si ha canviat.
 function carregaEsdeveniments() {
   var esLaPrimera = estatCarrega !== 'feta';
   if (esLaPrimera) {
     estatCarrega = 'carregant';
     mostraMissatgeDeCarrega();
   }
-  fetch(fitxerDeDades(), { cache: 'no-store' })
+  fetch(fitxerDeDades(), { cache: 'no-cache' })
     .then(function (resposta) {
       if (!resposta.ok) {
         throw new Error('HTTP ' + resposta.status);
@@ -1198,6 +1200,7 @@ function iconaCategoria(categoria) {
 function creaCos(e, ambDataCompleta) {
   var cos = document.createElement('div');
   cos.className = 'cos-esdeveniment';
+  cos.acte = e; // per trobar-lo des de la tria (desplegaActeDeLaLlista())
 
   var titol = document.createElement('h3');
   titol.className = 'titol-esdeveniment';
