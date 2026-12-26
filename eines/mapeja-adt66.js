@@ -1397,7 +1397,7 @@ function textDeHtml(html) {
   text = text.replace(/<br\s*\/?>/gi, '\n');
   text = text.replace(/<\/(p|div|li|tr|h1|h2|h3|h4|table)>/gi, '\n');
   // La resta d'etiquetes, fora.
-  text = text.replace(/<[^>]*>/g, ' ');
+  text = text.replace(/<[^<>]*>/g, ' '); // el `<` de dins, com a neteja-text.js
   // Les entitats amb nom que surten de debò en aquest flux.
   text = desxifraEntitats(text);
   // Les entitats numèriques, que també n'hi ha.

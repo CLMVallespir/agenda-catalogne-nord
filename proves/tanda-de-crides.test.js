@@ -124,6 +124,22 @@ test('crida: un error de l’API porta el codi i el cos', async function (t) {
 
 // --- El ritme ---------------------------------------------------------------
 
+test('crida: un 400 d’aquesta petició és definitiu; la quota i un 529, no', async function (t) {
+  async function errorAmb(codi, missatge) {
+    simulaClaude(t, codi, { type: 'error', error: { type: 'x', message: missatge } });
+    try {
+      await claude.demanaAClaude(peticio());
+    } catch (error) {
+      return error;
+    } finally {
+      t.mock.restoreAll();
+    }
+  }
+  assert.equal((await errorAmb(400, 'Unable to download the file')).definitiu, true);
+  assert.equal((await errorAmb(400, 'You have reached your specified API usage limits')).definitiu, undefined);
+  assert.equal((await errorAmb(529, 'Overloaded')).definitiu, undefined);
+});
+
 test('ritme: el temps mínim es compta d’inici a inici, no després de la crida', async function (t) {
   var rellotge = rellotgeFals(t);
   var lot = tanda({ pausaMs: 4500, tempsMs: 10000000 });
