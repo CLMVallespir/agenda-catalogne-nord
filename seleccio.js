@@ -34,6 +34,7 @@
 //
 // Depèn d'agenda-logica.js (analitzaData, esLlargaDurada, etiquetaDiaCa,
 // etiquetaDiaFr, hiHaFiltres): al navegador són globals; a Node, require.
+// Per pintar, també de cartell-petit.js (posaCartellPetit), només al navegador.
 //
 // `destacat` i `origen` són marques opcionals que només escriu curador.html a
 // events.json (CLAUDE.md §4). Un acte sense marques es tria com sempre.
@@ -318,7 +319,7 @@ function creaTargetaSeleccio(e) {
 
   var imatge = document.createElement('img');
   imatge.className = 'cartell-seleccio';
-  imatge.src = e.imatge_url;
+  posaCartellPetit(imatge, e.imatge_url);
   imatge.alt = '';
   imatge.loading = 'lazy';
   enllac.appendChild(imatge);
