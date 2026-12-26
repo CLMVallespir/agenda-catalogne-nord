@@ -108,12 +108,11 @@ var LLOCS = [
   { punt: '16', fitxer: 'eines/dedup-esdeveniments.js', que: 'CAMPS', mena: 'cua', com: 'array', nom: 'CAMPS' },
 
   // --- Els ajudants de prova (§5) -----------------------------------------
-  // Aquests quatre són deute tècnic: llistes de
+  // Aquests tres són deute tècnic: llistes de
   // camps escrites a mà dins d'un ajudant de prova, sense ningú que les
   // compari amb la mestra. Aquest guió és aquell ningú.
   { punt: '§5', fitxer: 'eines/adt66-identificador.js', que: 'camps de filaDeProva()', mena: 'cua', com: 'array', nom: 'camps', dins: 'filaDeProva' },
   { punt: '§5', fitxer: 'eines/deteccio-retirades.js', que: 'camps de filaDeProva()', mena: 'cua', com: 'array', nom: 'camps', dins: 'filaDeProva' },
-  { punt: '§5', fitxer: 'eines/puja-cartell.js', que: 'CAMPS', mena: 'cua', com: 'array', nom: 'CAMPS' },
   { punt: '§5', fitxer: 'eines/dedup-contra-fitxers.js', que: 'filaDeProva()', mena: 'cua', com: 'objecte', dins: 'filaDeProva', obre: 'var fila = {' },
 ];
 

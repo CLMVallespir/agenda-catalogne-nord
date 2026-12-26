@@ -70,7 +70,7 @@ s'executa i para.
 | `.github/workflows/sincronitza-adt66.yml`, `eines/sincronitza-programada.js` | L'Action: la sincronització del flux de l'ADT66 |
 | `eines/crides-claude.js` | Com l'Action parla amb Claude: la petició, el ritme, el pressupost i quan plega |
 | `.github/workflows/proves.yml` | Les proves i els verificadors, sols a cada push de codi; no escriu res |
-| `eines/` | Els mòduls que crida l'Action, els verificadors (`verifica-*.js`) i `cartells-a-cloudinary.js`, que puja a mà els cartells de la cua |
+| `eines/` | Els mòduls que crida l'Action i els verificadors (`verifica-*.js`) |
 | `proves/` | Les proves amb `node:test`, una per fitxer |
 | `docs/` | El criteri editorial, el protocol amb Claude Chat i les guies de configuració dels serveis |
 | `CLAUDE.md` | La descripció del sistema tal com és avui |
@@ -153,9 +153,8 @@ perdut.
 
 Pestanya **Actions** → «Sincronitza ADT66» → **Run workflow**. Per omissió
 s'executa en sec (no escriu res); desmarca-ho per encuar de debò. El cron
-setmanal és escrit al `.yml` però comentat. Els cartells de les files noves es
-pugen a Cloudinary a mà: `node eines/cartells-a-cloudinary.js --prova` primer,
-i sense `--prova` per escriure.
+setmanal és escrit al `.yml` però comentat. Els cartells no
+s'hi han de pujar a mà: el curador els copia a Cloudinary en publicar.
 
 ### Rollback
 
