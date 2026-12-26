@@ -310,6 +310,69 @@ test('pintaTot: si la càrrega falla, el missatge d’error bilingüe', async fu
     'No s’ha pogut carregar l’agenda. · Impossible de charger l’agenda.');
   assert.equal(p.errors.length, 1);
   assert.match(p.errors[0], /HTTP 500/);
+
+  // Tocar un filtre no converteix la fallada en una agenda buida.
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(p.element('missatge-estat').textContent,
+    'No s’ha pogut carregar l’agenda. · Impossible de charger l’agenda.');
+  assert.equal(p.element('recompte').hidden, true);
+});
+
+test('càrrega fallida: en tornar a la pestanya es torna a provar', async function () {
+  var opcions = { avui: '2026-06-01', fallaCarrega: true, dades: ACTES_FILTRES };
+  var p = await pagina.carregaWebPublic(opcions);
+
+  opcions.fallaCarrega = false;
+  await p.tornaALaPestanya('2026-06-01');
+  assert.equal(p.peticions.length, 2);
+  assert.equal(p.element('missatge-estat').hidden, true);
+  assert.equal(p.element('recompte').hidden, false);
+});
+
+test('una pestanya oberta d’un dia per l’altre es torna a carregar; el mateix dia, no', async function () {
+  var opcions = { avui: '2026-06-01', dades: [
+    acte({ titol: 'El de l’1', data_inici: '2026-06-01', data_fi: '2026-06-01' }),
+    acte({ titol: 'El del 2', data_inici: '2026-06-02', data_fi: '2026-06-02' })
+  ] };
+  var p = await pagina.carregaWebPublic(opcions);
+  assert.deepEqual(diesPintats(p), ['d-2026-06-01', 'd-2026-06-02']);
+
+  await p.tornaALaPestanya('2026-06-01');
+  assert.equal(p.peticions.length, 1);
+
+  // Sense connexió l'endemà: la llista d'abans es queda, sense el que ha passat.
+  opcions.fallaCarrega = true;
+  await p.tornaALaPestanya('2026-06-02');
+  assert.equal(p.peticions.length, 2);
+  assert.deepEqual(diesPintats(p), ['d-2026-06-02']);
+  assert.equal(p.element('missatge-estat').hidden, true);
+
+  // I quan torna, hi entra el que s'ha publicat mentrestant.
+  opcions.fallaCarrega = false;
+  opcions.dades = opcions.dades.concat([acte({ titol: 'El del 3', data_inici: '2026-06-03', data_fi: '2026-06-03' })]);
+  await p.tornaALaPestanya('2026-06-02');
+  assert.equal(p.peticions.length, 3);
+  assert.deepEqual(diesPintats(p), ['d-2026-06-02', 'd-2026-06-03']);
+});
+
+test('filtrar des del mig de la llista torna als resultats; des de dalt no mou res', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_FILTRES });
+  var llista = p.element('llista-esdeveniments');
+  p.element('barra-filtres').rectangle = { top: 0, bottom: 90 };
+
+  llista.rectangle = { top: 600, bottom: 2000 };
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(llista.desplacat, undefined);
+
+  llista.rectangle = { top: -1811, bottom: 40 };
+  pagina.triaComarca(p, '');
+  assert.equal(llista.desplacat, 1);
+
+  // Sense cap coincidència, el que s'ha de veure és el missatge.
+  p.element('missatge-estat').rectangle = { top: -300, bottom: -280 };
+  pagina.triaDates(p, '2030-01-01', '2030-01-02');
+  assert.equal(p.element('missatge-estat').desplacat, 2);
+  assert.equal(llista.desplacat, 1);
 });
 
 
@@ -686,6 +749,18 @@ test('tall: una adreça amb un dia amagat (#d-…) obre la llista fins a aquell 
   var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: actesDeTresSetmanes(), marca: '#d-2026-06-16' });
   assert.equal(diesPintats(p)[diesPintats(p).length - 1], 'd-2026-06-16');
   assert.equal(p.element('boto-mes-actes').textContent, 'Mostra més actes (4)Voir plus d’événements (4)');
+  assert.equal(p.element('d-2026-06-16').desplacat, 1);
+});
+
+test('adreça amb un dia: hi porta la pàgina, també si ja sortia d’entrada; un dia sense actes no mou res', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: actesDeTresSetmanes(), marca: '#d-2026-06-02' });
+  assert.equal(p.element('d-2026-06-02').desplacat, 1);
+
+  // Un canvi de filtre ja no hi torna.
+  pagina.triaComarca(p, '');
+  assert.equal(p.element('d-2026-06-02').desplacat, undefined);
+
+  await pagina.carregaWebPublic({ avui: '2026-06-01', dades: actesDeTresSetmanes(), marca: '#d-2026-08-30' });
 });
 
 test('tall: saltar a un dia amagat (hashchange, tria de la setmana) el desplega', async function () {

@@ -20,6 +20,7 @@
 var fs = require('fs');
 var path = require('path');
 var vm = require('vm');
+var assert = require('node:assert/strict');
 
 
 // --- Constants --------------------------------------------------------------
@@ -100,6 +101,7 @@ function ElementFals(etiqueta) {
   this.hidden = false;
   this.disabled = false;
   this.retirat = false;
+  this.escoltes = {};
 
   var element = this;
   this.classList = {
@@ -169,7 +171,13 @@ ElementFals.prototype.getAttribute = function (nom) {
 ElementFals.prototype.removeAttribute = function (nom) {
   delete this.atributs[nom];
 };
-ElementFals.prototype.addEventListener = function () {};
+ElementFals.prototype.addEventListener = function (mena, feina) {
+  this.escoltes[mena] = feina;
+};
+// Clica l'element i torna el que torni la seva feina.
+ElementFals.prototype.clica = function () {
+  return this.escoltes.click();
+};
 ElementFals.prototype.remove = function () {
   this.retirat = true;
 };
@@ -182,6 +190,7 @@ ElementFals.prototype.querySelector = function () {
 
 // Una fitxa feta a mà, amb el que `publica()` i `rebutja()` li demanen:
 // els camps editables per `[data-camp]`, els dos botons i l'avís de la fitxa.
+// El botó «Marca com a publicada», si la pàgina l'hi posa, és a `botoMarca()`.
 function creaFitxaFalsa(camps) {
   var fitxa = new ElementFals('article');
   var avis = new ElementFals('span');
@@ -196,12 +205,24 @@ function creaFitxaFalsa(camps) {
   fitxa.avis = avis;
   fitxa.destaca = null;
   fitxa.botons = botons;
+  fitxa.entrades = entrades;
+
+  // Les accions, amb els fills que la pàgina hi afegeixi.
+  var accions = new ElementFals('div');
+  fitxa.botoMarca = function () {
+    var vius = accions.fills.filter(function (fill) {
+      return !fill.retirat && fill.getAttribute('data-marca') !== null;
+    });
+    assert.ok(vius.length <= 1, 'hi ha més d\'un botó «Marca com a publicada»');
+    return vius.length === 1 ? vius[0] : null;
+  };
+
   fitxa.querySelectorAll = function (selector) {
     if (selector === '[data-camp]') {
       return entrades;
     }
     if (selector === '.accions .boto') {
-      return botons;
+      return botons.concat(accions.fills);
     }
     throw new Error('Selector no previst a la fitxa falsa: ' + selector);
   };
@@ -212,6 +233,15 @@ function creaFitxaFalsa(camps) {
     // La casella de destacar: null si la prova no en posa cap a `destaca`.
     if (selector === '[data-destaca]') {
       return fitxa.destaca;
+    }
+    if (selector === '.accions') {
+      return accions;
+    }
+    if (selector === '.boto-publica') {
+      return botons[0];
+    }
+    if (selector === '[data-marca]') {
+      return fitxa.botoMarca();
     }
     throw new Error('Selector no previst a la fitxa falsa: ' + selector);
   };

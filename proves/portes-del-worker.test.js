@@ -82,13 +82,26 @@ function textDelMissatge(contingut) {
 // Substitueix el fetch global. `cua` és el pendents.json que serveix GitHub,
 // `extraccio` la resposta de Claude quan extreu un correu i `traduccio`
 // la que torna quan tradueix el formulari (si val 'falla', respon un 500).
-// Cloudinary torna una URL numerada per pujada. Torna el registre de crides.
+// Cloudinary torna una URL numerada per pujada. Dues fallades de més:
+//   fallesClaude   quantes extraccions fallen abans que en vagi bé una
+//   fallaGitHub    function(metode, vegada) -> el codi d'error, o null
+// Les pauses entre intents no esperen. Torna el registre de crides.
 function simulaServeis(t, opcions) {
   var registre = { lectures: 0, escriptures: [], claude: 0, traduccions: 0, pujades: 0, imatgesAClaude: [] };
   var cua = opcions.cua || [];
+  var vegades = { GET: 0, PUT: 0 };
+
+  t.mock.method(globalThis, 'setTimeout', function (feina) { return setImmediate(feina); });
 
   t.mock.method(globalThis, 'fetch', async function (adreca, init) {
     var metode = (init && init.method) || 'GET';
+    if (adreca.indexOf('https://api.github.com/') === 0 && opcions.fallaGitHub) {
+      vegades[metode]++;
+      var codi = opcions.fallaGitHub(metode, vegades[metode]);
+      if (codi) {
+        return respostaJson(codi, { message: 'error simulat [de GitHub]' });
+      }
+    }
     if (adreca.indexOf('https://api.cloudinary.com/') === 0) {
       registre.pujades++;
       return respostaJson(200, { secure_url: 'https://res.cloudinary.com/clm-agenda/image/upload/cartell-' + registre.pujades + '.webp' });
@@ -126,7 +139,7 @@ function simulaServeis(t, opcions) {
           .filter(function (bloc) { return bloc.type === 'image'; })
           .map(function (bloc) { return bloc.source.url; });
       }
-      if (opcions.extraccio === 'falla') {
+      if (opcions.extraccio === 'falla' || registre.claude <= (opcions.fallesClaude || 0)) {
         return respostaJson(500, { error: { type: 'api_error' } });
       }
       return respostaJson(200, {
@@ -522,6 +535,47 @@ test('correu: els actes passats i els que ja són a la cua no entren, i la nota 
   assert.match(dades[0].nota_curador, /1 ja havien passat, 2 ja eren a la cua/);
 });
 
+test('correu: un acte publicat amb una altra hora entra com a possible canvi', async function (t) {
+  var data = dataDaquiA(8);
+  var registre = simulaServeis(t, {
+    cua: [{
+      id: data + '-mercat-de-nadal', titol: 'Mercat de Nadal', municipi: 'Ceret',
+      hora: '09:00', lloc: 'Sala', data_fi: data, estat: 'publicat', nota_curador: ''
+    }],
+    extraccio: esdeveniments([
+      { cartell: '', acte: acte({ titol: 'Mercat de Nadal', data_inici: data, data_fi: data, hora: '10:00' }) }
+    ])
+  });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Canvi d\'hora', 'Dissabte, a les 10.'), entorn(), {});
+
+  var dades = registre.escriptures[0].dades;
+  assert.equal(dades.length, 2);
+  assert.equal(dades[0].estat, 'pendent');
+  assert.equal(dades[0].hora, '10:00');
+  assert.match(dades[0].nota_curador, /Possible canvi d'un acte publicat: hora: «09:00» → «10:00»/);
+  assert.equal(dades[1].estat, 'publicat');
+});
+
+test('correu: un acte publicat repetit tal qual no entra', async function (t) {
+  var data = dataDaquiA(8);
+  var registre = simulaServeis(t, {
+    cua: [{
+      id: data + '-mercat-de-nadal', titol: 'Mercat de Nadal', municipi: 'Ceret',
+      hora: '18:00', lloc: 'Sala', data_fi: data, estat: 'publicat', nota_curador: ''
+    }],
+    extraccio: esdeveniments([
+      { cartell: '', acte: acte({ titol: 'Mercat de Nadal', data_inici: data, data_fi: data, descripcio_ca: 'Un altre text.' }) }
+    ])
+  });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Butlletí', 'El mercat, com sempre.'), entorn(), {});
+
+  assert.equal(registre.escriptures.length, 0);
+});
+
 test('correu: si tots els actes ja hi són, no escriu res', async function (t) {
   var registre = simulaServeis(t, {
     cua: [],
@@ -551,16 +605,127 @@ test('correu: cap acte trobat fa una fila buida amb l’avís i l’assumpte', a
   assert.equal(dades[0].nota_curador, 'El model no hi ha trobat cap acte. Mira l\'original a l\'arxiu: «Confirmeu la subscripció».');
 });
 
-test('correu: si Claude falla no s’escriu res, i el correu és arxivat', async function (t) {
+
+// --- Un correu que falla deixa rastre (D-26) --------------------------------
+
+test('correu: si Claude falla dos cops, queda una fila d’avís amb l’assumpte i el motiu', async function (t) {
+  var registre = simulaServeis(t, { cua: [], extraccio: 'falla' });
+  var worker = await carregaWorker();
+  var missatge = correu('Concert de [la] cobla', 'Concert.');
+
+  await worker.email(missatge, entorn(), {});
+
+  assert.equal(missatge.reenviat, true);
+  assert.equal(missatge.rebutjat, '');
+  assert.equal(registre.claude, 2);
+  assert.equal(registre.escriptures.length, 1);
+  var fila = registre.escriptures[0].dades[0];
+  assert.deepEqual(Object.keys(fila), CAMPS);
+  assert.equal(fila.titol, '');
+  assert.equal(fila.estat, 'pendent');
+  assert.equal(fila.nota_curador, 'Aquest correu no s\'ha pogut passar a la cua (Claude ha respost amb codi 500). ' +
+    'Mira l\'original a l\'arxiu: «Concert de la cobla». Si és un acte, entra\'l pel formulari.');
+});
+
+test('correu: si Claude falla un cop i després respon, la fila entra com sempre', async function (t) {
+  var registre = simulaServeis(t, { cua: [], extraccio: extraccio(), fallesClaude: 1 });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Concert', 'Concert de la cobla.'), entorn(), {});
+
+  assert.equal(registre.claude, 2);
+  assert.equal(registre.escriptures[0].dades[0].titol, 'Concert de la cobla');
+});
+
+test('correu: si GitHub falla una estona, la fila entra igual i no es torna a pagar Claude', async function (t) {
+  var registre = simulaServeis(t, { cua: [], extraccio: extraccio(), fallaGitHub: function (metode, vegada) {
+    return metode === 'PUT' && vegada <= 2 ? 502 : null;
+  } });
+  var worker = await carregaWorker();
+
+  await worker.email(correu('Concert', 'Concert de la cobla.'), entorn(), {});
+
+  assert.equal(registre.claude, 1);
+  assert.equal(registre.escriptures.length, 1);
+  assert.equal(registre.escriptures[0].dades.length, 1);
+});
+
+test('correu: amb GitHub caigut del tot no llança, i un correu arxivat no es rebutja', async function (t) {
+  var registre = simulaServeis(t, { cua: [], extraccio: extraccio(), fallaGitHub: function () { return 503; } });
+  var worker = await carregaWorker();
+  var missatge = correu('Concert', 'Concert.');
+
+  await worker.email(missatge, entorn(), {});
+
+  assert.equal(registre.escriptures.length, 0);
+  assert.equal(missatge.rebutjat, '');
+});
+
+test('correu: ni arxivat ni encuat, es rebutja perquè el remitent ho sàpiga', async function (t) {
   var registre = simulaServeis(t, { cua: [], extraccio: 'falla' });
   var worker = await carregaWorker();
   var missatge = correu('Concert', 'Concert.');
+  missatge.forward = async function () { throw new Error('destinació no verificada'); };
+
+  await worker.email(missatge, entorn(), {});
+
+  assert.match(missatge.rebutjat, /torna a enviar-lo més tard/);
+  assert.equal(registre.escriptures.length, 0);
+});
+
+test('correu: no arxivat però encuat, no es rebutja i la nota ho diu', async function (t) {
+  var registre = simulaServeis(t, { cua: [], extraccio: extraccio() });
+  var worker = await carregaWorker();
+  var missatge = correu('Concert', 'Concert.');
+  missatge.forward = async function () { throw new Error('destinació no verificada'); };
+
+  await worker.email(missatge, entorn(), {});
+
+  assert.equal(missatge.rebutjat, '');
+  assert.equal(registre.escriptures[0].dades[0].nota_curador, 'L\'original NO és a l\'arxiu: el reenviament ha fallat.');
+});
+
+test('correu: sense text però amb un cartell, queda un avís; buit del tot, res', async function (t) {
+  var registre = simulaServeis(t, { cua: [], extraccio: extraccio() });
+  var worker = await carregaWorker();
+
+  await worker.email(correuAmbAdjunts('', '', [{ nom: 'cartell.jpg', tipus: 'image/jpeg' }]), entorn(), {});
+  await worker.email(correu('', ''), entorn(), {});
+
+  assert.equal(registre.claude, 0);
+  assert.equal(registre.escriptures.length, 1);
+  assert.match(registre.escriptures[0].dades[0].nota_curador, /no porta cap text, només adjunts\).*«\(sense assumpte\)»/);
+});
+
+test('correu: al sostre del dia, un correu trencat no hi deixa cap avís', async function (t) {
+  var registre = simulaServeis(t, { cua: filesManualsDAvui(MAX_FILES), extraccio: extraccio() });
+  var worker = await carregaWorker();
+  var missatge = correuAmbAdjunts('Cartell', '', [{ nom: 'cartell.jpg', tipus: 'image/jpeg' }]);
 
   await worker.email(missatge, entorn(), {});
 
   assert.equal(missatge.reenviat, true);
   assert.equal(registre.escriptures.length, 0);
 });
+
+test('correu: un HTML ple de «<» o d’estils sense tancar no encalla el Worker', async function (t) {
+  var registre = simulaServeis(t, { cua: [], extraccio: extraccio() });
+  var worker = await carregaWorker();
+  var hostil = correu('Concert', '');
+  hostil.raw = 'From: a@example.org\r\nTo: agenda@clm.cat\r\nSubject: Concert\r\n' +
+    'Content-Type: text/html; charset=utf-8\r\n\r\n<style>p{color:red}</style><p>Concert a <b>Ceret</b></p>\r\n' +
+    ('<'.repeat(900) + '\r\n').repeat(100) + ('<style '.repeat(100) + '\r\n').repeat(100);
+
+  var abans = Date.now();
+  await worker.email(hostil, entorn(), {});
+
+  assert.ok(Date.now() - abans < 1500, 'ha trigat ' + (Date.now() - abans) + ' ms');
+  assert.match(registre.textAClaude, /Concert a Ceret/);
+  assert.equal(registre.textAClaude.indexOf('color:red'), -1);
+});
+
+
+// --- Els cartells d'un correu (D-13) ----------------------------------------
 
 test('correu: els cartells pugen abans de Claude, el model els veu i cada acte rep el seu', async function (t) {
   var registre = simulaServeis(t, {

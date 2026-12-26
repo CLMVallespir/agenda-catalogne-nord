@@ -50,7 +50,8 @@
 // registre del run abans del primer run de debò. Cada passada en sec torna a
 // pagar els mateixos articles, perquè no deixa memòria.
 //
-// QUAN SURT EN VERMELL: si un canal no s'ha pogut llegir, si hi havia articles
+// QUAN SURT EN VERMELL: si un canal no s'ha pogut llegir o no porta cap
+// article (el web ha canviat, i el canal ja no diria mai res), si hi havia articles
 // a llegir i falta ANTHROPIC_API_KEY, o si hi havia articles i no se n'ha
 // pogut llegir cap. Una fallada de configuració ha de ser visible.
 //
@@ -78,6 +79,11 @@ var esCaducada = require('../curador-cua.js').esCaducada;
 
 // Quines adreces poden anar a un enllaç o a una imatge: http i https.
 var esUrlSegura = require('../url-segura.js').esUrlSegura;
+
+// Com es llegeix i com es desa la cua, i què es reintenta (D-25).
+var fitxersGitHub = require('../fitxers-github.js');
+var llegeixFitxerGitHub = fitxersGitHub.llegeixFitxerGitHub;
+var canviaFitxerGitHub = fitxersGitHub.canviaFitxerGitHub;
 
 // La comarca de cada poble, la mateixa taula que fa servir el mapeig de l'ADT66.
 var obtenComarca = require('./comarca-per-poble.js').obtenComarca;
@@ -148,6 +154,11 @@ var REPOSITORI_PER_OMISSIO = 'CLMVallespir/agenda-catalogne-nord';
 var BRANCA = 'main';
 var FITXER_PENDENTS = 'pendents.json';
 
+// Les pauses entre intents i el temps màxim d'una resposta, com al pas de
+// l'ADT66.
+var ESPERES_GITHUB_MS = [2000, 5000, 15000, 30000, 60000];
+var TEMPS_MAXIM_GITHUB_MS = 30000;
+
 
 // --- La passada -------------------------------------------------------------
 
@@ -192,6 +203,9 @@ async function llegeixFonts(opcions) {
     try {
       var xml = await config.baixa(font.url);
       var articles = llegeixArticles(xml);
+      if (articles.length === 0) {
+        throw new Error('el canal no porta cap article: el web n\'ha canviat el format o l\'adreça.');
+      }
       var tria = triaArticles(articles, conegudes, config.avui);
       canal.articles = articles.length;
       canal.dinsFinestra = tria.dinsFinestra;
@@ -568,9 +582,9 @@ function textDeLArticle(html) {
   var text = String(html)
     .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<li\b[^>]*>/gi, '\n- ')
+    .replace(/<li\b[^<>]*>/gi, '\n- ')
     .replace(/<\/(p|div|h[1-6]|li|ul|ol|tr)>/gi, '\n')
-    .replace(/<[^>]*>/g, ' ');
+    .replace(/<[^<>]*>/g, ' ');
 
   text = desfesEntitats(text)
     .replace(/[ \t ]+/g, ' ')
@@ -887,8 +901,7 @@ function titolPerALaNota(titol) {
 
 
 // --- GitHub -----------------------------------------------------------------
-// El mateix patró que el pas de l'ADT66: GET per contingut i sha, un sol PUT,
-// i en conflicte de sha es torna a llegir i es reintenta un cop.
+// Com es llegeix, com s'escriu i què es reintenta ho diu fitxers-github.js.
 
 // ------------------------------------------------------------
 // La cua: la injectada, la de l'API de continguts si hi ha token, o la del
@@ -898,106 +911,40 @@ async function llegeixCua(config) {
   if (config.pendents !== null) {
     return config.pendents;
   }
-  var llegit = await llegeixPendents(config);
+  if (config.token === '') {
+    return JSON.parse(fs.readFileSync(FITXER_PENDENTS, 'utf8'));
+  }
+  var llegit = await llegeixFitxerGitHub(FITXER_PENDENTS, configuracioGitHub(config));
   return llegit.dades;
 }
 
 // ------------------------------------------------------------
-// Llegeix `pendents.json`: per l'API amb token, del disc sense. Torna
-// { dades, sha }; sha "" si ve del disc.
+// La configuració de fitxers-github.js per a aquesta passada.
 // ------------------------------------------------------------
-async function llegeixPendents(config) {
-  if (config.token === '') {
-    return { dades: JSON.parse(fs.readFileSync(FITXER_PENDENTS, 'utf8')), sha: '' };
-  }
-
-  var url = 'https://api.github.com/repos/' + config.repositori + '/contents/' +
-    FITXER_PENDENTS + '?ref=' + BRANCA;
-  var resposta = await fetch(url, { method: 'GET', headers: capcaleresGitHub(config.token) });
-  if (!resposta.ok) {
-    throw new Error('no he pogut llegir ' + FITXER_PENDENTS + ' (codi ' + resposta.status + ').');
-  }
-  var fitxer = await resposta.json();
-
-  // Per damunt d'1 MB l'API de continguts torna `content` buit: es demana el blob.
-  if (fitxer.encoding === 'none') {
-    var respostaBlob = await fetch(fitxer.git_url, { method: 'GET', headers: capcaleresGitHub(config.token) });
-    if (!respostaBlob.ok) {
-      throw new Error('no he pogut llegir el blob de ' + FITXER_PENDENTS + ' (codi ' + respostaBlob.status + ').');
-    }
-    var blob = await respostaBlob.json();
-    fitxer.content = blob.content;
-  }
-
+function configuracioGitHub(config) {
   return {
-    dades: JSON.parse(Buffer.from(fitxer.content, 'base64').toString('utf8')),
-    sha: fitxer.sha
+    repositori: config.repositori,
+    branca: BRANCA,
+    testimoni: config.token,
+    agent: 'quefas-fonts-entitats',
+    esperes: ESPERES_GITHUB_MS,
+    tempsMaximMs: TEMPS_MAXIM_GITHUB_MS,
+    memoria: null
   };
 }
 
 // ------------------------------------------------------------
-// Escriu les files noves al davant de `pendents.json`, tornant a llegir el
-// fitxer just abans: el pas de l'ADT66 o el curador l'han pogut moure. Si el
-// PUT xoca per sha, es reintenta un sol cop. No torna res.
+// Escriu les files noves al davant de `pendents.json`, sobre el fitxer d'ara:
+// el pas de l'ADT66 o el curador l'han pogut moure. No torna res.
 // ------------------------------------------------------------
 async function escriuNoves(files, config) {
   if (config.token === '') {
     throw new Error('falta GITHUB_TOKEN: sense token no es pot escriure a ' + FITXER_PENDENTS + '.');
   }
 
-  var missatge = 'Fonts de les entitats: ' + files.length + ' files noves';
-  var intents = 0;
-  while (intents < 2) {
-    var actual = await llegeixPendents(config);
-    try {
-      await posaPendents(files.concat(actual.dades), actual.sha, missatge, config);
-      return;
-    } catch (error) {
-      intents++;
-      var esConflicte = error.message.indexOf('codi 409') !== -1 ||
-        error.message.indexOf('codi 422') !== -1;
-      if (!esConflicte || intents >= 2) {
-        throw error;
-      }
-    }
-  }
-}
-
-// ------------------------------------------------------------
-// El PUT sol. Llança amb el codi a dins, que és el que mira el reintent.
-// ------------------------------------------------------------
-async function posaPendents(dades, sha, missatge, config) {
-  var url = 'https://api.github.com/repos/' + config.repositori + '/contents/' + FITXER_PENDENTS;
-  var cos = {
-    message: missatge,
-    content: Buffer.from(JSON.stringify(dades, null, 2) + '\n', 'utf8').toString('base64'),
-    sha: sha,
-    branch: BRANCA
-  };
-
-  var resposta = await fetch(url, {
-    method: 'PUT',
-    headers: capcaleresGitHub(config.token),
-    body: JSON.stringify(cos)
-  });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('GitHub ha rebutjat l\'escriptura de ' + FITXER_PENDENTS +
-      ' (codi ' + resposta.status + '). ' + detall);
-  }
-}
-
-// ------------------------------------------------------------
-// Les capçaleres de l'API de GitHub. Sense User-Agent respon 403.
-// ------------------------------------------------------------
-function capcaleresGitHub(token) {
-  return {
-    'Accept': 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'quefas-fonts-entitats',
-    'Authorization': 'Bearer ' + token
-  };
+  await canviaFitxerGitHub(FITXER_PENDENTS, function (cua) {
+    return files.concat(cua);
+  }, 'Fonts de les entitats: ' + files.length + ' files noves', configuracioGitHub(config));
 }
 
 // ------------------------------------------------------------

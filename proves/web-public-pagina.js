@@ -216,6 +216,10 @@ ElementFals.prototype.click = function () {
 ElementFals.prototype.focus = function () {
   this.enfocat++;
 };
+// On és l'element a la pantalla: la prova ho pot dir a `rectangle`.
+ElementFals.prototype.getBoundingClientRect = function () {
+  return this.rectangle || { top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 };
+};
 ElementFals.prototype.scrollIntoView = function () {
   this.desplacat = (this.desplacat || 0) + 1;
 };
@@ -354,11 +358,17 @@ function creaDocumentFals() {
 
 // --- El rellotge fixat ------------------------------------------------------
 
+// Les 10 h locals d'un dia 'AAAA-MM-DD', en mil·lisegons.
+function instantDelDia(dia) {
+  var parts = dia.split('-');
+  return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 10, 0, 0).getTime();
+}
+
 // Un Date que, sense arguments, és sempre `avui` (text 'AAAA-MM-DD', a les 10 h
 // locals); amb arguments, és el Date de sempre.
+// `canvia(dia)` hi avança el rellotge.
 function creaDateFixat(avui) {
-  var parts = avui.split('-');
-  var instant = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 10, 0, 0).getTime();
+  var instant = instantDelDia(avui);
 
   function DataFixa() {
     if (arguments.length === 0) {
@@ -368,6 +378,9 @@ function creaDateFixat(avui) {
     return new (Function.prototype.bind.apply(Date, args))();
   }
   DataFixa.prototype = Date.prototype;
+  DataFixa.canvia = function (dia) {
+    instant = instantDelDia(dia);
+  };
   DataFixa.now = function () {
     return instant;
   };
@@ -439,6 +452,9 @@ async function esperaPromeses() {
 //   adreces      les adreces escrites amb history.replaceState
 //   cercaActual() la cadena de cerca de l'adreça ara mateix
 //   errors       el que la pàgina ha escrit amb console.error
+//   tornaALaPestanya(dia)  el visitant hi torna aquell dia
+// `opcions` es torna a llegir a cada petició: la prova hi pot canviar
+// `dades` o `fallaCarrega` per a la càrrega següent.
 async function carregaWebPublic(opcions) {
   var document = creaDocumentFals();
   var peticions = [];
@@ -477,12 +493,13 @@ async function carregaWebPublic(opcions) {
     }
   };
 
+  var rellotge = creaDateFixat(opcions.avui);
   var ctx = vm.createContext({
     document: document,
     window: window,
     localStorage: localStorage,
     fetch: creaFetchFals(opcions, peticions),
-    Date: creaDateFixat(opcions.avui),
+    Date: rellotge,
     URL: URL,
     URLSearchParams: URLSearchParams,
     console: {
@@ -508,7 +525,14 @@ async function carregaWebPublic(opcions) {
     cercaActual: function () {
       return window.location.search;
     },
-    errors: errors
+    errors: errors,
+    // El visitant torna a la pestanya el dia donat, i espera que es repinti.
+    tornaALaPestanya: async function (dia) {
+      rellotge.canvia(dia);
+      document.visibilityState = 'visible';
+      document.dispara('visibilitychange');
+      await esperaPromeses();
+    }
   };
 }
 

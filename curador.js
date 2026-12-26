@@ -3,8 +3,9 @@
 //
 // Tot el que fa curador.html: carregar la cua, pintar les fitxes, i publicar
 // o rebutjar amb el testimoni de GitHub. Les peces que canvien l'estat de la
-// cua són a curador-cua.js, i la regla de les adreces a url-segura.js; la
-// pàgina carrega els tres en aquest ordre.
+// cua són a curador-cua.js, la manera de llegir i desar a GitHub a
+// fitxers-github.js, i la regla de les adreces a url-segura.js; la pàgina els
+// carrega tots abans que aquest.
 //
 // PER QUÈ VIU FORA DE L'HTML. Fins al 30 d'octubre de 2026 era un <script>
 // en línia de curador.html. Fora, la pàgina pot tenir una CSP que només deixa
@@ -63,18 +64,19 @@ var CUA = [];
 var DECISIONS_EN_ESPERA = [];
 var DESANT = false;
 
-// L'última versió que aquesta pàgina ha escrit de cada fitxer, amb el sha
-// que GitHub hi ha tornat: { 'pendents.json': { dades, sha }, ... }. La
-// següent escriptura del mateix fitxer en parteix sense tornar-lo a
-// llegir: l'API de lectura pot servir una còpia de fa fins a 60 segons.
-// Dura fins que la pàgina torna a llegir el fitxer (llegeixFitxer()).
+// L'última versió que aquesta pàgina ha escrit de cada fitxer. L'omple i
+// l'esborra fitxers-github.js (la seva `memoria`), que diu per què.
 var DARRERA_ESCRIPTURA = {};
 
 // Les pauses abans de cada reintent quan GitHub diu que el fitxer ha
-// canviat (409 o 422): quatre intents en total, uns set segons com a
+// canviat o falla una estona: quatre intents en total, uns set segons com a
 // màxim. Prou perquè acabi l'escriptura de l'Action o d'una altra
 // pestanya que se'ns hagi avançat.
 var ESPERES_CONFLICTE_MS = [1000, 2000, 4000];
+
+// Quant s'espera cada resposta de GitHub. Un minut, perquè pendents.json fa
+// prop d'1 MB i s'ha de poder pujar amb una connexió lenta.
+var TEMPS_MAXIM_GITHUB_MS = 60000;
 
 // La pujada de cartells a Cloudinary en publicar (D-07 de NOTES.md):
 // unsigned, amb el mateix preset que el Worker. Res d'això no és secret:
@@ -122,194 +124,41 @@ function valorPermes(valor, llistaPermesa) {
 }
 
 // ------------------------------------------------------------
-// Les capçaleres de cada crida a l'API de GitHub. Sense testimoni
-// s'hi va igualment: el repositori és públic i la lectura funciona.
+// La configuració de fitxers-github.js per a aquesta pàgina. Es fa a cada
+// crida perquè el testimoni canvia mentre la pàgina és oberta. Sense
+// testimoni s'hi va igualment: el repositori és públic i es pot llegir.
 // ------------------------------------------------------------
-function capcaleresGitHub() {
-  var capcaleres = {
-    'Accept': 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28'
+function configuracioGitHub() {
+  return {
+    repositori: GITHUB_OWNER + '/' + GITHUB_REPO,
+    branca: GITHUB_BRANCH,
+    testimoni: TESTIMONI,
+    agent: '',
+    esperes: ESPERES_CONFLICTE_MS,
+    tempsMaximMs: TEMPS_MAXIM_GITHUB_MS,
+    memoria: DARRERA_ESCRIPTURA
   };
-  if (TESTIMONI !== '') {
-    capcaleres['Authorization'] = 'Bearer ' + TESTIMONI;
-  }
-  return capcaleres;
 }
 
 // ------------------------------------------------------------
-// Llegeix un fitxer JSON del repositori per l'API de continguts (mai
-// de Pages, que serveix còpies endarrerides). Torna { dades, sha }.
-//
-// El paràmetre `t` no el llegeix GitHub: fa que cada URL sigui nova i
-// cap memòria cau entremig no torni la resposta d'una lectura anterior.
+// Llegeix un dels dos fitxers. Torna { dades, sha }.
 // ------------------------------------------------------------
 async function llegeixFitxer(nomFitxer) {
-  var url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
-    '/contents/' + nomFitxer + '?ref=' + GITHUB_BRANCH + '&t=' + Date.now();
-
-  var resposta = await fetch(url, {
-    method: 'GET',
-    headers: capcaleresGitHub(),
-    cache: 'no-store'
-  });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('No he pogut llegir ' + nomFitxer + ' (codi ' + resposta.status + '). ' + detall);
-  }
-
-  var fitxer = await resposta.json();
-
-  // Per damunt d'1 MB l'API de continguts torna `content` buit
-  // (encoding "none"): el contingut es demana a l'API de blobs.
-  if (fitxer.encoding === 'none') {
-    var respostaBlob = await fetch(fitxer.git_url, {
-      method: 'GET',
-      headers: capcaleresGitHub(),
-      cache: 'no-store'
-    });
-    if (!respostaBlob.ok) {
-      throw new Error('No he pogut llegir el blob de ' + nomFitxer + ' (codi ' + respostaBlob.status + ').');
-    }
-    var blob = await respostaBlob.json();
-    fitxer.content = blob.content;
-  }
-
-  // Qui llegeix el fitxer sencer en vol la versió d'ara: la recordada ja no
-  // val. Si es quedés, la pàgina ensenyaria les files noves i les buscaria a
-  // la còpia vella, on no hi són.
-  delete DARRERA_ESCRIPTURA[nomFitxer];
-
-  return {
-    dades: JSON.parse(descodificaBase64(fitxer.content)),
-    sha: fitxer.sha
-  };
+  return await llegeixFitxerGitHub(nomFitxer, configuracioGitHub());
 }
 
 // ------------------------------------------------------------
-// Escriu un fitxer JSON al repositori amb un sol PUT. Cal el sha
-// actual: l'API el demana per acceptar la substitució.
-// Torna la resposta ja parsejada, o llança un error clar.
-// ------------------------------------------------------------
-async function escriuFitxer(nomFitxer, dades, sha, missatgeCommit) {
-  var url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' + GITHUB_REPO +
-    '/contents/' + nomFitxer;
-
-  var cos = {
-    message: missatgeCommit,
-    content: codificaBase64(JSON.stringify(dades, null, 2) + '\n'),
-    sha: sha,
-    branch: GITHUB_BRANCH
-  };
-
-  var resposta = await fetch(url, {
-    method: 'PUT',
-    headers: capcaleresGitHub(),
-    body: JSON.stringify(cos)
-  });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('GitHub ha rebutjat l\'escriptura de ' + nomFitxer +
-      ' (codi ' + resposta.status + '). ' + detall);
-  }
-
-  return await resposta.json();
-}
-
-// ------------------------------------------------------------
-// Aplica una transformació a un fitxer i el torna a escriure. Parteix
-// de l'última versió que aquesta pàgina hi ha escrit, si n'hi ha, i si
-// no, el llegeix.
-//
-// Si un altre escriptor s'hi ha avançat (conflicte de sha), espera, el
-// torna a llegir i ho reintenta, fins a ESPERES_CONFLICTE_MS.length
-// vegades. La transformació es torna a fer cada cop sobre el fitxer
-// fresc: per això no ha de tocar mai la llista que rep.
-//
-// `missatgeCommit` pot ser un text o una funció que el torni; la funció
-// es crida DESPRÉS de la transformació, perquè el missatge d'un lot
-// només nomeni les decisions que s'escriuen de debò.
+// Aplica una transformació a un fitxer i el torna a escriure, en un sol
+// commit. Els reintents són de canviaFitxerGitHub() (fitxers-github.js), que
+// torna a fer la transformació cada cop sobre el fitxer fresc: per això no ha
+// de tocar mai la llista que rep. `missatgeCommit` pot ser un text o una
+// funció, que es crida DESPRÉS de la transformació perquè el missatge d'un
+// lot només nomeni les decisions que s'escriuen de debò. Torna la llista
+// escrita.
 // ------------------------------------------------------------
 async function desaAmbReintent(nomFitxer, transforma, missatgeCommit) {
-  var reintents = 0;
-
-  while (true) {
-    var actual = DARRERA_ESCRIPTURA[nomFitxer];
-    if (!actual) {
-      actual = await llegeixFitxer(nomFitxer);
-    }
-
-    var nouContingut = transforma(actual.dades);
-    var missatge = missatgeCommit;
-    if (typeof missatgeCommit === 'function') {
-      missatge = missatgeCommit();
-    }
-
-    try {
-      var resposta = await escriuFitxer(nomFitxer, nouContingut, actual.sha, missatge);
-      recordaEscriptura(nomFitxer, nouContingut, resposta);
-      return nouContingut;
-    } catch (error) {
-      // La versió recordada ja no és la de GitHub: la propera vegada es llegeix.
-      delete DARRERA_ESCRIPTURA[nomFitxer];
-
-      // Un conflicte de sha és l'únic error que val la pena reintentar.
-      var esConflicte = error.message.indexOf('codi 409') !== -1 ||
-        error.message.indexOf('codi 422') !== -1;
-      if (!esConflicte || reintents >= ESPERES_CONFLICTE_MS.length) {
-        throw error;
-      }
-
-      await espera(ESPERES_CONFLICTE_MS[reintents]);
-      reintents++;
-    }
-  }
-}
-
-// ------------------------------------------------------------
-// Recorda el que s'acaba d'escriure i el sha nou que GitHub hi ha
-// tornat, perquè la propera escriptura del mateix fitxer no l'hagi de
-// tornar a llegir. Si la resposta no porta sha, no recorda res.
-// ------------------------------------------------------------
-function recordaEscriptura(nomFitxer, dades, resposta) {
-  if (resposta && resposta.content && typeof resposta.content.sha === 'string') {
-    DARRERA_ESCRIPTURA[nomFitxer] = { dades: dades, sha: resposta.content.sha };
-    return;
-  }
-  delete DARRERA_ESCRIPTURA[nomFitxer];
-}
-
-// ------------------------------------------------------------
-// Espera els mil·lisegons que se li diguin. Amb 0 no espera gens.
-// ------------------------------------------------------------
-function espera(ms) {
-  if (!(ms > 0)) {
-    return Promise.resolve();
-  }
-  return new Promise(function (resol) { setTimeout(resol, ms); });
-}
-
-// ------------------------------------------------------------
-// Base64 <-> text, passant per UTF-8. btoa i atob sols trenquen amb
-// els accents i les cometes tipogràfiques, que aquí n'hi ha a dojo.
-// ------------------------------------------------------------
-function codificaBase64(text) {
-  var bytes = new TextEncoder().encode(text);
-  var binari = '';
-  for (var i = 0; i < bytes.length; i++) {
-    binari += String.fromCharCode(bytes[i]);
-  }
-  return btoa(binari);
-}
-
-function descodificaBase64(base64) {
-  var binari = atob(base64.replace(/\n/g, ''));
-  var bytes = new Uint8Array(binari.length);
-  for (var i = 0; i < binari.length; i++) {
-    bytes[i] = binari.charCodeAt(i);
-  }
-  return new TextDecoder().decode(bytes);
+  var escrit = await canviaFitxerGitHub(nomFitxer, transforma, missatgeCommit, configuracioGitHub());
+  return escrit.dades;
 }
 
 // ------------------------------------------------------------
@@ -708,17 +557,28 @@ function avisaFitxa(fitxa, text, mena, ocupada) {
 }
 
 // ------------------------------------------------------------
-// Bloqueja (o desbloqueja) els dos botons d'una fitxa. Es crida abans
-// de qualsevol await, perquè un segon clic no pugui engegar una
-// segona escriptura mentre la primera encara vola.
+// Bloqueja (o desbloqueja) els botons i els camps d'una fitxa. Es crida
+// abans de qualsevol await, perquè un segon clic no pugui engegar una
+// segona escriptura mentre la primera encara vola. Els camps també: el que
+// s'hi escrivís mentre es desa quedaria a la pantalla i no a l'acte desat.
 //
-// Desbloquejar sempre és segur: aquí només s'hi arriba des de
-// publica() i rebutja(), que surten abans si no hi ha testimoni.
+// Desbloquejar sempre és segur: aquí només s'hi arriba des d'accions que
+// surten abans si no hi ha testimoni.
 // ------------------------------------------------------------
 function bloquejaAccions(fitxa, bloquejada) {
   var botons = fitxa.querySelectorAll('.accions .boto');
   for (var i = 0; i < botons.length; i++) {
     botons[i].disabled = bloquejada;
+  }
+
+  var camps = fitxa.querySelectorAll('[data-camp]');
+  for (var j = 0; j < camps.length; j++) {
+    camps[j].disabled = bloquejada;
+  }
+
+  var casella = fitxa.querySelector('[data-destaca]');
+  if (casella !== null) {
+    casella.disabled = bloquejada;
   }
 }
 
@@ -774,6 +634,10 @@ function potLlencarEdicions() {
 // No escriu res tot sola: posa la decisió a la cua d'escriptura
 // (encuaDecisio) i torna quan s'ha desat o ha fallat. Mentrestant el
 // curador pot seguir amb la fitxa següent.
+//
+// Abans comprova les dates, igual que en corregir un acte publicat
+// (errorDeDates): sense data d'inici no sortiria mai al web, i sense data de
+// fi o amb una d'impossible no se n'aniria mai d'events.json.
 // ------------------------------------------------------------
 async function publica(fitxa, original) {
   if (!potEscriure()) {
@@ -783,6 +647,12 @@ async function publica(fitxa, original) {
   // Els camps de la fitxa, més les dues marques de la tria (D-23).
   var editat = ambMarquesDeTria(recullFitxa(fitxa, original),
     veDUnaEntitat(original), estaDestacada(fitxa));
+
+  var problema = errorDeDates(editat);
+  if (problema !== '') {
+    avisaFitxa(fitxa, 'No s’ha publicat. ' + problema, 'error', false);
+    return;
+  }
 
   await encuaDecisio({
     mena: 'publica',
@@ -820,6 +690,57 @@ async function rebutja(fitxa, original) {
     original: original,
     errorPendents: null
   }, 'Rebutjant…', 'En cua per rebutjar…');
+}
+
+// ------------------------------------------------------------
+// Acaba una publicació que s'ha quedat a mitges: l'acte ja és a
+// events.json i la fila encara surt com a pendent. Només escriu la marca a
+// pendents.json, amb la fila publicada `editat`. Rebutjar-la no seria el
+// mateix: els avisos de l'ADT66 (D-17) busquen la fila «publicat».
+// ------------------------------------------------------------
+async function marcaPublicada(fitxa, original, editat) {
+  if (!potEscriure()) {
+    return;
+  }
+
+  await encuaDecisio({
+    mena: 'marca',
+    fitxa: fitxa,
+    original: original,
+    editat: editat,
+    errorPendents: null
+  }, 'Marcant com a publicada…', 'En cua per marcar…');
+}
+
+// ------------------------------------------------------------
+// Posa a la fitxa el botó «Marca com a publicada», un sol cop. Si
+// `jaEsPublica` és cert, l'acte s'acaba de publicar des d'aquesta mateixa
+// fitxa i el botó de publicar s'amaga: tornar-lo a prémer amb el títol
+// corregit publicaria l'acte dues vegades.
+// ------------------------------------------------------------
+function ofereixMarcar(decisio, jaEsPublica) {
+  var fitxa = decisio.fitxa;
+  var accions = fitxa.querySelector('.accions');
+
+  if (jaEsPublica) {
+    fitxa.querySelector('.boto-publica').hidden = true;
+  }
+
+  // Un botó d'un intent anterior portaria els camps d'aquell intent.
+  var vell = fitxa.querySelector('[data-marca]');
+  if (vell !== null) {
+    vell.remove();
+  }
+
+  var boto = document.createElement('button');
+  boto.type = 'button';
+  boto.className = 'boto';
+  boto.textContent = 'Marca com a publicada';
+  boto.setAttribute('data-marca', '');
+  boto.addEventListener('click', function () {
+    marcaPublicada(fitxa, decisio.original, decisio.editat);
+  });
+  accions.appendChild(boto);
 }
 
 
@@ -906,10 +827,10 @@ async function desaLot(lot) {
     await desaPublicacions(publicables);
   }
 
-  // A pendents.json hi van els rebuigs i les publicacions que ja són a
-  // events.json; una publicació que hi ha fallat no s'hi marca.
+  // A pendents.json hi van els rebuigs, les marques soles i les publicacions
+  // que ja són a events.json; una publicació que hi ha fallat no s'hi marca.
   var aLaCua = lot.filter(function (decisio) {
-    return decisio.mena === 'rebutja' || decisio.errorEvents === null;
+    return decisio.mena !== 'publica' || decisio.errorEvents === null;
   });
 
   if (aLaCua.length > 0) {
@@ -919,6 +840,8 @@ async function desaLot(lot) {
   for (var i = 0; i < lot.length; i++) {
     if (lot[i].mena === 'publica') {
       acabaPublicacio(lot[i]);
+    } else if (lot[i].mena === 'marca') {
+      acabaMarca(lot[i]);
     } else {
       acabaRebuig(lot[i]);
     }
@@ -1076,12 +999,12 @@ async function desaPublicacions(publicacions) {
 }
 
 // ------------------------------------------------------------
-// Escriu a pendents.json, en un sol commit, les marques de publicada i
-// els rebuigs del lot. Deixa a cada decisió el seu `errorPendents`.
+// Escriu a pendents.json, en un sol commit, les marques de publicada (les
+// d'una publicació i les soles) i els rebuigs del lot. Deixa a cada decisió el seu `errorPendents`.
 // ------------------------------------------------------------
 async function desaALaCua(decisions) {
   var combinada = combinaTransformacions(decisions.map(function (decisio) {
-    if (decisio.mena === 'publica') {
+    if (decisio.mena !== 'rebutja') {
       return substitueixPerPublicada(decisio.original,
         creaFilaPublicada(decisio.editat, decisio.original));
     }
@@ -1091,7 +1014,7 @@ async function desaALaCua(decisions) {
   var missatge = function () {
     return missatgeDeLot('Cua del curador: ' + decisions.length + ' decisions',
       liniesBones(decisions, combinada.errors, function (decisio) {
-        if (decisio.mena === 'publica') {
+        if (decisio.mena !== 'rebutja') {
           return 'Marca com a publicada ' + decisio.editat.titol;
         }
         return 'Rebutja ' + decisio.original.titol;
@@ -1150,11 +1073,23 @@ function acabaPublicacio(decisio) {
     // No s'ha escrit res i la fila segueix a la cua, tant si l'id ja hi
     // era com si l'escriptura ha fallat. El que canvia és què cal fer-hi.
     if (error.message.indexOf(JA_PUBLICAT) === 0) {
-      // La fila es queda a la cua perquè el curador decideixi: rebutjar-la,
-      // o canviar-li la data o el títol si de debò és un acte diferent que
-      // ha topat amb el mateix id.
-      avisaFitxa(fitxa, error.message + ' Rebutja la fila si sobra.', '', false);
+      // La fila es queda a la cua perquè el curador decideixi: marcar-la, si
+      // és el mateix acte i una publicació s'havia quedat a mitges; rebutjar-la,
+      // si és un duplicat; o canviar-li la data o el títol, si és un acte
+      // diferent que ha topat amb el mateix id.
+      avisaFitxa(fitxa, error.message + ' Si és aquest mateix acte, marca’l com a publicat; ' +
+        'si és un duplicat, rebutja’l.', '', false);
+      ofereixMarcar(decisio, false);
       mostraAvis(error.message, '');
+      return;
+    }
+    if (error.codi === 0 || error.codi >= 500) {
+      // Sense resposta, o amb un 502, no se sap si l'acte ha arribat a
+      // events.json. Tornar a publicar sense tocar res ho aclareix: si ja hi
+      // era, ho diu.
+      avisaFitxa(fitxa, 'No sé si s’ha publicat. ' + error.message +
+        ' Torna a clicar «Publica» sense canviar res: si ja hi era, t’ho dirà.', 'error', false);
+      mostraAvis('GitHub no respon. Mira el missatge de la fitxa.', 'error');
       return;
     }
     avisaFitxa(fitxa, 'No s’ha publicat. ' + error.message, 'error', false);
@@ -1167,7 +1102,8 @@ function acabaPublicacio(decisio) {
   var errorCua = decisio.errorPendents;
   if (errorCua && errorCua.message !== JA_NO_HI_ES) {
     avisaFitxa(fitxa, 'Publicat a events.json, però no l’he pogut marcar com a publicada a la cua: ' +
-      errorCua.message + ' Torna a carregar la cua i rebutja aquesta fila.', 'error', false);
+      errorCua.message + ' Clica «Marca com a publicada» per acabar.', 'error', false);
+    ofereixMarcar(decisio, true);
     mostraAvis('Publicat a mitges: mira el missatge de la fitxa.', 'error');
     return;
   }
@@ -1186,6 +1122,23 @@ function acabaPublicacio(decisio) {
   }
 
   mostraAvis('Publicat: ' + editat.titol, 'fet');
+}
+
+// ------------------------------------------------------------
+// Diu a la fitxa i a dalt de tot com ha anat una marca sola, i la treu de
+// la pantalla si s'ha desat.
+// ------------------------------------------------------------
+function acabaMarca(decisio) {
+  if (decisio.errorPendents) {
+    avisaFitxa(decisio.fitxa, 'No s’ha marcat. ' + decisio.errorPendents.message, 'error', false);
+    mostraAvis('La marca ha fallat. Mira el missatge de la fitxa.', 'error');
+    return;
+  }
+
+  decisio.fitxa.remove();
+  CUA = treuDeLaCua(CUA, decisio.original);
+  actualitzaRecompte();
+  mostraAvis('Marcat com a publicat: ' + decisio.editat.titol, 'fet');
 }
 
 // ------------------------------------------------------------
@@ -1695,7 +1648,7 @@ async function desaDestacat(fila, acte, destacat) {
 // ------------------------------------------------------------
 async function escriuEventsSol(transforma, missatgeCommit) {
   while (DESANT) {
-    await espera(500);
+    await pausa(500);
   }
   DESANT = true;
   try {

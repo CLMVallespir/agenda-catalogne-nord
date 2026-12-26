@@ -289,6 +289,13 @@ test('cap article nou: en verd i sense crida', async function () {
   assert.equal(lector.passadaEnVermell(r.informe), false);
 });
 
+test('un canal sense cap article: en vermell, perquè el web ha canviat', async function () {
+  var r = await passada({ canal: '<html><body>Pàgina no trobada</body></html>', resposta: { esdeveniments: [] } });
+  assert.equal(r.crides.length, 0);
+  assert.match(r.informe.canals[0].error, /no porta cap article/);
+  assert.equal(lector.passadaEnVermell(r.informe), true);
+});
+
 test('un canal que no es pot llegir: en vermell, sense aturar la passada', async function () {
   var informe = await lector.llegeixFonts({
     avui: AVUI, pausaMs: 0, pendents: [], fonts: [FONT],

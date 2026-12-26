@@ -12,7 +12,7 @@
 // Worker escriu files amb una regla vella. Aquest guió és el que ho veu.
 //
 // QUÈ COMPARA. Per a cada nom de la taula COPIES, la declaració sencera
-// (`function nom(` fins a la `}` de la columna 0, o `var nom =` fins al `;`)
+// (`function nom(`, amb `async` o sense, fins a la `}` de la columna 0, o `var nom =` fins al `;`)
 // a l'original i a worker/worker.js. Es comparen les línies de codi: les
 // línies que només són comentari i les línies en blanc no compten, perquè
 // el Worker hi pot dur un comentari de més sense canviar res. Tota la resta,
@@ -69,6 +69,16 @@ var COPIES = [
   {
     original: 'curador-cua.js',
     noms: ['esCaducada', 'darrerDiaDeLActe', 'esData']
+  },
+  {
+    original: 'fitxers-github.js',
+    noms: [
+      'llegeixFitxerGitHub', 'canviaFitxerGitHub', 'ambReintents',
+      'esConflicteDeSha', 'esFalladaPassatgera', 'pausa', 'versioRecordada',
+      'recordaVersio', 'oblidaVersio', 'llegeixUnCop', 'escriuUnCop',
+      'demanaAGitHub', 'errorDeGitHub', 'capcaleresGitHub', 'textDelFitxer',
+      'codificaBase64', 'descodificaBase64'
+    ]
   }
 ];
 
@@ -92,7 +102,7 @@ function llegeixLinies(arrel, cami) {
 // Els índexs de les línies on comença una declaració de `nom` a la columna 0.
 // ------------------------------------------------------------
 function iniciDeclaracions(linies, nom) {
-  var patro = new RegExp('^(function ' + nom + '\\(|var ' + nom + ' =)');
+  var patro = new RegExp('^((?:async )?function ' + nom + '\\(|var ' + nom + ' =)');
   var trobats = [];
   for (var i = 0; i < linies.length; i++) {
     if (patro.test(linies[i])) {
@@ -108,7 +118,7 @@ function iniciDeclaracions(linies, nom) {
 // (`];`, `};`) o, si és d'una línia, només aquella. Torna null si no es tanca.
 // ------------------------------------------------------------
 function declaracio(linies, inici) {
-  var esFuncio = linies[inici].indexOf('function ') === 0;
+  var esFuncio = /^(async )?function /.test(linies[inici]);
   if (!esFuncio && /;\s*$/.test(linies[inici])) {
     return [linies[inici]];
   }

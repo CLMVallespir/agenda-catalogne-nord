@@ -7,6 +7,7 @@
 //   sincronitzaADT66()  ->  mapejaOfertaADT66()  ->  aplicaCriteriAutomatic()
 //                                                ->  dedupDinsDelLot()
 //                                                ->  classificaContraFitxers()
+//                                                ->  avisosDePublicats()  (D-17)
 //                                                ->  filtraCandidats()
 //                                                ->  aplicaLimit()
 //                                                ->  tradueixLot()
@@ -31,7 +32,9 @@
 //
 // QUINS ESTATS TRACTA (§4 de CLAUDE.md ho exigeix declarat):
 //
-//   - Les files que ESCRIU són sempre `pendent`: surten de mapejaOfertaADT66().
+//   - Les files que ESCRIU són sempre `pendent`: surten de mapejaOfertaADT66(),
+//     o són els avisos de publicats de D-17 (eines/avisos-de-publicats.js, que
+//     llegeix les files `estat === 'publicat'` per trobar l'acte).
 //   - Les files que JA HI HA no es toquen mai, amb una excepció comptada: la
 //     poda del §«La poda» d'aquí sota, que mira `estat === 'rebutjat'`,
 //     `estat === 'pendent'` i `estat === 'publicat'` —tres comparacions
@@ -101,8 +104,10 @@
 // NOTES.md, «El flux de l'ADT66»: la capa 2 continua inerta per a aquesta font.
 // Traduir aquí NO l'activa, i no és cap descuit.
 //
-// TRES CASOS, I NO ES BARREGEN MAI:
+// QUATRE CASOS, I NO ES BARREGEN MAI:
 //
+//   TEMPS EXHAURIT (TEMPS_MAXIM_PAS_TRADUCCIO_MS) -> com el pressupost exhaurit,
+//     d'aquí sota: les files que queden tornen la propera passada.
 //   PRESSUPOST EXHAURIT -> la fila NO s'escriu. Torna sola la propera passada:
 //     el flux la torna a oferir, la classificació la torna a dir `nova` i entra
 //     a la cua de la vegada següent. Cap tercer fitxer d'estat, cap marca, res
@@ -191,6 +196,7 @@ var dedup = require('./dedup-esdeveniments.js');
 var contraFitxers = require('./dedup-contra-fitxers.js');
 var filtre = require('./filtra-candidats.js');
 var exclusions = require('./exclusions-editorials.js');
+var avisos = require('./avisos-de-publicats.js');
 
 // La regla de «l'acte ja ha passat» viu a curador-cua.js: la poda de la cua
 // d'aquí i la d'events.json del curador (D-08) han de dir el mateix.
@@ -202,6 +208,11 @@ var esData = caducitat.esData;
 // Els sostres i el títol d'una línia de la fila (eines/fila-segura.js): el que
 // torna la traducció de Claude hi passa igual que el que arriba del flux.
 var segura = require('./fila-segura.js');
+
+// Com es llegeixen i com es desen els dos fitxers, i què es reintenta (D-25).
+var fitxersGitHub = require('../fitxers-github.js');
+var llegeixFitxerGitHub = fitxersGitHub.llegeixFitxerGitHub;
+var canviaFitxerGitHub = fitxersGitHub.canviaFitxerGitHub;
 
 var fs = require('fs');
 var path = require('path');
@@ -216,6 +227,19 @@ var REPOSITORI_PER_OMISSIO = 'CLMVallespir/agenda-catalogne-nord';
 var BRANCA = 'main';
 var FITXER_PENDENTS = 'pendents.json';
 var FITXER_EVENTS = 'events.json';
+
+// Les pauses entre intents quan GitHub falla o algú altre ha escrit, i quant
+// s'espera cada resposta. Són llargues a posta: l'escriptura és l'últim pas
+// d'una passada de més d'una hora, i perdre-la per un 502 vol dir tornar-la a
+// pagar sencera.
+var ESPERES_GITHUB_MS = [2000, 5000, 15000, 30000, 60000];
+var TEMPS_MAXIM_GITHUB_MS = 30000;
+
+// Les ofertes que ha de portar el flux, com a mínim, per refiar-se'n. En porta
+// entre 1 300 i 1 550. Un flux escapçat no és cap novetat de l'ADT66: és una
+// avaria, i la passada s'atura sense escriure res i en vermell. Sense això, una
+// resposta buida semblava una setmana tranquil·la.
+var MINIM_OFERTES_FLUX = 500;
 
 // El descriptor de font del flux. `tipus` és una clau de JERARQUIA_FONTS
 // (eines/dedup-esdeveniments.js): l'ADT66 recull el que hi entren les oficines
@@ -339,11 +363,17 @@ var INTENTS_PER_FILA = 2;
 // passada (vegeu esQuotaExhaurida()). Amb 4,5 s no se'n fan mai més de tretze
 // per minut, i una passada setmanal no té pressa.
 //
-// D'AQUÍ SURT EL `timeout-minutes` DEL WORKFLOW: 300 crides a 4,5 s de pausa
-// són 22 minuts i mig, més la latència de cada crida, i el `.yml` en demana 90
-// (abans 40) per tenir marge. Si es canvia aquesta xifra o el pressupost, s'ha de canviar
-// allà també.
+// Amb la latència del model, una passada plena dura entre 59 i 74 minuts.
 var PAUSA_ENTRE_CRIDES_MS = 4500;
+
+// El temps que té la traducció, en mil·lisegons: 65 minuts. El workflow mata el
+// run als 90 (`timeout-minutes`), i l'escriptura és l'últim pas: un run mort a
+// mig traduir no escriu RES i s'ha de tornar a pagar. Passat aquest temps no es
+// comença cap fila més, s'escriu el que hi ha i la resta torna la setmana
+// següent, igual que amb el pressupost exhaurit. Els 25 minuts que queden són
+// per a l'última fila, els reintents de GitHub i el pas dels webs de les
+// entitats. Si es canvia, s'ha de mirar el `timeout-minutes` del `.yml`.
+var TEMPS_MAXIM_PAS_TRADUCCIO_MS = 65 * 60 * 1000;
 
 // Fins on s'ensenya el motiu d'una crida fallida al registre del run. Els
 // missatges d'error de l'API porten el cos sencer de la resposta a dins; el
@@ -464,7 +494,7 @@ var PROMPT_TRADUCCIO = [
 
 // ------------------------------------------------------------
 // Fa una passada sencera. `opcions` és { enSec, token, clauClaude, repositori,
-// avui, limit, pressupost, pausaMs, cridaClaude }:
+// avui, limit, pressupost, pausaMs, tempsMs, minimOfertes, cridaClaude }:
 //
 //   enSec        a cert ho fa tot menys escriure, i tampoc no crida Claude
 //   token        el GITHUB_TOKEN; sense ell els fitxers es llegeixen del disc
@@ -475,6 +505,10 @@ var PROMPT_TRADUCCIO = [
 //                PRESSUPOST_CRIDES_CLAUDE)
 //   pausaMs      la pausa entre crides (per omissió, PAUSA_ENTRE_CRIDES_MS; 0
 //                la treu, i és com les proves corren de seguida)
+//   tempsMs      el temps que té la traducció (per omissió,
+//                TEMPS_MAXIM_PAS_TRADUCCIO_MS)
+//   minimOfertes les ofertes que ha de portar el flux, com a mínim (per
+//                omissió, MINIM_OFERTES_FLUX)
 //   ambClaude    a cert, en sec TAMBÉ tradueix de debò. És per jutjar el
 //                prompt: crides reals, cap escriptura
 //   cridaClaude  la crida injectada, per provar el pas 7 bis sencer sense clau
@@ -500,6 +534,8 @@ var PROMPT_TRADUCCIO = [
 //                entra», el límit diu «aquest acte hi entrarà a la propera
 //                passada»
 //   traducio     l'informe del pas 7 bis (vegeu tradueixLot())
+//   avisos       { possibles, frenat }: els avisos de publicats trobats (D-17)
+//                i si el fre ha saltat. Si no ha saltat, són també a `noves`
 //   noves        les files que s'escriuen (o s'escriurien, en sec). No és el
 //                mateix que `candidates`: el pressupost de crides n'hi pot
 //                haver deixat fora
@@ -507,8 +543,11 @@ var PROMPT_TRADUCCIO = [
 //   podadesPendents    les files `pendent` caducades que s'han tret de la cua
 //   podadesPublicades  les files `publicat` caducades que s'han tret de la cua
 //   escrit       cert si s'ha escrit de debò a pendents.json
-//   reintents    quants cops ha calgut reintentar el PUT per conflicte de sha
+//   reintents    quants cops ha calgut reintentar l'escriptura
 //                (0 = ha entrat de primera)
+//
+// Llança, sense haver escrit res, si el flux porta menys ofertes que
+// `minimOfertes`, o si la majoria arriben sense títol o sense data.
 // ------------------------------------------------------------
 async function sincronitzaProgramada(opcions) {
   var config = configuracio(opcions);
@@ -517,9 +556,18 @@ async function sincronitzaProgramada(opcions) {
   //    CLAUDE.md: cap base de dades) i no cal, perquè la capa 1 de la
   //    deduplicació ja reconeix per identificador tot el que ja tenim.
   var resposta = await adt66.sincronitzaADT66('');
+  if (resposta.ofertes.length < config.minimOfertes) {
+    throw new Error('el flux de l\'ADT66 només porta ' + resposta.ofertes.length +
+      ' ofertes, i n\'hi ha d\'haver ' + config.minimOfertes +
+      ' com a mínim. No s\'ha escrit res: torna-ho a provar demà, i si continua igual, el flux ha canviat.');
+  }
 
   // 2. El mapeig. Ha d'anar davant de la classificació: és qui escriu el tag.
   var mapejades = mapejaOfertes(resposta.ofertes);
+  if (quantesLlegibles(mapejades) * 2 < mapejades.length) {
+    throw new Error('més de la meitat de les ofertes de l\'ADT66 arriben sense títol o sense data: ' +
+      'el flux ha canviat el nom d\'algun camp. No s\'ha escrit res.');
+  }
 
   // 3. El criteri editorial automàtic: la visita comentada (R4) i la llista
   //    d'exclusions, en un sol veredicte (eines/exclusions-editorials.js). Va
@@ -542,6 +590,14 @@ async function sincronitzaProgramada(opcions) {
   );
   var novesDelFlux = nomesLesNoves(entrants, classificat.classificacions);
 
+  // 5 bis. Els avisos de publicats (D-17): l'ADT66 diu una altra cosa d'un
+  //        acte que dura i ja és al web, o l'ha retirat. Mira TOTES les
+  //        ofertes mapejades, abans de cap criteri: una oferta exclosa no ha
+  //        estat retirada. No crida Claude i no escriu events.json; si en surten
+  //        massa, el fre no n'encua cap (eines/avisos-de-publicats.js).
+  var avisat = avisos.avisosDePublicats(filesDeCandidats(mapejades), cua.dades,
+    publicats.dades, config.avui);
+
   // 6. El filtre previ: finestra de dates i llista negra.
   var filtrat = filtre.filtraCandidats(novesDelFlux, config.avui);
   var candidates = filesDeCandidats(filtrat.passen);
@@ -559,7 +615,7 @@ async function sincronitzaProgramada(opcions) {
   //        els tres casos —pressupost exhaurit, quota exhaurida i crida
   //        fallida— separats.
   var traduit = await tradueixLot(limitat.files, config);
-  var noves = traduit.files;
+  var noves = traduit.files.concat(avisat.files);
 
   // 8. La poda i l'escriptura, que són una sola operació sobre el fitxer.
   var podat = podaCaducades(cua.dades, config.avui);
@@ -586,6 +642,7 @@ async function sincronitzaProgramada(opcions) {
     limit: config.limit,
     retalladesPerLimit: limitat.retallades,
     traducio: traduit.informe,
+    avisos: { possibles: avisat.possibles, frenat: avisat.frenat },
     noves: noves,
     podadesRebutjades: podat.rebutjades,
     podadesPendents: podat.pendents,
@@ -617,6 +674,22 @@ function mapejaOfertes(ofertes) {
   }
 
   return entrants;
+}
+
+// ------------------------------------------------------------
+// Quantes ofertes porten títol i alguna data escrita. En un flux bo són totes;
+// si n'hi ha poques, els camps ja no es diuen com abans. Es miren les dates del
+// flux i no la `data_inici` de la fila, que és buida quan una sèrie ja ha
+// passat: a l'hivern això pot ser mig flux, i no és cap avaria.
+// ------------------------------------------------------------
+function quantesLlegibles(mapejades) {
+  var quantes = 0;
+  for (var i = 0; i < mapejades.length; i++) {
+    if (mapejades[i].fila.titol !== '' && adt66.datesDeLoferta(mapejades[i].oferta).length > 0) {
+      quantes++;
+    }
+  }
+  return quantes;
 }
 
 
@@ -847,6 +920,8 @@ function comparaPerDataInici(a, b) {
 //   motiusDeFallada  [{ motiu, quantes }, ...] per què han petat les crides
 //   retalladesPerPressupost  files que no s'escriuen perquè no han tingut
 //                crida. NO són cap descart: tornen a la propera passada
+//   retalladesPerTemps  igual, perquè s'havia acabat el temps de la traducció
+//                (TEMPS_MAXIM_PAS_TRADUCCIO_MS). També tornen
 //   exhauridesPerQuota  files que no s'escriuen perquè Claude ha dit prou —un
 //                429, el crèdit o el límit de despesa (esQuotaExhaurida())—:
 //                la que ha rebut l'error i totes les que venien darrere.
@@ -884,6 +959,7 @@ async function tradueixLot(files, config) {
     senseMateria: 0,
     motiusDeFallada: {},
     retalladesPerPressupost: 0,
+    retalladesPerTemps: 0,
     exhauridesPerQuota: 0,
     motiuDeQuota: '',
     limitDeQuota: '',
@@ -905,6 +981,7 @@ async function tradueixLot(files, config) {
 
   var escrites = [];
   var quotaExhaurida = false;
+  var inici = Date.now();
 
   for (var i = 0; i < ordenades.length; i++) {
     // Un cop Claude ha dit que la quota s'ha acabat, ja no es crida més: les
@@ -918,6 +995,13 @@ async function tradueixLot(files, config) {
     // crida no s'escriu, i el flux la tornarà a oferir.
     if (informe.crides >= config.pressupost) {
       informe.retalladesPerPressupost++;
+      continue;
+    }
+
+    // El temps, també abans de la crida: el que ja s'ha traduït s'ha de poder
+    // escriure abans que GitHub mati el run.
+    if (Date.now() - inici >= config.tempsMs) {
+      informe.retalladesPerTemps++;
       continue;
     }
 
@@ -1442,10 +1526,9 @@ function podaCaducades(files, avui) {
 
 
 // --- Les peces: GitHub ------------------------------------------------------
-// El mateix patró que worker/worker.js, i a posta: GET per obtenir contingut i
-// sha, un sol PUT amb base64 i JSON.stringify(dades, null, 2), i un reintent
-// quan el sha ha canviat perquè algú altre —el Worker, o el curador— ha escrit
-// al mateix moment.
+// Com es llegeix, com s'escriu i què es reintenta ho diu fitxers-github.js, el
+// mateix mòdul del curador i del Worker (D-25). Aquí només es diu quins fitxers
+// i què hi canvia.
 
 // ------------------------------------------------------------
 // La configuració sencera d'una passada, amb tot allò que hi falti resolt un
@@ -1467,6 +1550,8 @@ function configuracio(opcions) {
     limit: esNombre(donades.limit) ? donades.limit : 0,
     pressupost: esNombre(donades.pressupost) ? donades.pressupost : PRESSUPOST_CRIDES_CLAUDE,
     pausaMs: esNombre(donades.pausaMs) ? donades.pausaMs : PAUSA_ENTRE_CRIDES_MS,
+    tempsMs: esNombre(donades.tempsMs) ? donades.tempsMs : TEMPS_MAXIM_PAS_TRADUCCIO_MS,
+    minimOfertes: esNombre(donades.minimOfertes) ? donades.minimOfertes : MINIM_OFERTES_FLUX,
     cridaClaude: traduccio.crida,
     motiuSenseTraduccio: traduccio.motiu
   };
@@ -1530,6 +1615,21 @@ function esNombre(valor) {
 }
 
 // ------------------------------------------------------------
+// La configuració de fitxers-github.js per a aquesta passada.
+// ------------------------------------------------------------
+function configuracioGitHub(config) {
+  return {
+    repositori: config.repositori,
+    branca: BRANCA,
+    testimoni: config.token,
+    agent: 'quefas-sincronitza-programada',
+    esperes: ESPERES_GITHUB_MS,
+    tempsMaximMs: TEMPS_MAXIM_GITHUB_MS,
+    memoria: null
+  };
+}
+
+// ------------------------------------------------------------
 // Llegeix un dels dos fitxers JSON. Amb token, per l'API de continguts; sense,
 // del disc de treball. Torna { dades, sha }, amb el sha a '' quan ve del disc:
 // sense sha no es pot escriure, i és justament el que ha de passar.
@@ -1539,52 +1639,24 @@ async function llegeixFitxer(nomFitxer, config) {
     var text = fs.readFileSync(nomFitxer, 'utf8');
     return { dades: JSON.parse(text), sha: '' };
   }
-
-  var url = 'https://api.github.com/repos/' + config.repositori +
-    '/contents/' + nomFitxer + '?ref=' + BRANCA;
-
-  var resposta = await fetch(url, { method: 'GET', headers: capcaleresGitHub(config.token) });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('no he pogut llegir ' + nomFitxer + ' (codi ' + resposta.status + '). ' + detall);
-  }
-
-  var fitxer = await resposta.json();
-
-  // Per damunt d'1 MB l'API de continguts torna `content` buit
-  // (encoding "none"): el contingut es demana a l'API de blobs.
-  if (fitxer.encoding === 'none') {
-    var respostaBlob = await fetch(fitxer.git_url, { method: 'GET', headers: capcaleresGitHub(config.token) });
-    if (!respostaBlob.ok) {
-      throw new Error('no he pogut llegir el blob de ' + nomFitxer + ' (codi ' + respostaBlob.status + ').');
-    }
-    var blob = await respostaBlob.json();
-    fitxer.content = blob.content;
-  }
-
-  return {
-    dades: JSON.parse(Buffer.from(fitxer.content, 'base64').toString('utf8')),
-    sha: fitxer.sha
-  };
+  return await llegeixFitxerGitHub(nomFitxer, configuracioGitHub(config));
 }
 
 // ------------------------------------------------------------
 // Escriu la cua sencera a pendents.json: les files noves al davant —el curador
 // vol veure primer el que acaba d'arribar— i darrere la cua d'ara ja podada.
 //
-// Torna a llegir el fitxer just abans d'escriure, perquè entre la classificació
+// La poda es torna a aplicar sobre el que hi ha de debò: entre la classificació
 // i ara hi ha hagut una descàrrega sencera del flux i el fitxer s'ha pogut
-// moure; la poda es torna a aplicar sobre el que hi ha de debò. Si el PUT xoca
-// per sha, ho torna a provar un sol cop.
+// moure. Els reintents són de canviaFitxerGitHub().
 //
 // `quantesRebutjades`, `quantesPendents` i `quantesPublicades` serveixen només
 // per al missatge del commit, que és l'única traça permanent de què va fer
 // cada passada.
 //
-// Torna quants REINTENTS ha calgut: 0 si el PUT ha entrat de primera, 1 si el
-// sha havia canviat i s'ha hagut de tornar a llegir. El registre del run ho ha
-// de poder dir —si no, no hi ha manera de saber si aquell camí s'ha exercitat.
+// Torna quants REINTENTS ha calgut (0 si ha entrat de primera). El registre del
+// run ho ha de poder dir —si no, no hi ha manera de saber si aquell camí s'ha
+// exercitat.
 // ------------------------------------------------------------
 async function escriuCua(novesFiles, quantesRebutjades, quantesPendents, quantesPublicades, config) {
   if (config.token === '') {
@@ -1595,63 +1667,10 @@ async function escriuCua(novesFiles, quantesRebutjades, quantesPendents, quantes
     quantesRebutjades + ' rebutjades, ' + quantesPendents + ' pendents i ' +
     quantesPublicades + ' publicades caducades podades';
 
-  var intents = 0;
-  while (intents < 2) {
-    var actual = await llegeixFitxer(FITXER_PENDENTS, config);
-    var podat = podaCaducades(actual.dades, config.avui);
-
-    try {
-      await posaFitxer(novesFiles.concat(podat.cua), actual.sha, missatge, config);
-      return intents;
-    } catch (error) {
-      intents++;
-      var esConflicte = error.message.indexOf('codi 409') !== -1 ||
-        error.message.indexOf('codi 422') !== -1;
-      if (!esConflicte || intents >= 2) {
-        throw error;
-      }
-    }
-  }
-}
-
-// ------------------------------------------------------------
-// El PUT sol. No torna res i llança un error amb el codi a dins, que és el que
-// llegeix el reintent d'escriuCua().
-// ------------------------------------------------------------
-async function posaFitxer(dades, sha, missatge, config) {
-  var url = 'https://api.github.com/repos/' + config.repositori + '/contents/' + FITXER_PENDENTS;
-
-  var cos = {
-    message: missatge,
-    content: Buffer.from(JSON.stringify(dades, null, 2) + '\n', 'utf8').toString('base64'),
-    sha: sha,
-    branch: BRANCA
-  };
-
-  var resposta = await fetch(url, {
-    method: 'PUT',
-    headers: capcaleresGitHub(config.token),
-    body: JSON.stringify(cos)
-  });
-
-  if (!resposta.ok) {
-    var detall = await resposta.text();
-    throw new Error('GitHub ha rebutjat l\'escriptura de ' + FITXER_PENDENTS +
-      ' (codi ' + resposta.status + '). ' + detall);
-  }
-}
-
-// ------------------------------------------------------------
-// Les capçaleres de cada crida a l'API de GitHub. El User-Agent hi és perquè
-// l'API el demana sempre: sense ell respon 403.
-// ------------------------------------------------------------
-function capcaleresGitHub(token) {
-  return {
-    'Accept': 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'quefas-sincronitza-programada',
-    'Authorization': 'Bearer ' + token
-  };
+  var escrit = await canviaFitxerGitHub(FITXER_PENDENTS, function (cua) {
+    return novesFiles.concat(podaCaducades(cua, config.avui).cua);
+  }, missatge, configuracioGitHub(config));
+  return escrit.reintents;
 }
 
 
@@ -1705,7 +1724,7 @@ function filaDeProva(data) {
 // La configuració que tradueixLot() espera, sense pausa entre crides.
 // ------------------------------------------------------------
 function configDeProva(crida, motiu) {
-  return { cridaClaude: crida, pressupost: 300, pausaMs: 0, motiuSenseTraduccio: motiu };
+  return { cridaClaude: crida, pressupost: 300, pausaMs: 0, tempsMs: 60000, motiuSenseTraduccio: motiu };
 }
 
 // ------------------------------------------------------------
@@ -1885,7 +1904,9 @@ async function provaExclosaJaRebutjada() {
   };
 
   try {
-    resultat = await sincronitzaProgramada({ enSec: true, avui: '2026-10-01', pausaMs: 0 });
+    resultat = await sincronitzaProgramada({
+      enSec: true, avui: '2026-10-01', pausaMs: 0, minimOfertes: 0
+    });
   } finally {
     adt66.sincronitzaADT66 = fluxOriginal;
     fs.readFileSync = lecturaOriginal;
@@ -2438,6 +2459,8 @@ function informe(resultat, enSec) {
   console.log('');
   informeDeTraduccio(resultat.traducio);
   console.log('');
+  informeDAvisos(resultat.avisos);
+  console.log('');
   console.log('  files noves a la cua         ' + resultat.noves.length);
   console.log('  hores de tot el dia buidades ' + comptaHoresBuidades(resultat.noves));
   informeDePoda('rebutjades caducades podades ', resultat.podadesRebutjades);
@@ -2445,8 +2468,28 @@ function informe(resultat, enSec) {
   informeDePoda('publicades caducades podades ', resultat.podadesPublicades);
   console.log('');
   console.log('  escrit a pendents.json       ' + (resultat.escrit ? 'sí' : 'no'));
-  console.log('  reintents per conflicte sha  ' + resultat.reintents);
+  console.log('  reintents en escriure        ' + resultat.reintents);
   console.log('');
+}
+
+// ------------------------------------------------------------
+// El bloc dels avisos de publicats (D-17): quants, quins, i si el fre ha saltat.
+// ------------------------------------------------------------
+function informeDAvisos(avisat) {
+  console.log('  avisos de publicats (D-17)   ' + avisat.possibles.length);
+  for (var i = 0; i < avisat.possibles.length; i++) {
+    var nota = avisat.possibles[i].nota_curador;
+    var finsAlPunt = nota.indexOf('. ');
+    if (finsAlPunt !== -1) {
+      nota = nota.slice(0, finsAlPunt);
+    }
+    console.log('    - ' + avisat.possibles[i].titol + '  ' + nota);
+  }
+  if (avisat.frenat) {
+    console.log('    ATENCIÓ: més de ' + avisos.MAX_AVISOS_PER_PASSADA + ' avisos en una ' +
+      'passada és soroll, no canvis de la font. No se n\'ha encuat cap. Mira la ' +
+      'llista de dalt abans de tornar a llançar el run.');
+  }
 }
 
 // ------------------------------------------------------------
@@ -2508,6 +2551,8 @@ function informeDeTraduccio(traducio) {
 
   console.log('    retallades pel pressupost  ' + traducio.retalladesPerPressupost +
     '   (no descartades: tornaran a la propera passada)');
+  console.log('    retallades pel temps       ' + traducio.retalladesPerTemps +
+    '   (la passada ha plegat per poder escriure: tornaran a la propera)');
   console.log('    EXHAURIDES PER QUOTA       ' + traducio.exhauridesPerQuota +
     '   (Claude ha dit prou: no escrites, tornaran a la propera passada)');
   if (traducio.limitDeQuota !== '') {
@@ -2644,6 +2689,11 @@ async function principal() {
       console.error('ERROR: hi havia ' + resultat.traducio.aTraduir +
         ' files a traduir i no se n\'ha traduït cap. Mira el bloc de la ' +
         'traducció de dalt: la clau, el model o la quota.');
+      process.exitCode = 1;
+    }
+    if (!enSec && resultat.avisos.frenat) {
+      console.error('ERROR: el fre dels avisos de publicats ha saltat (D-17). ' +
+        'Mira el bloc dels avisos de dalt.');
       process.exitCode = 1;
     }
   } catch (error) {
