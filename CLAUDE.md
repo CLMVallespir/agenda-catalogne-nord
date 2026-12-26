@@ -399,7 +399,9 @@ publicitària.
   Cloudinary el cartell que encara no hi és** (`copiaCartells()`; per a
   l'ADT66, l'original abans que la miniatura de 150 px) i, si no pot, no
   publica: mai no surt al web el cartell d'un tercer (D-07). Mai des de
-  l'Action. `node eines/cartells-a-cloudinary.js` encara copia a mà els de
+  l'Action. **El web demana les miniatures a 300 px** (`cartell-petit.js`, D-28)
+  escrivint la mida dins l'adreça; `events.json` hi té sempre la del cartell
+  sencer. `node eines/cartells-a-cloudinary.js` encara copia a mà els de
   tota la cua, però ja no cal després de cada passada.
 - **GitHub** — lectura i escriptura de `pendents.json` i `events.json` **sempre
   via l'API de continguts** (mai llegint de Pages, que serveix còpies de CDN
