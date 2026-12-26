@@ -43,6 +43,11 @@ var CUA = [];
 var DECISIONS_EN_ESPERA = [];
 var DESANT = false;
 
+// Quina càrrega de cada pestanya és l'última que s'ha demanat. Si se'n demanen
+// dues de seguides (enganxar el testimoni abans que acabi la primera), només
+// pinta l'última: si no, cada fitxa sortiria dues vegades.
+var CARREGUES = { cua: 0, publicats: 0, tria: 0 };
+
 // L'última versió que aquesta pàgina ha escrit de cada fitxer. L'omple i
 // l'esborra fitxers-github.js (la seva `memoria`), que diu per què.
 var DARRERA_ESCRIPTURA = {};
@@ -82,6 +87,17 @@ function configuracioGitHub() {
     tempsMaximMs: TEMPS_MAXIM_GITHUB_MS,
     memoria: DARRERA_ESCRIPTURA
   };
+}
+
+// ------------------------------------------------------------
+// El text d'un error de GitHub. Un 401 vol dir sempre el mateix, i el text
+// original («Bad credentials») no diu què s'ha de fer.
+// ------------------------------------------------------------
+function textDeLError(error) {
+  if (error.codi === 401) {
+    return 'El testimoni de GitHub ha caducat o no és bo: enganxa’n un de nou a dalt. Les edicions no es perden.';
+  }
+  return error.message;
 }
 
 // ------------------------------------------------------------
@@ -206,9 +222,8 @@ function potLlencarEdicions() {
 // (encuaDecisio) i torna quan s'ha desat o ha fallat. Mentrestant el
 // curador pot seguir amb la fitxa següent.
 //
-// Abans comprova les dates, igual que en corregir un acte publicat
-// (errorDeDates): sense data d'inici no sortiria mai al web, i sense data de
-// fi o amb una d'impossible no se n'aniria mai d'events.json.
+// Abans passa per la mateixa porta que en corregir un acte publicat
+// (errorPerPublicar): dates bones, l'hora HH:MM i que no hagi passat.
 // ------------------------------------------------------------
 async function publica(fitxa, original) {
   if (!potEscriure()) {
@@ -219,7 +234,7 @@ async function publica(fitxa, original) {
   var editat = ambMarquesDeTria(recullFitxa(fitxa, original),
     veDUnaEntitat(original), estaDestacada(fitxa));
 
-  var problema = errorDeDates(editat);
+  var problema = errorPerPublicar(editat, avuiLocal());
   if (problema !== '') {
     avisaFitxa(fitxa, 'No s’ha publicat. ' + problema, 'error', false);
     return;
@@ -663,7 +678,7 @@ function acabaPublicacio(decisio) {
       mostraAvis('GitHub no respon. Mira el missatge de la fitxa.', 'error');
       return;
     }
-    avisaFitxa(fitxa, 'No s’ha publicat. ' + error.message, 'error', false);
+    avisaFitxa(fitxa, 'No s’ha publicat. ' + textDeLError(error), 'error', false);
     mostraAvis('La publicació ha fallat. L’acte segueix a la cua.', 'error');
     return;
   }
@@ -673,7 +688,7 @@ function acabaPublicacio(decisio) {
   var errorCua = decisio.errorPendents;
   if (errorCua && errorCua.message !== JA_NO_HI_ES) {
     avisaFitxa(fitxa, 'Publicat a events.json, però no l’he pogut marcar com a publicada a la cua: ' +
-      errorCua.message + ' Clica «Marca com a publicada» per acabar.', 'error', false);
+      textDeLError(errorCua) + ' Clica «Marca com a publicada» per acabar.', 'error', false);
     ofereixMarcar(decisio, true);
     mostraAvis('Publicat a mitges: mira el missatge de la fitxa.', 'error');
     return;
@@ -701,7 +716,7 @@ function acabaPublicacio(decisio) {
 // ------------------------------------------------------------
 function acabaMarca(decisio) {
   if (decisio.errorPendents) {
-    avisaFitxa(decisio.fitxa, 'No s’ha marcat. ' + decisio.errorPendents.message, 'error', false);
+    avisaFitxa(decisio.fitxa, 'No s’ha marcat. ' + textDeLError(decisio.errorPendents), 'error', false);
     mostraAvis('La marca ha fallat. Mira el missatge de la fitxa.', 'error');
     return;
   }
@@ -721,7 +736,7 @@ function acabaRebuig(decisio) {
   var error = decisio.errorPendents;
 
   if (error) {
-    avisaFitxa(fitxa, error.message, 'error', false);
+    avisaFitxa(fitxa, textDeLError(error), 'error', false);
     mostraAvis('El rebuig ha fallat. Mira el missatge de la fitxa.', 'error');
     return;
   }
@@ -768,9 +783,13 @@ async function carregaCua() {
   document.getElementById('recompte').hidden = true;
   missatge.hidden = false;
   missatge.textContent = 'Carregant la cua…';
+  var torn = ++CARREGUES.cua;
 
   try {
     var fitxer = await llegeixFitxer(FITXER_PENDENTS);
+    if (torn !== CARREGUES.cua) {
+      return;
+    }
 
     // filesPendents() (curador-cua.js): només 'pendent', mai «tot menys
     // rebutjat». Les altres files continuen al fitxer i no tornen a la cua.
@@ -782,9 +801,12 @@ async function carregaCua() {
 
     actualitzaRecompte();
   } catch (error) {
+    if (torn !== CARREGUES.cua) {
+      return;
+    }
     missatge.hidden = false;
     missatge.textContent = 'No he pogut carregar la cua.';
-    mostraAvis(error.message, 'error');
+    mostraAvis(textDeLError(error), 'error');
   }
 }
 
@@ -809,19 +831,44 @@ function recarregaLaCua() {
 }
 
 // ------------------------------------------------------------
+// Canvia un testimoni per un altre sense repintar res: les fitxes ja es poden
+// tocar, i les edicions a mitges s'han de quedar. És el que cal fer quan el
+// testimoni caduca enmig de la feina. Llegeix events.json per saber si el nou
+// és bo, llevat que s'estigui desant: aleshores ja ho dirà l'escriptura.
+// ------------------------------------------------------------
+async function substitueixTestimoni(valor) {
+  TESTIMONI = valor;
+  mostraAvis('Testimoni canviat. Les edicions continuen com eren.', 'fet');
+  if (DESANT) {
+    return;
+  }
+  try {
+    await llegeixFitxer(FITXER_EVENTS);
+  } catch (error) {
+    mostraAvis(textDeLError(error), 'error');
+  }
+}
+
+// ------------------------------------------------------------
 // Guarda el testimoni en memòria i repinta la cua perquè els camps
 // i els botons quedin actius. No el desa enlloc: en tancar la
 // pestanya, desapareix.
 // ------------------------------------------------------------
 function activaTestimoni() {
-  // Activar o canviar el testimoni repinta la cua, i repintar llença les
+  var camp = document.getElementById('camp-testimoni');
+  var valor = camp.value.trim();
+
+  if (valor !== '' && potEscriure()) {
+    camp.value = '';
+    substitueixTestimoni(valor);
+    return;
+  }
+
+  // Activar o treure el testimoni repinta la cua, i repintar llença les
   // edicions: es demana permís abans de tocar res, també el testimoni.
   if (!potLlencarEdicions()) {
     return;
   }
-
-  var camp = document.getElementById('camp-testimoni');
-  var valor = camp.value.trim();
 
   if (valor === '') {
     TESTIMONI = '';
@@ -876,9 +923,13 @@ async function carregaPublicats() {
   llista.innerHTML = '';
   missatge.hidden = false;
   missatge.textContent = 'Carregant els publicats…';
+  var torn = ++CARREGUES.publicats;
 
   try {
     var fitxer = await llegeixFitxer(FITXER_EVENTS);
+    if (torn !== CARREGUES.publicats) {
+      return;
+    }
     var actes = actesQueDuren(fitxer.dades);
     for (var i = 0; i < actes.length; i++) {
       llista.appendChild(creaFitxaPublicat(actes[i]));
@@ -890,8 +941,11 @@ async function carregaPublicats() {
       missatge.textContent = actes.length + ' expos i activitats recurrents, publicades.';
     }
   } catch (error) {
+    if (torn !== CARREGUES.publicats) {
+      return;
+    }
     missatge.textContent = 'No he pogut carregar els publicats.';
-    mostraAvis(error.message, 'error');
+    mostraAvis(textDeLError(error), 'error');
   }
 }
 
@@ -938,7 +992,7 @@ function creaFitxaPublicat(esdeveniment) {
 
 // ------------------------------------------------------------
 // Desa a events.json la versió corregida d'un acte publicat, al mateix
-// lloc. Abans comprova les dates (errorDeDates) i que el cartell, si ha
+// lloc. Abans passa per errorPerPublicar(), i mira que el cartell, si ha
 // canviat, sigui del Cloudinary de l'agenda: aquí no es copia res, i mai no
 // es publica el cartell d'un tercer (D-07). Torna l'acte desat, o null.
 // ------------------------------------------------------------
@@ -950,7 +1004,7 @@ async function desaPublicat(fitxa, original) {
   // Corregir un acte no li ha de fer perdre les marques de la tria (D-23).
   var corregit = ambMarquesDeTria(recullFitxa(fitxa, original),
     original.origen === 'entitat', original.destacat === 'si');
-  var problema = errorDeDates(corregit);
+  var problema = errorPerPublicar(corregit, avuiLocal());
   if (problema !== '') {
     avisaFitxa(fitxa, problema, 'error', false);
     return null;
@@ -967,7 +1021,7 @@ async function desaPublicat(fitxa, original) {
       return substitueixPublicat(events, original, corregit);
     }, 'Corregeix ' + corregit.titol);
   } catch (error) {
-    avisaFitxa(fitxa, 'No s’ha desat: ' + error.message, 'error', false);
+    avisaFitxa(fitxa, 'No s’ha desat: ' + textDeLError(error), 'error', false);
     return null;
   }
 
@@ -997,7 +1051,7 @@ async function despublica(fitxa, original) {
       return treuPublicat(events, original);
     }, 'Despublica ' + original.titol);
   } catch (error) {
-    avisaFitxa(fitxa, 'No s’ha despublicat: ' + error.message, 'error', false);
+    avisaFitxa(fitxa, 'No s’ha despublicat: ' + textDeLError(error), 'error', false);
     return;
   }
 
@@ -1018,13 +1072,20 @@ async function carregaTria() {
   var missatge = document.getElementById('missatge-tria');
   document.getElementById('llista-tria').innerHTML = '';
   missatge.textContent = 'Carregant els actes…';
+  var torn = ++CARREGUES.tria;
 
   try {
     var fitxer = await llegeixFitxer(FITXER_EVENTS);
+    if (torn !== CARREGUES.tria) {
+      return;
+    }
     pintaTria(fitxer.dades);
   } catch (error) {
+    if (torn !== CARREGUES.tria) {
+      return;
+    }
     missatge.textContent = 'No he pogut carregar els actes.';
-    mostraAvis(error.message, 'error');
+    mostraAvis(textDeLError(error), 'error');
   }
 }
 
@@ -1121,7 +1182,9 @@ async function desaDestacat(fila, acte, destacat) {
   } catch (error) {
     casella.checked = !destacat;
     casella.disabled = false;
-    avisaFitxa(fila, 'No s’ha desat: ' + error.message, 'error', false);
+    avisaFitxa(fila, 'No s’ha desat: ' + textDeLError(error), 'error', false);
+    // També a dalt: si la pestanya s'ha tornat a pintar, la fila ja no es veu.
+    mostraAvis(missatge + ': NO s’ha desat. ' + textDeLError(error), 'error');
   }
 }
 

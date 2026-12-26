@@ -478,8 +478,39 @@ function errorDeDates(fila) {
   if (!esData(fila.data_fi)) {
     return 'Falta la data de fi (AAAA-MM-DD): sense, l’acte no s’acaba mai.';
   }
+  if (!existeixElDia(fila.data_inici) || !existeixElDia(fila.data_fi)) {
+    return 'Una de les dates no existeix al calendari.';
+  }
   if (fila.data_fi < fila.data_inici) {
     return 'La data de fi és anterior a la d’inici.';
+  }
+  return '';
+}
+
+// ------------------------------------------------------------
+// Diu si una data AAAA-MM-DD és un dia de debò: el 31 de febrer no ho és.
+// ------------------------------------------------------------
+function existeixElDia(data) {
+  var dia = new Date(data + 'T00:00:00Z');
+  return !isNaN(dia.getTime()) && dia.toISOString().slice(0, 10) === data;
+}
+
+// ------------------------------------------------------------
+// Diu per què un acte no pot anar a events.json tal com és, o '' si hi pot
+// anar. És la mateixa porta per publicar i per corregir un publicat: les
+// dates (errorDeDates), l'hora (HH:MM o buida), i que no hagi passat, perquè
+// el web no l'ensenyaria i la publicació següent el trauria (D-08).
+// ------------------------------------------------------------
+function errorPerPublicar(acte, avui) {
+  var problema = errorDeDates(acte);
+  if (problema !== '') {
+    return problema;
+  }
+  if (acte.hora !== '' && !/^([01]\d|2[0-3]):[0-5]\d$/.test(acte.hora)) {
+    return 'L’hora ha de ser HH:MM, com 21:00, o buida.';
+  }
+  if (esCaducada(acte, avui)) {
+    return 'L’acte ja ha passat: al web no hi sortiria.';
   }
   return '';
 }
@@ -682,6 +713,7 @@ if (typeof module !== 'undefined' && module.exports) {
     esActeQueDura: esActeQueDura,
     actesQueDuren: actesQueDuren,
     errorDeDates: errorDeDates,
+    errorPerPublicar: errorPerPublicar,
     substitueixPublicat: substitueixPublicat,
     treuPublicat: treuPublicat,
     TAG_ADT66: TAG_ADT66,
