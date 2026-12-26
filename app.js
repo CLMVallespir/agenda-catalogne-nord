@@ -174,10 +174,26 @@ function carregaFiltresDeLURL() {
 
 // Escriu els filtres a l'adreça sense afegir cap pas a l'historial del
 // navegador (replaceState, mai pushState: el botó enrere surt de la pàgina).
+// Una marca de dia (#d-…) hi cau: era un salt dins de la llista d'abans.
 function desaFiltresALURL() {
   var cerca = escriuFiltresALURL(estatFiltres, window.location.search);
-  var adreca = window.location.pathname + cerca + window.location.hash;
-  window.history.replaceState(null, '', adreca);
+  var marca = window.location.hash;
+  if (diaDeLaMarca(marca) !== '') {
+    marca = '';
+  }
+  window.history.replaceState(null, '', window.location.pathname + cerca + marca);
+}
+
+// El botó enrere ha tornat a una adreça d'abans d'un salt de dia: si porta
+// altres filtres que els d'ara, la pàgina els torna a agafar de l'adreça.
+function enTornarEnrere() {
+  var abans = JSON.stringify(estatFiltres);
+  carregaFiltresDeLURL();
+  if (JSON.stringify(estatFiltres) === abans) {
+    return;
+  }
+  sincronitzaControls();
+  pintaTot();
 }
 
 // L'única porta per canviar un filtre. `canvis` porta només els camps que
@@ -1493,4 +1509,5 @@ configuraFullFiltres();
 configuraBotoMesActes();
 vigilaBarraFiltres();
 document.addEventListener('visibilitychange', enTornarALaPestanya);
+window.addEventListener('popstate', enTornarEnrere);
 carregaEsdeveniments();
