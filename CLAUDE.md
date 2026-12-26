@@ -97,7 +97,7 @@ Públic: la ciutadania nord-catalana en general. To: obert, cultural, acollidor 
   `process.argv[1]` per subcadena i s'engegarien. `proves/passada-action.test.js`
   és la xarxa de la passada de l'Action: una refactorització no en pot canviar la
   sortida. A cada push de codi, `.github/workflows/proves.yml` les executa totes,
-  amb els quatre verificadors i set bateries d'`eines/` (D-24): avisa, no
+  amb els quatre verificadors i nou bateries d'`eines/` (D-24): avisa, no
   bloqueja res. Una prova nova hi entra sola; un verificador nou s'hi afegeix.
 
 ## 3. Restriccions innegociables
@@ -403,13 +403,16 @@ publicitària.
   tota la cua, però ja no cal després de cada passada.
 - **GitHub** — lectura i escriptura de `pendents.json` i `events.json` **sempre
   via l'API de continguts** (mai llegint de Pages, que serveix còpies de CDN
-  endarrerides): GET per obtenir contingut + SHA, un sol PUT amb base64 i
-  `JSON.stringify(dades, null, 2)`. En conflicte de SHA (escriptor concurrent),
-  torna a llegir i reintenta un cop. **Excepció: `curador.html`**: les decisions
-  passen per una cua d'escriptura, d'una en una, i les que s'hi acumulen surten
-  en un sol commit per fitxer; la pàgina recorda el SHA que torna cada PUT i en
-  conflicte reintenta fins a tres cops, amb pauses d'1, 2 i 4 s
-  (`ESPERES_CONFLICTE_MS`).
+  endarrerides), i **sempre amb `fitxers-github.js`** (D-25): GET per obtenir
+  contingut + SHA, un sol PUT amb base64 i `JSON.stringify(dades, null, 2)`. Un
+  conflicte de SHA (escriptor concurrent), un 429, un 5xx o cap resposta es
+  reintenten; un 401, un 403 o un 404, no. Cada context hi posa les seves pauses:
+  tres al curador i al Worker (1, 2 i 4 s), cinc a l'Action (fins a un minut).
+  L'Action el carrega amb `require`, el curador amb `<script>` i el Worker en
+  porta una còpia literal (`verifica-copies-worker.js`). Al curador, a més, les
+  decisions passen per una cua d'escriptura, d'una en una, les que s'hi
+  acumulen surten en un sol commit per fitxer, i la pàgina recorda el SHA que
+  torna cada PUT.
 - **Brevo** — un correu **transaccional per subscriptor** (mai campanya), amb línia
   de baixa bilingüe a cada missatge. Llistes per comarca (IDs als Secrets).
 - **Typebot** — el formulari no és cap fitxer del repositori: s'edita al servei, i
@@ -474,8 +477,16 @@ i no toca cap dada, D-24.)
   admès és igualment a l'arxiu, el formulari respon 429.
 - **A l'Action**, el pressupost de crides és també el sostre de files: només
   s'encua el que Claude ha traduït. La baixada del flux té un minut i 20 MB
-  (`textAmbSostre()`), i cada crida a Claude, dos minuts. Al pas dels webs de les
+  (`textAmbSostre()`), i cada crida a Claude, dos minuts. La traducció plega als
+  65 minuts (`TEMPS_MAXIM_PAS_TRADUCCIO_MS`) i s'escriu el que hi ha: GitHub mata
+  el run als 90, i un run mort no escriu res. Un flux de menys de 500 ofertes
+  (`MINIM_OFERTES_FLUX`) o un canal sense cap article surten en vermell. Al pas dels webs de les
   entitats, 20 crides per passada, cinc articles per canal i deu actes per article.
+
+**Un correu que falla deixa rastre (D-26).** Si el model o GitHub fallen, el
+Worker deixa a la cua una fila buida amb l'assumpte i el motiu; l'original és a
+l'arxiu. L'extracció té dos intents i 90 s cada un. Si ni s'ha pogut arxivar ni
+encuar, el correu es rebutja i el remitent ho sap.
 
 **Avisos de publicats (D-17):** l'Action encua també una fila d'avís
 (`ACTUALITZACIÓ ADT66` o `RETIRADA ADT66` a `nota_curador`) quan el flux

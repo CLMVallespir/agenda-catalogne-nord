@@ -1083,9 +1083,10 @@ function acabaPublicacio(decisio) {
       mostraAvis(error.message, '');
       return;
     }
-    if (error.codi === 0) {
-      // Sense resposta no se sap si l'acte ha arribat a events.json. Tornar a
-      // publicar sense tocar res ho aclareix: si ja hi era, ho diu.
+    if (error.codi === 0 || error.codi >= 500) {
+      // Sense resposta, o amb un 502, no se sap si l'acte ha arribat a
+      // events.json. Tornar a publicar sense tocar res ho aclareix: si ja hi
+      // era, ho diu.
       avisaFitxa(fitxa, 'No sé si s’ha publicat. ' + error.message +
         ' Torna a clicar «Publica» sense canviar res: si ja hi era, t’ho dirà.', 'error', false);
       mostraAvis('GitHub no respon. Mira el missatge de la fitxa.', 'error');

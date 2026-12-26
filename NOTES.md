@@ -72,6 +72,9 @@ fitxer, i `git show <commit>^:<ruta>` el torna a ensenyar.*
   Un correu pot donar diversos actes, i el model en veu els cartells (D-13).
 - **7 de desembre.** La pestanya «Publicats que duren» del curador (D-16) i
   els avisos de l'ADT66 sobre els actes que duren (D-17).
+- **25 i 26 de desembre.** Revisió de l'arquitectura sencera: quinze errades
+  reproduïdes. Les proves passen soles a cada push (D-24), una sola peça llegeix
+  i desa els dos fitxers (D-25) i un correu que falla deixa rastre (D-26).
 
 ---
 
@@ -408,6 +411,24 @@ protocol de coordinació.
   tercer context d'execució: permís de lectura, cap secret i cap crida a fora.
   Els verificadors i les bateries hi van pel nom, mai `eines/*.js`, perquè
   n'hi ha que baixen el flux o reescriuen la cua.
+- **D-25 · 26 de desembre.** Llegir i desar `pendents.json` i `events.json` és
+  feina d'un sol fitxer, `fitxers-github.js`, a l'arrel perquè el carreguen el
+  curador (`<script>`) i l'Action (`require`); el Worker en porta la còpia
+  literal que `verifica-copies-worker.js` compara. Abans n'hi havia quatre
+  còpies que no es comportaven igual: el curador reintentava quatre cops, els
+  altres un, i cap no reintentava un 502, que a l'Action llençava una hora de
+  traducció pagada. Un PUT sense resposta pot haver anat bé: abans de repetir-lo
+  es torna a llegir i es compara, i si el fitxer ja és el que s'havia enviat, no
+  s'escriu res més. L'interval i el nombre de reintents els posa qui crida.
+- **D-26 · 26 de desembre.** Un correu que falla deixa rastre a la cua. Abans, si
+  Claude o GitHub fallaven, el correu era a l'arxiu i enlloc més: calia mirar
+  els registres, que duren set dies, per saber que existia. Ara hi ha dos
+  intents d'extracció, i si no se'n surt, una fila buida amb l'assumpte i el
+  motiu, que el curador rebutja quan l'ha resolta. Si tampoc no s'ha pogut
+  arxivar i no queda enlloc, el correu es rebutja (`setReject`): és la mateixa
+  regla que ja valia quan falta `ADRECA_ARXIU`. Un correu sense arxivar però
+  encuat no es rebutja, perquè el remitent el tornaria a enviar i entraria dos
+  cops: ho diu la nota.
 
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
@@ -709,6 +730,13 @@ navegador converteix `undefined` en la paraula «undefined», i corregir-ne un a
 «Activitats recurrents» l'hauria enviada al web en lloc de les dates. El document
 fals de les proves no feia aquesta conversió, i per això no es veia: ara sí.
 
+**«No s'ha publicat» s'ha de saber, no suposar.** *26 de desembre.* Si la
+connexió cau després del PUT, l'acte pot ser públic. La pàgina deia que no, i
+publicar-lo un altre cop amb el títol corregit el posava dues vegades. Ara, sense
+resposta, diu que no ho sap; i quan l'acte ja hi és, la fitxa ofereix «Marca com a
+publicada», que només escriu a la cua. Rebutjar-lo no era el mateix: els avisos
+de D-17 busquen la fila `publicat`.
+
 **Publicar marca, no treu.** *1 d'octubre.* `events.json` no conserva
 `nota_curador`, on viu el tag `[ADT66 id: …]`: si publicar treia la fila, la
 sincronització ja no reconeixia l'oferta i la tornava a encuar. Ara la fila
@@ -765,6 +793,13 @@ pantalla fins que es recarrega.
   notes** (`ajuntaNotes()`).
 
 ### 5.3 L'Action i les fonts externes
+
+**L'últim pas és el més car de perdre.** *26 de desembre.* La passada tradueix
+una hora i escriu al final, amb un sol PUT. Un 502 d'un segon o el
+`timeout-minutes` del workflow llençaven tota la feina pagada, i el 21 de
+desembre una passada ja va durar 74 dels 90 minuts. Ara la traducció té un temps màxim propi, més curt
+que el del run, i l'escriptura reintenta uns dos minuts. Si es canvia el
+pressupost, la pausa o el `timeout-minutes`, s'han de mirar tots tres.
 
 **Quan una API redirigeix, la metadata que val és la del destí.** *29
 d'agost.* Vam donar el flux de l'ADT66 per inservible llegint la metadata del
@@ -1096,10 +1131,11 @@ no la línia.
   queda buida amb un avís.
 - **`{{AVUI}}` es calcula en UTC** (`toISOString()`): de 00.00 a 02.00 de París
   dona el dia anterior. Només afecta la inferència de l'any.
-- **El retorn de `reenviaAArxiu()` no es consulta.**
 - **Cap porta del Worker no mira duplicats** abans d'escriure (D-04 ho
-  accepta), i el Worker llegeix de GitHub sense `cache: 'no-store'` (el curador
-  sí): primer sospitós si mai surt un 409 inexplicable al Worker.
+  accepta).
+- **El sostre de 20 files del dia compta tota fila d'avui sense tag de l'ADT66**,
+  també les dels webs de les entitats (D-20) i les càrregues a mà: un dia que
+  n'entrin vint per allà, el correu i el formulari tanquen fins l'endemà.
 - **El fracàs d'una comarca del digest només queda al registre**, que dura tres
   dies; el sostre de Brevo (`BREVO_MAX_DIARI`) també només avisa allà.
 - **El digest no porta les exposicions llargues començades abans de la
@@ -1120,7 +1156,8 @@ no la línia.
 
 **Action**
 
-- El reintent 409/422 d'`escriuCua` torna a podar però no torna a classificar.
+- El reintent d'`escriuCua` torna a podar però no torna a classificar: un acte
+  que el curador publiqui durant la passada pot entrar igualment a la cua.
 - El recompte «lot després de fusionar-los» no resta les excloses per criteri.
 - `require('./deteccio-retirades.js')` es carrega a cada run des de la secció de
   proves d'`adt66-identificador.js`.
@@ -1148,8 +1185,8 @@ no la línia.
 
 **Fora del repositori (Miquel)**
 
-- Enganxar el Worker al tauler de Cloudflare amb el canvi del correu de D-17
-  (`canvisDUnPublicat()`): és al repositori des del 7 de desembre de 2026.
+- Enganxar el Worker al tauler de Cloudflare: porta el canvi del correu de D-17
+  (`canvisDUnPublicat()`), D-25 i D-26.
 
 - Revocar la clau de Gemini i treure qualsevol `GEMINI_API_KEY` dels Secrets de
   Cloudflare i dels d'Actions.
@@ -1171,7 +1208,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-024 (el 016 es va fondre amb el 015).
+següent és l'ENC-026 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1199,6 +1236,7 @@ següent és l'ENC-024 (el 016 es va fondre amb el 015).
 | 022 | 2026-12-21 | El veredicte editorial d'Haiku (D-22) | dues claus noves a l'esquema de la traducció, el criteri editorial sencer al missatge, una frase fixa a `nota_curador` i cap fila apartada; 10 proves a `proves/veredicte-del-model.test.js`; esperat de la passada regenerat a posta: només els recomptes nous de l'informe, cap fila canviada. Les 302 files `pendent` de l'ADT66 tretes de la cua perquè la passada següent les torni a oferir amb veredicte |
 | 023 | 2026-12-23 | La tria: destacats, entitats i categories (D-23) | marques `destacat` i `origen` a `events.json`, cinc nivells a `seleccio.js`, casella en publicar i tercera pestanya al curador; 9 proves noves |
 | 024 | 2026-12-26 | Les proves, soles a cada push (D-24) | `.github/workflows/proves.yml`: 17 fitxers de proves, 4 verificadors i 7 bateries; la fila 9 de `verifica-camps.js` mira `creaGraella()`; cap canvi al codi de producció |
+| 025 | 2026-12-26 | Les errades de la revisió d'arquitectura (D-25, D-26) | `fitxers-github.js` als quatre escriptors; avís a la cua quan un correu falla; l'Action plega als 65 minuts, no corre dos cops alhora i es posa en vermell amb un flux escapçat; el curador comprova les dates i acaba una publicació a mitges; el web torna a carregar una pestanya d'ahir i torna als resultats en filtrar; la vista prèvia de l'enllaç (`og:` a `index.html`). Esperat de la passada regenerat a posta: el nom de la pestanya als avisos i un comptador nou |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

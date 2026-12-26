@@ -7499,13 +7499,20 @@ async function encuaCorreu(message, env, arxivat) {
 }
 
 // ------------------------------------------------------------
-// Una fila buida a la cua amb un avís per al curador. No llança mai: si
-// tampoc no s'hi pot escriure, queda al registre. No torna res.
+// Una fila buida a la cua amb un avís per al curador, dins del sostre de
+// files del dia (D-09): una riuada de correus trencats no ha de poder omplir
+// la cua. No llança mai: si tampoc no s'hi pot escriure, queda al registre.
+// No torna res.
 // ------------------------------------------------------------
 async function deixaAvisALaCua(avis, env) {
   var fila = filaSegura(construeixFila({}, ''), 'correu');
   afegeixNota(fila, avis);
   try {
+    var decisio = await decideixAdmissio('', env.GITHUB_TOKEN);
+    if (!decisio.admesa) {
+      console.log('deixaAvisALaCua(): sense avís: ' + decisio.motiu);
+      return;
+    }
     await afegeixAPendents([fila], env.GITHUB_TOKEN, 'correu');
   } catch (error) {
     console.log('deixaAvisALaCua(): l\'avís tampoc no s\'ha pogut escriure: ' + error.message);

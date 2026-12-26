@@ -98,9 +98,9 @@ registres són al Worker → **Logs**.
    - un commit nou que diu «Correu nou a la cua: …»;
    - l'original al Gmail d'arxiu.
 2. **Correu escombraria o buit.** Comprova que **arriba igualment al Gmail** i
-   que als registres no hi ha cap error no controlat. Un correu sense gens de
-   text no crea cap fila i el registre ho diu: «correu sense text. Arxivat,
-   sense fila.»
+   que als registres no hi ha cap error no controlat. Un correu buit del tot no
+   crea cap fila i el registre ho diu; un de sense text però amb un cartell
+   adjunt deixa una fila d'avís a la cua (D-26).
 3. **De punta a punta.** Obre `curador.html`, enganxa-hi el token, i publica la
    fila del punt 1. Ha d'aparèixer a `events.json` i, un minut després, al web
    públic.
@@ -126,10 +126,13 @@ funció. Les claus no s'hi escriuen mai.
 
 **La invariant:** passi el que passi, l'original acaba al Gmail d'arxiu. El
 reenviament és la primera cosa que fa el gestor, abans de tocar cap servei. Si
-un correu no s'ha pogut convertir en fila, no s'ha perdut: és a l'arxiu i
-l'error és al registre.
+un correu no s'ha pogut convertir en fila, no s'ha perdut: és a l'arxiu, i a la
+cua del curador hi ha una fila buida amb l'assumpte i el motiu (D-26). Si és un
+acte, s'entra pel formulari o es reenvia el correu, i la fila d'avís es rebutja.
+Només si GitHub és caigut del tot no hi ha fila, i llavors l'error és al registre.
 
-I si no hi ha on arxivar-lo, perquè falta `ADRECA_ARXIU`, el correu es rebutja
+I si no hi ha on arxivar-lo, perquè falta `ADRECA_ARXIU`, o si el reenviament ha
+fallat i a més no s'ha pogut deixar res a la cua, el correu es rebutja
 amb un avís bilingüe en comptes d'arxivar-se: el remitent sap que no ha arribat
 i el pot tornar a enviar. És un rebuig permanent, o sigui que el seu servidor no
 ho reintentarà sol — ho ha de fer la persona, i per això el text del rebuig li

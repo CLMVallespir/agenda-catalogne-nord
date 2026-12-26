@@ -288,10 +288,11 @@ test('publica: si events.json no es pot escriure, no es toca pendents.json i l�
   assert.equal(p.diposit.text('pendents.json'), abans);
   assert.equal(fitxa.retirat, false);
   assert.equal(fitxa.avis.textContent,
-    'No s’ha publicat. GitHub ha rebutjat l\'escriptura de events.json (codi 500). error simulat');
+    'No sé si s’ha publicat. GitHub ha rebutjat l\'escriptura de events.json (codi 500). error simulat' +
+    ' Torna a clicar «Publica» sense canviar res: si ja hi era, t’ho dirà.');
   assert.equal(fitxa.avis.className, 'avis error');
   assert.equal(p.pag.element('avis-global').textContent,
-    'La publicació ha fallat. L’acte segueix a la cua.');
+    'GitHub no respon. Mira el missatge de la fitxa.');
   assert.equal(p.pag.element('avis-global').className, 'avis error');
   assert.equal(p.pag.ctx.CUA.length, 3);
 });

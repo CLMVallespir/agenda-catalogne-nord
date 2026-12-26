@@ -697,6 +697,17 @@ test('correu: sense text però amb un cartell, queda un avís; buit del tot, res
   assert.match(registre.escriptures[0].dades[0].nota_curador, /no porta cap text, només adjunts\).*«\(sense assumpte\)»/);
 });
 
+test('correu: al sostre del dia, un correu trencat no hi deixa cap avís', async function (t) {
+  var registre = simulaServeis(t, { cua: filesManualsDAvui(MAX_FILES), extraccio: extraccio() });
+  var worker = await carregaWorker();
+  var missatge = correuAmbAdjunts('Cartell', '', [{ nom: 'cartell.jpg', tipus: 'image/jpeg' }]);
+
+  await worker.email(missatge, entorn(), {});
+
+  assert.equal(missatge.reenviat, true);
+  assert.equal(registre.escriptures.length, 0);
+});
+
 test('correu: un HTML ple de «<» o d’estils sense tancar no encalla el Worker', async function (t) {
   var registre = simulaServeis(t, { cua: [], extraccio: extraccio() });
   var worker = await carregaWorker();
