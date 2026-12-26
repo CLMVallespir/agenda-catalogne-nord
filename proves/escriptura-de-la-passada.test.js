@@ -134,6 +134,18 @@ test('un flux escapçat o buit atura la passada sense escriure res', async funct
   assert.equal(gitHub.puts, 0);
 });
 
+test('un flux amb els camps canviats de nom també l’atura', async function (t) {
+  simulaFlux(t, FLUX.map(function (oferta) {
+    var canviada = {};
+    Object.keys(oferta).forEach(function (camp) { canviada['Nou' + camp] = oferta[camp]; });
+    return canviada;
+  }));
+  var gitHub = simulaGitHub(t, [], []);
+
+  await assert.rejects(passada(), /sense títol o sense data/);
+  assert.equal(gitHub.puts, 0);
+});
+
 
 // --- El pas dels webs de les entitats ---------------------------------------
 

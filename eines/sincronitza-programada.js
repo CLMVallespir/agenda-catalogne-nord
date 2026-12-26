@@ -547,7 +547,7 @@ var PROMPT_TRADUCCIO = [
 //                (0 = ha entrat de primera)
 //
 // Llança, sense haver escrit res, si el flux porta menys ofertes que
-// `minimOfertes`.
+// `minimOfertes`, o si la majoria arriben sense títol o sense data.
 // ------------------------------------------------------------
 async function sincronitzaProgramada(opcions) {
   var config = configuracio(opcions);
@@ -564,6 +564,10 @@ async function sincronitzaProgramada(opcions) {
 
   // 2. El mapeig. Ha d'anar davant de la classificació: és qui escriu el tag.
   var mapejades = mapejaOfertes(resposta.ofertes);
+  if (quantesLlegibles(mapejades) * 2 < mapejades.length) {
+    throw new Error('més de la meitat de les ofertes de l\'ADT66 arriben sense títol o sense data: ' +
+      'el flux ha canviat el nom d\'algun camp. No s\'ha escrit res.');
+  }
 
   // 3. El criteri editorial automàtic: la visita comentada (R4) i la llista
   //    d'exclusions, en un sol veredicte (eines/exclusions-editorials.js). Va
@@ -670,6 +674,22 @@ function mapejaOfertes(ofertes) {
   }
 
   return entrants;
+}
+
+// ------------------------------------------------------------
+// Quantes ofertes porten títol i alguna data escrita. En un flux bo són totes;
+// si n'hi ha poques, els camps ja no es diuen com abans. Es miren les dates del
+// flux i no la `data_inici` de la fila, que és buida quan una sèrie ja ha
+// passat: a l'hivern això pot ser mig flux, i no és cap avaria.
+// ------------------------------------------------------------
+function quantesLlegibles(mapejades) {
+  var quantes = 0;
+  for (var i = 0; i < mapejades.length; i++) {
+    if (mapejades[i].fila.titol !== '' && adt66.datesDeLoferta(mapejades[i].oferta).length > 0) {
+      quantes++;
+    }
+  }
+  return quantes;
 }
 
 

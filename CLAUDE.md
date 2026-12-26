@@ -480,7 +480,7 @@ i no toca cap dada, D-24.)
   (`textAmbSostre()`), i cada crida a Claude, dos minuts. La traducció plega als
   65 minuts (`TEMPS_MAXIM_PAS_TRADUCCIO_MS`) i s'escriu el que hi ha: GitHub mata
   el run als 90, i un run mort no escriu res. Un flux de menys de 500 ofertes
-  (`MINIM_OFERTES_FLUX`) o un canal sense cap article surten en vermell. Al pas dels webs de les
+  (`MINIM_OFERTES_FLUX`), o amb la majoria sense títol o sense data, o un canal sense cap article surten en vermell. Al pas dels webs de les
   entitats, 20 crides per passada, cinc articles per canal i deu actes per article.
 
 **Un correu que falla deixa rastre (D-26).** Si el model o GitHub fallen, el
