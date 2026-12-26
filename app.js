@@ -76,6 +76,14 @@ var estatFiltres = filtresBuits();
 // Tots els esdeveniments carregats (ja ordenats).
 var esdeveniments = [];
 
+// Com ha anat la càrrega: 'carregant', 'fallada' o 'feta'. Sense això, una
+// càrrega fallida i una agenda buida es pintarien igual.
+var estatCarrega = 'carregant';
+
+// El dia (AAAA-MM-DD) de l'última càrrega bona. Quan la pestanya torna a la
+// vista un altre dia, «Avui» ja no és avui (enTornarALaPestanya).
+var diaDeLaCarrega = '';
+
 // La llista per dies d'ara (els actes puntuals filtrats) i el darrer dia que
 // en surt. Els dies de després hi són amagats darrere de «Mostra més actes»
 // (D-15). Es tornen a calcular a cada pintTot.
@@ -93,9 +101,14 @@ function fitxerDeDades() {
   return 'events.json';
 }
 
-// Carrega el fitxer de dades i pinta la llista; mostra error si falla.
+// Carrega el fitxer de dades i pinta la llista; mostra error si falla. Si ja
+// hi ha una llista pintada, es queda a la vista mentre arriba la nova.
 function carregaEsdeveniments() {
-  mostraMissatge('S’està carregant l’agenda… · Chargement de l’agenda…');
+  var esLaPrimera = estatCarrega !== 'feta';
+  if (esLaPrimera) {
+    estatCarrega = 'carregant';
+    mostraMissatgeDeCarrega();
+  }
   fetch(fitxerDeDades(), { cache: 'no-store' })
     .then(function (resposta) {
       if (!resposta.ok) {
@@ -105,13 +118,46 @@ function carregaEsdeveniments() {
     })
     .then(function (dades) {
       esdeveniments = preparaEsdeveniments(dades);
+      estatCarrega = 'feta';
+      diaDeLaCarrega = textDeData(avuiAMitjanit());
       pintaTot();
+      if (esLaPrimera) {
+        saltaAlDia(diaDeLaMarca(window.location.hash));
+      }
     })
     .catch(function (error) {
       console.error('Error carregant les dades:', error);
+      if (!esLaPrimera) {
+        // La llista d'abans encara val: només en surt el que ja ha passat.
+        esdeveniments = preparaEsdeveniments(esdeveniments);
+        pintaTot();
+        return;
+      }
+      estatCarrega = 'fallada';
       amagaRecompte();
-      mostraMissatge('No s’ha pogut carregar l’agenda. · Impossible de charger l’agenda.');
+      mostraMissatgeDeCarrega();
     });
+}
+
+// El missatge de mentre no hi ha dades: carregant, o la càrrega ha fallat.
+function mostraMissatgeDeCarrega() {
+  if (estatCarrega === 'fallada') {
+    mostraMissatge('No s’ha pogut carregar l’agenda. · Impossible de charger l’agenda.');
+    return;
+  }
+  mostraMissatge('S’està carregant l’agenda… · Chargement de l’agenda…');
+}
+
+// La pestanya torna a la vista. Si ha canviat el dia, o si la càrrega havia
+// fallat, torna a demanar les dades; si no, no fa res.
+function enTornarALaPestanya() {
+  if (document.visibilityState !== 'visible') {
+    return;
+  }
+  if (estatCarrega === 'fallada' ||
+      (estatCarrega === 'feta' && diaDeLaCarrega !== textDeData(avuiAMitjanit()))) {
+    carregaEsdeveniments();
+  }
 }
 
 // ----------------------------------------------------------------- filtres
@@ -132,10 +178,29 @@ function desaFiltresALURL() {
   window.history.replaceState(null, '', adreca);
 }
 
-// Un filtre ha canviat: el desa a l'adreça i torna a pintar.
+// Un filtre ha canviat: el desa a l'adreça, torna a pintar i, si calia, torna
+// als resultats.
 function aplicaCanviDeFiltre() {
   desaFiltresALURL();
   pintaTot();
+  tornaAlsResultats();
+}
+
+// La barra de filtres és enganxada a dalt i es pot tocar des del mig de la
+// llista. Els resultats nous són més curts i començarien per sobre de la
+// pantalla: si el primer ha quedat tapat, hi torna. Si no, no mou res.
+function tornaAlsResultats() {
+  var inici = document.getElementById('missatge-estat');
+  if (actesDeLaLlista.length > 0) {
+    inici = document.getElementById('llista-esdeveniments');
+  } else if (!document.getElementById('franja-llarga-durada').hidden) {
+    inici = document.getElementById('franja-llarga-durada');
+  }
+  var barra = document.getElementById('barra-filtres');
+  if (inici.getBoundingClientRect().top < barra.getBoundingClientRect().bottom) {
+    mesuraBarraFiltres(); // el filtre nou li ha pogut canviar l'alçada
+    inici.scrollIntoView();
+  }
 }
 
 // Posa els controls de la barra d'acord amb estatFiltres (després d'un canvi
@@ -567,6 +632,12 @@ function pintaTot() {
   pintaSeleccio(esdeveniments, estatFiltres); // seleccio.js (ENC-013)
   pintaMapa(esdeveniments, estatFiltres, INDEX_POBLES); // mapa.js (D-18)
 
+  if (estatCarrega !== 'feta') {
+    amagaRecompte();
+    mostraMissatgeDeCarrega();
+    return;
+  }
+
   if (esdeveniments.length === 0) {
     amagaRecompte();
     mostraMissatge('Encara no hi ha esdeveniments publicats. · Aucun événement publié pour le moment.');
@@ -724,6 +795,16 @@ function revelaFinsAlDia(dia) {
 function enCanviarLaMarca() {
   var dia = diaDeLaMarca(window.location.hash);
   if (dia === '' || dia <= diaDelTall) {
+    return;
+  }
+  saltaAlDia(dia);
+}
+
+// Porta la pàgina al dia donat, desplegant la llista si cal. En carregar, el
+// navegador ja ha provat de saltar a la marca de l'adreça, però la llista
+// encara no hi era. Un dia sense cap acte no mou res.
+function saltaAlDia(dia) {
+  if (dia === '') {
     return;
   }
   revelaFinsAlDia(dia);
@@ -1424,4 +1505,5 @@ configuraBotoEsborraFiltres();
 configuraFullFiltres();
 configuraBotoMesActes();
 vigilaBarraFiltres();
+document.addEventListener('visibilitychange', enTornarALaPestanya);
 carregaEsdeveniments();
