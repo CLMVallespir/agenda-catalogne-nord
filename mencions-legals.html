@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Mentions légales — Què fas? · Catalunya Nord</title>
   <meta name="description" content="Mentions légales, politique de confidentialité, limitation de responsabilité et conditions de soumission de l’agenda culturel Què fas? — Catalogne Nord. Mencions legals de l’agenda cultural Què fas?">
   <meta name="robots" content="noindex">
@@ -12,28 +13,8 @@
        l'usuari l'ha triat abans. La versió francesa fa fe igualment (vegeu
        la nota de la pàgina). Sense JavaScript no s'aplica cap atribut i la
        pàgina es mostra en les dues llengües alhora. -->
-  <script>
-    (function () {
-      var tema = 'clar';
-      try {
-        var desat = localStorage.getItem('tema');
-        if (desat === 'fosc' || desat === 'clar') {
-          tema = desat;
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          tema = 'fosc';
-        }
-      } catch (e) { /* sense localStorage: es queda en tema clar */ }
-      document.documentElement.setAttribute('data-tema', tema);
-
-      var llengua = 'ca';
-      try {
-        var desada = localStorage.getItem('llengua-legal');
-        if (desada === 'ca' || desada === 'fr') { llengua = desada; }
-      } catch (e) { /* sense localStorage: es queda en català */ }
-      document.documentElement.setAttribute('data-llengua', llengua);
-      document.documentElement.lang = llengua;
-    })();
-  </script>
+  <script src="tema.js"></script>
+  <script src="llengua-legal.js"></script>
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -287,34 +268,6 @@
       <p class="peu-firma">Agenda cultural de la Catalunya Nord</p>
     </div>
   </footer>
-
-  <!-- Canvi de llengua de lectura: mostra només el català o només el
-       francès i desa la tria a localStorage ('llengua-legal'). -->
-  <script>
-    (function () {
-      var botoCa = document.getElementById('boto-llengua-ca');
-      var botoFr = document.getElementById('boto-llengua-fr');
-
-      // Aplica la llengua triada a la pàgina, als botons i a la memòria local.
-      function aplicaLlengua(llengua) {
-        document.documentElement.setAttribute('data-llengua', llengua);
-        document.documentElement.lang = llengua;
-        botoCa.classList.toggle('actiu', llengua === 'ca');
-        botoFr.classList.toggle('actiu', llengua === 'fr');
-        botoCa.setAttribute('aria-pressed', llengua === 'ca' ? 'true' : 'false');
-        botoFr.setAttribute('aria-pressed', llengua === 'fr' ? 'true' : 'false');
-        try { localStorage.setItem('llengua-legal', llengua); } catch (e) { /* sense localStorage: la tria no es desa */ }
-      }
-
-      botoCa.addEventListener('click', function () { aplicaLlengua('ca'); });
-      botoFr.addEventListener('click', function () { aplicaLlengua('fr'); });
-
-      // Estat inicial: el que la capçalera ja ha aplicat abans de pintar.
-      var inicial = document.documentElement.getAttribute('data-llengua');
-      if (inicial !== 'ca' && inicial !== 'fr') { inicial = 'ca'; }
-      aplicaLlengua(inicial);
-    })();
-  </script>
 
   <!-- Cloudflare Web Analytics: comptador de visites sense galetes (D-11) -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8e422865715d4173bd097fdbaad24f58"}'></script>

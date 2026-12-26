@@ -355,6 +355,8 @@ function creaTargetaSeleccio(e) {
 
 // Busca la targeta de l'acte dins la secció del seu dia i, si és plegada,
 // en desplega els detalls (el mateix botó «Veure més» que l'usuari pitjaria).
+// Es busca l'acte mateix i no el seu títol: el 25 de desembre hi havia dues
+// «Rifa de Nadal» el mateix dia, i s'obrien totes dues.
 function desplegaActeDeLaLlista(e) {
   revelaFinsAlDia(e.data_inici); // app.js: el dia pot ser darrere del tall (D-15)
   var seccio = document.getElementById('d-' + e.data_inici);
@@ -363,8 +365,7 @@ function desplegaActeDeLaLlista(e) {
   }
   var cossos = seccio.querySelectorAll('.cos-esdeveniment');
   cossos.forEach(function (cos) {
-    var titol = cos.querySelector('.titol-esdeveniment');
-    if (titol.textContent !== e.titol) {
+    if (cos.acte !== e) {
       return;
     }
     var boto = cos.querySelector('.boto-mes');

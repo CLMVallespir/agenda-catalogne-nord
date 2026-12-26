@@ -952,6 +952,15 @@ test('mapa: en pantalla ampla surt obert d’entrada', async function () {
   assert.equal(p.element('mapa').open, true);
 });
 
+test('mapa: obrir-se sol no es recorda com una tria; tocar el resum, sí', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_MAPA, pantallaAmpla: true });
+  p.element('mapa').dispara('toggle'); // el que fa el navegador quan s'obre sol
+  assert.equal(p.ctx.localStorage.getItem('mapa-obert'), null);
+
+  p.element('mapa-resum').dispara('click'); // era obert: el visitant el plega
+  assert.equal(p.ctx.localStorage.getItem('mapa-obert'), 'no');
+});
+
 test('mapa: sense cap acte publicat, el mapa no surt', async function () {
   var p = await paginaAmb([]);
   assert.equal(p.element('mapa').hidden, true);
