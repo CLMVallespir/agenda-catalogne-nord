@@ -75,7 +75,8 @@ fitxer, i `git show <commit>^:<ruta>` el torna a ensenyar.*
 - **25 i 26 de desembre.** Revisió de l'arquitectura sencera: quinze errades
   reproduïdes. Les proves passen soles a cada push (D-24), una sola peça llegeix
   i desa els dos fitxers (D-25), un correu que falla deixa rastre (D-26) i les
-  crides a Claude de l'Action surten d'un sol mòdul (D-27).
+  crides a Claude de l'Action surten d'un sol mòdul (D-27). La resta de la
+  revisió, a ENC-029 a ENC-032; el que s'ha deixat estar, al final del §6.
 
 ---
 
@@ -143,10 +144,12 @@ protocol de coordinació.
 - **D-09 · 30 d'octubre.** Un sostre numèric a tot el que entra, en un sol
   lloc per context. Al Worker, `admetEntrada()` (`eines/admet-entrada.js`, amb
   còpia literal): com a molt **20 files per dia** entre el correu i el
-  formulari, comptades a `pendents.json` (data_entrada d'avui i cap tag de
-  l'ADT66), i només els **20 000 primers caràcters** d'un correu van al model.
+  formulari, comptades a `pendents.json` (data_entrada d'avui, cap tag de
+  l'ADT66 i, des del 26 de desembre, cap `font_url`: les files dels webs de les
+  entitats i les càrregues a mà tancaven la porta a les associacions), i només els **20 000 primers caràcters** d'un correu van al model.
   El Worker llegeix la cua i decideix ABANS de cridar Claude: un correu no
-  admès no costa res i és igualment a l'arxiu; el formulari respon 429. A
+  admès no costa res, és igualment a l'arxiu i, des del 26 de desembre, deixa un
+  avís a la cua, un per dia; el formulari respon 429. A
   l'Action, el sostre de files és el pressupost de crides (300; des de D-10,
   sense clau ja no s'encua res); la baixada del flux té un minut i 20 MB, i
   cada crida a Claude dos minuts. No és cap criteri editorial i no toca D-04: no mira qui envia ni què
@@ -175,7 +178,7 @@ protocol de coordinació.
   faltar actes descartats: es baixa el llindar.
 - **D-11 · 11 de novembre.** Un comptador de visites, i res més d'analítica.
   Cloudflare Web Analytics, amb el fragment JS a `index.html`, `qui-som.html`
-  i `mencions-legals.html` (no al curador ni a `prova-local.html`). Gratuït,
+  i `mencions-legals.html` (no al curador). Gratuït,
   sense galetes, sense seguir cap visitant: només xifres de conjunt, que es
   consulten al tauler de Cloudflare (Analytics & Logs → Web Analytics). Fragment
   i no proxy perquè `agenda.clm.cat` va directe a GitHub Pages, sense passar
@@ -616,11 +619,9 @@ i el 4 de setembre de 2026 sobre el flux sencer (1 463–1 543 ofertes).
   `variantsDeCartell()` prova l'original primer i la miniatura després, i
   només per al domini de l'ADT66. `curador.html` en fa el mateix en publicar
   (D-07).
-- **Retirades.** `detectaRetirades()` sap dir quines ofertes han caigut del
-  flux entre dos instantanis, però no és connectada a res i no cal: des de
-  D-17, una retirada d'un acte publicat que dura es veu perquè el seu tag ja
-  no és al flux, que arriba sencer en un sol GET. La d'un acte puntual o d'una
-  oferta que encara no s'ha publicat no es caça.
+- **Retirades.** Des de D-17, una retirada d'un acte publicat que dura es veu
+  perquè el seu tag ja no és al flux, que arriba sencer en un sol GET. La d'un
+  acte puntual o d'una oferta que encara no s'ha publicat no es caça.
 - **La regla que l'Action no ha de trencar mai: no reescriure una fila que ja és
   a la cua.** `curador-cua.js` troba la fila comparant-la sencera amb
   `JSON.stringify`; si l'Action la canviés mentre el curador la té oberta, el
@@ -1053,8 +1054,14 @@ va disparar una eina que reescrivia `pendents.json` si no se li passava
 `--prova` (ja esborrada), i encara baixa el flux. Les proves s'executen una per una. Un guió nou que escriu ho fa
 només amb una bandera, mai per omissió.
 
-**«En sec» no vol dir «sense xarxa».** `eines/proves-7bis.js` no crida el model
-ni escriu res, però baixa el flux sencer (4,5 MB) a la memòria cau del sistema.
+**«En sec» no vol dir «sense xarxa».** Una passada en sec de l'Action no escriu
+res, però baixa el flux sencer (4,5 MB) i crida Claude. Les proves fan servir el
+flux congelat de `proves/dades/`.
+
+**Una data a mig teclejar val `''`.** *26 de desembre.* Escriure `''` a un camp
+`<input type="date">` que ja diu `''` sembla que no faci res, però n'esborra el
+que s'hi ha començat a posar. Per això `escriuCampDeData()` compara abans
+d'escriure.
 
 **Una mutació que no canvia res dona un fals verd.** *6 d'octubre.* `sed
 '1500s/e/E/'` sobre una línia sense cap «e» va deixar el fitxer igual i la prova
@@ -1155,16 +1162,8 @@ no la línia.
   (D-09): una riuada ja no gasta el crèdit, però sí que tanca la porta a les
   associacions fins l'endemà. La confirmació del primer remitent és ajornada
   (`CLAUDE.md` §8).
-- **Les hores de les portes manuals no es validen de format** (n'hi ha una
-  «17:300» a la cua). Les dates sí, des de `filaSegura()`: una de malformada
-  queda buida amb un avís.
-- **`{{AVUI}}` es calcula en UTC** (`toISOString()`): de 00.00 a 02.00 de París
-  dona el dia anterior. Només afecta la inferència de l'any.
 - **Cap porta del Worker no mira duplicats** abans d'escriure (D-04 ho
   accepta).
-- **El sostre de 20 files del dia compta tota fila d'avui sense tag de l'ADT66**,
-  també les dels webs de les entitats (D-20) i les càrregues a mà: un dia que
-  n'entrin vint per allà, el correu i el formulari tanquen fins l'endemà.
 - **El fracàs d'una comarca del digest només queda al registre**, que dura tres
   dies; el sostre de Brevo (`BREVO_MAX_DIARI`) també només avisa allà.
 - **El digest no porta les exposicions llargues començades abans de la
@@ -1173,11 +1172,10 @@ no la línia.
 **Curador**
 
 - El testimoni no es valida en activar-lo: un de caducat diu «Escriptura
-  activada» i falla al primer PUT, amb un 401.
+  activada» i falla al primer PUT. El missatge diu que n'enganxis un de nou, i
+  canviar-lo no perd les edicions obertes.
 - `curador-cua.js` no comprova `Array.isArray` abans de transformar (el Worker
   sí): un JSON malformat dona un `TypeError` opac a mitja publicació.
-- **`_local/prova-local.html` no porta cap CSP** i té el codi en línia. No es
-  publica (el prefix `_`) i s'obre des del disc: no cal.
 - **El web públic es pot posar dins d'un marc**, a posta: no hi ha res a clicar
   que canviï res, i una associació podria voler-lo incrustar. El curador no.
 
@@ -1186,11 +1184,7 @@ no la línia.
 - El reintent d'`escriuCua` torna a podar però no torna a classificar: un acte
   que el curador publiqui durant la passada pot entrar igualment a la cua.
 - El recompte «lot després de fusionar-los» no resta les excloses per criteri.
-- `require('./deteccio-retirades.js')` es carrega a cada run des de la secció de
-  proves d'`adt66-identificador.js`.
-- `detectaRetirades()` no és connectada (§4; D-17 caça les dels actes que
-  duren sense ella), i on viu la `metadadades` del
-  mapeig no és decidit (la recomanació és «enlloc»).
+- On viu la `metadadades` del mapeig no és decidit (la recomanació és «enlloc»).
 - Fusionar contra `events.json` (no només etiquetar) encara no es fa.
 - Q5 de `periodicitat` (§3).
 - El cron és comentat: activar-lo és decisió de Miquel.
@@ -1199,8 +1193,6 @@ no la línia.
 
 - `creaId()` i les tres paraules (§5.4). Arreglar-ho vol dir tocar totes les
   còpies i reescriure ids ja publicats.
-- `prova-local.html` encara afegeix el separador « · » abans de cridar
-  `finsAl()`; `app.js` ja no.
 - ARQ-02: quatre normalitzacions germanes de text (`normalitzaText` a
   `filtra-candidats.js` i `mapeja-adt66.js`, `normalitzaPerVisita`,
   `normalitzaPerExclusio`) sense cap verificador. Abans d'unificar-les cal
@@ -1210,12 +1202,33 @@ no la línia.
 - `dedup-contra-fitxers.js` té un `filaDeProva()` escrit a mà quan el del veí
   es munta sobre `CAMPS`.
 
+**Analitzat el 26 de desembre i deixat com és** (es reobre només si canvia la
+xifra o el fet que s'hi diu)
+
+- **Buidar les descripcions de les files decidides** (candidat 7 de la revisió).
+  `pendents.json` passaria de 708 a 412 KB, un 42 % menys. No es fa: trenca la
+  regla del §4 de `CLAUDE.md` (la fila publicada es guarda sencera), i el límit
+  d'1 MB ja no talla res, perquè `fitxers-github.js` passa a l'API de blobs. Es
+  reobre si el Worker surt amb «Exceeded CPU» al tauler de Cloudflare.
+- **La memòria de rebuig caduca amb la data de la fila.** Una oferta recurrent
+  rebutjada torna quan la seva fila es poda: de 124 que han tornat, 50 s'han
+  acabat publicant. Fer el «no» etern n'hauria perdut 50.
+- **El model declina una part de les ofertes** (el 27 % de les crides), i cada
+  setmana les torna a declinar. Guardar-les seria una tercera memòria. El
+  registre del run en diu ara els títols: si hi surt un acte bo, el que s'ha de
+  tocar és el prompt.
+- **Un article d'entitat amb tots els actes passats es rellegeix cada setmana**,
+  fins als 45 dies de la finestra: una crida per passada i article.
+- **El correu sense delimitar dins el prompt** (més amunt): canviar el prompt
+  demana una avaluació amb correus de debò, no una prova automàtica.
+- **Les bateries dins dels mòduls d'`eines/` es queden on són**: moure-les a
+  `proves/` és feina sense cap error que ho demani.
+
 **Fora del repositori (Miquel)**
 
 - Enganxar el Worker al tauler de Cloudflare: porta el canvi del correu de D-17
-  (`canvisDUnPublicat()`), D-25, D-26 i les permanents que encara no han
-  començat (Q4).
-
+  (`canvisDUnPublicat()`), D-25, D-26, les permanents que encara no han començat
+  (Q4) i l'ENC-029.
 - Revocar la clau de Gemini i treure qualsevol `GEMINI_API_KEY` dels Secrets de
   Cloudflare i dels d'Actions.
 - Al preset `agenda-posters` de Cloudinary: mida màxima (uns 10 MB), formats
@@ -1236,7 +1249,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-029 (el 016 es va fondre amb el 015).
+següent és l'ENC-033 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1268,6 +1281,10 @@ següent és l'ENC-029 (el 016 es va fondre amb el 015).
 | 026 | 2026-12-26 | El digest provat, les crides a Claude en un sol mòdul (D-27) i quatre retocs del web | 17 proves del digest, que van trobar les permanents anunciades abans de començar; `eines/crides-claude.js` amb 13 proves; `events.json` només es torna a baixar si ha canviat; la tria desplega l'acte tocat i no els que tenen el mateix títol; el mapa només recorda el que tria el visitant; CSP a `qui-som.html` i `mencions-legals.html`. Esperat de la passada regenerat a posta: el comptador de tokens |
 | 027 | 2026-12-26 | Cartells petits a les miniatures (D-28) | `cartell-petit.js`, cridat des de `creaBotoCartell()` i `creaTargetaSeleccio()`; primera pantalla d'1,37 a 0,37 MB de cartells en mòbil i d'1,35 a 0,36 en escriptori; 3 proves a `proves/miniatures.test.js`; cap canvi a `events.json`, al curador ni al Worker |
 | 028 | 2026-12-26 | Fora la còpia manual de cartells (D-07) | esborrats `cartells-a-cloudinary.js`, `puja-cartell.js` i `cloudinary-adapter.js` d'`eines/` (1 805 línies); el curador ja copia cada cartell en publicar; cap canvi al que s'executa |
+| 029 | 2026-12-26 | Els punts petits de la revisió, a les portes i a l'Action | hores a `HH:MM` (`horaSegura()`); avís a la cua quan el sostre del dia tanca el correu, i els webs de les entitats ja no hi compten; l'any es dedueix amb el dia de París; cap menció ni cap número als commits; un article que el model no pot llegir mai no es repeteix cada setmana; el registre diu els títols declinats; `eines/genera-worker-concatenat.js` |
+| 030 | 2026-12-26 | El curador: una sola fitxa (candidat 3) | `curador-fitxa.js`, amb el DOM idèntic a l'anterior; `errorPerPublicar()` per publicar i per corregir; canviar el testimoni no perd edicions; dues càrregues alhora no dupliquen fitxes; `proves/curador-fitxa.test.js` pitja els botons de debò |
+| 031 | 2026-12-26 | El web: una sola porta per als filtres (candidat 4) | `canviaFiltres()`, amb el DOM idèntic; el botó enrere torna a posar els filtres; un canvi de filtre treu el salt de dia de l'adreça; `img-src` a la CSP d'`index.html` |
+| 032 | 2026-12-26 | Fora els fitxers que res no fa servir (candidat 8) | `eines/proves-7bis.js`, `eines/deteccio-retirades.js` i `_local/prova-local.html`; tres proves noves amb el flux congelat; l'enum, de dotze còpies a deu |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
