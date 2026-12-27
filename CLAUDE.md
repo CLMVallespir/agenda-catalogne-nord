@@ -49,6 +49,9 @@ webs de les entitats (RSS) ───────────────►     
   posa `estat = "rebutjat"` i la deixa on és; publicar tampoc no la suprimeix, hi
   posa `estat = "publicat"`. Per això la cua del curador filtra explícitament
   `estat === 'pendent'` en pintar.
+- **`credits-cartells.json`** (arrel) diu quins cartells es poden ensenyar i amb quin
+  crèdit (D-30). El web i el portal el llegeixen. No és estat: `eines/busca-credits.js`
+  el refà sencer a partir dels altres dos i de DATAtourisme.
 - El **Gmail d'arxiu** només rep correu reenviat pel Worker. Cap script no hi viu.
   És el registre permanent de cada tramesa original.
 
@@ -177,8 +180,8 @@ descriu la fila i no surt mai de la cua.
 **Dues marques opcionals, només a `events.json`** (D-23): `origen: "entitat"`
 (l'acte no ve de l'ADT66; es dedueix en publicar, de l'absència del tag a
 `nota_curador`) i `destacat: "si"` (el curador el vol a «La tria de la setmana»).
-Les escriu només `curador.html` (`ambMarquesDeTria()`) i les llegeix només
-`seleccio.js`. No són camps de l'esquema: quan no toquen **no hi són**, no van mai
+Les escriu només `curador.html` (`ambMarquesDeTria()`) i les llegeix
+`seleccio.js`; `origen`, també els crèdits dels cartells (D-30). No són camps de l'esquema: quan no toquen **no hi són**, no van mai
 a `pendents.json`, i ni el model ni el Worker ni l'Action no les coneixen.
 
 **Comarques:** Rosselló · Conflent · Vallespir · Capcir · Cerdanya
@@ -406,7 +409,13 @@ publicitària.
   l'Action. **El web demana les miniatures a 300 px** (`cartell-petit.js`, D-28)
   escrivint la mida dins l'adreça; `events.json` hi té sempre la del cartell
   sencer. Cap altra peça no hi puja els cartells de la cua. Un cartell que s'ha de
-  deixar d'ensenyar va a `cartells-retirats.js` (D-29).
+  deixar d'ensenyar va a `cartells-retirats.js` (D-29). **Un cartell que no és a
+  `credits-cartells.json` no surt** si l'acte no porta `origen: "entitat"`: hi va la
+  icona de la categoria (`credits-cartells.js`, D-30).
+- **DATAtourisme** — dona l'autor de les fotos de l'ADT66, sota Licence Ouverte 2.0
+  (`https://api.datatourisme.fr/v1/`, secret `DATATOURISME_API_KEY` de l'Action). El
+  seu `identifier` és el codi del tag `[ADT66 id: …]`. Només el crida
+  `eines/busca-credits.js`, amb un workflow propi: cada nit i a cada publicació.
 - **GitHub** — lectura i escriptura de `pendents.json` i `events.json` **sempre
   via l'API de continguts** (mai llegint de Pages, que serveix còpies de CDN
   endarrerides), i **sempre amb `fitxers-github.js`** (D-25): GET per obtenir
@@ -436,7 +445,8 @@ publicitària.
 
 Hi ha **dos** llocs on s'executa codi sol, i no es poden configurar al mateix
 lloc. (`proves.yml` no és cap tercer: només comprova el codi, sense cap secret,
-i no toca cap dada, D-24.)
+i no toca cap dada, D-24. `busca-credits.yml` tampoc: no crida cap model i només
+escriu `credits-cartells.json`, que es pot refer, D-30.)
 
 | | **El Worker** (Cloudflare) | **L'Action** (GitHub Actions) |
 |---|---|---|
@@ -456,7 +466,7 @@ i no toca cap dada, D-24.)
   text `CLOUDINARY_CLOUD_NAME`; i l'activador cron `*/10 13,14 * * 2` (Trigger
   Events → Cron Triggers). **Un Secret canviat no és viu fins que es desplega.**
 - **Secrets de l'Action** (GitHub → Settings → Secrets and variables →
-  Actions del repositori), i n'hi ha dos, de naturalesa ben diferent:
+  Actions del repositori), i n'hi ha tres:
     - `GITHUB_TOKEN` **no s'hi ha de posar**: és el token efímer que GitHub posa
       sol a cada run, amb `permissions: contents: write` declarat al `.yml`;
       neix i mor amb el run.
@@ -466,6 +476,8 @@ i no toca cap dada, D-24.)
       que compta —la despesa del mes— és de l'organització o del workspace, no
       de la clau. El pressupost de 300 crides de l'Action és un sostre de
       despesa (`PRESSUPOST_CRIDES_CLAUDE`).
+    - `DATATOURISME_API_KEY`, també a mà: només la fa servir `busca-credits.yml`
+      (D-30). Sense, aquell run surt en vermell i els crèdits es queden com eren.
     - **Si `ANTHROPIC_API_KEY` no hi és, no s'encua res i el run surt en
       vermell**, amb un ATENCIÓ al registre. Igual quan hi havia files a
       traduir i no se n'ha traduït cap (`traduccioEnVerd()`): la clau, el

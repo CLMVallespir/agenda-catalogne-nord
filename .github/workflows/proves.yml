@@ -9,8 +9,9 @@
 #   - NO ESCRIU RES I NO FA CAP CRIDA A FORA. El permís és només de lectura i
 #     no rep cap secret. No és cap tercer context d'execució (§7 bis de
 #     CLAUDE.md): no toca cap dada.
-#   - NO S'EXECUTA PER A LES DADES. Un commit que només toca `events.json` o
-#     `pendents.json` (el curador, el Worker, la sincronització) no l'engega.
+#   - NO S'EXECUTA PER A LES DADES. Un commit que només toca `events.json`,
+#     `pendents.json` o `credits-cartells.json` (el curador, el Worker, la
+#     sincronització, els crèdits) no l'engega.
 #   - NO BLOQUEJA RES. Una PR en vermell encara es pot fusionar, i un push a
 #     `main` surt al web igualment: avisa i prou.
 #
@@ -26,6 +27,7 @@ on:
     paths-ignore:
       - "events.json"
       - "pendents.json"
+      - "credits-cartells.json"
   # També a mà, des de la pestanya Actions.
   workflow_dispatch:
 
