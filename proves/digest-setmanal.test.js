@@ -189,6 +189,7 @@ test('enviament: respon a contacte@, porta la baixa i la clau només va a la cap
   await desperta();
 
   var enviat = estat.enviats[0];
+  assert.equal(enviat.cos.to[0].contactPixelTrackingConsent, false); // Brevo no compta qui l'obre (D-29)
   assert.equal(enviat.cos.replyTo.email, 'contacte@clm.cat');
   assert.equal(enviat.cos.headers['List-Unsubscribe'], '<mailto:contacte@clm.cat?subject=baixa>');
   assert.match(enviat.cos.htmlContent, /Per donar-te de baixa/);

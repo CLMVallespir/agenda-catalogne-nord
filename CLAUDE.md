@@ -404,7 +404,8 @@ publicitària.
   publica: mai no surt al web el cartell d'un tercer (D-07). Mai des de
   l'Action. **El web demana les miniatures a 300 px** (`cartell-petit.js`, D-28)
   escrivint la mida dins l'adreça; `events.json` hi té sempre la del cartell
-  sencer. Cap altra peça no hi puja els cartells de la cua.
+  sencer. Cap altra peça no hi puja els cartells de la cua. Un cartell que s'ha de
+  deixar d'ensenyar va a `cartells-retirats.js` (D-29).
 - **GitHub** — lectura i escriptura de `pendents.json` i `events.json` **sempre
   via l'API de continguts** (mai llegint de Pages, que serveix còpies de CDN
   endarrerides), i **sempre amb `fitxers-github.js`** (D-25): GET per obtenir
@@ -418,7 +419,8 @@ publicitària.
   acumulen surten en un sol commit per fitxer, i la pàgina recorda el SHA que
   torna cada PUT.
 - **Brevo** — un correu **transaccional per subscriptor** (mai campanya), amb línia
-  de baixa bilingüe a cada missatge. Llistes per comarca (IDs als Secrets).
+  de baixa bilingüe a cada missatge i sense comptar qui l'obre (D-29). Llistes per
+  comarca (IDs als Secrets).
 - **Typebot** — el formulari no és cap fitxer del repositori: s'edita al servei, i
   la seva especificació és `docs/pas-5-typebot-questionari.md`. Recull **una
   sola** `descripcio` més un senyal `idioma_descripcio` (`"ca"`/`"fr"`): posa el

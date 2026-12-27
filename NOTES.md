@@ -454,6 +454,18 @@ protocol de coordinació.
   comptar per més visites que tingui. Si la còpia no arriba, l'`<img>` torna a
   provar amb el cartell sencer.
 
+- **D-29 · 27 de desembre.** Un cartell es pot deixar d'ensenyar sense perdre
+  l'acte: el nom del fitxer va a `cartells-retirats.js` i la targeta hi posa la
+  icona de la categoria. `events.json` no canvia, perquè només l'escriu el
+  curador. Fins ara, d'un acte d'un sol dia ja publicat no es podia treure la
+  imatge des d'enlloc. El fitxer s'ha d'esborrar a part a Cloudinary, i al
+  portal hi ha una llista germana (`sense_imatge`, al repositori `clm-web`).
+  Amb la mateixa decisió: el digest demana a Brevo que no compti qui l'obre ni
+  qui hi clica (`contactPixelTrackingConsent: false` a cada destinatari; val
+  des que el Worker s'enganxa al tauler), les mencions legals diuen d'on venen
+  les informacions i com demanar una retirada, i les dades de prova ja no
+  porten noms de persones.
+
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
   res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.
