@@ -41,7 +41,7 @@ ha lloc on apuntar «ja enviat».
 
 No en cal cap. **El registre d'enviaments del mateix Brevo és l'apunt.** Cada
 correu surt etiquetat `digest-AAAA-MM-DD-comarca`, i abans d'enviar res el
-Worker es llegeix els enviaments d'avui (`GET /v3/smtp/emails`) i en fa un
+Worker es llegeix els enviaments d'avui (`GET /v3/smtp/statistics/events`) i en fa un
 conjunt de parelles «etiqueta + adreça». La guarda és **per persona i
 comarca**, no per dia: si l'execució mor a mig camí, la despertada següent
 continua per on era, sense repetir ningú, i no hi ha cap estat nou a mantenir.
@@ -170,7 +170,8 @@ Esperar dimarts a les tres de la tarda per saber si una cosa funciona no és
 manera de treballar. Per això el Worker té una **porta de prova**: el mateix
 endpoint del formulari, el mateix secret, amb `?digest=prova` a l'URL. Envia el
 digest de debò **només a l'adreça d'`ADRECA_ARXIU`** —la teva— i amb una etiqueta
-de prova que no toca ni consulta la guarda del digest real.
+de prova que no embruta la guarda del digest real. Abans llegeix el registre de
+Brevo com el digest de debò: si no es pot llegir, respon un error i no envia res.
 
 Des del PowerShell:
 
@@ -185,8 +186,11 @@ aquesta setmana. La resposta et diu la finestra de dates, quants actes hi ha
 entrat i quants correus han sortit:
 
 ```json
-{ "ok": true, "finestra": "2026-09-01 … 2026-09-08", "actes": 4, "enviats": 1, "comarques": ["Vallespir"] }
+{ "ok": true, "finestra": "2026-09-01 … 2026-09-08", "actes": 4, "enviats": 1, "comarques": ["Vallespir"], "provaAlRegistre": false }
 ```
+
+Torna-la a fer al cap d'uns minuts: `provaAlRegistre` ha de dir `true`. Vol dir
+que la guarda reconeix al registre el que ja s'ha enviat.
 
 ### La llista de comprovació
 

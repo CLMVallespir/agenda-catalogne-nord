@@ -757,6 +757,13 @@ dia, i això és el que fa possible el digest amb **50 subpeticions per
 execució**: cada despertada continua on va quedar l'anterior. Si el registre no
 es pot llegir, no s'envia res: millor un digest de menys que dos a tothom.
 
+**Un servei fals que diu que sí a tot no prova la crida.** *27 de desembre.* El
+digest demanava el registre a `GET /v3/smtp/emails` només amb dates, i Brevo hi
+respon 400: vol una adreça, un missatge o una plantilla. El Brevo fals de les
+proves ho acceptava i la porta `?digest=prova` se saltava la guarda, i per això
+cap digest de debò no havia sortit mai. Ara es llegeix de
+`/v3/smtp/statistics/events`, i la porta de prova passa per la mateixa guarda.
+
 **L'HTML de correu no és HTML web.** *Juliol.* Taules, estils en línia, cap
 tipografia externa (Georgia/Arial), i cada camp dinàmic per `escapaHtml`. Un
 correu transaccional no porta baixa automàtica: la línia de baixa i
