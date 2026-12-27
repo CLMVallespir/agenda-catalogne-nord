@@ -1,8 +1,8 @@
 # ---------------------------------------------------------------------------
 # ELS CRÈDITS DELS CARTELLS -> credits-cartells.json
 #
-# Executa `eines/busca-credits.js`, que mira quins cartells publicats es poden
-# ensenyar i amb quin crèdit, i ho escriu a `credits-cartells.json` (D-30). El
+# Executa `eines/busca-credits.js`, que mira quins cartells, publicats o pendents, es
+# poden ensenyar i amb quin crèdit, i ho escriu a `credits-cartells.json` (D-30). El
 # web i el portal viu.clm.cat el llegeixen.
 #
 #   - CAP CRIDA A CLAUDE. Una passada fa una crida a DATAtourisme per cada
@@ -23,6 +23,11 @@ on:
   push:
     branches: [main]
     paths: ["events.json"]
+  # Quan la sincronització acaba d'omplir la cua: el curador ha de saber quines
+  # fotos tenen crèdit abans de publicar (D-31).
+  workflow_run:
+    workflows: ["Sincronitza ADT66"]
+    types: [completed]
   # Cada nit, una hora abans que el portal llegeixi l'agenda (3.17 h UTC).
   schedule:
     - cron: "17 2 * * *"

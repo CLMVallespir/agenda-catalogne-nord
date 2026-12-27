@@ -476,10 +476,13 @@ test('publica: sense testimoni no fa res', async function () {
 var MINIATURA_ADT66 = 'http://cdt66.media.tourinsoft.eu/upload/ball.jpg?width=150&height=120';
 var ORIGINAL_ADT66 = 'http://cdt66.media.tourinsoft.eu/upload/ball.jpg';
 var COPIA = 'https://res.cloudinary.com/clm-agenda/image/upload/v1/ball.webp';
+// L'entrada de credits-cartells.json que deixa publicar el cartell de l'ADT66.
+var CREDIT_ADT66 = { cartell: 'ball', origen: 'datatourisme', credit: 'Vila de Prats', actualitzat: '2026-10-01' };
 
 test('publica: el cartell de l’ADT66 es copia sense la miniatura i la còpia va als dos fitxers', async function () {
   var fila = filaPendent({ imatge_url: MINIATURA_ADT66, nota_curador: '[ADT66 id: 42]' });
   var p = await preparaPagina([fila], []);
+  p.pag.ctx.CREDITS = [CREDIT_ADT66];
   p.diposit.cartells[ORIGINAL_ADT66] = COPIA;
   var fitxa = pagina.creaFitxaFalsa(pagina.campsEditables(fila));
 
@@ -493,6 +496,22 @@ test('publica: el cartell de l’ADT66 es copia sense la miniatura i la còpia v
   assert.equal(p.diposit.text('pendents.json'), textDe([filaPendent({
     imatge_url: COPIA, estat: 'publicat', nota_curador: '[ADT66 id: 42]'
   })]));
+  assert.equal(fitxa.retirat, true);
+});
+
+test('publica: un cartell de l’ADT66 sense crèdit no es copia, i l’acte es publica sense (D-31)', async function () {
+  var fila = filaPendent({ imatge_url: MINIATURA_ADT66, nota_curador: '[ADT66 id: 42]' });
+  var p = await preparaPagina([fila], []);
+  p.diposit.cartells[ORIGINAL_ADT66] = COPIA;
+  var fitxa = pagina.creaFitxaFalsa(pagina.campsEditables(fila));
+
+  await p.pag.ctx.publica(fitxa, fila);
+
+  assert.deepEqual(p.diposit.registre, [
+    'GET events.json', 'PUT events.json', 'GET pendents.json', 'PUT pendents.json'
+  ]);
+  assert.equal(p.diposit.dades('events.json')[0].imatge_url, '');
+  assert.equal(p.diposit.dades('pendents.json')[0].imatge_url, '');
   assert.equal(fitxa.retirat, true);
 });
 
@@ -552,6 +571,7 @@ test('cua d’escriptura: en un lot, el cartell que falla atura la seva publicac
   f.mig.imatge_url = MINIATURA_ADT66;
   f.despres.imatge_url = 'https://www.exemple.cat/cartell.jpg';
   var p = await preparaPagina([f.abans, f.mig, f.despres], []);
+  p.pag.ctx.CREDITS = [CREDIT_ADT66];
   p.diposit.cartells[ORIGINAL_ADT66] = COPIA;
   var fitxes = [f.abans, f.mig, f.despres].map(function (fila) {
     return pagina.creaFitxaFalsa(pagina.campsEditables(fila));
@@ -1150,7 +1170,9 @@ test('tria: la pestanya ensenya els actes puntuals amb cartell de les dues setma
   var cartell = 'https://res.cloudinary.com/clm-agenda/image/upload/x.webp';
   var d = dosPublicats();
   var aviat = filaEvent({ titol: 'Aviat', data_inici: '2026-10-20', data_fi: '2026-10-20', imatge_url: cartell });
-  var p = await preparaPagina([], [d.expo, d.puntual, aviat]);
+  aviat.origen = 'entitat';
+  var amagat = filaEvent({ titol: 'Amagat', data_inici: '2026-10-20', data_fi: '2026-10-20', imatge_url: cartell });
+  var p = await preparaPagina([], [d.expo, d.puntual, aviat, amagat]);
   await p.pag.ctx.carregaTria();
   assert.equal(p.pag.element('llista-tria').fills.length, 1);
   assert.equal(p.pag.element('missatge-tria').textContent,

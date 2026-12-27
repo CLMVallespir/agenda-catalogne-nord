@@ -50,7 +50,7 @@ webs de les entitats (RSS) ───────────────►     
   posa `estat = "publicat"`. Per això la cua del curador filtra explícitament
   `estat === 'pendent'` en pintar.
 - **`credits-cartells.json`** (arrel) diu quins cartells es poden ensenyar i amb quin
-  crèdit (D-30). El web i el portal el llegeixen. No és estat: `eines/busca-credits.js`
+  crèdit (D-30). El web, el portal i el curador el llegeixen. No és estat: `eines/busca-credits.js`
   el refà sencer a partir dels altres dos i de DATAtourisme.
 - El **Gmail d'arxiu** només rep correu reenviat pel Worker. Cap script no hi viu.
   És el registre permanent de cada tramesa original.
@@ -229,9 +229,14 @@ Regles de què depèn el codi:
   la publicada (`estat = "publicat"`, `nota_curador` intacta, els 18 camps).
   `events.json` no conserva `nota_curador`, on viu el tag `[ADT66 id: …]`: sense
   la fila, la passada següent no reconeixeria l'oferta publicada.
-- **Corregir o despublicar un acte que dura (D-16)** és la pestanya «Activitats
-  recurrents» del curador: escriu només `events.json` i deixa la fila `publicat`
+- **Corregir o despublicar un acte (D-16, D-32)** és la pestanya «Activitats
+  recurrents» del curador: hi surten els que duren, i la cerca hi troba qualsevol
+  altre publicat. Escriu només `events.json` i deixa la fila `publicat`
   de `pendents.json` com era, perquè l'ADT66 no el torni a oferir.
+- **Completar un acte publicat amb el que envia l'entitat (D-32)**: el botó «Completa…»
+  d'una fila de la cua sense tag de l'ADT66 posa el cartell i els camps plens a l'acte
+  d'`events.json` (mateix `id`, `origen: "entitat"` si porta cartell) i després
+  marca la fila `rebutjat`. És l'única via per donar cartell a un acte que ja és al web.
 - **La poda de l'Action (`podaCaducades()`) i la del curador (`podaEventsPassats()`, D-08)
   treuen les `pendent`, `rebutjat` i `publicat` que ja han passat**, amb l'única regla
   `esCaducada()` a `curador-cua.js` (el Worker en porta una còpia literal). Una fila sense
@@ -405,7 +410,8 @@ publicitària.
   diu quin va amb quin acte (D-13); ignora les imatges en línia. **En publicar, `curador.html` copia a
   Cloudinary el cartell que encara no hi és** (`copiaCartells()`; per a
   l'ADT66, l'original abans que la miniatura de 150 px) i, si no pot, no
-  publica: mai no surt al web el cartell d'un tercer (D-07). Mai des de
+  publica: mai no surt al web el cartell d'un tercer (D-07). **Un cartell que el web no
+  ensenyaria no es copia**, i l'acte es publica sense (D-31). Mai des de
   l'Action. **El web demana les miniatures a 300 px** (`cartell-petit.js`, D-28)
   escrivint la mida dins l'adreça; `events.json` hi té sempre la del cartell
   sencer. Cap altra peça no hi puja els cartells de la cua. Un cartell que s'ha de

@@ -25,6 +25,14 @@ var ENTRADES = [
 ];
 
 
+test('potSortirElCartell: la mateixa regla, també amb l\'adreça de la miniatura de l\'ADT66', function () {
+  var miniatura = 'https://cdt66.media.tourinsoft.eu/upload/museu_abc123.jpg?width=150&height=120';
+  assert.equal(credits.potSortirElCartell({ imatge_url: miniatura }, ENTRADES), true);
+  assert.equal(credits.potSortirElCartell({ imatge_url: miniatura }, []), false);
+  assert.equal(credits.potSortirElCartell({ imatge_url: ADRECA + 'x.webp', origen: 'entitat' }, []), true);
+  assert.equal(credits.potSortirElCartell({ imatge_url: '', origen: 'entitat' }, []), false);
+});
+
 test('aplicaCredits: amb crèdit, l\'acte el porta; d\'una entitat, surt tal com és', function () {
   var actes = [
     { titol: 'A', imatge_url: ADRECA + 'museu_abc123.webp' },

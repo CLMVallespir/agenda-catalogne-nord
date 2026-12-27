@@ -300,7 +300,8 @@ function creaFitxaFalsa(camps) {
 
 // Un repositori amb pendents.json i events.json en memòria, que respon com
 // l'API de continguts: GET torna contingut + sha; PUT demana el sha actual i
-// torna 409 si no coincideix. `fitxers` és { 'events.json': [...], ... }.
+// torna 409 si no coincideix. `fitxers` és { 'events.json': [...], ... };
+// `credits-cartells.json` hi és sempre, buit si la prova no el dona.
 //
 // Ganxos per provar les carreres i les fallades:
 //   alLlegir(nom, vegada)  — després de servir un GET; pot cridar canvia()
@@ -323,6 +324,7 @@ function creaDipositFals(fitxers) {
     estat[nom] = { text: JSON.stringify(dades, null, 2) + '\n', versio: versio };
   }
 
+  fitxers = Object.assign({ 'credits-cartells.json': [] }, fitxers);
   Object.keys(fitxers).forEach(function (nom) {
     desa(nom, fitxers[nom]);
     lectures[nom] = 0;
@@ -346,6 +348,13 @@ function creaDipositFals(fitxers) {
     // Un altre escriptor canvia el fitxer: el sha avança.
     canvia: function (nom, dades) {
       desa(nom, dades);
+    },
+    // El que la pàgina ha llegit en obrir-se no compta per a les proves.
+    comencaACeros: function () {
+      diposit.registre.length = 0;
+      Object.keys(lectures).forEach(function (nom) {
+        lectures[nom] = 0;
+      });
     }
   };
 
@@ -490,7 +499,7 @@ async function carregaCurador(diposit, opcions) {
   // La primera càrrega de la cua només fa promeses (el fetch és fals): un sol
   // torn del bucle d'esdeveniments les buida totes.
   await new Promise(function (resolt) { setImmediate(resolt); });
-  diposit.registre.length = 0;
+  diposit.comencaACeros();
 
   pagina.ctx = ctx;
   pagina.element = document.getElementById;

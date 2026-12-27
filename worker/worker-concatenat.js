@@ -7756,6 +7756,10 @@ function triaFilesDelCorreu(files, cua, lloc, avui) {
         'Corregeix l\'acte publicat (els que duren, a «Activitats recurrents») i ' +
         'rebutja aquesta fila. No la publiquis: seria un duplicat.');
       queden.push(files[i]);
+    } else if (portaElCartellDeLEntitat(files[i], cua) && !jaHiEs(files[i], queden)) {
+      afegeixNota(files[i], 'Aquest acte ja hi és, de l\'ADT66, i això porta el cartell de l\'entitat. ' +
+        'Si és publicat, completa\'l amb aquesta fila; si encara és a la cua, publica aquesta i rebutja l\'altra.');
+      queden.push(files[i]);
     } else if (jaHiEs(files[i], cua) || jaHiEs(files[i], queden)) {
       repetides++;
     } else {
@@ -7811,6 +7815,24 @@ function canvisDUnPublicat(fila, cua) {
     }
   }
   return '';
+}
+
+// ------------------------------------------------------------
+// Diu si la fila porta el cartell d'un acte que ja és a la cua, en qualsevol
+// estat, i que només ha vingut de l'ADT66. És la manera que té una entitat de
+// fer arribar el cartell d'un acte que ja tenim sense (D-32): si es llencés com
+// a repetida, no ho sabria ningú.
+// ------------------------------------------------------------
+function portaElCartellDeLEntitat(fila, cua) {
+  if (fila.imatge_url === '') {
+    return false;
+  }
+  var iguals = cua.filter(function (altra) {
+    return jaHiEs(fila, [altra]);
+  });
+  return iguals.length > 0 && iguals.every(function (altra) {
+    return String(altra.nota_curador || '').indexOf(MARCA_ADT66) !== -1;
+  });
 }
 
 // ------------------------------------------------------------

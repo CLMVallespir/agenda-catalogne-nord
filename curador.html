@@ -250,6 +250,20 @@
   .cartell.sense-cartell { display: flex; align-items: center; justify-content: center; }
   .cartell .icona { display: inline-flex; color: var(--placeholder-icona); }
   .cartell .icona svg { width: 56px; height: 56px; }
+  /* Un cartell que no sortirà al web: apagat, i el peu ho diu. */
+  .cartell.no-surt img { filter: grayscale(1); opacity: 0.55; }
+  .peu-cartell {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 0.3rem 0.45rem;
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
 
   .cos { flex: 1; min-width: 0; }
 
@@ -388,8 +402,8 @@
   </section>
 
   <main class="contingut">
-    <!-- Tres pestanyes: la cua (pendents.json), les activitats recurrents
-         (events.json, curador.js: carregaPublicats) i la tria de la setmana
+    <!-- Tres pestanyes: la cua (pendents.json), les activitats recurrents i la
+         cerca de publicats (events.json, curador.js: carregaPublicats) i la tria de la setmana
          (events.json, curador.js: carregaTria). -->
     <nav class="pestanyes" aria-label="Pestanyes">
       <button type="button" id="pestanya-cua" class="boto pestanya" aria-pressed="true">Cua</button>
@@ -404,7 +418,9 @@
     </section>
 
     <section id="seccio-publicats" hidden>
-      <p class="explica-publicats">Les expos i activitats recurrents, ja publicades: corregeix-les o despublica-les. Els canvis van directament al web.</p>
+      <p class="explica-publicats">Les expos i activitats recurrents, ja publicades. Per a qualsevol altre acte, cerca’l. Els canvis van directament al web.</p>
+      <label class="visualment-amagat" for="camp-cerca">Cerca un acte publicat</label>
+      <input type="search" id="camp-cerca" class="camp-testimoni" placeholder="Títol, poble o entitat, i Intro" autocomplete="off">
       <p id="missatge-publicats" class="missatge-estat"></p>
       <div id="llista-publicats"></div>
     </section>
@@ -420,6 +436,8 @@
 <script src="fitxers-github.js"></script>
 <script src="url-segura.js"></script>
 <script src="agenda-logica.js"></script>
+<script src="cartells-retirats.js"></script>
+<script src="credits-cartells.js"></script>
 <script src="seleccio.js"></script>
 <script src="curador-fitxa.js"></script>
 <script src="curador.js"></script>

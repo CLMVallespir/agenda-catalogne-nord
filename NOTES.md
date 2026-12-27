@@ -493,6 +493,44 @@ protocol de coordinació.
     creat o canviat després del 6 de novembre. Fins que es posi al dia, el flux
     continua sent el d'ara i els actes nous surten amb la icona.
 
+- **D-31 · 27 de desembre.** Un cartell que el web no ensenyaria tampoc no es copia.
+  D-30 l'amagava, però en publicar l'acte `copiaCartells()` el pujava igualment al
+  Cloudinary de l'agenda i `events.json`, que és públic, en deia l'adreça: una còpia
+  sense permís, encara que ningú no la veiés al web. Ara l'acte es publica sense
+  cartell. La regla és la mateixa per a tothom, `potSortirElCartell()` a
+  `credits-cartells.js`.
+  - **La cua ho diu a cada foto**: «Surt al web» amb el crèdit o «és de l'entitat», o
+    «No surt al web», i llavors en gris. `busca-credits.js` busca també el crèdit de
+    les files pendents, perquè el curador ho sàpiga abans de publicar.
+  - **Sense testimoni, una foto que no pot sortir no es carrega**: `curador.html` és
+    una pàgina pública.
+  - **El que es perd**: d'un acte publicat sense cartell, la foto ja no torna sola si
+    DATAtourisme en dona l'autor més tard. Amb l'ADT66 aturat al 6 de novembre no en
+    sortiria cap; si s'hi torna a posar, caldrà mirar-ho.
+  - **El que queda**: les còpies fetes abans continuen a Cloudinary. S'han d'esborrar
+    a part.
+  - La pestanya de la tria comptava cartells que el web amaga des de D-30. Ja no.
+
+- **D-32 · 27 de desembre.** Un organitzador pot donar el cartell d'un acte que ja
+  tenim de l'ADT66. Fins ara topava amb tres portes tancades: el Worker llençava el
+  correu com a repetit si el títol coincidia; el curador no podia tocar un acte
+  publicat d'un sol dia (D-16); i D-30 hauria amagat el cartell igualment, perquè
+  l'acte porta el tag de l'ADT66. Dels 1 573 actes publicats des del juny, 1 377
+  venen de l'ADT66, i de quatre de cada cinc dels que hi ha ara al web no se'n sap
+  l'organitzador.
+  - **Worker** (`portaElCartellDeLEntitat()`): una fila repetida amb cartell entra si
+    l'acte només el teníem de l'ADT66. La segona vegada ja és repetida. Val des que
+    s'enganxa al tauler.
+  - **Curador**: a la fila d'una entitat, un botó «Completa «…»» per a cada acte
+    publicat que s'hi assembla (`publicatsSemblants()`: els mateixos dies i el mateix
+    poble, o dues paraules del títol; quatre com a màxim). L'acte guarda l'`id`, agafa
+    els camps plens i porta `origen: "entitat"` només si la fila porta cartell: si no,
+    una foto de l'ADT66 passaria per seva. Si el títol canvia, D-17 ja no hi avisa: a
+    partir d'aquí mana l'organitzador.
+  - **D-16 es reobre en un punt**: deia que un acte d'un sol dia no calia corregir-lo.
+    Cal quan qui l'organitza ho demana, i ara la pestanya té una cerca que troba
+    qualsevol publicat. Sense cercar, tot és com era.
+
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
   res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.

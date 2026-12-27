@@ -467,6 +467,31 @@ function actesQueDuren(events) {
 }
 
 // ------------------------------------------------------------
+// Els actes d'events.json que la pestanya dels publicats ensenya: sense res
+// escrit a la cerca, els que duren; amb text, tots els que el porten al títol,
+// al municipi, al lloc o a l'associació, per ordre de data.
+// ------------------------------------------------------------
+function publicatsPerCorregir(events, cerca) {
+  var agulla = textPla(cerca);
+  if (agulla === '') {
+    return actesQueDuren(events);
+  }
+  return events.filter(function (acte) {
+    return textPla([acte.titol, acte.municipi, acte.lloc, acte.associacio].join(' ')).indexOf(agulla) !== -1;
+  }).sort(function (a, b) {
+    return a.data_inici.localeCompare(b.data_inici);
+  });
+}
+
+// ------------------------------------------------------------
+// Un text per comparar-lo: minúscules, sense accents ni signes.
+// ------------------------------------------------------------
+function textPla(text) {
+  return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// ------------------------------------------------------------
 // Diu què falla a les dates d'un acte corregit, o '' si són bones: totes
 // dues AAAA-MM-DD i la fi no abans de l'inici. Sense data d'inici, l'acte
 // no surt al web; sense data de fi, no caduca mai.
@@ -542,6 +567,87 @@ function treuPublicat(events, original) {
   var copia = events.slice();
   copia.splice(index, 1);
   return copia;
+}
+
+// ------------------------------------------------------------
+// COMPLETAR UN ACTE PUBLICAT AMB EL QUE ENVIA L'ENTITAT (D-32)
+//
+// L'ADT66 ens dona l'acte sense el cartell; l'entitat l'envia després per
+// correu, i a la cua n'entra una altra fila. Publicar-la faria un duplicat:
+// aquestes dues peces troben l'acte que ja hi és i hi posen el que ha enviat.
+// ------------------------------------------------------------
+
+// Quants actes publicats es proposen, com a màxim, a la fitxa d'una entitat.
+var MAX_SEMBLANTS = 4;
+
+// ------------------------------------------------------------
+// Els actes d'events.json que poden ser el mateix que el d'aquesta fila: els
+// dies es toquen i, a més, és al mateix municipi o comparteixen dues paraules
+// llargues del títol. D'un acte que dura, sempre cal alguna paraula: si no, una
+// exposició d'un any sortiria a cada fitxa del seu poble. Els que s'assemblen
+// més, primer.
+// ------------------------------------------------------------
+function publicatsSemblants(events, fila) {
+  var trobats = [];
+  events.forEach(function (acte) {
+    if (!esToquen(acte, fila)) {
+      return;
+    }
+    var paraules = paraulesEnComu(acte.titol, fila.titol);
+    var mateixPoble = textPla(acte.municipi) !== '' && textPla(acte.municipi) === textPla(fila.municipi);
+    if (paraules >= 2 || (mateixPoble && (paraules === 1 || !esActeQueDura(acte)))) {
+      trobats.push({ acte: acte, punts: paraules + (mateixPoble ? 1 : 0) });
+    }
+  });
+  trobats.sort(function (a, b) {
+    return b.punts - a.punts;
+  });
+  return trobats.slice(0, MAX_SEMBLANTS).map(function (trobat) {
+    return trobat.acte;
+  });
+}
+
+// ------------------------------------------------------------
+// Diu si dos actes tenen algun dia en comú. Sense data d'inici, no.
+// ------------------------------------------------------------
+function esToquen(a, b) {
+  if (!esData(a.data_inici) || !esData(b.data_inici)) {
+    return false;
+  }
+  return a.data_inici <= darrerDiaDeLActe(b) && b.data_inici <= darrerDiaDeLActe(a);
+}
+
+// ------------------------------------------------------------
+// Quantes paraules de quatre lletres o més comparteixen dos títols.
+// ------------------------------------------------------------
+function paraulesEnComu(titolA, titolB) {
+  var deB = textPla(titolB).split(' ');
+  return textPla(titolA).split(' ').filter(function (paraula, posicio, totes) {
+    return paraula.length >= 4 && totes.indexOf(paraula) === posicio && deB.indexOf(paraula) !== -1;
+  }).length;
+}
+
+// Els camps que l'entitat pot canviar d'un acte publicat. L'`id` no: és l'adreça
+// de l'acte i la clau amb què se sap d'on ve.
+var CAMPS_DE_L_ENTITAT = [
+  'titol', 'data_inici', 'data_fi', 'hora', 'lloc', 'municipi', 'comarca', 'categoria',
+  'descripcio_ca', 'descripcio_fr', 'associacio', 'imatge_url', 'font_url', 'periodicitat'
+];
+
+// ------------------------------------------------------------
+// L'acte publicat amb el que porta la fitxa de l'entitat; un camp buit no
+// esborra res. La marca «entitat» només s'hi posa si la fitxa porta cartell:
+// sense, el cartell continua sent el de l'ADT66 i ha de seguir la seva regla.
+// ------------------------------------------------------------
+function completaAmbLEntitat(publicat, editat) {
+  var complet = JSON.parse(JSON.stringify(publicat));
+  CAMPS_DE_L_ENTITAT.forEach(function (camp) {
+    if (editat[camp] !== '') {
+      complet[camp] = editat[camp];
+    }
+  });
+  var esDeLEntitat = editat.imatge_url !== '' || publicat.origen === 'entitat';
+  return ambMarquesDeTria(complet, esDeLEntitat, publicat.destacat === 'si');
 }
 
 // ------------------------------------------------------------
@@ -712,6 +818,9 @@ if (typeof module !== 'undefined' && module.exports) {
     JA_NO_ES_PUBLICAT: JA_NO_ES_PUBLICAT,
     esActeQueDura: esActeQueDura,
     actesQueDuren: actesQueDuren,
+    publicatsPerCorregir: publicatsPerCorregir,
+    publicatsSemblants: publicatsSemblants,
+    completaAmbLEntitat: completaAmbLEntitat,
     errorDeDates: errorDeDates,
     errorPerPublicar: errorPerPublicar,
     substitueixPublicat: substitueixPublicat,

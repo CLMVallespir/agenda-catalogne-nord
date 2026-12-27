@@ -45,12 +45,77 @@ test('el mòdul exporta exactament el que la pàgina veu com a globals', async f
   assert.deepEqual(Object.keys(cua).sort(), [
     'DIES_AVIS_FI', 'DIES_QUE_DUREN', 'JA_NO_ES_PUBLICAT', 'JA_NO_HI_ES', 'JA_PUBLICAT',
     'MESOS_ALLARGADA', 'TAG_ADT66', 'actesQueDuren', 'afegeixAPublicats', 'ambMarquesDeTria', 'avisDeFinal', 'combinaTransformacions',
-    'creaFilaPublicada', 'darrerDiaDeLActe', 'datesAllargades', 'diesFinsAlFinal', 'errorDeDates',
+    'completaAmbLEntitat', 'creaFilaPublicada', 'darrerDiaDeLActe', 'datesAllargades', 'diesFinsAlFinal', 'errorDeDates',
     'errorPerPublicar', 'esActeQueDura', 'esCaducada', 'esData', 'esDelNostreCloudinary', 'esRecurrentSenseDates',
     'filesPendents', 'idJaPublicat', 'marcaRebutjadaALaCua', 'missatgeDeLot',
-    'podaEventsPassats', 'substitueixPerPublicada', 'substitueixPublicat', 'sumaMesos', 'treuDeLaCua',
+    'podaEventsPassats', 'publicatsPerCorregir', 'publicatsSemblants', 'substitueixPerPublicada', 'substitueixPublicat', 'sumaMesos', 'treuDeLaCua',
     'treuPublicat', 'trobaIndex', 'variantsDeCartell', 'veDUnaEntitat'
   ]);
+});
+
+test('publicatsPerCorregir: sense cerca, els que duren; amb cerca, qualsevol acte, sense mirar accents', function () {
+  var events = [
+    filaEvent({ titol: 'Pessebre vivent', municipi: 'Illa', data_inici: '2026-12-20', data_fi: '2026-12-20' }),
+    filaEvent({ titol: 'Exposició', municipi: 'Ceret', data_inici: '2026-11-01', data_fi: '2026-12-31' }),
+    filaEvent({ titol: 'Aplec', municipi: 'Ceret', data_inici: '2026-10-30', data_fi: '2026-10-30' })
+  ];
+  function titols(cerca) {
+    return cua.publicatsPerCorregir(events, cerca).map(function (acte) { return acte.titol; });
+  }
+  assert.deepEqual(titols(''), ['Exposició']);
+  assert.deepEqual(titols('CERET'), ['Aplec', 'Exposició']);
+  assert.deepEqual(titols('exposicio'), ['Exposició']);
+  assert.deepEqual(titols('no hi és'), []);
+});
+
+test('publicatsSemblants: el mateix dia i el mateix poble, o dues paraules del títol', function () {
+  var fila = filaPendent({ titol: 'Rifla del Comitè de festes', municipi: 'Prada',
+    data_inici: '2026-12-29', data_fi: '2026-12-29' });
+  function troba(canvis) {
+    return cua.publicatsSemblants([filaEvent(Object.assign({ titol: 'Gran quina', municipi: 'Prada',
+      data_inici: '2026-12-29', data_fi: '2026-12-29' }, canvis))], fila).length;
+  }
+  assert.equal(troba({}), 1);
+  assert.equal(troba({ data_inici: '2026-12-30', data_fi: '2026-12-30' }), 0);
+  assert.equal(troba({ municipi: 'Ceret' }), 0);
+  assert.equal(troba({ municipi: 'Prades', titol: 'Rifla de festes' }), 1);
+  // Una exposició d'un any al mateix poble no hi surt, si el títol no s'assembla.
+  assert.equal(troba({ data_inici: '2026-02-01', data_fi: '2027-01-31' }), 0);
+  assert.equal(troba({ data_inici: '' }), 0);
+});
+
+test('publicatsSemblants: com a màxim quatre, i primer el que s’assembla més', function () {
+  var events = ['Mercat', 'Concert', 'Ball', 'Taller', 'Rifla solidària'].map(function (titol) {
+    return filaEvent({ titol: titol });
+  });
+  var trobats = cua.publicatsSemblants(events, filaPendent({ titol: 'La rifla solidària' }));
+  assert.equal(trobats.length, 4);
+  assert.equal(trobats[0].titol, 'Rifla solidària');
+});
+
+test('completaAmbLEntitat: agafa el que hi ha ple, i no toca l’id ni el que ve buit', function () {
+  var publicat = filaEvent({ imatge_url: '', associacio: '', estat: 'publicat' });
+  publicat.destacat = 'si';
+  var complet = cua.completaAmbLEntitat(publicat, filaPendent({
+    id: 'un-altre-id', titol: 'Ball del Foment', associacio: 'Foment', lloc: '', imatge_url: 'https://exemple.cat/a.jpg'
+  }));
+  assert.equal(complet.id, publicat.id);
+  assert.equal(complet.titol, 'Ball del Foment');
+  assert.equal(complet.associacio, 'Foment');
+  assert.equal(complet.lloc, publicat.lloc);
+  assert.equal(complet.estat, 'publicat');
+  assert.equal(complet.origen, 'entitat');
+  assert.equal(complet.destacat, 'si');
+  assert.equal('nota_curador' in complet, false);
+  assert.equal(publicat.associacio, '');
+});
+
+test('completaAmbLEntitat: sense cartell de l’entitat, el de l’ADT66 no passa a ser seu', function () {
+  var publicat = filaEvent({ imatge_url: 'https://res.cloudinary.com/clm-agenda/image/upload/v1/adt66.webp' });
+  var complet = cua.completaAmbLEntitat(publicat, filaPendent({ hora: '18:00', imatge_url: '' }));
+  assert.equal(complet.hora, '18:00');
+  assert.equal(complet.imatge_url, publicat.imatge_url);
+  assert.equal('origen' in complet, false);
 });
 
 test('errorPerPublicar: dates que existeixen, hora HH:MM o buida, i cap acte passat', function () {

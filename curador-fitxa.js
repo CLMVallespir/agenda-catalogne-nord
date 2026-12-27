@@ -54,13 +54,14 @@ var ICONA_SENSE_CARTELL = '<svg viewBox="0 0 24 24" focusable="false"><rect x="4
 //   botons        [{ text, classe, enClicar }], en ordre. `enClicar` rep la fitxa
 //   ambId         si ensenya l'identificador que tindrà en publicar
 //   ambDestaca    si porta la casella «Destaca a la tria de la setmana»
+//   peuCartell    què se'n diu, del cartell (creaCartell()); null si res
 //
 // Cada canvi que hi fa el curador la marca com a editada. Torna l'<article>.
 // ------------------------------------------------------------
 function creaFitxaDActe(acte, opcions) {
   var fitxa = document.createElement('article');
   fitxa.className = 'fitxa';
-  fitxa.appendChild(creaCartell(acte));
+  fitxa.appendChild(creaCartell(acte, opcions.peuCartell));
 
   var cos = document.createElement('div');
   cos.className = 'cos';
@@ -194,12 +195,19 @@ function creaAvisDeFitxa(text) {
 // sencera, o el quadre de reserva amb la icona quan no n'hi ha.
 // Una adreça que no és http(s) (url-segura.js) no fa cap enllaç:
 // surt el quadre de reserva, com si no n'hi hagués.
+//
+// `peu` és { text, surt, esVeu }, o null: el text de sota la imatge, si el
+// cartell sortirà al web (si no, es pinta apagat) i si aquí es pot carregar.
 // ------------------------------------------------------------
-function creaCartell(esdeveniment) {
+function creaCartell(esdeveniment, peu) {
   var marc = document.createElement('div');
   marc.className = 'cartell';
+  if (peu) {
+    marc.classList.toggle('no-surt', !peu.surt);
+    marc.appendChild(creaPeuDeCartell(peu.text));
+  }
 
-  if (!esUrlSegura(esdeveniment.imatge_url)) {
+  if (!esUrlSegura(esdeveniment.imatge_url) || (peu && !peu.esVeu)) {
     marc.classList.add('sense-cartell');
     var icona = document.createElement('span');
     icona.className = 'icona';
@@ -232,6 +240,16 @@ function creaCartell(esdeveniment) {
   enllac.appendChild(imatge);
   marc.appendChild(enllac);
   return marc;
+}
+
+// ------------------------------------------------------------
+// El text de sota el cartell.
+// ------------------------------------------------------------
+function creaPeuDeCartell(text) {
+  var peu = document.createElement('span');
+  peu.className = 'peu-cartell';
+  peu.textContent = text;
+  return peu;
 }
 
 // ------------------------------------------------------------
