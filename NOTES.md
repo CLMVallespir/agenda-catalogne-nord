@@ -515,9 +515,9 @@ protocol de coordinació.
   tenim de l'ADT66. Fins ara topava amb tres portes tancades: el Worker llençava el
   correu com a repetit si el títol coincidia; el curador no podia tocar un acte
   publicat d'un sol dia (D-16); i D-30 hauria amagat el cartell igualment, perquè
-  l'acte porta el tag de l'ADT66. Des del juny, 1 377 dels actes publicats venen de
-  l'ADT66 i 56 d'una entitat, i de quatre de cada cinc dels que hi ha al web no se'n
-  sap l'organitzador.
+  l'acte porta el tag de l'ADT66. Dels 1 573 actes publicats des del juny, 1 377
+  venen de l'ADT66, i de quatre de cada cinc dels que hi ha ara al web no se'n sap
+  l'organitzador.
   - **Worker** (`portaElCartellDeLEntitat()`): una fila repetida amb cartell entra si
     l'acte només el teníem de l'ADT66. La segona vegada ja és repetida. Val des que
     s'enganxa al tauler.
