@@ -1,5 +1,25 @@
 [
   {
+    "id": "2026-12-30-acte-de-lliurament",
+    "titol": "Acte de lliurament del IX Premi Llengua Nacional",
+    "data_inici": "2026-12-30",
+    "data_fi": "2026-12-30",
+    "hora": "18:00",
+    "lloc": "Casa de la Catalanitat",
+    "municipi": "Perpinyà",
+    "comarca": "Rosselló",
+    "categoria": "Vida associativa",
+    "descripcio_ca": "Llengua Nacional lliurarà el IX Premi del Jurat a Aire Nou, en reconeixement a la seva tasca constant a favor de la llengua i la cultura catalanes. El premi valora la feina d'entitats, col·lectius i persones que actuen com a motor cultural i lingüístic. L'acte també inclourà el Premi del Públic, que recau en Correllengua Agermanat, i comptarà amb l'actuació del cantautor Pere Figueres.",
+    "descripcio_fr": "Llengua Nacional remettra le IXe Prix du Jury à Aire Nou, en reconnaissance de son engagement constant en faveur de la langue et de la culture catalanes. Ce prix met en valeur le travail des associations, collectifs et personnes qui sont moteurs culturels et linguistiques. La cérémonie comprendra également le Prix du Public, attribué à Correllengua Agermanat, et sera animée par une prestation du chanteur Pere Figueres.",
+    "associacio": "Llengua Nacional",
+    "imatge_url": "https://www.airenou.cat/images/2026/IX_PREMI_LLENGUA_NACIONAL.jpg",
+    "font_url": "https://www.airenou.cat/?view=article&id=1402:ix-premi-nacional&catid=25",
+    "estat": "pendent",
+    "data_entrada": "2026-12-27T19:02:53.950Z",
+    "periodicitat": "",
+    "nota_curador": "Llegit per un model del web de Aire Nou de Baó («IX PREMI NACIONAL»). Comprova-ho abans de publicar."
+  },
+  {
     "id": "2026-12-27-marche-aux-truffes",
     "titol": "Mercat de les trufes",
     "data_inici": "2026-12-27",
