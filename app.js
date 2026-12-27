@@ -76,6 +76,9 @@ var estatFiltres = filtresBuits();
 // Tots els esdeveniments carregats (ja ordenats).
 var esdeveniments = [];
 
+// Els crèdits dels cartells de l'última càrrega bona (credits-cartells.js).
+var creditsCartells = [];
+
 // Com ha anat la càrrega: 'carregant', 'fallada' o 'feta'. Sense això, una
 // càrrega fallida i una agenda buida es pintarien igual.
 var estatCarrega = 'carregant';
@@ -111,15 +114,10 @@ function carregaEsdeveniments() {
     estatCarrega = 'carregant';
     mostraMissatgeDeCarrega();
   }
-  fetch(fitxerDeDades(), { cache: 'no-cache' })
-    .then(function (resposta) {
-      if (!resposta.ok) {
-        throw new Error('HTTP ' + resposta.status);
-      }
-      return resposta.json();
-    })
-    .then(function (dades) {
-      esdeveniments = preparaEsdeveniments(treuCartellsRetirats(dades, CARTELLS_RETIRATS));
+  Promise.all([demanaJson(fitxerDeDades()), carregaCredits()])
+    .then(function (respostes) {
+      var actes = treuCartellsRetirats(respostes[0], CARTELLS_RETIRATS);
+      esdeveniments = preparaEsdeveniments(aplicaCredits(actes, creditsCartells));
       estatCarrega = 'feta';
       diaDeLaCarrega = textDeData(avuiAMitjanit());
       pintaTot();
@@ -139,6 +137,26 @@ function carregaEsdeveniments() {
       amagaRecompte();
       mostraMissatgeDeCarrega();
     });
+}
+
+// Demana un fitxer JSON d'aquest mateix lloc. Una resposta d'error és un error.
+function demanaJson(fitxer) {
+  return fetch(fitxer, { cache: 'no-cache' }).then(function (resposta) {
+    if (!resposta.ok) {
+      throw new Error('HTTP ' + resposta.status);
+    }
+    return resposta.json();
+  });
+}
+
+// Posa els crèdits dels cartells al dia. Si no arriben, l'agenda surt igualment,
+// amb els crèdits de la càrrega d'abans (cap, si és la primera).
+function carregaCredits() {
+  return demanaJson('credits-cartells.json').then(function (credits) {
+    creditsCartells = credits;
+  }).catch(function (error) {
+    console.error('Error carregant els crèdits dels cartells:', error);
+  });
 }
 
 // El missatge de mentre no hi ha dades: carregant, o la càrrega ha fallat.
@@ -1003,6 +1021,9 @@ function creaFilaRecurrent(e) {
   titol.textContent = e.titol;
   resum.appendChild(titol);
   resum.appendChild(creaMetaCompacta(e));
+  if (e.credit_cartell) {
+    resum.appendChild(creaCredit(e));
+  }
   plec.appendChild(resum);
 
   var detalls = creaDetalls(e);
@@ -1161,6 +1182,14 @@ function creaCartell(e) {
   return marc;
 }
 
+// La línia amb l'autor de la foto, al costat de la miniatura (D-30).
+function creaCredit(e) {
+  var credit = document.createElement('p');
+  credit.className = 'credit-cartell';
+  credit.textContent = textDelCredit(e);
+  return credit;
+}
+
 // Crea el botó-miniatura del cartell; en pitjar-lo obre el visor a mida grossa.
 function creaBotoCartell(e) {
   var boto = document.createElement('button');
@@ -1175,7 +1204,7 @@ function creaBotoCartell(e) {
   boto.appendChild(imatge);
 
   boto.addEventListener('click', function () {
-    obreVisor(e.imatge_url, e.titol, boto);
+    obreVisor(e, boto);
   });
 
   return boto;
@@ -1229,6 +1258,9 @@ function creaCos(e, ambDataCompleta) {
   }
 
   cos.appendChild(creaMeta(e));
+  if (e.credit_cartell) {
+    cos.appendChild(creaCredit(e));
+  }
 
   var detalls = creaDetalls(e);
   if (detalls) {
@@ -1428,8 +1460,8 @@ function configuraTema() {
 // El botó-cartell que ha obert el visor, per tornar-li el focus al tancar.
 var cartellObridor = null;
 
-// Obre el visor amb el cartell sencer d'un esdeveniment.
-function obreVisor(urlImatge, titol, obridor) {
+// Obre el visor amb el cartell sencer d'un esdeveniment, i el crèdit si en té.
+function obreVisor(e, obridor) {
   var visor = document.getElementById('visor-cartell');
   if (!visor) {
     return;
@@ -1437,10 +1469,12 @@ function obreVisor(urlImatge, titol, obridor) {
   cartellObridor = obridor;
 
   var imatge = document.getElementById('visor-imatge');
-  imatge.src = urlImatge;
-  imatge.alt = 'Cartell: ' + titol;
+  imatge.src = e.imatge_url;
+  imatge.alt = 'Cartell: ' + e.titol;
 
-  document.getElementById('visor-titol').textContent = titol;
+  document.getElementById('visor-titol').textContent = e.titol;
+  document.getElementById('visor-credit').textContent = textDelCredit(e);
+  document.getElementById('visor-font').textContent = textDeLaFont(e);
 
   visor.hidden = false;
   document.body.classList.add('visor-obert');

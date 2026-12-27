@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# ELS CRÈDITS DELS CARTELLS -> credits-cartells.json
+#
+# Executa `eines/busca-credits.js`, que mira quins cartells publicats es poden
+# ensenyar i amb quin crèdit, i ho escriu a `credits-cartells.json` (D-30). El
+# web i el portal viu.clm.cat el llegeixen.
+#
+#   - CAP CRIDA A CLAUDE. Una passada fa una crida a DATAtourisme per cada
+#     cinquanta actes de l'ADT66 (el límit de l'API és de 1 000 per hora) i dura
+#     uns segons.
+#   - EL SECRET `DATATOURISME_API_KEY` viu als Secrets d'Actions d'aquest
+#     repositori. Sense, el run surt en vermell i no s'escriu res.
+#   - NOMÉS ESCRIU `credits-cartells.json`, per l'API de continguts i només si ha
+#     canviat. `events.json` i `pendents.json` només es llegeixen.
+#   - SI FALLA, el web continua amb el fitxer d'abans. Un acte de l'ADT66 acabat
+#     de publicar surt amb la icona de la categoria fins a la passada següent.
+# ---------------------------------------------------------------------------
+
+name: Crèdits dels cartells
+
+on:
+  # Cada publicació del curador.
+  push:
+    branches: [main]
+    paths: ["events.json"]
+  # Cada nit, una hora abans que el portal llegeixi l'agenda (3.17 h UTC).
+  schedule:
+    - cron: "17 2 * * *"
+  # A mà, des de la pestanya Actions.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Un curador que publica deu actes seguits no engega deu passades: n'hi ha una en
+# marxa i, com a molt, una que espera i que ja ho veurà tot.
+concurrency:
+  group: busca-credits
+  cancel-in-progress: false
+
+jobs:
+  credits:
+    name: Refà els crèdits
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Recull el repositori
+        # Fixat a un commit, com a sincronitza-adt66.yml.
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # La branca, i no el commit del push: una passada que ha esperat ha de
+          # veure les publicacions d'ara.
+          ref: main
+          persist-credentials: false
+
+      - name: Prepara Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "20"
+
+      - name: Refà els crèdits
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
+        run: node eines/busca-credits.js

@@ -866,7 +866,7 @@ test('franja: amb tres o menys no hi ha botó, i un filtre la torna a plegar', a
 
 test('franja: cada fila porta una miniatura que obre el cartell; sense cartell, la icona', async function () {
   var p = await paginaAmb([
-    acte({ titol: 'Amb cartell', data_inici: '2026-05-01', data_fi: '2026-07-01', imatge_url: 'https://res.cloudinary.com/clm-agenda/image/upload/a.webp' }),
+    acte({ titol: 'Amb cartell', data_inici: '2026-05-01', data_fi: '2026-07-01', origen: 'entitat', imatge_url: 'https://res.cloudinary.com/clm-agenda/image/upload/a.webp' }),
     acte({ titol: 'Sense cartell', data_inici: '2026-05-01', data_fi: '2026-07-02', categoria: 'Exposició' })
   ]);
   var minis = pagina.cerca(p, 'llista-llarga-durada', 'div', 'mini-cartell');
@@ -877,7 +877,71 @@ test('franja: cada fila porta una miniatura que obre el cartell; sense cartell, 
   boto.dispara('click');
   assert.equal(p.element('visor-cartell').hidden, false);
   assert.equal(p.element('visor-imatge').src, 'https://res.cloudinary.com/clm-agenda/image/upload/a.webp');
+  assert.equal(p.element('visor-credit').textContent, '');
   assert.equal(minis[1].classList.contains('sense-imatge'), true);
+});
+
+
+// --- Els crèdits dels cartells (D-30) ---------------------------------------
+
+var ADRECA_CARTELL = 'https://res.cloudinary.com/clm-agenda/image/upload/v1/';
+
+// Tres actes de llista i un de franja: amb crèdit, sense, d'una entitat, i el
+// de la franja amb crèdit.
+var ACTES_CREDITS = [
+  acte({ titol: 'Amb crèdit', data_inici: '2026-06-02', data_fi: '2026-06-02', imatge_url: ADRECA_CARTELL + 'musee_abc123.webp' }),
+  acte({ titol: 'Sense crèdit', data_inici: '2026-06-03', data_fi: '2026-06-03', comarca: 'Conflent', imatge_url: ADRECA_CARTELL + 'desconegut_abc123.webp' }),
+  acte({ titol: 'D’una entitat', data_inici: '2026-06-04', data_fi: '2026-06-04', comarca: 'Capcir', imatge_url: ADRECA_CARTELL + 'entitat_abc123.webp' }),
+  acte({ titol: 'Exposició amb crèdit', data_inici: '2026-05-01', data_fi: '2026-07-01', imatge_url: ADRECA_CARTELL + 'musee_abc123.webp' })
+];
+var CREDITS = [
+  { cartell: 'entitat_abc123', origen: 'entitat', credit: '', actualitzat: '' },
+  { cartell: 'musee_abc123', origen: 'datatourisme', credit: 'Vila de Prova', actualitzat: '2026-09-17' }
+];
+
+// El text de cada línia de crèdit pintada en un contenidor.
+function creditsPintats(p, id, etiqueta) {
+  return pagina.cerca(p, id, etiqueta, 'credit-cartell').map(function (element) {
+    return element.textContent;
+  });
+}
+
+test('crèdits: la foto amb autor surt amb el crèdit; la que no en té, amb la icona (D-30)', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_CREDITS, credits: CREDITS });
+  assert.deepEqual(pagina.titolsPintats(p, 'llista-esdeveniments'), ['Amb crèdit', 'Sense crèdit', 'D’una entitat']);
+  var marcs = pagina.cerca(p, 'llista-esdeveniments', 'div', 'imatge-esdeveniment');
+  assert.deepEqual(pla(marcs.map(function (marc) {
+    return marc.classList.contains('sense-imatge');
+  })), [false, true, false]);
+  assert.deepEqual(pla(creditsPintats(p, 'llista-esdeveniments', 'p')), ['Foto · Photo © Vila de Prova']);
+  assert.deepEqual(pla(creditsPintats(p, 'llista-llarga-durada', 'p')), ['Foto · Photo © Vila de Prova']);
+});
+
+test('crèdits: el visor diu l\'autor, la font, la llicència i la data (D-30)', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_CREDITS, credits: CREDITS });
+  var botons = pagina.cerca(p, 'llista-esdeveniments', 'button', 'obre-cartell');
+  botons[0].dispara('click');
+  assert.equal(p.element('visor-credit').textContent, 'Foto · Photo © Vila de Prova');
+  assert.equal(p.element('visor-font').textContent,
+    'Font · Source : Pyrénées-Orientales Tourisme, DATAtourisme (Licence Ouverte 2.0), 17/09/2026');
+  botons[1].dispara('click');
+  assert.equal(p.element('visor-credit').textContent, '');
+  assert.equal(p.element('visor-font').textContent, '');
+});
+
+test('crèdits: la tria té els mateixos actes, amb la icona al que no en té (D-30)', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_CREDITS, credits: CREDITS });
+  assert.equal(pagina.cerca(p, 'llista-seleccio', 'a', 'targeta-seleccio').length, 3);
+  assert.equal(pagina.cerca(p, 'llista-seleccio', 'img', 'cartell-seleccio').length, 2);
+  assert.equal(pagina.cerca(p, 'llista-seleccio', 'span', 'icona-categoria').length, 1);
+  assert.deepEqual(pla(creditsPintats(p, 'llista-seleccio', 'span')), ['© Vila de Prova']);
+});
+
+test('crèdits: si el fitxer no arriba, l\'agenda surt sense cap foto que en depengui (D-30)', async function () {
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: ACTES_CREDITS, fallaCredits: true });
+  assert.equal(pagina.titolsPintats(p, 'llista-esdeveniments').length, 3);
+  assert.equal(pagina.cerca(p, 'llista-esdeveniments', 'button', 'obre-cartell').length, 0);
+  assert.match(p.errors[0], /crèdits/);
 });
 
 

@@ -763,6 +763,18 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 .icona-categoria { display: inline-flex; color: var(--placeholder-icona); }
 .icona-categoria svg { width: 44px; height: 44px; }
 
+/* L'autor de la foto (D-30). */
+.credit-cartell {
+  margin: 0 0 0.4rem;
+  font-family: var(--tipo-ui);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: var(--tinta-suau);
+  overflow-wrap: anywhere;
+}
+.fila-recurrent .credit-cartell { margin: 0.05rem 0 0; }
+.targeta-seleccio .credit-cartell { margin: 0 0 0.15rem; }
+
 /* Cos de la targeta. */
 .cos-esdeveniment { flex: 1; min-width: 0; padding: 0.85rem 0.95rem 0.85rem 0; }
 
@@ -1092,6 +1104,17 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
   color: #f2efe9;
 }
 
+.visor-credit {
+  margin: 0;
+  max-width: 34rem;
+  text-align: center;
+  font-family: var(--tipo-ui);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #cfc9c0;
+}
+.visor-credit:empty { display: none; }
+
 .visor-tanca {
   position: absolute;
   top: 0.7rem;
@@ -1241,6 +1264,8 @@ body.visor-obert { overflow: hidden; }
   background: var(--placeholder-fons);
   margin-bottom: 0.3rem;
 }
+/* Sense cartell, la icona de la categoria al mig del mateix requadre. */
+.cartell-seleccio.icona-categoria { display: flex; align-items: center; justify-content: center; }
 .data-seleccio { font-size: 0.75rem; font-weight: 600; color: var(--accent); }
 .data-seleccio-fr { font-family: var(--tipo-serif); font-style: italic; font-size: 0.72rem; color: var(--tinta-suau); }
 .nom-seleccio { font-family: var(--tipo-titol); font-weight: 700; font-size: 0.95rem; line-height: 1.25; }
