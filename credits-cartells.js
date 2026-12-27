@@ -24,8 +24,11 @@
 // Si el fitxer de crèdits no es pot llegir, només surten aquests últims: davant
 // del dubte, la icona.
 //
+// El curador fa servir la mateixa regla (potSortirElCartell()) per no copiar a
+// Cloudinary un cartell que el web no ensenyaria (D-31).
+//
 //   navegador   <script src="credits-cartells.js"> després de
-//               cartells-retirats.js i abans de seleccio.js i app.js
+//               cartells-retirats.js i abans de seleccio.js, app.js i curador.js
 //   Node        require('./credits-cartells.js'), per `module.exports` del final
 //
 // Proves: proves/cartells-amb-credit.test.js.
@@ -77,6 +80,14 @@ function acteAmbCredit(acte, entrada) {
   });
 }
 
+// Diu si el web ensenyaria el cartell d'aquest acte. Sense cartell, no.
+function potSortirElCartell(acte, credits) {
+  if (!acte.imatge_url) {
+    return false;
+  }
+  return aplicaCredits([acte], credits)[0].imatge_url !== '';
+}
+
 // L'autor de la foto, per posar al costat de la miniatura; '' si no cal.
 function textDelCredit(acte) {
   if (!acte.credit_cartell) {
@@ -104,6 +115,7 @@ function textDeLaFont(acte) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     aplicaCredits: aplicaCredits,
+    potSortirElCartell: potSortirElCartell,
     textDelCredit: textDelCredit,
     textDeLaFont: textDeLaFont
   };

@@ -570,6 +570,48 @@ test('correu: un acte publicat repetit tal qual no entra', async function (t) {
   assert.equal(registre.escriptures.length, 0);
 });
 
+test('correu: el cartell d\'un acte que només tenim de l\'ADT66 entra', async function (t) {
+  var data = dataDaquiA(8);
+  var adt66 = {
+    id: data + '-mercat-de-nadal', titol: 'Mercat de Nadal', municipi: 'Ceret',
+    hora: '18:00', lloc: 'Sala', data_fi: data, estat: 'publicat', nota_curador: '[ADT66 id: FMALAR066V50000A]'
+  };
+  var resposta = esdeveniments([
+    { cartell: '1', acte: acte({ titol: 'Mercat de Nadal', data_inici: data, data_fi: data }) }
+  ]);
+  var ambCartell = correuAmbAdjunts('El nostre cartell', 'Us l\'enviem.', [{ nom: 'cartell.png', tipus: 'image/png' }]);
+  var registre = simulaServeis(t, { cua: [adt66], extraccio: resposta });
+  var worker = await carregaWorker();
+
+  await worker.email(ambCartell, entorn(), {});
+
+  var dades = registre.escriptures[0].dades;
+  assert.equal(dades.length, 2);
+  assert.match(dades[0].imatge_url, /res\.cloudinary\.com/);
+  assert.match(dades[0].nota_curador, /porta el cartell de l'entitat/);
+  assert.equal(dades[0].nota_curador.indexOf('[ADT66 id: '), -1);
+});
+
+test('correu: el cartell d\'una entitat que ja tenim per ella no torna a entrar', async function (t) {
+  var data = dataDaquiA(8);
+  var fila = {
+    id: data + '-mercat-de-nadal', titol: 'Mercat de Nadal', municipi: 'Ceret',
+    hora: '18:00', lloc: 'Sala', data_fi: data, estat: 'publicat', nota_curador: '[ADT66 id: FMALAR066V50000A]'
+  };
+  var registre = simulaServeis(t, {
+    cua: [fila, Object.assign({}, fila, { estat: 'rebutjat', nota_curador: '' })],
+    extraccio: esdeveniments([
+      { cartell: '1', acte: acte({ titol: 'Mercat de Nadal', data_inici: data, data_fi: data }) }
+    ])
+  });
+  var worker = await carregaWorker();
+
+  await worker.email(correuAmbAdjunts('El nostre cartell', 'Us l\'enviem.',
+    [{ nom: 'cartell.png', tipus: 'image/png' }]), entorn(), {});
+
+  assert.equal(registre.escriptures.length, 0);
+});
+
 test('correu: si tots els actes ja hi són, no escriu res', async function (t) {
   var registre = simulaServeis(t, {
     cua: [],

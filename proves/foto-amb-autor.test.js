@@ -70,6 +70,24 @@ test('creditDeLaFoto: el mateix fitxer, amb autor, encara que canviïn majúscul
   });
 });
 
+test('actesPerMirar: els publicats i les files pendents, i cap de decidida', function () {
+  var pendents = [
+    { id: 'p', estat: 'pendent', nota_curador: '[ADT66 id: FMALAR066V50000A]',
+      imatge_url: 'https://cdt66.media.tourinsoft.eu/upload/Musee-Puig-3.jpg?width=150&height=120' },
+    { id: 'r', estat: 'rebutjat', imatge_url: ADRECA + 'r.webp' },
+    { id: 'j', estat: 'publicat', imatge_url: ADRECA + 'j.webp' }
+  ];
+  var actes = busca.actesPerMirar([{ id: 'e', imatge_url: '' }], pendents);
+  assert.deepEqual(actes.map(function (acte) { return acte.id; }), ['e', 'p']);
+  assert.deepEqual(busca.reparteixCartells(actes, pendents).adt66,
+    [{ cartell: 'Musee-Puig-3', codis: ['FMALAR066V50000A'] }]);
+});
+
+test('creditDeLaFoto: també amb el nom de l\'ADT66, encara que acabi com un sufix de Cloudinary', function () {
+  assert.notEqual(busca.creditDeLaFoto('Musee-Puig-3', acteAmbFoto('Musee-Puig-3.jpg'), AVUI), null);
+  assert.notEqual(busca.creditDeLaFoto('fira_noel26', acteAmbFoto('fira_noel26.jpg'), AVUI), null);
+});
+
 test('creditDeLaFoto: res si és una altra foto, si no té autor o si els drets no ho deixen', function () {
   assert.equal(creditAmb('Una-altra.jpg'), null);
   assert.equal(creditAmb('Musee-Puig-3.jpg', { credits: [] }), null);

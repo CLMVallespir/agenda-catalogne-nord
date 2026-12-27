@@ -28,6 +28,7 @@ var GITHUB_REPO = 'agenda-catalogne-nord';
 var GITHUB_BRANCH = 'main';
 var FITXER_PENDENTS = 'pendents.json';
 var FITXER_EVENTS = 'events.json';
+var FITXER_CREDITS = 'credits-cartells.json';
 
 // El testimoni viu només aquí, en memòria, mentre la pestanya és oberta.
 var TESTIMONI = '';
@@ -35,6 +36,12 @@ var TESTIMONI = '';
 // La cua tal com s'ha llegit l'últim cop. Serveix per retrobar una fila
 // al fitxer fresc abans d'escriure-hi.
 var CUA = [];
+
+// Els actes publicats i els crèdits dels cartells, llegits amb la cua. Diuen a
+// cada fitxa si l'acte ja hi és i si el seu cartell pot sortir. Buits si no s'han
+// pogut llegir: aleshores cap cartell de l'ADT66 no es copia.
+var PUBLICATS = [];
+var CREDITS = [];
 
 // Les decisions (publicar, rebutjar) que esperen torn per desar-se, i si
 // la pàgina està escrivint ara mateix. Les escriptures van D'UNA EN UNA:
@@ -141,9 +148,38 @@ function mostraAvis(text, mena) {
 }
 
 // ------------------------------------------------------------
+// Diu si el web ensenya el cartell d'un acte: la regla dels crèdits
+// (credits-cartells.js) i la llista dels retirats (cartells-retirats.js).
+// ------------------------------------------------------------
+function surtElCartell(acte) {
+  return potSortirElCartell(acte, CREDITS) &&
+    CARTELLS_RETIRATS.indexOf(nomDeCartell(acte.imatge_url)) === -1;
+}
+
+// ------------------------------------------------------------
+// El peu del cartell d'una fitxa (creaCartell()), o null si no en porta. Un
+// cartell que no pot sortir només es carrega amb el testimoni posat: aquesta
+// pàgina és pública, i la foto és d'algú que no ens ha dit res.
+// ------------------------------------------------------------
+function peuDelCartell(acte) {
+  if (!acte.imatge_url) {
+    return null;
+  }
+  if (!surtElCartell(acte)) {
+    return { text: 'No surt al web: no se’n sap l’autor', surt: false, esVeu: potEscriure() };
+  }
+  var ambCredit = aplicaCredits([acte], CREDITS)[0];
+  if (ambCredit.credit_cartell) {
+    return { text: 'Surt al web: © ' + ambCredit.credit_cartell, surt: true, esVeu: true };
+  }
+  return { text: 'Surt al web: és de l’entitat', surt: true, esVeu: true };
+}
+
+// ------------------------------------------------------------
 // La fitxa d'una fila de la cua: «Publica», «Rebutja» i, en una recurrent sense
-// dates, «+3 mesos». Un acte que dura no surt mai a la tria: no se li ofereix
-// la casella de destacar.
+// dates, «+3 mesos». Si la fila ve d'una entitat i l'acte ja sembla publicat, un
+// botó per a cada acte que s'hi assembla (D-32). Un acte que dura no surt mai a
+// la tria: no se li ofereix la casella de destacar.
 // ------------------------------------------------------------
 function creaFitxa(esdeveniment) {
   var avisos = [];
@@ -157,13 +193,37 @@ function creaFitxa(esdeveniment) {
     botons.push(botoAllarga());
   }
 
+  var esDUnaEntitat = veDUnaEntitat(esdeveniment);
+  var semblants = [];
+  if (esDUnaEntitat) {
+    semblants = publicatsSemblants(PUBLICATS, esdeveniment);
+  }
+  if (semblants.length > 0) {
+    avisos.push('Potser ja és publicat. Si ho és, no el publiquis: completa’l amb aquesta fitxa.');
+  }
+  semblants.forEach(function (publicat) {
+    botons.push(botoCompleta(esdeveniment, publicat));
+  });
+
   return creaFitxaDActe(esdeveniment, {
     editable: potEscriure(),
     avisos: avisos,
     botons: botons,
     ambId: true,
-    ambDestaca: !esActeQueDura(esdeveniment)
+    ambDestaca: !esActeQueDura(esdeveniment),
+    peuCartell: peuDelCartell(ambMarquesDeTria(esdeveniment, esDUnaEntitat, false))
   });
+}
+
+// ------------------------------------------------------------
+// El botó que completa un acte ja publicat amb la fitxa d'una entitat.
+// ------------------------------------------------------------
+function botoCompleta(original, publicat) {
+  return {
+    text: 'Completa «' + publicat.titol + '»',
+    classe: 'boto-completa',
+    enClicar: function (fitxa) { return completaPublicat(fitxa, original, publicat); }
+  };
 }
 
 // ------------------------------------------------------------
@@ -276,6 +336,54 @@ async function rebutja(fitxa, original) {
     original: original,
     errorPendents: null
   }, 'Rebutjant…', 'En cua per rebutjar…');
+}
+
+// ------------------------------------------------------------
+// Completa un acte publicat amb el que ha enviat l'entitat (D-32): el cartell,
+// i cada camp que la fitxa porti ple. Primer events.json, amb el cartell ja
+// copiat; després la fila es marca «rebutjat», perquè l'acte és un altre i ja hi
+// és. Si falla la segona, la fila es queda a la cua i es pot rebutjar a mà.
+// ------------------------------------------------------------
+async function completaPublicat(fitxa, original, publicat) {
+  if (!potEscriure()) {
+    return;
+  }
+
+  var editat = recullFitxa(fitxa, original);
+  var problema = errorPerPublicar(completaAmbLEntitat(publicat, editat), avuiLocal());
+  if (problema !== '') {
+    avisaFitxa(fitxa, 'No s’ha completat. ' + problema, 'error', false);
+    return;
+  }
+
+  var confirmat = window.confirm('Completar «' + publicat.titol + '»?\n\n' +
+    'L’acte publicat agafa el cartell i les dades d’aquesta fitxa, i la fitxa se’n va de la cua.');
+  if (!confirmat) {
+    return;
+  }
+
+  avisaFitxa(fitxa, 'Completant…', '', true);
+  var error = await copiaElCartellDe(editat);
+  if (error === null) {
+    try {
+      var complet = completaAmbLEntitat(publicat, editat);
+      PUBLICATS = await escriuEventsSol(function (events) {
+        return substitueixPublicat(events, publicat, complet);
+      }, 'Completa ' + complet.titol);
+    } catch (errorEvents) {
+      error = errorEvents;
+    }
+  }
+  if (error !== null) {
+    avisaFitxa(fitxa, 'No s’ha completat: ' + textDeLError(error), 'error', false);
+    return;
+  }
+
+  var decisio = { mena: 'rebutja', fitxa: fitxa, original: original, errorPendents: null };
+  await encuaDecisio(decisio, 'Traient-la de la cua…', 'En cua per treure-la…');
+  if (!decisio.errorPendents) {
+    mostraAvis('Completat: ' + publicat.titol, 'fet');
+  }
 }
 
 // ------------------------------------------------------------
@@ -440,27 +548,36 @@ async function desaLot(lot) {
 // queda amb `errorEvents` i no s'escriu: el curador ho torna a provar o
 // buida el camp i publica sense cartell. Mai no es publica un cartell
 // d'un tercer (la miniatura de 150 px de l'ADT66, per exemple).
+//
+// Un cartell que el web no ensenyaria no es copia: l'acte es publica sense
+// (D-31). Una còpia amagada continuaria sent una còpia, i a internet.
 // ------------------------------------------------------------
 async function copiaCartells(publicacions) {
   for (var i = 0; i < publicacions.length; i++) {
     var decisio = publicacions[i];
-    var cartell = decisio.editat.imatge_url;
-
-    if (cartell === '' || esDelNostreCloudinary(cartell, CLOUDINARY_CLOUD)) {
-      continue;
+    if (decisio.editat.imatge_url !== '' && !surtElCartell(decisio.editat)) {
+      decisio.editat.imatge_url = '';
     }
-
-    avisaFitxa(decisio.fitxa, 'Copiant el cartell a Cloudinary…', '', true);
-    var resultat = await copiaCartell(cartell);
-
-    if (resultat.url !== '') {
-      decisio.editat.imatge_url = resultat.url;
-      avisaFitxa(decisio.fitxa, 'Publicant…', '', true);
-    } else {
-      decisio.errorEvents = new Error('No s’ha pogut copiar el cartell a Cloudinary (' +
-        resultat.motiu + '). Torna-ho a provar, o buida «URL del cartell» per publicar sense cartell.');
-    }
+    avisaFitxa(decisio.fitxa, 'Publicant…', '', true);
+    decisio.errorEvents = await copiaElCartellDe(decisio.editat);
   }
+}
+
+// ------------------------------------------------------------
+// Copia a Cloudinary el cartell d'un acte, si no hi és, i en canvia l'adreça per
+// la de la còpia. Torna null, o l'error si no s'ha pogut copiar.
+// ------------------------------------------------------------
+async function copiaElCartellDe(acte) {
+  if (acte.imatge_url === '' || esDelNostreCloudinary(acte.imatge_url, CLOUDINARY_CLOUD)) {
+    return null;
+  }
+  var resultat = await copiaCartell(acte.imatge_url);
+  if (resultat.url === '') {
+    return new Error('No s’ha pogut copiar el cartell a Cloudinary (' +
+      resultat.motiu + '). Torna-ho a provar, o buida «URL del cartell» per publicar sense cartell.');
+  }
+  acte.imatge_url = resultat.url;
+  return null;
 }
 
 // ------------------------------------------------------------
@@ -786,10 +903,16 @@ async function carregaCua() {
   var torn = ++CARREGUES.cua;
 
   try {
-    var fitxer = await llegeixFitxer(FITXER_PENDENTS);
+    // Els crèdits i els publicats, abans de pintar: cada fitxa en depèn.
+    var llegits = await Promise.all([
+      llegeixFitxer(FITXER_PENDENTS), llegeixDeSuport(FITXER_CREDITS), llegeixDeSuport(FITXER_EVENTS)
+    ]);
     if (torn !== CARREGUES.cua) {
       return;
     }
+    var fitxer = llegits[0];
+    CREDITS = llegits[1];
+    PUBLICATS = llegits[2];
 
     // filesPendents() (curador-cua.js): només 'pendent', mai «tot menys
     // rebutjat». Les altres files continuen al fitxer i no tornen a la cua.
@@ -807,6 +930,20 @@ async function carregaCua() {
     missatge.hidden = false;
     missatge.textContent = 'No he pogut carregar la cua.';
     mostraAvis(textDeLError(error), 'error');
+  }
+}
+
+// ------------------------------------------------------------
+// Llegeix un fitxer que ajuda a pintar la cua i sense el qual es pot treballar.
+// Si falla, ho diu a dalt i torna una llista buida.
+// ------------------------------------------------------------
+async function llegeixDeSuport(nomFitxer) {
+  try {
+    return (await llegeixFitxer(nomFitxer)).dades;
+  } catch (error) {
+    mostraAvis('No he pogut llegir ' + nomFitxer + ': torna a carregar la cua abans de publicar. ' +
+      textDeLError(error), 'error');
+    return [];
   }
 }
 
@@ -888,9 +1025,11 @@ function activaTestimoni() {
 }
 
 // --- Pestanya «Activitats recurrents» -----------------------------------------
-// Corregeix o despublica les exposicions i activitats que duren, que són a
-// events.json (actesQueDuren() de curador-cua.js). Escriu NOMÉS events.json,
-// d'una en una i mai alhora que la cua d'escriptura (DESANT).
+// Corregeix o despublica un acte d'events.json. Sense cercar res, hi surten les
+// exposicions i activitats que duren; amb la cerca, qualsevol acte, que és el que
+// cal quan un organitzador demana un canvi (publicatsPerCorregir(), a
+// curador-cua.js). Escriu NOMÉS events.json, d'una en una i mai alhora que la cua
+// d'escriptura (DESANT).
 
 // ------------------------------------------------------------
 // Mostra una de les tres pestanyes ('cua', 'publicats' o 'tria') i amaga
@@ -914,7 +1053,7 @@ function mostraPestanya(nom) {
 var PUBLICATS_CARREGATS = false;
 
 // ------------------------------------------------------------
-// Llegeix events.json i pinta els actes que duren, cadascun amb els camps
+// Llegeix events.json i pinta els actes que toca, cadascun amb els camps
 // editables i els botons «Desa els canvis» i «Despublica».
 // ------------------------------------------------------------
 async function carregaPublicats() {
@@ -930,12 +1069,15 @@ async function carregaPublicats() {
     if (torn !== CARREGUES.publicats) {
       return;
     }
-    var actes = actesQueDuren(fitxer.dades);
+    var cerca = document.getElementById('camp-cerca').value.trim();
+    var actes = publicatsPerCorregir(fitxer.dades, cerca);
     for (var i = 0; i < actes.length; i++) {
       llista.appendChild(creaFitxaPublicat(actes[i]));
     }
     PUBLICATS_CARREGATS = true;
-    if (actes.length === 0) {
+    if (cerca !== '') {
+      missatge.textContent = 'Publicats amb «' + cerca + '»: ' + actes.length + '.';
+    } else if (actes.length === 0) {
       missatge.textContent = 'No hi ha cap exposició ni activitat que duri.';
     } else {
       missatge.textContent = actes.length + ' expos i activitats recurrents, publicades.';
@@ -950,7 +1092,7 @@ async function carregaPublicats() {
 }
 
 // ------------------------------------------------------------
-// La fitxa d'un acte publicat que dura: un avís si no surt al web o si
+// La fitxa d'un acte publicat: un avís si no surt al web o si
 // s'acaba aviat, «Desa els canvis», «Despublica» i, si és recurrent,
 // «+3 mesos». `actual` és l'acte tal com és ara a events.json; es posa al dia
 // després de cada desada.
@@ -986,7 +1128,8 @@ function creaFitxaPublicat(esdeveniment) {
     avisos: avisos,
     botons: botons,
     ambId: false,
-    ambDestaca: false
+    ambDestaca: false,
+    peuCartell: peuDelCartell(esdeveniment)
   });
 }
 
@@ -1090,13 +1233,15 @@ async function carregaTria() {
 }
 
 // ------------------------------------------------------------
-// Pinta els actes que es poden destacar i diu quins surten avui al web.
+// Pinta els actes que es poden destacar i diu quins surten avui al web. La tria
+// només porta actes amb cartell: un cartell que el web amaga no hi compta.
 // ------------------------------------------------------------
 function pintaTria(events) {
   var llista = document.getElementById('llista-tria');
   var avui = analitzaData(avuiLocal());
-  var actes = actesPerDestacar(events, avui);
-  var triats = triaSeleccio(events, avui);
+  var ambCartell = events.filter(surtElCartell);
+  var actes = actesPerDestacar(ambCartell, avui);
+  var triats = triaSeleccio(ambCartell, avui);
 
   llista.innerHTML = '';
   for (var i = 0; i < actes.length; i++) {
@@ -1114,7 +1259,7 @@ function pintaTria(events) {
 function creaFilaTria(acte, surtAvui) {
   var fila = document.createElement('article');
   fila.className = 'fitxa fila-tria';
-  fila.appendChild(creaCartell(acte));
+  fila.appendChild(creaCartell(acte, null));
 
   var cos = document.createElement('div');
   cos.className = 'cos';
@@ -1245,6 +1390,8 @@ function inicia() {
   document.getElementById('pestanya-tria').addEventListener('click', function () {
     mostraPestanya('tria');
   });
+  // «change» i no «input»: cercar repinta, i repintar llença les edicions.
+  document.getElementById('camp-cerca').addEventListener('change', recarregaLaCua);
   document.getElementById('camp-testimoni').addEventListener('keydown', function (event) {
     if (event.key === 'Enter') {
       activaTestimoni();

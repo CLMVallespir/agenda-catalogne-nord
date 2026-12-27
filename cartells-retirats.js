@@ -34,9 +34,10 @@ var CARTELLS_RETIRATS = [
 
 // ------------------------------------------------------------- funcions
 
-// El nom del fitxer d'un cartell: darrere de l'última barra, sense l'extensió.
+// El nom del fitxer d'un cartell: darrere de l'última barra, sense els
+// paràmetres (la miniatura de l'ADT66 en porta) ni l'extensió.
 function nomDeCartell(url) {
-  var fitxer = String(url || '').split('/').pop();
+  var fitxer = String(url || '').split('?')[0].split('/').pop();
   return fitxer.replace(/\.[a-z0-9]+$/i, '');
 }
 

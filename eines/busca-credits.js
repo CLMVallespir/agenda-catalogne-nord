@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // BUSCA-CREDITS — refà `credits-cartells.json` (D-30)
 //
-// Diu, per a cada cartell d'`events.json`, si es pot ensenyar i amb quin crèdit.
+// Diu, per a cada cartell d'`events.json` i de les files pendents, si es pot
+// ensenyar i amb quin crèdit.
 // Qui llegeix el resultat i què en fa: `credits-cartells.js`, a l'arrel.
 //
 // D'ON SURT CADA COSA:
@@ -9,13 +10,15 @@
 //   pendents.json   d'on ve cada acte. S'hi miren les files de QUALSEVOL
 //                   `estat`, perquè només en compta el tag [ADT66 id: …] de
 //                   `nota_curador`: una fila sense tag la va fer arribar una
-//                   entitat o una persona. Només es llegeix.
+//                   entitat o una persona. De les files `pendent` també se'n
+//                   busca el cartell: el curador ha de saber, abans de
+//                   publicar, si es pot copiar (D-31). Només es llegeix.
 //   DATAtourisme    l'autor de la foto dels actes de l'ADT66, sota Licence
 //                   Ouverte 2.0. El seu `identifier` és el mateix codi que el
 //                   tag, i per això l'acte es troba sense comparar cap títol.
 //
 // QUAN UNA FOTO DE L'ADT66 TÉ CRÈDIT (creditDeLaFoto()):
-//   - el fitxer de DATAtourisme és el mateix que tenim a Cloudinary, pel nom;
+//   - el fitxer de DATAtourisme és el mateix que el nostre, pel nom;
 //   - porta autor, i l'autor no és cap banc d'imatges;
 //   - no porta cap altra llicència, ni cap data de drets ja passada.
 // Si falla res d'això, el cartell no entra al fitxer i el web no l'ensenya. Un
@@ -74,6 +77,15 @@ function codisPerId(pendents) {
     perId[fila.id] = (perId[fila.id] || []).concat(extreuIdentificadors(fila.nota_curador));
   });
   return perId;
+}
+
+// ------------------------------------------------------------
+// Els actes dels quals es busca el cartell: els publicats i els pendents.
+// ------------------------------------------------------------
+function actesPerMirar(events, pendents) {
+  return events.concat(pendents.filter(function (fila) {
+    return fila.estat === 'pendent';
+  }));
 }
 
 // ------------------------------------------------------------
@@ -164,15 +176,16 @@ function adrecesDeLaFoto(foto) {
 
 // ------------------------------------------------------------
 // L'entrada d'un cartell segons un acte de DATAtourisme, o null si l'acte no
-// porta aquella foto o si la foto no es pot ensenyar.
+// porta aquella foto o si la foto no es pot ensenyar. El nom del cartell pot ser
+// el de la còpia de Cloudinary, amb el sufix, o el de l'ADT66, sense.
 // ------------------------------------------------------------
 function creditDeLaFoto(cartell, acte, avui) {
-  var nostre = nomComparable(senseSufixCloudinary(cartell));
+  var nostres = [nomComparable(cartell), nomComparable(senseSufixCloudinary(cartell))];
   var fotos = (acte.hasMainRepresentation || []).concat(acte.hasRepresentation || []);
 
   for (var i = 0; i < fotos.length; i++) {
     var esLaMateixa = adrecesDeLaFoto(fotos[i]).some(function (adreca) {
-      return nomComparable(nomDeCartell(adreca)) === nostre;
+      return nostres.indexOf(nomComparable(nomDeCartell(adreca))) !== -1;
     });
     var autor = autorDeLaFoto(fotos[i], avui);
     if (esLaMateixa && autor !== '') {
@@ -294,7 +307,8 @@ async function desaCredits(credits, testimoni) {
 // Tota la passada. Torna la llista d'entrades.
 // ------------------------------------------------------------
 async function buscaCredits(clau) {
-  var reparteix = reparteixCartells(llegeixJson('events.json'), llegeixJson('pendents.json'));
+  var pendents = llegeixJson('pendents.json');
+  var reparteix = reparteixCartells(actesPerMirar(llegeixJson('events.json'), pendents), pendents);
   var codis = [];
   reparteix.adt66.forEach(function (un) {
     codis = codis.concat(un.codis);
@@ -343,6 +357,7 @@ async function principal() {
 }
 
 module.exports = {
+  actesPerMirar: actesPerMirar,
   reparteixCartells: reparteixCartells,
   autorNet: autorNet,
   creditDeLaFoto: creditDeLaFoto,
