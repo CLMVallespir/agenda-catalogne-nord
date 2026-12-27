@@ -2,35 +2,49 @@
 // el flux d'ara. Només llegeix i escriu al registre; cap contacte de ningú.
 const BASE = 'https://api.datatourisme.fr/v1/';
 const adt = require('./adt66-sincronitza.js');
-const FORA = /contact|email|telephone|phone|fax/i;
+const fs = require('fs');
+const AVUI = new Date().toISOString().slice(0, 10);
 
-function net(v) {
-  if (Array.isArray(v)) return v.map(net);
-  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => !FORA.test(k)).map(([k, x]) => [k, net(x)]));
-  return typeof v === 'string' && v.length > 300 ? v.slice(0, 300) + '…' : v;
-}
-async function demana(cami, params) {
-  const u = new URL(cami, BASE);
-  for (const [k, v] of Object.entries(params || {})) u.searchParams.set(k, v);
+async function pagina(p, filtre) {
+  const u = new URL('entertainmentAndEvent', BASE);
+  const q = { filters: filtre, page_size: '100', page: String(p), lang: 'fr',
+    fields: 'uuid,uri,identifier,label,type,takesPlaceAt,isLocatedAt,hasMainRepresentation,hasRepresentation,hasBeenCreatedBy,hasBeenPublishedBy,lastUpdate,lastUpdateDatatourisme,hasTheme' };
+  for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v);
   const r = await fetch(u, { headers: { 'X-API-Key': process.env.DATATOURISME_API_KEY || '' }, signal: AbortSignal.timeout(60000) });
   const t = await r.text();
-  if (!r.ok) { console.log('ERROR', r.status, u.search, t.slice(0, 400)); return null; }
+  if (!r.ok) throw new Error(r.status + ' ' + t.slice(0, 300));
   return JSON.parse(t);
 }
+const fr = (x) => !x ? '' : typeof x === 'string' ? x : x['@fr'] || Object.values(x)[0] || '';
+const imatge = (r) => {
+  const a = (r.hasAnnotation || [])[0] || {};
+  const m = (r.hasRelatedResource || [])[0] || {};
+  return { u: (m.locator || [])[0] || '', c: (a.credits || []).join(' / '), l: a.isCoveredBy || '', t: fr(a.title),
+    altres: Object.keys(a).filter((k) => !['credits', 'isCoveredBy', 'title'].includes(k)).map((k) => k + '=' + JSON.stringify(a[k])).join(';') };
+};
 (async () => {
-  if (!process.env.DATATOURISME_API_KEY) { console.log('SENSE CLAU'); process.exit(1); }
-  const dep = 'isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee';
-  let bo = null;
-  for (const [k, v] of [[dep, '66'], [dep + '[in]', '66'], ['isLocatedAt.address.postalCode[prefix]', '66']]) {
-    const d = await demana('entertainmentAndEvent', { [k]: v, page_size: '3', lang: 'fr' });
-    if (d) { console.log('FILTRE', k, v, JSON.stringify(d.meta)); if (!bo && d.meta.total) bo = d; }
+  const filtre = 'isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee=66';
+  const primer = await pagina(1, filtre);
+  console.log('META', JSON.stringify({ ...primer.meta, next: undefined }));
+  let tot = primer.objects;
+  const n = Math.min(primer.meta.total_pages, 40);
+  for (let p = 2; p <= n; p += 4) {
+    const blocs = await Promise.all([0, 1, 2, 3].filter((i) => p + i <= n).map((i) => pagina(p + i, filtre)));
+    for (const b of blocs) tot = tot.concat(b.objects);
   }
-  if (!bo) return;
-  console.log('PER DEFECTE', JSON.stringify(net(bo.objects), null, 1));
-  for (const o of bo.objects) {
-    const s = await demana('catalog/' + o.uuid, {});
-    if (s) console.log('SENCER', Object.keys(s).join(','), JSON.stringify(net(s), null, 1));
-    const f = await demana('catalog/' + o.uuid, { fields: 'uuid,uri,identifier,label,type,takesPlaceAt,hasMainRepresentation,hasRepresentation,hasBeenCreatedBy,hasBeenPublishedBy,lastUpdate,lastUpdateDatatourisme,hasTheme' });
-    if (f) console.log('CAMPS', JSON.stringify(net(f), null, 1));
+  console.log('REBUTS', tot.length);
+  for (const o of tot) {
+    const ll = (o.isLocatedAt || [])[0] || {}; const ad = (ll.address || [])[0] || {};
+    console.log('DT ' + JSON.stringify({ i: o.identifier, u: o.uuid, t: fr(o.label), y: o.type, m: fr((ad.hasAddressCity || {}).label), cp: ad.postalCode,
+      d: (o.takesPlaceAt || []).map((x) => [x.startDate, x.endDate, x.startTime || '', x.endTime || '']).slice(0, 40), nd: (o.takesPlaceAt || []).length,
+      im: (o.hasMainRepresentation || []).map(imatge), nr: (o.hasRepresentation || []).length,
+      cr: (o.hasBeenCreatedBy || {}).legalName, pb: (o.hasBeenPublishedBy || []).map((x) => x.legalName), lu: o.lastUpdate, ld: o.lastUpdateDatatourisme, th: (o.hasTheme || []).map((x) => x.key || fr(x.label)) }));
   }
-})();
+  const flux = await adt.sincronitzaADT66('');
+  console.log('FLUX', flux.ofertes.length);
+  for (const o of flux.ofertes) {
+    const d = adt.extreuDates(o);
+    if (!d.data_inici) continue;
+    console.log('TS ' + JSON.stringify({ i: o.SyndicObjectID, t: o.SyndicObjectName, m: o.Commune, a: d.data_inici, b: d.data_fi, y: o.RechercheTYPE, f: !!o.LISTINGPHOTO, w: (o.CHAMPSYSTEME || '').replace(/<[^>]+>/g, '').replace(/.*par /, '') }));
+  }
+})().catch((e) => { console.log('ERROR', e.message); process.exit(1); });
