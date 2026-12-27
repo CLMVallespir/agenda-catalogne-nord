@@ -1,44 +1,19 @@
-// PROVISIONAL (s'esborra abans de cap pull request): compara DATAtourisme amb
-// el flux d'ara. Només llegeix i escriu al registre; cap contacte de ningú.
-const BASE = 'https://api.datatourisme.fr/v1/';
-const adt = require('./adt66-sincronitza.js');
-const fs = require('fs');
-const AVUI = new Date().toISOString().slice(0, 10);
-
-async function pagina(p, filtre) {
-  const u = new URL('entertainmentAndEvent', BASE);
-  const q = { filters: filtre, page_size: '100', page: String(p), lang: 'fr',
-    fields: 'uuid,uri,identifier,label,type,takesPlaceAt,isLocatedAt,hasMainRepresentation,hasRepresentation,hasBeenCreatedBy,hasBeenPublishedBy,lastUpdate,lastUpdateDatatourisme,hasTheme' };
-  for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v);
-  const r = await fetch(u, { headers: { 'X-API-Key': process.env.DATATOURISME_API_KEY || '' }, signal: AbortSignal.timeout(60000) });
-  const t = await r.text();
-  if (!r.ok) throw new Error(r.status + ' ' + t.slice(0, 300));
-  return JSON.parse(t);
-}
-const fr = (x) => !x ? '' : typeof x === 'string' ? x : x['@fr'] || Object.values(x)[0] || '';
-const imatge = (r) => {
-  const a = (r.hasAnnotation || [])[0] || {};
-  const m = (r.hasRelatedResource || [])[0] || {};
-  return { u: (m.locator || [])[0] || '', c: (a.credits || []).join(' / '), l: a.isCoveredBy || '', t: fr(a.title),
-    altres: Object.keys(a).filter((k) => !['credits', 'isCoveredBy', 'title'].includes(k)).map((k) => k + '=' + JSON.stringify(a[k])).join(';') };
-};
+// PROVISIONAL (s'esborra abans de cap pull request): mira si l'exportació de
+// data.gouv.fr porta els actes del 66 posteriors al 6 de novembre.
 (async () => {
-  const D = 'isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee=';
-  const ultims = async (nom, filtre, camp) => {
-    try {
-      const u = new URL('catalog', BASE);
-      const q = { filters: filtre, page_size: '3', sort: camp + '[desc]', lang: 'fr', fields: 'identifier,label,lastUpdate,lastUpdateDatatourisme,creationDate,hasBeenPublishedBy' };
-      for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v);
-      const r = await fetch(u, { headers: { 'X-API-Key': process.env.DATATOURISME_API_KEY }, signal: AbortSignal.timeout(60000) });
-      const d = JSON.parse(await r.text());
-      console.log('ULTIM', nom, camp, d.meta && d.meta.total, JSON.stringify((d.objects || [d]).map((o) => [o.identifier, o.lastUpdate, o.lastUpdateDatatourisme, o.creationDate, ((o.hasBeenPublishedBy || [])[0] || {}).legalName])));
-    } catch (e) { console.log('ULTIM', nom, camp, e.message); }
-  };
-  await Promise.all(['66', '11', '34', '09', '31', '48', '30', '81'].map((d) => ultims(d, D + d, 'lastUpdateDatatourisme')));
-  await ultims('66', D + '66', 'lastUpdate');
-  await ultims('66 actes', D + '66 AND type=EntertainmentAndEvent', 'lastUpdate');
-  await ultims('66 actes', D + '66 AND type=EntertainmentAndEvent', 'creationDate');
-  for (const d of ['2026-12-01', '2026-11-20', '2026-11-10', '2026-11-01', '2026-10-15', '2026-10-01']) {
-    console.log('DESDE', d, (await pagina(1, D + '66 AND lastUpdate[gte]=' + d)).meta.total);
+  const r = await fetch('https://www.data.gouv.fr/api/1/datasets/5b598be088ee387c0c353714/', { signal: AbortSignal.timeout(30000) });
+  const d = await r.json();
+  console.log('DATASET', d.title, d.last_modified, d.license, d.frequency);
+  for (const x of d.resources) console.log('RES', x.title, '|', x.format, x.filesize, x.last_modified, x.latest);
+  const fma = d.resources.find((x) => /fma|f[eê]te|manifest|EntertainmentAndEvent|event/i.test(x.title + x.url)) ;
+  const occ = d.resources.find((x) => /occ/i.test(x.title + x.url));
+  for (const x of [fma, occ]) {
+    if (!x) continue;
+    const t = await (await fetch(x.url, { signal: AbortSignal.timeout(120000) })).text();
+    const l = t.split('\n').filter((s) => /cdt66|[",#]66\d{3}#/.test(s) );
+    const dates = l.map((s) => (s.match(/20\d\d-\d\d-\d\d(?=[^"]*"?[^"]*$)/g) || []).pop()).filter(Boolean).sort();
+    console.log('CSV', x.title, t.length, 'files 66:', l.length, 'dates', dates.slice(-3), 'cap', t.split('\n')[0].slice(0, 300));
+    console.log('MOSTRA', (l[0] || '').slice(0, 700));
+    for (const n of ['LA LOOSE', 'ANTAN EN MULTIPLEX', 'FRÈRE DE SOUL', 'SUPERNOVA']) console.log('CERCA', n, l.filter((s) => s.toUpperCase().includes(n)).length);
   }
-})().catch((e) => { console.log('ERROR', e.message); process.exit(1); });
+})().catch((e) => { console.log('ERROR', e.message, e.cause && e.cause.code); process.exit(1); });
