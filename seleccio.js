@@ -10,7 +10,8 @@
 //
 // Regles de triaSeleccio(), en aquest ordre:
 //   1. candidats: actes de la llista per dies (ni llarga durada ni
-//      `periodicitat`), que comencen entre avui i avui + 6, i amb cartell;
+//      `periodicitat`), que comencen entre avui i avui + 6, i amb cartell
+//      (també si el web no el pot ensenyar: hi va la icona, D-30);
 //   2. nivell 1: el curador l'ha destacat (`destacat: 'si'`);
 //      nivell 2: l'associació conté un nom d'ORGANITZACIONS_PREFERIDES;
 //      nivell 3: no ve de l'ADT66, l'ha fet arribar una persona o una
@@ -34,7 +35,8 @@
 //
 // Depèn d'agenda-logica.js (analitzaData, esLlargaDurada, etiquetaDiaCa,
 // etiquetaDiaFr, hiHaFiltres): al navegador són globals; a Node, require.
-// Per pintar, també de cartell-petit.js (posaCartellPetit), només al navegador.
+// Per pintar, també de cartell-petit.js (posaCartellPetit) i d'app.js
+// (iconaCategoria), només al navegador.
 //
 // `destacat` i `origen` són marques opcionals que només escriu curador.html a
 // events.json (CLAUDE.md §4). Un acte sense marques es tria com sempre.
@@ -180,9 +182,10 @@ function nivellDe(e) {
 }
 
 // Diu si un acte pot entrar a la selecció: de la llista per dies, amb
-// cartell, i que comença entre avui i avui + nombreDies - 1.
+// cartell (encara que sigui amagat, credits-cartells.js), i que comença entre
+// avui i avui + nombreDies - 1.
 function esCandidat(e, avui, nombreDies) {
-  if (!e.imatge_url) {
+  if (!e.imatge_url && e.cartell_amagat !== 'si') {
     return false;
   }
   if (e.periodicitat || esLlargaDurada(e)) {
@@ -317,12 +320,13 @@ function creaTargetaSeleccio(e) {
   enllac.className = 'targeta-seleccio';
   enllac.href = '#d-' + e.data_inici;
 
-  var imatge = document.createElement('img');
-  imatge.className = 'cartell-seleccio';
-  posaCartellPetit(imatge, e.imatge_url);
-  imatge.alt = '';
-  imatge.loading = 'lazy';
-  enllac.appendChild(imatge);
+  enllac.appendChild(creaCartellSeleccio(e));
+  if (e.credit_cartell) {
+    var credit = document.createElement('span');
+    credit.className = 'credit-cartell';
+    credit.textContent = '© ' + e.credit_cartell;
+    enllac.appendChild(credit);
+  }
 
   var data = analitzaData(e.data_inici);
   var quan = document.createElement('span');
@@ -352,6 +356,24 @@ function creaTargetaSeleccio(e) {
     desplegaActeDeLaLlista(e);
   });
   return enllac;
+}
+
+// El cartell d'una targeta de la tria, o la icona de la categoria si el cartell
+// no es pot ensenyar.
+function creaCartellSeleccio(e) {
+  if (e.imatge_url) {
+    var imatge = document.createElement('img');
+    imatge.className = 'cartell-seleccio';
+    posaCartellPetit(imatge, e.imatge_url);
+    imatge.alt = '';
+    imatge.loading = 'lazy';
+    return imatge;
+  }
+  var icona = document.createElement('span');
+  icona.className = 'cartell-seleccio icona-categoria';
+  icona.setAttribute('aria-hidden', 'true');
+  icona.innerHTML = iconaCategoria(e.categoria);
+  return icona;
 }
 
 // Busca la targeta de l'acte dins la secció del seu dia i, si és plegada,

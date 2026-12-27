@@ -14,7 +14,8 @@
 // Cap prova no toca xarxa ni fitxers vius: el `fetch` fals serveix
 // `proves/dades/events.json` per a `events.json` i `events-exemple.json`
 // (el joc de mostra del repositori) per al mode `?prova=1`, o les dades que
-// la prova li doni.
+// la prova li doni. Els crèdits dels cartells (D-30) són els `credits` de la
+// prova; si no en dona, cap.
 //
 // Els elements que `getElementById` coneix són els que porten `id` a
 // `index.html` i els que la pàgina ha creat amb un `id` (les seccions de dia);
@@ -392,10 +393,15 @@ function creaDateFixat(avui) {
 
 // --- El fetch fals ----------------------------------------------------------
 
-// Serveix les dades de la prova. `opcions.dades` mana sobre els fitxers;
-// `opcions.fallaCarrega` fa que la càrrega falli amb un HTTP 500.
+// Serveix les dades de la prova. `opcions.dades` mana sobre els fitxers, i
+// `opcions.credits` són els crèdits; `opcions.fallaCarrega` i `opcions.fallaCredits` fan que la
+// càrrega dels actes, o la dels crèdits, falli amb un HTTP 500. Al registre hi
+// van només les peticions d'actes: la dels crèdits les acompanya sempre.
 function creaFetchFals(opcions, registre) {
   return async function (url) {
+    if (url === 'credits-cartells.json') {
+      return respostaDeCredits(opcions);
+    }
     registre.push(url);
     if (opcions.fallaCarrega === true) {
       return { ok: false, status: 500, json: async function () { return {}; } };
@@ -413,6 +419,15 @@ function creaFetchFals(opcions, registre) {
     var copia = JSON.parse(JSON.stringify(dades));
     return { ok: true, status: 200, json: async function () { return copia; } };
   };
+}
+
+// La resposta del fetch fals per als crèdits dels cartells.
+function respostaDeCredits(opcions) {
+  if (opcions.fallaCredits === true) {
+    return { ok: false, status: 500, json: async function () { return {}; } };
+  }
+  var credits = opcions.credits || [];
+  return { ok: true, status: 200, json: async function () { return credits; } };
 }
 
 
@@ -444,11 +459,11 @@ async function esperaPromeses() {
 
 // Carrega index.html a un context nou i espera la primera càrrega de dades.
 // Opcions: avui ('AAAA-MM-DD', obligatori), cerca ('?prova=1&comarca=…'), marca ('#d-…'), dades (llista),
-// fallaCarrega (cert per fer fallar la càrrega). Torna:
+// credits (llista), fallaCarrega i fallaCredits (cert per fer fallar la càrrega). Torna:
 //   ctx          el món de la pàgina (funcions i variables globals)
 //   element(id)  l'element fals d'aquell id
 //   document     el document fals
-//   peticions    els URL demanats al fetch
+//   peticions    els URL demanats al fetch, sense els dels crèdits
 //   adreces      les adreces escrites amb history.replaceState
 //   cercaActual() la cadena de cerca de l'adreça ara mateix
 //   errors       el que la pàgina ha escrit amb console.error

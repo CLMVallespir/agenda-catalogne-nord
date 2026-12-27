@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- La CSP: només s'executen els scripts d'aquest mateix lloc (cap codi
        en línia, cap enllaç javascript:), i la pàgina només demana dades al
-       mateix lloc (events.json). Ha d'anar abans de qualsevol script.
+       mateix lloc (events.json i credits-cartells.json). Ha d'anar abans de
+       qualsevol script.
        Única excepció: el comptador de visites de Cloudflare (D-11), que
        carrega el seu script de static.cloudflareinsights.com i envia les
        xifres a cloudflareinsights.com. -->
@@ -249,12 +250,15 @@
             aria-label="Tanca el cartell · Fermer l’affiche">×</button>
     <img id="visor-imatge" class="visor-imatge" src="" alt="">
     <p id="visor-titol" class="visor-titol"></p>
+    <p id="visor-credit" class="visor-credit"></p>
+    <p id="visor-font" class="visor-credit"></p>
   </div>
 
   <script src="url-segura.js"></script>
   <script src="agenda-logica.js"></script>
   <script src="cartell-petit.js"></script>
   <script src="cartells-retirats.js"></script>
+  <script src="credits-cartells.js"></script>
   <script src="seleccio.js"></script>
   <script src="mapa-dades.js"></script>
   <script src="mapa.js"></script>

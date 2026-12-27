@@ -469,6 +469,30 @@ protocol de coordinació.
   les informacions i com demanar una retirada, i les dades de prova ja no
   porten noms de persones.
 
+- **D-30 · 27 de desembre.** Un cartell només surt si se sap d'on ve: o el va
+  enviar o publicar l'entitat de l'acte, o és una foto de l'ADT66 que DATAtourisme
+  publica amb l'autor, i llavors surt amb el crèdit, la font i la data (la
+  Licence Ouverte 2.0 ho demana). Els altres deixen lloc a la icona de la
+  categoria, i l'acte hi és igualment (decisió del propietari). El dia de fer-ho:
+  187 cartells de l'ADT66 per venir, 27 amb crèdit; tres d'aquests ja eren a
+  `cartells-retirats.js`. Tornen sols el dia que DATAtourisme en dona l'autor.
+  - **Qui ho sap.** `eines/busca-credits.js`, en un workflow propi
+    (`busca-credits.yml`), refà `credits-cartells.json` cada nit i després de cada
+    publicació. El web i el portal `viu.clm.cat` el llegeixen; el curador no.
+  - **No és cap tercer fitxer d'estat** (§3 de CLAUDE.md): surt sencer
+    d'`events.json`, de `pendents.json` i de DATAtourisme. Si s'esborra o es fa
+    malbé, es torna a fer. No es podia posar a `events.json`, que només l'escriu el
+    curador.
+  - **La foto s'ha de trobar pel nom del fitxer**, a més del codi de l'acte: d'alguns
+    actes, DATAtourisme en té una altra que la nostra, i el crèdit no li
+    correspondria. Un crèdit d'un banc d'imatges, una altra llicència o uns drets
+    vençuts valen com si no n'hi hagués.
+  - **Cinc cartells d'agost sense fila a `pendents.json`** no surten: no se'n sap
+    l'origen.
+  - **DATAtourisme va endarrerit**: el 27 de desembre no tenia cap acte de l'ADT66
+    creat o canviat després del 6 de novembre. Fins que es posi al dia, el flux
+    continua sent el d'ara i els actes nous surten amb la icona.
+
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
   res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.
