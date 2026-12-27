@@ -531,6 +531,19 @@ protocol de coordinació.
     Cal quan qui l'organitza ho demana, i ara la pestanya té una cerca que troba
     qualsevol publicat. Sense cercar, tot és com era.
 
+- **D-33 · 27 de desembre.** Una exposició dura fins al darrer dia. En comparar els
+  cartells amb el que diu l'agenda, una exposició oberta fins al 29 de març sortia
+  només l'1 de gener i l'endemà hauria desaparegut: com que tanca alguns dies, la
+  regla de les dates la prenia per un acte de dies solts, com un mercat.
+  - `datesDeProduccio()` (`eines/mapeja-adt66.js`): si la categoria és `Exposició` i
+    no hi ha cap forat de més de set dies, es publica l'interval sencer i la nota
+    demana al curador quins dies tanca. Una que obre un diumenge al mes continua
+    sortint dia per dia.
+  - **Les 05:00 no són cap hora**: és el que surt al flux quan ningú no l'ha posada.
+    Les tres que s'havien publicat eren falses. Queda buida, amb avís.
+  - Val per a les files noves. Les ja publicades es corregeixen a mà, a «Activitats
+    recurrents».
+
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
   res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.
@@ -673,7 +686,8 @@ i el 4 de setembre de 2026 sobre el flux sencer (1 463–1 543 ofertes).
   `DETAILSITEWEB` o `""`.
 - **Dates.** `TRI` porta totes les dates d'una oferta, n'hi ha amb 470. Un acte
   és continu si les dates van seguides (un dia de buit tolerat) **i** l'abast
-  no passa d'un mes; si no, és periòdic i es publica la propera ocurrència. Els
+  no passa d'un mes; si no, és periòdic i es publica la propera ocurrència (una
+  exposició, l'interval sencer: D-33). Els
   dies no publicats d'una oferta periòdica es perden, sense enllaç de consol.
   Afecta el 14,9 % del flux.
 - **Categories.** `RechercheTYPE` diu la forma de l'acte; el públic és a

@@ -255,6 +255,10 @@ function aIso(data) {
 var HORA_INICI_MINIMA = '07:00';
 var HORES_FINAL_TOT_EL_DIA = ['23:59', '00:00'];
 
+// L'hora que surt al flux quan ningú no n'ha escrit cap (D-33). Les tres que
+// s'havien publicat eren falses: una donació de sang i dues exposicions.
+var HORA_PER_DEFECTE = '05:00';
+
 // ------------------------------------------------------------
 // L'hora d'inici, HH:MM, de l'oferta, de COMMUNDATE. És la primera hora que
 // apareix, ja sigui «De HH:MM» o «à HH:MM» sol (la «à» pot venir com a lletra
@@ -265,7 +269,7 @@ var HORES_FINAL_TOT_EL_DIA = ['23:59', '00:00'];
 // ------------------------------------------------------------
 function horaDeLoferta(oferta) {
   var franja = franjaDeLoferta(oferta);
-  if (esTotElDia(franja.inici, franja.final)) {
+  if (esTotElDia(franja.inici, franja.final) || franja.inici === HORA_PER_DEFECTE) {
     return '';
   }
   return franja.inici;
@@ -428,6 +432,8 @@ module.exports = {
   horaDeLoferta: horaDeLoferta,
   franjaDeLoferta: franjaDeLoferta,
   esTotElDia: esTotElDia,
+  HORA_PER_DEFECTE: HORA_PER_DEFECTE,
+  diesEntre: diesEntre,
   classificaDates: classificaDates
 };
 
