@@ -426,7 +426,8 @@ function mapejaOfertaADT66(ofertaWCF) {
   var avisos = [];
 
   var titol = titolDeProduccio(oferta);
-  var quan = datesDeProduccio(oferta, avisos);
+  var categoria = categoriaDeProduccio(cadena(oferta.RechercheTYPE), titol, avisos);
+  var quan = datesDeProduccio(oferta, categoria, avisos);
   var municipi = municipiDeProduccio(cadena(oferta.Commune), avisos);
   // La descripció es calcula aquí i no dins de la fila perquè els senyals
   // de més avall també l'han de llegir.
@@ -444,7 +445,7 @@ function mapejaOfertaADT66(ofertaWCF) {
     // El municipi ja normalitzat, no el brut: la deducció de comarca vol el
     // nom en la forma que la taula coneix.
     comarca: comarcaDeProduccio(municipi, avisos),
-    categoria: categoriaDeProduccio(cadena(oferta.RechercheTYPE), titol, avisos),
+    categoria: categoria,
     // El flux és tot en francès: la banda catalana la completa el curador,
     // exactament la regla del Typebot (§7 de CLAUDE.md).
     descripcio_ca: '',
@@ -569,6 +570,13 @@ var PATRO_EUROS = /(\d{1,4})(?:[.,]\d{1,2})?\s*(?:€|&euro;|euros?|eur)(?![a-z]
 // L'avís que s'afegeix quan l'hora s'ha buidat perquè la franja és de tot el dia.
 var AVIS_TOT_EL_DIA = 'Horari: tot el dia segons l\'ADT66.';
 
+// L'avís que s'afegeix quan l'hora s'ha buidat perquè és la que l'ADT66 posa quan
+// ningú no n'ha escrit cap (D-33).
+var AVIS_HORA_PER_DEFECTE = 'Horari: l\'ADT66 diu les 05:00, que és el que hi surt quan ningú no ha posat l\'hora. Busqueu-la al cartell.';
+
+// Els dies que hi pot haver, com a molt, entre dos dies oberts d'una exposició.
+var FORAT_MAXIM_EXPOSICIO = 7;
+
 // ------------------------------------------------------------
 // Afegeix l'avís de «tot el dia» quan la franja de l'oferta ho és.
 // ------------------------------------------------------------
@@ -576,6 +584,8 @@ function avisaDeTotElDia(oferta, avisos) {
   var franja = sincronitza.franjaDeLoferta(oferta);
   if (sincronitza.esTotElDia(franja.inici, franja.final)) {
     avisos.push(AVIS_TOT_EL_DIA);
+  } else if (franja.inici === sincronitza.HORA_PER_DEFECTE) {
+    avisos.push(AVIS_HORA_PER_DEFECTE);
   }
 }
 
@@ -731,8 +741,12 @@ function titolDeProduccio(oferta) {
 // Un acte periòdic es publica com un sol dia —la propera ocurrència— i els
 // altres dies es perden: és una pèrdua real, deliberada i documentada. El
 // curador ha de saber que aquella fila no diu tots els dies de l'acte.
+//
+// UNA EXPOSICIÓ NO ÉS CAP ACTE PERIÒDIC (D-33). Que tanqui els dilluns no la fa
+// de dies solts: dura fins al darrer dia. Se'n publica l'interval sencer, i el
+// curador rep l'avís de mirar quins dies tanca.
 // ------------------------------------------------------------
-function datesDeProduccio(oferta, avisos) {
+function datesDeProduccio(oferta, categoria, avisos) {
   var dates = sincronitza.datesDeLoferta(oferta);
 
   if (dates.length === 0) {
@@ -741,6 +755,11 @@ function datesDeProduccio(oferta, avisos) {
   }
 
   var classificacio = sincronitza.classificaDates(dates);
+
+  if (classificacio.tipus === 'dispers' && classificacio.dataInici !== '' && esExposicioOberta(categoria, dates)) {
+    classificacio = { tipus: 'exposicio', dataInici: dates[0], dataFi: dates[dates.length - 1] };
+    avisos.push('Exposició: l\'ADT66 en diu ' + dates.length + ' dies oberts dins d\'aquest interval. Mireu quins dies tanca.');
+  }
 
   if (classificacio.tipus === 'dispers' && classificacio.dataInici !== '') {
     avisos.push('L\'acte es fa ' + dates.length + ' dies escampats: només se\'n publica la propera ocurrència, i els altres dies no hi surten.');
@@ -757,6 +776,23 @@ function datesDeProduccio(oferta, avisos) {
     tipus: classificacio.tipus,
     quantes: dates.length
   };
+}
+
+// ------------------------------------------------------------
+// Diu si les dates són les d'una exposició que està oberta i tanca alguns dies:
+// cap forat de més d'una setmana. Una que només obre un diumenge al mes en té de
+// més llargs, i es continua publicant dia per dia.
+// ------------------------------------------------------------
+function esExposicioOberta(categoria, dates) {
+  if (categoria !== 'Exposició') {
+    return false;
+  }
+  for (var i = 1; i < dates.length; i++) {
+    if (sincronitza.diesEntre(dates[i - 1], dates[i]) > FORAT_MAXIM_EXPOSICIO) {
+      return false;
+    }
+  }
+  return true;
 }
 
 // ------------------------------------------------------------
@@ -1684,6 +1720,44 @@ function casosDeProva() {
       }
     },
     {
+      nom: 'Exposició que tanca dos dies per setmana: dura fins al darrer dia (D-33)',
+      entrada: {
+        SyndicObjectID: 'FMALAR066EXPO0001',
+        SyndicObjectName: 'EXPOSITION DE PRINTEMPS',
+        TRI: serieDeDates(3, 3, 40),
+        Commune: 'COLLIOURE',
+        RechercheTYPE: 'Exposition'
+      },
+      espera: { municipi: 'Cotlliure', categoria: 'Exposició' },
+      esperaDates: { tipus: 'exposicio', quantes: 40 },
+      comprova: function (fila, problemes) {
+        var dies = (Date.parse(fila.data_fi) - Date.parse(fila.data_inici)) / 86400000;
+        if (dies !== 117) {
+          problemes.push('l\'exposició havia de durar 117 dies i en dura ' + dies);
+        }
+        if (fila.nota_curador.indexOf('40 dies oberts') === -1 || fila.nota_curador.indexOf('escampats') !== -1) {
+          problemes.push('la nota no diu que cal mirar els dies de tancament');
+        }
+      }
+    },
+    {
+      nom: 'Exposició que només obre un dia al mes: es continua publicant dia per dia',
+      entrada: {
+        SyndicObjectID: 'FMALAR066EXPO0002',
+        SyndicObjectName: 'EXPOSITION DU PREMIER DIMANCHE',
+        TRI: serieDeDates(3, 28, 5),
+        Commune: 'PERPIGNAN',
+        RechercheTYPE: 'Exposition'
+      },
+      espera: { categoria: 'Exposició' },
+      esperaDates: { tipus: 'dispers', quantes: 5 },
+      comprova: function (fila, problemes) {
+        if (fila.data_fi !== fila.data_inici) {
+          problemes.push('havia de sortir un sol dia');
+        }
+      }
+    },
+    {
       nom: 'Dates disperses totes passades: no hi ha data, ni id',
       entrada: {
         SyndicObjectID: 'FMALAR066PATRIMO1',
@@ -1798,9 +1872,24 @@ function casosDeProva() {
       espera: { hora: '07:00' }
     },
     {
-      nom: 'Hora: «à 05:00» sense franja es queda 05:00',
+      nom: 'Hora: «à 05:00» és la que surt quan ningú no n\'ha posat cap: buida i amb avís',
       entrada: { TRI: '01/07/2026', COMMUNDATE: 'Le 30/09/2026 à 05:00' },
-      espera: { hora: '05:00' }
+      espera: { hora: '' },
+      comprova: function (fila, problemes) {
+        if (fila.nota_curador.indexOf('Busqueu-la al cartell') === -1) {
+          problemes.push('la nota no diu al curador que falta l\'hora');
+        }
+      }
+    },
+    {
+      nom: 'Hora: «De 05:00 à 18:00» tampoc no és cap hora real',
+      entrada: { TRI: '01/07/2026', COMMUNDATE: 'Le 30/09/2026 De 05:00 à 18:00' },
+      espera: { hora: '' }
+    },
+    {
+      nom: 'Hora: un mercat que comença a les 06:00 la conserva',
+      entrada: { TRI: '01/07/2026', COMMUNDATE: 'Le 30/09/2026 De 06:00 à 13:00' },
+      espera: { hora: '06:00' }
     },
     {
       nom: 'Tot el dia: l\'avís va al final de la nota i el tag continua primer',
