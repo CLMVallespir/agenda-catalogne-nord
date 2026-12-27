@@ -730,11 +730,25 @@ buit» s'ha de fer sobre el contingut, no sobre la cadena muntada
 
 **El cron de Cloudflare és en UTC: dues hores i un porter.** *29 d'agost.* Les
 15.00 de París són les 13.00 o les 14.00 UTC. Una sola expressió,
-`*/10 13,14 * * 2`, desperta el Worker dotze cops i `horaDeParis()` deixa passar
+`*/10 13,14 * * TUE`, desperta el Worker dotze cops i `horaDeParis()` deixa passar
 les de l'hora bona. Dos activadors farien sortir el digest dues vegades mig any,
 i gastarien dues de les **cinc places de cron per compte**. Fes servir
 `hourCycle: 'h23'`, no `hour12: false`, que en alguns motors dona «24» a
 mitjanit.
+
+**Al cron de Cloudflare, el dia 2 és dilluns.** *27 de desembre.* Cloudflare
+compta els dies d'1 (diumenge) a 7 (dissabte); GitHub Actions i el cron de tota
+la vida, de 0 (diumenge) a 6. Els documents deien `* * 2` per al dimarts, i el
+Worker, que només mira l'hora, s'hauria despertat els dilluns. Al tauler, el dia
+s'escriu amb lletres: `TUE`.
+
+**Una adreça IP que canvia i el bloqueig de Brevo no fan parella.** *27 de
+desembre.* Brevo pot engegar sol el bloqueig d'IP desconegudes (Settings →
+Security → Authorized IPs) després de 30 dies sense veure'n cap de nova. El
+Worker no té cap IP fixa: el bloqueig ha d'estar apagat per a les claus d'API.
+I `contactPixelTrackingConsent` (D-29) només compta si a Settings → Contacts →
+Per-contact pixel tracking consent hi ha «Yes»; aleshores Brevo compta les
+obertures i els clics sense dir de qui són.
 
 **El servei que fa la feina ja guarda el registre de la feina.** *29 d'agost.*
 La guarda del digest és el registre d'enviaments de Brevo (etiqueta

@@ -463,7 +463,7 @@ escriu `credits-cartells.json`, que es pot refer, D-30.)
 - **Al tauler del Worker** (Cloudflare → Worker → Settings): els Secrets
   `ANTHROPIC_API_KEY`, `GITHUB_TOKEN` (el de gra fi, §3), `BREVO_API_KEY`,
   `TYPEBOT_SECRET`, `ADRECA_ARXIU` i els IDs de llistes de Brevo; la variable de
-  text `CLOUDINARY_CLOUD_NAME`; i l'activador cron `*/10 13,14 * * 2` (Trigger
+  text `CLOUDINARY_CLOUD_NAME`; i l'activador cron `*/10 13,14 * * TUE` (Trigger
   Events → Cron Triggers). **Un Secret canviat no és viu fins que es desplega.**
 - **Secrets de l'Action** (GitHub → Settings → Secrets and variables →
   Actions del repositori), i n'hi ha tres:

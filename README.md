@@ -120,7 +120,7 @@ tauler.
 | `ADRECA_ARXIU` | Secret | on es reenvia cada correu original |
 
 **Un Secret canviat al tauler no és viu fins que es desplega.** L'activador cron
-(`*/10 13,14 * * 2`) també s'afegeix a mà: Worker → Settings → Trigger Events →
+(`*/10 13,14 * * TUE`) també s'afegeix a mà: Worker → Settings → Trigger Events →
 Cron Triggers. Els registres (Worker → Logs) han de tenir Workers Logs engegat.
 
 A l'Email Routing de `clm.cat`, la regla d'`agenda@clm.cat` té l'acció **Send

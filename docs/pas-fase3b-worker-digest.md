@@ -25,7 +25,7 @@ no hi ha cap manera d'escriure això en una expressió cron.
 
 La solució, en dos temps:
 
-- L'expressió `*/10 13,14 * * 2` desperta el Worker **cada deu minuts durant les
+- L'expressió `*/10 13,14 * * TUE` desperta el Worker **cada deu minuts durant les
   dues hores candidates dels dimarts** — dotze despertades.
 - El gestor `scheduled()` mira **quina hora és a París** (`horaDeParis`) i se'n
   torna a dormir immediatament si no són les 15. Només sis despertades passen el
@@ -149,8 +149,11 @@ Worker → **Settings** → **Trigger Events** → **Cron Triggers** → **Add C
 Trigger**:
 
 ```
-*/10 13,14 * * 2
+*/10 13,14 * * TUE
 ```
+
+El dia va amb lletres, `TUE`: per a Cloudflare l'1 és diumenge, i un `2` faria
+sortir el digest els dilluns.
 
 Un de sol. No en posis dos (un per a cada hora UTC): compten per separat contra
 el límit de **5 activadors cron per compte** del pla gratuït, i aquesta expressió

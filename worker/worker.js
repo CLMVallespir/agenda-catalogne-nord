@@ -220,7 +220,7 @@ var CAPCALERA_SECRET = 'X-Typebot-Secret';
 // hores candidates, i el Worker mira quina hora és a París i se'n
 // torna a dormir si no són les 15. L'expressió es configura al tauler
 // (Settings -> Trigger Events -> Cron Triggers) i és una de sola:
-// "*/10 13,14 * * 2".
+// "*/10 13,14 * * TUE".
 var HORA_DIGEST_PARIS = 15;
 
 // Cada despertada envia com a molt aquests correus, i la següent

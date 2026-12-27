@@ -65,7 +65,7 @@ l'URL de cada cartell del web públic. Si falta, la pujada del cartell falla i l
 fila entra sense imatge, sense cap error que ho relacioni.
 
 **L'activador cron** del digest (Settings → **Trigger Events** → **Cron
-Triggers**): `*/10 13,14 * * 2`, i **un de sol**.
+Triggers**): `*/10 13,14 * * TUE`, i **un de sol**.
 
 **Els registres** (Settings → **Observability**): Workers Logs engegat, perquè
 es guardin els dels últims **7 dies** (3 fins a l'1 de desembre de 2026) i no
