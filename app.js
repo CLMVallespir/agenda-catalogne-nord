@@ -119,7 +119,7 @@ function carregaEsdeveniments() {
       return resposta.json();
     })
     .then(function (dades) {
-      esdeveniments = preparaEsdeveniments(dades);
+      esdeveniments = preparaEsdeveniments(treuCartellsRetirats(dades, CARTELLS_RETIRATS));
       estatCarrega = 'feta';
       diaDeLaCarrega = textDeData(avuiAMitjanit());
       pintaTot();

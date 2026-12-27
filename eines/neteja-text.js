@@ -315,8 +315,8 @@ var CASOS = [
   },
   {
     nom: 'real · DETAILCONTACT: «Contacter» és etiqueta encara que no porti dos punts',
-    entrada: '<br /><strong>Contacter</strong> Monsieur CHATILLON Benoit',
-    esperat: 'Monsieur CHATILLON Benoit'
+    entrada: '<br /><strong>Contacter</strong> Monsieur COGNOM Nom',
+    esperat: 'Monsieur COGNOM Nom'
   },
   {
     nom: 'real · SyndicObjectName: un títol sense HTML surt igual que ha entrat',
