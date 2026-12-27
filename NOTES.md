@@ -454,6 +454,18 @@ protocol de coordinació.
   comptar per més visites que tingui. Si la còpia no arriba, l'`<img>` torna a
   provar amb el cartell sencer.
 
+- **D-29 · 27 de desembre.** Un cartell es pot deixar d'ensenyar sense perdre
+  l'acte: el nom del fitxer va a `cartells-retirats.js` i la targeta hi posa la
+  icona de la categoria. `events.json` no canvia, perquè només l'escriu el
+  curador. Fins ara, d'un acte d'un sol dia ja publicat no es podia treure la
+  imatge des d'enlloc. El fitxer s'ha d'esborrar a part a Cloudinary, i al
+  portal hi ha una llista germana (`sense_imatge`, al repositori `clm-web`).
+  Amb la mateixa decisió: el digest demana a Brevo que no compti qui l'obre ni
+  qui hi clica (`contactPixelTrackingConsent: false` a cada destinatari; val
+  des que el Worker s'enganxa al tauler), les mencions legals diuen d'on venen
+  les informacions i com demanar una retirada, i les dades de prova ja no
+  porten noms de persones.
+
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
   res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.
@@ -1213,7 +1225,7 @@ no la línia.
 **Fora del repositori (Miquel)**
 
 - Enganxar el Worker al tauler de Cloudflare: porta el canvi del correu de D-17
-  (`canvisDUnPublicat()`), D-25, D-26 i les permanents que encara no han
+  (`canvisDUnPublicat()`), D-25, D-26, D-29 i les permanents que encara no han
   començat (Q4).
 
 - Revocar la clau de Gemini i treure qualsevol `GEMINI_API_KEY` dels Secrets de
@@ -1236,7 +1248,7 @@ no la línia.
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-029 (el 016 es va fondre amb el 015).
+següent és l'ENC-030 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1268,6 +1280,7 @@ següent és l'ENC-029 (el 016 es va fondre amb el 015).
 | 026 | 2026-12-26 | El digest provat, les crides a Claude en un sol mòdul (D-27) i quatre retocs del web | 17 proves del digest, que van trobar les permanents anunciades abans de començar; `eines/crides-claude.js` amb 13 proves; `events.json` només es torna a baixar si ha canviat; la tria desplega l'acte tocat i no els que tenen el mateix títol; el mapa només recorda el que tria el visitant; CSP a `qui-som.html` i `mencions-legals.html`. Esperat de la passada regenerat a posta: el comptador de tokens |
 | 027 | 2026-12-26 | Cartells petits a les miniatures (D-28) | `cartell-petit.js`, cridat des de `creaBotoCartell()` i `creaTargetaSeleccio()`; primera pantalla d'1,37 a 0,37 MB de cartells en mòbil i d'1,35 a 0,36 en escriptori; 3 proves a `proves/miniatures.test.js`; cap canvi a `events.json`, al curador ni al Worker |
 | 028 | 2026-12-26 | Fora la còpia manual de cartells (D-07) | esborrats `cartells-a-cloudinary.js`, `puja-cartell.js` i `cloudinary-adapter.js` d'`eines/` (1 805 línies); el curador ja copia cada cartell en publicar; cap canvi al que s'executa |
+| 029 | 2026-12-27 | Mencions legals i cartells retirats (D-29) | `cartells-retirats.js`, cridat en carregar les dades; origen de les informacions i retirada a `mencions-legals.html`; el digest, sense comptar obertures; noms de persona fora de `proves/dades/flux-adt66.json`; 4 proves noves; cap canvi a `events.json` |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

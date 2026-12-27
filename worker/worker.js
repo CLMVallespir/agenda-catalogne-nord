@@ -2844,13 +2844,15 @@ async function paginaContactesBrevo(llistaId, apiKey, desplacament) {
 // UN correu transaccional a UNA adreça. Mai cap campanya, i mai
 // diverses adreces al mateix correu: així ningú no veu l'adreça de
 // ningú. L'etiqueta és el que després permetrà saber que aquesta
-// persona ja té el digest d'avui. La clau només viatja a la
-// capçalera. No torna res; llança si Brevo no l'accepta.
+// persona ja té el digest d'avui. `contactPixelTrackingConsent: false`
+// diu a Brevo que no compti si aquesta persona l'obre o hi clica
+// (D-29). La clau només viatja a la capçalera. No torna res; llança
+// si Brevo no l'accepta.
 // ------------------------------------------------------------
 async function enviaCorreuTransaccional(apiKey, adreca, assumpte, html, etiqueta) {
   var cos = {
     sender: { name: DIGEST_REMITENT_NOM, email: DIGEST_REMITENT_EMAIL },
-    to: [ { email: adreca } ],
+    to: [ { email: adreca, contactPixelTrackingConsent: false } ],
     replyTo: { email: DIGEST_ADRECA_BAIXA },
     subject: assumpte,
     htmlContent: html,

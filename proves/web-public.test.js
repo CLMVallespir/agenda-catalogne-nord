@@ -19,6 +19,7 @@ var test = require('node:test');
 var assert = require('node:assert/strict');
 var fs = require('fs');
 var pagina = require('./web-public-pagina.js');
+var CARTELLS_RETIRATS = require('../cartells-retirats.js').CARTELLS_RETIRATS;
 
 var pla = pagina.pla;
 
@@ -835,6 +836,17 @@ test('franja: cada fila porta una miniatura que obre el cartell; sense cartell, 
   assert.equal(p.element('visor-cartell').hidden, false);
   assert.equal(p.element('visor-imatge').src, 'https://res.cloudinary.com/clm-agenda/image/upload/a.webp');
   assert.equal(minis[1].classList.contains('sense-imatge'), true);
+});
+
+
+// Si un dia la llista és buida, no hi ha res per provar.
+test('un cartell retirat no surt: hi ha la icona, i l\'acte continua a la llista (D-29)', { skip: CARTELLS_RETIRATS.length === 0 }, async function () {
+  var p = await paginaAmb([
+    acte({ titol: 'Cartell retirat', data_inici: '2026-05-01', data_fi: '2026-07-01', categoria: 'Exposició', imatge_url: 'https://res.cloudinary.com/clm-agenda/image/upload/v1/' + CARTELLS_RETIRATS[0] + '.webp' })
+  ]);
+  var minis = pagina.cerca(p, 'llista-llarga-durada', 'div', 'mini-cartell');
+  assert.equal(minis.length, 1);
+  assert.equal(minis[0].classList.contains('sense-imatge'), true);
 });
 
 
