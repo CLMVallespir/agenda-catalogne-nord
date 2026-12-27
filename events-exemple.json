@@ -66,7 +66,7 @@
     "descripcio_ca": "Fotografies històriques del Vallespir recollides entre les famílies de la comarca. L'exposició repassa un segle de vida quotidiana, festes i oficis. Entrada lliure cada dia excepte el dilluns.",
     "descripcio_fr": "Photographies historiques du Vallespir recueillies auprès des familles de la région. L'exposition retrace un siècle de vie quotidienne, de fêtes et de métiers. Entrée libre tous les jours sauf le lundi.",
     "associacio": "Cultures, Llengües i Memòries del Vallespir",
-    "imatge_url": "https://picsum.photos/seed/vallespir/400/400",
+    "imatge_url": "https://res.cloudinary.com/demo/image/upload/sample.jpg",
     "font_url": "",
     "estat": "publicat",
     "data_entrada": "2026-06-08"

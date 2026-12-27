@@ -78,7 +78,9 @@ function admetEntrada(text, filesAvui) {
 
 // ------------------------------------------------------------
 // Quantes files de la cua han entrat avui per les portes manuals: data_entrada
-// d'avui (AAAA-MM-DD en UTC, com la marca ISO) i cap tag de l'ADT66 al davant.
+// d'avui (AAAA-MM-DD en UTC, com la marca ISO), cap tag de l'ADT66 al davant i
+// cap `font_url`. El correu i el formulari el deixen sempre buit; els webs de
+// les entitats (D-20) i les càrregues a mà l'omplen, i no han de tancar la porta.
 // ------------------------------------------------------------
 function filesDeLesPortesDAvui(cua, avui) {
   var quantes = 0;
@@ -87,7 +89,8 @@ function filesDeLesPortesDAvui(cua, avui) {
     var fila = cua[i] || {};
     var entrada = typeof fila.data_entrada === 'string' ? fila.data_entrada : '';
     var nota = typeof fila.nota_curador === 'string' ? fila.nota_curador : '';
-    if (entrada.slice(0, 10) === avui && nota.indexOf(MARCA_ADT66) !== 0) {
+    var font = typeof fila.font_url === 'string' ? fila.font_url : '';
+    if (entrada.slice(0, 10) === avui && nota.indexOf(MARCA_ADT66) !== 0 && font === '') {
       quantes++;
     }
   }

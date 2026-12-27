@@ -922,6 +922,8 @@ function comparaPerDataInici(a, b) {
 //   veredictes   { entra, dubte, fora, senseVeredicte }: el veredicte del
 //                model de les files traduïdes (D-22). Només compta, no
 //                n'aparta cap
+//   titolsDeclinats  el títol i les paraules de cada declinada, per jutjar si
+//                MIN_PARAULES_DESCRIPCIO és al seu lloc
 //   titolsFora   els títols de les traduïdes que el model diu «fora»
 //   tokens       el que han gastat les crides de debò (nouComptador() de
 //                crides-claude.js), o null amb una crida injectada o sense
@@ -954,6 +956,7 @@ async function tradueixLot(files, config) {
     limitDeQuota: '',
     veredictes: { entra: 0, dubte: 0, fora: 0, senseVeredicte: 0 },
     titolsFora: [],
+    titolsDeclinats: [],
     tokens: config.tokens || null
   };
 
@@ -1101,6 +1104,7 @@ function aplicaTraduccio(fila, sortida, informe) {
   // El model ha fet cas de la regla de no inventar, o ha deixat el títol buit.
   if (titol === '' || descCa === '' || descFr === '') {
     informe.senseMateria++;
+    informe.titolsDeclinats.push(fila.titol + ' (' + paraulesDeLaFila(fila) + ' paraules)');
     return false;
   }
 
@@ -1111,6 +1115,18 @@ function aplicaTraduccio(fila, sortida, informe) {
   posaAvisDeTraduccio(fila, AVIS_TRADUIT);
   comptaVeredicte(fila, camps, informe);
   return true;
+}
+
+// ------------------------------------------------------------
+// Les paraules de la descripció de font d'una fila encara sense traduir, que és
+// a `descripcio_fr` o a `descripcio_ca` segons la llengua.
+// ------------------------------------------------------------
+function paraulesDeLaFila(fila) {
+  var text = (fila.descripcio_ca + ' ' + fila.descripcio_fr).trim();
+  if (text === '') {
+    return 0;
+  }
+  return text.split(/\s+/).length;
 }
 
 // ------------------------------------------------------------
@@ -2335,6 +2351,9 @@ function informeDeTraduccio(traducio) {
     '   (les úniques que s\'encuen)');
   console.log('    declinades pel model       ' + traducio.senseMateria +
     '   (ha respost que no hi ha prou matèria: no s\'encuen)');
+  for (var d = 0; d < traducio.titolsDeclinats.length; d++) {
+    console.log('      - ' + traducio.titolsDeclinats[d]);
+  }
   console.log('    CRIDES QUE HAN PETAT       ' + traducio.fallades +
     '   (no s\'encuen; tornaran a la propera passada)');
 

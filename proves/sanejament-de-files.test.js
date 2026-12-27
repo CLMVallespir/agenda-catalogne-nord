@@ -192,3 +192,23 @@ test('campSegur: el sostre del camp i el títol d’una línia, sense avís', fu
   assert.equal(campSegur('descripcio_ca', 'Línia u.\nLínia dos.'), 'Línia u.\nLínia dos.');
   assert.equal(campSegur('titol', null), '');
 });
+
+
+// --- L'hora -----------------------------------------------------------------
+
+test('l’hora: les formes corrents passen a HH:MM', function () {
+  var formes = { '21:00': '21:00', '9:30': '09:30', '21h30': '21:30', '21 h': '21:00', '9.05': '09:05', '': '' };
+  Object.keys(formes).forEach(function (escrita) {
+    var fila = filaSegura(filaBruta({ hora: escrita }), 'formulari');
+    assert.equal(fila.hora, formes[escrita]);
+    assert.equal(fila.nota_curador, '');
+  });
+});
+
+test('l’hora: una que no s’entén es queda, amb avís, i no es perd', function () {
+  ['17:300', '25:00', 'de 10 a 12'].forEach(function (escrita) {
+    var fila = filaSegura(filaBruta({ hora: escrita }), 'formulari');
+    assert.equal(fila.hora, escrita);
+    assert.match(fila.nota_curador, /L'hora no té la forma HH:MM/);
+  });
+});

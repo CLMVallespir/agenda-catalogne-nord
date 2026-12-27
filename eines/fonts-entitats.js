@@ -272,6 +272,13 @@ async function llegeixFonts(opcions) {
       }
     } catch (error) {
       registre.motiu = 'crida fallida: ' + error.message.slice(0, 300);
+      // Un article que el model no pot llegir tornaria a fallar, i a pagar-se,
+      // cada passada durant 45 dies, i ocuparia el lloc d'un altre. Deixa la
+      // fila buida que fa de memòria, i el curador se'l mira (com D-26).
+      if (error.definitiu === true) {
+        informe.noves.push(filaBuidaDeMemoria('El model no ha pogut llegir l\'article', peca.article, peca.font));
+        registre.files = 1;
+      }
     }
   }
 
@@ -740,12 +747,7 @@ function filesDeLArticle(resposta, article, font, avui) {
   }
 
   if (actes.length === 0) {
-    var buida = segura.filaSegura({
-      font_url: article.link,
-      associacio: font.associacio,
-      nota_curador: 'El model no hi ha trobat cap acte. Mira l\'article del web de ' +
-        font.associacio + ': «' + titolPerALaNota(article.titol) + '».'
-    }, 'entitat');
+    var buida = filaBuidaDeMemoria('El model no hi ha trobat cap acte', article, font);
     return { files: [buida], motiu: 'cap acte: fila buida de memòria' };
   }
 
@@ -765,6 +767,19 @@ function filesDeLArticle(resposta, article, font, avui) {
     motiu = motiu + ' (' + passades + ' ja havien passat)';
   }
   return { files: files, motiu: motiu };
+}
+
+// ------------------------------------------------------------
+// Una fila sense acte, amb l'adreça de l'article i el perquè: avisa el curador
+// i fa que cap passada no el torni a llegir. Torna la fila.
+// ------------------------------------------------------------
+function filaBuidaDeMemoria(que, article, font) {
+  return segura.filaSegura({
+    font_url: article.link,
+    associacio: font.associacio,
+    nota_curador: que + '. Mira l\'article del web de ' + font.associacio + ': «' +
+      titolPerALaNota(article.titol) + '».'
+  }, 'entitat');
 }
 
 // ------------------------------------------------------------

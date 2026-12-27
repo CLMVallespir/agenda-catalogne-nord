@@ -220,7 +220,8 @@ palanca (*leverage*), localitat. **Vocabulari de domini:** `CLAUDE.md` §4, §4 
 3. **Un candidat per encàrrec.** Mai una refactorització barrejada amb un arranjament
    d'error o amb una funcionalitat.
 4. **El Worker es desplega enganxant.** Tot canvi a `worker/worker.js` regenera
-   `worker/worker-concatenat.js` al mateix commit. Desplegar és decisió de Miquel.
+   `worker/worker-concatenat.js` al mateix commit
+   (`node eines/genera-worker-concatenat.js`). Desplegar és decisió de Miquel.
    Abans del commit i abans d'enganxar, `node eines/verifica-worker-concatenat.js`
    en verd.
 

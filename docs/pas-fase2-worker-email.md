@@ -27,12 +27,13 @@ destinació de l'arxiu verificada i provada des d'un compte de fora.
    node eines/verifica-copies-worker.js
    ```
    Tots tres han de sortir en verd. Si el primer falla, el concatenat no
-   correspon al `worker.js` d'ara: torna'l a generar abans de res. Si falla el
-   tercer, copia l'original al Worker i torna a generar el concatenat.
+   correspon al `worker.js` d'ara: torna'l a generar abans de res
+   (`node eines/genera-worker-concatenat.js`). Si falla el tercer, copia
+   l'original al Worker i torna a generar el concatenat.
 2. Tauler de Cloudflare → **Workers & Pages** → `agenda-catalogne-nord` →
    **Edit code**.
 3. Esborra tot el que hi ha a l'editor i enganxa-hi **sencer**
-   `worker/worker-concatenat.js`. Surten unes 7 100 línies: és normal.
+   `worker/worker-concatenat.js`. Surten més de 10 000 línies: és normal.
 4. **Deploy**.
 
 Mai no editis el codi al tauler: un pedaç fet allà, o al concatenat, es perd la

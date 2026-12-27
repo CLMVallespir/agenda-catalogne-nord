@@ -473,6 +473,12 @@ async function carregaWebPublic(opcions) {
         } else {
           window.location.search = '';
         }
+        var marca = /#.*$/.exec(adreca);
+        if (marca) {
+          window.location.hash = marca[0];
+        } else {
+          window.location.hash = '';
+        }
       }
     },
     matchMedia: function () {

@@ -2,10 +2,10 @@
 // CURADOR — el codi de la cua de revisió
 //
 // Tot el que fa curador.html: carregar la cua, pintar les fitxes, i publicar
-// o rebutjar amb el testimoni de GitHub. Les peces que canvien l'estat de la
-// cua són a curador-cua.js, la manera de llegir i desar a GitHub a
-// fitxers-github.js, i la regla de les adreces a url-segura.js; la pàgina els
-// carrega tots abans que aquest.
+// o rebutjar amb el testimoni de GitHub. La fitxa d'un acte (el formulari) és
+// a curador-fitxa.js, les peces que canvien l'estat de la cua a curador-cua.js,
+// la manera de llegir i desar a GitHub a fitxers-github.js, i la regla de les
+// adreces a url-segura.js; la pàgina els carrega tots abans que aquest.
 //
 // PER QUÈ VIU FORA DE L'HTML. Fins al 30 d'octubre de 2026 era un <script>
 // en línia de curador.html. Fora, la pàgina pot tenir una CSP que només deixa
@@ -29,27 +29,6 @@ var GITHUB_BRANCH = 'main';
 var FITXER_PENDENTS = 'pendents.json';
 var FITXER_EVENTS = 'events.json';
 
-// Els valors permesos dels dos camps d'enumeració (§4 de CLAUDE.md).
-var COMARCA_VALUES = ['Rosselló', 'Conflent', 'Vallespir', 'Capcir', 'Cerdanya'];
-var CATEGORIA_VALUES = [
-  'Música',
-  'Teatre',
-  'Dansa i ball',
-  'Conferència',
-  'Exposició',
-  'Mercat',
-  'Cinema',
-  'Taller',
-  'Activitat infantil',
-  'Patrimoni i tradicions',
-  'Concentració',
-  'Esports',
-  'Vida associativa'
-];
-
-// Icona de reserva quan un acte no porta cartell, presa del web públic.
-var ICONA_SENSE_CARTELL = '<svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="5" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h16M8.5 3v4M15.5 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-
 // El testimoni viu només aquí, en memòria, mentre la pestanya és oberta.
 var TESTIMONI = '';
 
@@ -63,6 +42,11 @@ var CUA = [];
 // Vegeu encuaDecisio().
 var DECISIONS_EN_ESPERA = [];
 var DESANT = false;
+
+// Quina càrrega de cada pestanya és l'última que s'ha demanat. Si se'n demanen
+// dues de seguides (enganxar el testimoni abans que acabi la primera), només
+// pinta l'última: si no, cada fitxa sortiria dues vegades.
+var CARREGUES = { cua: 0, publicats: 0, tria: 0 };
 
 // L'última versió que aquesta pàgina ha escrit de cada fitxer. L'omple i
 // l'esborra fitxers-github.js (la seva `memoria`), que diu per què.
@@ -89,41 +73,6 @@ var CLOUDINARY_PRESET = 'agenda-posters';
 var TEMPS_MAXIM_PUJADA_MS = 30000;
 
 // ------------------------------------------------------------
-// Còpia literal de creaId (worker/worker.js). El sistema sempre
-// reconstrueix l'id, mai es refia del que porti la fila.
-// ------------------------------------------------------------
-function creaId(dataInici, titol) {
-  if (dataInici === '') {
-    return '';
-  }
-
-  var text = titol.toLowerCase();
-  text = text.normalize('NFD').replace(/[̀-ͯ]/g, '');
-  text = text.replace(/['’]/g, '');
-  text = text.replace(/[^a-z0-9]+/g, ' ');
-  text = text.trim();
-
-  if (text === '') {
-    return dataInici;
-  }
-
-  var paraules = text.split(/\s+/);
-  var paraulesCurtes = paraules.slice(0, 3);
-  return dataInici + '-' + paraulesCurtes.join('-');
-}
-
-// ------------------------------------------------------------
-// Còpia literal de valorPermes (worker/worker.js).
-// Torna el valor si és a la llista permesa, si no "".
-// ------------------------------------------------------------
-function valorPermes(valor, llistaPermesa) {
-  if (llistaPermesa.indexOf(valor) === -1) {
-    return '';
-  }
-  return valor;
-}
-
-// ------------------------------------------------------------
 // La configuració de fitxers-github.js per a aquesta pàgina. Es fa a cada
 // crida perquè el testimoni canvia mentre la pàgina és oberta. Sense
 // testimoni s'hi va igualment: el repositori és públic i es pot llegir.
@@ -138,6 +87,17 @@ function configuracioGitHub() {
     tempsMaximMs: TEMPS_MAXIM_GITHUB_MS,
     memoria: DARRERA_ESCRIPTURA
   };
+}
+
+// ------------------------------------------------------------
+// El text d'un error de GitHub. Un 401 vol dir sempre el mateix, i el text
+// original («Bad credentials») no diu què s'ha de fer.
+// ------------------------------------------------------------
+function textDeLError(error) {
+  if (error.codi === 401) {
+    return 'El testimoni de GitHub ha caducat o no és bo: enganxa’n un de nou a dalt. Les edicions no es perden.';
+  }
+  return error.message;
 }
 
 // ------------------------------------------------------------
@@ -181,414 +141,41 @@ function mostraAvis(text, mena) {
 }
 
 // ------------------------------------------------------------
-// El valor d'un camp per posar-lo a la fitxa: el text, o "" si l'acte no
-// porta la clau. Sense això el navegador hi escriu la paraula «undefined»,
-// i en desar aniria al web (set actes vells no porten `periodicitat`).
-// ------------------------------------------------------------
-function textDelValor(valor) {
-  if (valor === undefined || valor === null) {
-    return '';
-  }
-  return String(valor);
-}
-
-// ------------------------------------------------------------
-// Construeix un camp de text amb la seva etiqueta. Torna l'element
-// embolcall, amb l'<input> accessible per data-camp.
-// ------------------------------------------------------------
-function creaCamp(nomCamp, etiqueta, valor, ample) {
-  var embolcall = document.createElement('div');
-  embolcall.className = 'camp camp-' + nomCamp;
-  if (ample) {
-    embolcall.classList.add('ample');
-  }
-
-  var etiquetaEl = document.createElement('label');
-  etiquetaEl.textContent = etiqueta;
-  embolcall.appendChild(etiquetaEl);
-
-  var entrada = document.createElement('input');
-  entrada.type = 'text';
-  entrada.value = textDelValor(valor);
-  entrada.setAttribute('data-camp', nomCamp);
-  entrada.disabled = !potEscriure();
-  etiquetaEl.appendChild(entrada);
-
-  return embolcall;
-}
-
-// ------------------------------------------------------------
-// Construeix un desplegable amb la llista de valors permesa, més una
-// opció buida per als casos que el curador encara no ha decidit.
-// ------------------------------------------------------------
-function creaDesplegable(nomCamp, etiqueta, valor, opcions) {
-  var embolcall = document.createElement('div');
-  embolcall.className = 'camp camp-' + nomCamp;
-
-  var etiquetaEl = document.createElement('label');
-  etiquetaEl.textContent = etiqueta;
-  embolcall.appendChild(etiquetaEl);
-
-  var selector = document.createElement('select');
-  selector.setAttribute('data-camp', nomCamp);
-  selector.disabled = !potEscriure();
-
-  var buida = document.createElement('option');
-  buida.value = '';
-  buida.textContent = '— sense triar —';
-  selector.appendChild(buida);
-
-  for (var i = 0; i < opcions.length; i++) {
-    var opcio = document.createElement('option');
-    opcio.value = opcions[i];
-    opcio.textContent = opcions[i];
-    selector.appendChild(opcio);
-  }
-
-  selector.value = valor;
-  etiquetaEl.appendChild(selector);
-
-  return embolcall;
-}
-
-// ------------------------------------------------------------
-// Construeix una àrea de text (les dues descripcions), sempre ampla.
-// ------------------------------------------------------------
-function creaArea(nomCamp, etiqueta, valor) {
-  var embolcall = document.createElement('div');
-  embolcall.className = 'camp camp-' + nomCamp + ' ample';
-
-  var etiquetaEl = document.createElement('label');
-  etiquetaEl.textContent = etiqueta;
-  embolcall.appendChild(etiquetaEl);
-
-  var area = document.createElement('textarea');
-  area.value = textDelValor(valor);
-  area.setAttribute('data-camp', nomCamp);
-  area.disabled = !potEscriure();
-  etiquetaEl.appendChild(area);
-
-  return embolcall;
-}
-
-// ------------------------------------------------------------
-// Construeix l'avís de nota_curador, si la fila en porta. És el que un
-// agent de darrere ha deixat dit sobre AQUESTA fila (títol per
-// traduir, municipi que no consta...), no una dada de l'acte: per això
-// només es mostra, no s'edita, i no porta data-camp.
-//
-// Torna null quan no hi ha nota: cap requadre buit a la fitxa.
-// ------------------------------------------------------------
-function creaNotaCurador(esdeveniment) {
-  var nota = '';
-  if (typeof esdeveniment.nota_curador === 'string') {
-    nota = esdeveniment.nota_curador.trim();
-  }
-
-  if (nota === '') {
-    return null;
-  }
-
-  var avis = document.createElement('div');
-  avis.className = 'nota-curador';
-  avis.setAttribute('role', 'note');
-
-  var etiqueta = document.createElement('span');
-  etiqueta.className = 'etiqueta';
-  etiqueta.textContent = 'Avís sobre aquesta fila';
-  avis.appendChild(etiqueta);
-
-  var text = document.createElement('span');
-  text.className = 'text';
-  text.textContent = nota;
-  avis.appendChild(text);
-
-  return avis;
-}
-
-// ------------------------------------------------------------
-// Construeix el bloc del cartell: la imatge que s'obre a mida
-// sencera, o el quadre de reserva amb la icona quan no n'hi ha.
-// Una adreça que no és http(s) (url-segura.js) no fa cap enllaç:
-// surt el quadre de reserva, com si no n'hi hagués.
-// ------------------------------------------------------------
-function creaCartell(esdeveniment) {
-  var marc = document.createElement('div');
-  marc.className = 'cartell';
-
-  if (!esUrlSegura(esdeveniment.imatge_url)) {
-    marc.classList.add('sense-cartell');
-    var icona = document.createElement('span');
-    icona.className = 'icona';
-    icona.setAttribute('aria-hidden', 'true');
-    icona.innerHTML = ICONA_SENSE_CARTELL;
-    marc.appendChild(icona);
-    return marc;
-  }
-
-  // L'ADT66 dona una miniatura de 150 px (`?width=150&height=120`): la fitxa
-  // ensenya l'original, i torna a la miniatura només si l'original no carrega.
-  // Les mateixes variants que fa servir la còpia a Cloudinary en publicar.
-  var variants = variantsDeCartell(esdeveniment.imatge_url);
-
-  var enllac = document.createElement('a');
-  enllac.href = variants[0];
-  enllac.target = '_blank';
-  enllac.rel = 'noopener';
-
-  var imatge = document.createElement('img');
-  imatge.src = variants[0];
-  imatge.alt = 'Cartell: ' + esdeveniment.titol;
-  imatge.loading = 'lazy';
-  if (variants.length > 1) {
-    imatge.addEventListener('error', function () {
-      tornaALaMiniatura(imatge, enllac, variants[1]);
-    }, { once: true });
-  }
-
-  enllac.appendChild(imatge);
-  marc.appendChild(enllac);
-  return marc;
-}
-
-// ------------------------------------------------------------
-// Quan l'original d'un cartell no carrega, la fitxa ensenya la
-// miniatura que hi havia a la fila.
-// ------------------------------------------------------------
-function tornaALaMiniatura(imatge, enllac, miniatura) {
-  imatge.src = miniatura;
-  enllac.href = miniatura;
-}
-
-// ------------------------------------------------------------
-// Els camps editables d'un acte, en el mateix ordre a la cua i a la
-// pestanya dels publicats que duren.
-// ------------------------------------------------------------
-function creaGraella(esdeveniment) {
-  var graella = document.createElement('div');
-  graella.className = 'graella';
-  graella.appendChild(creaCamp('titol', 'Títol', esdeveniment.titol, true));
-  graella.appendChild(creaCamp('data_inici', 'Data d’inici', esdeveniment.data_inici));
-  graella.appendChild(creaCamp('data_fi', 'Data de fi', esdeveniment.data_fi));
-  graella.appendChild(creaCamp('hora', 'Hora', esdeveniment.hora));
-  graella.appendChild(creaCamp('lloc', 'Lloc', esdeveniment.lloc));
-  graella.appendChild(creaCamp('municipi', 'Municipi', esdeveniment.municipi));
-  graella.appendChild(creaDesplegable('comarca', 'Comarca', esdeveniment.comarca, COMARCA_VALUES));
-  graella.appendChild(creaDesplegable('categoria', 'Categoria', esdeveniment.categoria, CATEGORIA_VALUES));
-  graella.appendChild(creaArea('descripcio_ca', 'Descripció en català', esdeveniment.descripcio_ca));
-  graella.appendChild(creaArea('descripcio_fr', 'Descripció en francès', esdeveniment.descripcio_fr));
-  graella.appendChild(creaCamp('associacio', 'Associació', esdeveniment.associacio, true));
-  graella.appendChild(creaCamp('imatge_url', 'URL del cartell', esdeveniment.imatge_url, true));
-  graella.appendChild(creaCamp('font_url', 'URL de la font', esdeveniment.font_url, true));
-  graella.appendChild(creaCamp('periodicitat', 'Periodicitat', esdeveniment.periodicitat, true));
-  return graella;
-}
-
-// ------------------------------------------------------------
-// Construeix la fitxa sencera d'un esdeveniment pendent: cartell,
-// camps editables i els dos botons. Torna l'element <article>.
+// La fitxa d'una fila de la cua: «Publica», «Rebutja» i, en una recurrent sense
+// dates, «+3 mesos». Un acte que dura no surt mai a la tria: no se li ofereix
+// la casella de destacar.
 // ------------------------------------------------------------
 function creaFitxa(esdeveniment) {
-  var fitxa = document.createElement('article');
-  fitxa.className = 'fitxa';
-
-  fitxa.appendChild(creaCartell(esdeveniment));
-
-  var cos = document.createElement('div');
-  cos.className = 'cos';
-
-  // L'avís va abans dels camps: es llegeix abans de decidir res.
-  var notaCurador = creaNotaCurador(esdeveniment);
-  if (notaCurador !== null) {
-    cos.appendChild(notaCurador);
+  var avisos = [];
+  var botons = [
+    { text: 'Publica', classe: 'boto-publica', enClicar: function (fitxa) { return publica(fitxa, esdeveniment); } },
+    { text: 'Rebutja', classe: 'boto-rebutja', enClicar: function (fitxa) { return rebutja(fitxa, esdeveniment); } }
+  ];
+  if (esRecurrentSenseDates(esdeveniment)) {
+    avisos.push('Activitat recurrent sense dates: si es publica així, no surt al web. ' +
+      'Posa-hi una data d’inici i una de fi, o fes servir «+3 mesos».');
+    botons.push(botoAllarga());
   }
 
-  var recurrentSenseDates = esRecurrentSenseDates(esdeveniment);
-  if (recurrentSenseDates) {
-    cos.appendChild(creaAvisDeFitxa('Activitat recurrent sense dates: si es publica així, no surt al web. ' +
-      'Posa-hi una data d’inici i una de fi, o fes servir «+3 mesos».'));
-  }
-
-  var graella = creaGraella(esdeveniment);
-  cos.appendChild(graella);
-
-  var identificador = document.createElement('p');
-  identificador.className = 'identificador';
-  identificador.textContent = 'Identificador en publicar: ' +
-    creaId(esdeveniment.data_inici, esdeveniment.titol);
-  cos.appendChild(identificador);
-
-  var accions = document.createElement('div');
-  accions.className = 'accions';
-
-  var botoPublica = document.createElement('button');
-  botoPublica.type = 'button';
-  botoPublica.className = 'boto boto-publica';
-  botoPublica.textContent = 'Publica';
-  botoPublica.disabled = !potEscriure();
-  botoPublica.addEventListener('click', function () {
-    publica(fitxa, esdeveniment);
+  return creaFitxaDActe(esdeveniment, {
+    editable: potEscriure(),
+    avisos: avisos,
+    botons: botons,
+    ambId: true,
+    ambDestaca: !esActeQueDura(esdeveniment)
   });
-  accions.appendChild(botoPublica);
-
-  var botoRebutja = document.createElement('button');
-  botoRebutja.type = 'button';
-  botoRebutja.className = 'boto boto-rebutja';
-  botoRebutja.textContent = 'Rebutja';
-  botoRebutja.disabled = !potEscriure();
-  botoRebutja.addEventListener('click', function () {
-    rebutja(fitxa, esdeveniment);
-  });
-  accions.appendChild(botoRebutja);
-
-  if (recurrentSenseDates) {
-    accions.appendChild(creaBotoAllarga(fitxa));
-  }
-
-  // Un acte que dura no surt mai a la tria: no se li ofereix la casella.
-  if (!esActeQueDura(esdeveniment)) {
-    accions.appendChild(creaCasellaDestaca(false));
-  }
-
-  var avisFitxa = document.createElement('span');
-  avisFitxa.className = 'avis';
-  avisFitxa.hidden = true;
-  avisFitxa.setAttribute('data-avis-fitxa', '');
-  accions.appendChild(avisFitxa);
-
-  cos.appendChild(accions);
-  fitxa.appendChild(cos);
-
-  // Cada tecla o cada tria refà l'identificador i marca la fitxa com a
-  // editada. S'escolten els dos esdeveniments a posta: els camps de text
-  // van per 'input' i els desplegables per 'change'.
-  function apuntaEdicio() {
-    marcaEditada(fitxa);
-    var editat = recullFitxa(fitxa, esdeveniment);
-    identificador.textContent = 'Identificador en publicar: ' +
-      creaId(editat.data_inici, editat.titol);
-  }
-
-  fitxa.addEventListener('input', apuntaEdicio);
-  fitxa.addEventListener('change', apuntaEdicio);
-
-  return fitxa;
 }
 
 // ------------------------------------------------------------
-// La casella «Destaca a la tria de la setmana», amb la seva etiqueta. No
-// porta data-camp a posta: no és cap camp de l'acte, és la marca `destacat`.
+// El botó «+3 mesos» d'una activitat recurrent: omple les dates de la fitxa i
+// no desa res; desar o publicar és cosa del curador.
 // ------------------------------------------------------------
-function creaCasellaDestaca(marcada) {
-  var etiqueta = document.createElement('label');
-  etiqueta.className = 'casella-destaca';
-
-  var casella = document.createElement('input');
-  casella.type = 'checkbox';
-  casella.checked = marcada;
-  casella.disabled = !potEscriure();
-  casella.setAttribute('data-destaca', '');
-  etiqueta.appendChild(casella);
-
-  var text = document.createElement('span');
-  text.textContent = 'Destaca a la tria de la setmana (cal cartell)';
-  etiqueta.appendChild(text);
-  return etiqueta;
-}
-
-// ------------------------------------------------------------
-// Diu si la fitxa té marcada la casella de destacar. Sense casella, no.
-// ------------------------------------------------------------
-function estaDestacada(fitxa) {
-  var casella = fitxa.querySelector('[data-destaca]');
-  return casella !== null && casella.checked === true;
-}
-
-// ------------------------------------------------------------
-// Llegeix els camps editats d'una fitxa i els torna com un
-// esdeveniment complet de 17 camps. Els camps que el sistema omple
-// (estat, data_entrada) es queden com eren; l'id es reconstrueix.
-// ------------------------------------------------------------
-function recullFitxa(fitxa, original) {
-  var editat = {};
-  var entrades = fitxa.querySelectorAll('[data-camp]');
-
-  for (var i = 0; i < entrades.length; i++) {
-    editat[entrades[i].getAttribute('data-camp')] = entrades[i].value.trim();
-  }
-
+function botoAllarga() {
   return {
-    id: creaId(editat.data_inici, editat.titol),
-    titol: editat.titol,
-    data_inici: editat.data_inici,
-    data_fi: editat.data_fi,
-    hora: editat.hora,
-    lloc: editat.lloc,
-    municipi: editat.municipi,
-    comarca: valorPermes(editat.comarca, COMARCA_VALUES),
-    categoria: valorPermes(editat.categoria, CATEGORIA_VALUES),
-    descripcio_ca: editat.descripcio_ca,
-    descripcio_fr: editat.descripcio_fr,
-    associacio: editat.associacio,
-    imatge_url: editat.imatge_url,
-    font_url: editat.font_url,
-    estat: original.estat,
-    data_entrada: original.data_entrada,
-    periodicitat: editat.periodicitat
+    text: '+' + MESOS_ALLARGADA + ' mesos',
+    classe: 'boto-allarga',
+    enClicar: function (fitxa) { allargaFitxa(fitxa, avuiLocal()); }
   };
-}
-
-// ------------------------------------------------------------
-// Escriu un missatge dins d'una fitxa concreta i, si cal, la deixa
-// mig apagada i amb els botons bloquejats mentre s'hi treballa. Les
-// dues coses van sempre juntes a posta: una fitxa apagada que encara
-// es pogués clicar és exactament el forat que això tanca.
-// ------------------------------------------------------------
-function avisaFitxa(fitxa, text, mena, ocupada) {
-  var avis = fitxa.querySelector('[data-avis-fitxa]');
-  avis.hidden = (text === '');
-  avis.textContent = text;
-  avis.className = 'avis';
-  if (mena) {
-    avis.classList.add(mena);
-  }
-  fitxa.classList.toggle('ocupada', ocupada === true);
-  bloquejaAccions(fitxa, ocupada === true);
-}
-
-// ------------------------------------------------------------
-// Bloqueja (o desbloqueja) els botons i els camps d'una fitxa. Es crida
-// abans de qualsevol await, perquè un segon clic no pugui engegar una
-// segona escriptura mentre la primera encara vola. Els camps també: el que
-// s'hi escrivís mentre es desa quedaria a la pantalla i no a l'acte desat.
-//
-// Desbloquejar sempre és segur: aquí només s'hi arriba des d'accions que
-// surten abans si no hi ha testimoni.
-// ------------------------------------------------------------
-function bloquejaAccions(fitxa, bloquejada) {
-  var botons = fitxa.querySelectorAll('.accions .boto');
-  for (var i = 0; i < botons.length; i++) {
-    botons[i].disabled = bloquejada;
-  }
-
-  var camps = fitxa.querySelectorAll('[data-camp]');
-  for (var j = 0; j < camps.length; j++) {
-    camps[j].disabled = bloquejada;
-  }
-
-  var casella = fitxa.querySelector('[data-destaca]');
-  if (casella !== null) {
-    casella.disabled = bloquejada;
-  }
-}
-
-// ------------------------------------------------------------
-// Marca una fitxa com a editada. La marca viu al mateix element: quan
-// la fitxa es publica o es rebutja, fitxa.remove() se l'emporta, i per
-// això no hi ha cap comptador a part que es pugui desincronitzar.
-// ------------------------------------------------------------
-function marcaEditada(fitxa) {
-  fitxa.setAttribute('data-editada', '');
 }
 
 // ------------------------------------------------------------
@@ -635,9 +222,8 @@ function potLlencarEdicions() {
 // (encuaDecisio) i torna quan s'ha desat o ha fallat. Mentrestant el
 // curador pot seguir amb la fitxa següent.
 //
-// Abans comprova les dates, igual que en corregir un acte publicat
-// (errorDeDates): sense data d'inici no sortiria mai al web, i sense data de
-// fi o amb una d'impossible no se n'aniria mai d'events.json.
+// Abans passa per la mateixa porta que en corregir un acte publicat
+// (errorPerPublicar): dates bones, l'hora HH:MM i que no hagi passat.
 // ------------------------------------------------------------
 async function publica(fitxa, original) {
   if (!potEscriure()) {
@@ -648,7 +234,7 @@ async function publica(fitxa, original) {
   var editat = ambMarquesDeTria(recullFitxa(fitxa, original),
     veDUnaEntitat(original), estaDestacada(fitxa));
 
-  var problema = errorDeDates(editat);
+  var problema = errorPerPublicar(editat, avuiLocal());
   if (problema !== '') {
     avisaFitxa(fitxa, 'No s’ha publicat. ' + problema, 'error', false);
     return;
@@ -1092,7 +678,7 @@ function acabaPublicacio(decisio) {
       mostraAvis('GitHub no respon. Mira el missatge de la fitxa.', 'error');
       return;
     }
-    avisaFitxa(fitxa, 'No s’ha publicat. ' + error.message, 'error', false);
+    avisaFitxa(fitxa, 'No s’ha publicat. ' + textDeLError(error), 'error', false);
     mostraAvis('La publicació ha fallat. L’acte segueix a la cua.', 'error');
     return;
   }
@@ -1102,7 +688,7 @@ function acabaPublicacio(decisio) {
   var errorCua = decisio.errorPendents;
   if (errorCua && errorCua.message !== JA_NO_HI_ES) {
     avisaFitxa(fitxa, 'Publicat a events.json, però no l’he pogut marcar com a publicada a la cua: ' +
-      errorCua.message + ' Clica «Marca com a publicada» per acabar.', 'error', false);
+      textDeLError(errorCua) + ' Clica «Marca com a publicada» per acabar.', 'error', false);
     ofereixMarcar(decisio, true);
     mostraAvis('Publicat a mitges: mira el missatge de la fitxa.', 'error');
     return;
@@ -1130,7 +716,7 @@ function acabaPublicacio(decisio) {
 // ------------------------------------------------------------
 function acabaMarca(decisio) {
   if (decisio.errorPendents) {
-    avisaFitxa(decisio.fitxa, 'No s’ha marcat. ' + decisio.errorPendents.message, 'error', false);
+    avisaFitxa(decisio.fitxa, 'No s’ha marcat. ' + textDeLError(decisio.errorPendents), 'error', false);
     mostraAvis('La marca ha fallat. Mira el missatge de la fitxa.', 'error');
     return;
   }
@@ -1150,7 +736,7 @@ function acabaRebuig(decisio) {
   var error = decisio.errorPendents;
 
   if (error) {
-    avisaFitxa(fitxa, error.message, 'error', false);
+    avisaFitxa(fitxa, textDeLError(error), 'error', false);
     mostraAvis('El rebuig ha fallat. Mira el missatge de la fitxa.', 'error');
     return;
   }
@@ -1197,9 +783,13 @@ async function carregaCua() {
   document.getElementById('recompte').hidden = true;
   missatge.hidden = false;
   missatge.textContent = 'Carregant la cua…';
+  var torn = ++CARREGUES.cua;
 
   try {
     var fitxer = await llegeixFitxer(FITXER_PENDENTS);
+    if (torn !== CARREGUES.cua) {
+      return;
+    }
 
     // filesPendents() (curador-cua.js): només 'pendent', mai «tot menys
     // rebutjat». Les altres files continuen al fitxer i no tornen a la cua.
@@ -1211,9 +801,12 @@ async function carregaCua() {
 
     actualitzaRecompte();
   } catch (error) {
+    if (torn !== CARREGUES.cua) {
+      return;
+    }
     missatge.hidden = false;
     missatge.textContent = 'No he pogut carregar la cua.';
-    mostraAvis(error.message, 'error');
+    mostraAvis(textDeLError(error), 'error');
   }
 }
 
@@ -1238,19 +831,44 @@ function recarregaLaCua() {
 }
 
 // ------------------------------------------------------------
+// Canvia un testimoni per un altre sense repintar res: les fitxes ja es poden
+// tocar, i les edicions a mitges s'han de quedar. És el que cal fer quan el
+// testimoni caduca enmig de la feina. Llegeix events.json per saber si el nou
+// és bo, llevat que s'estigui desant: aleshores ja ho dirà l'escriptura.
+// ------------------------------------------------------------
+async function substitueixTestimoni(valor) {
+  TESTIMONI = valor;
+  mostraAvis('Testimoni canviat. Les edicions continuen com eren.', 'fet');
+  if (DESANT) {
+    return;
+  }
+  try {
+    await llegeixFitxer(FITXER_EVENTS);
+  } catch (error) {
+    mostraAvis(textDeLError(error), 'error');
+  }
+}
+
+// ------------------------------------------------------------
 // Guarda el testimoni en memòria i repinta la cua perquè els camps
 // i els botons quedin actius. No el desa enlloc: en tancar la
 // pestanya, desapareix.
 // ------------------------------------------------------------
 function activaTestimoni() {
-  // Activar o canviar el testimoni repinta la cua, i repintar llença les
+  var camp = document.getElementById('camp-testimoni');
+  var valor = camp.value.trim();
+
+  if (valor !== '' && potEscriure()) {
+    camp.value = '';
+    substitueixTestimoni(valor);
+    return;
+  }
+
+  // Activar o treure el testimoni repinta la cua, i repintar llença les
   // edicions: es demana permís abans de tocar res, també el testimoni.
   if (!potLlencarEdicions()) {
     return;
   }
-
-  var camp = document.getElementById('camp-testimoni');
-  var valor = camp.value.trim();
 
   if (valor === '') {
     TESTIMONI = '';
@@ -1292,57 +910,6 @@ function mostraPestanya(nom) {
   }
 }
 
-// ------------------------------------------------------------
-// Un avís groc dins d'una fitxa, com el de nota_curador, amb `text`.
-// ------------------------------------------------------------
-function creaAvisDeFitxa(text) {
-  var avis = document.createElement('div');
-  avis.className = 'nota-curador';
-  avis.setAttribute('role', 'note');
-  avis.textContent = text;
-  return avis;
-}
-
-// ------------------------------------------------------------
-// El botó «+3 mesos» d'una activitat recurrent: omple les dates de la fitxa
-// (allargaFitxa) i no desa res; desar o publicar és cosa del curador.
-// ------------------------------------------------------------
-function creaBotoAllarga(fitxa) {
-  var boto = document.createElement('button');
-  boto.type = 'button';
-  boto.className = 'boto boto-allarga';
-  boto.textContent = '+' + MESOS_ALLARGADA + ' mesos';
-  boto.disabled = !potEscriure();
-  boto.addEventListener('click', function () {
-    allargaFitxa(fitxa, avuiLocal());
-  });
-  return boto;
-}
-
-// ------------------------------------------------------------
-// Posa a la fitxa les dates de datesAllargades() (curador-cua.js), a partir
-// del que hi ha escrit ara als camps, i la marca com a editada.
-// ------------------------------------------------------------
-function allargaFitxa(fitxa, avui) {
-  var entrades = fitxa.querySelectorAll('[data-camp]');
-  var inici = null;
-  var fi = null;
-  for (var i = 0; i < entrades.length; i++) {
-    if (entrades[i].getAttribute('data-camp') === 'data_inici') {
-      inici = entrades[i];
-    }
-    if (entrades[i].getAttribute('data-camp') === 'data_fi') {
-      fi = entrades[i];
-    }
-  }
-  var dates = datesAllargades({ data_inici: inici.value.trim(), data_fi: fi.value.trim() }, avui);
-  inici.value = dates.data_inici;
-  fi.value = dates.data_fi;
-  marcaEditada(fitxa);
-  avisaFitxa(fitxa, 'Dates proposades: del ' + dates.data_inici + ' al ' + dates.data_fi + '. Encara no s’ha desat res.', '', false);
-}
-
-
 // Si la pestanya dels publicats ja s'ha carregat un cop.
 var PUBLICATS_CARREGATS = false;
 
@@ -1356,9 +923,13 @@ async function carregaPublicats() {
   llista.innerHTML = '';
   missatge.hidden = false;
   missatge.textContent = 'Carregant els publicats…';
+  var torn = ++CARREGUES.publicats;
 
   try {
     var fitxer = await llegeixFitxer(FITXER_EVENTS);
+    if (torn !== CARREGUES.publicats) {
+      return;
+    }
     var actes = actesQueDuren(fitxer.dades);
     for (var i = 0; i < actes.length; i++) {
       llista.appendChild(creaFitxaPublicat(actes[i]));
@@ -1370,87 +941,58 @@ async function carregaPublicats() {
       missatge.textContent = actes.length + ' expos i activitats recurrents, publicades.';
     }
   } catch (error) {
+    if (torn !== CARREGUES.publicats) {
+      return;
+    }
     missatge.textContent = 'No he pogut carregar els publicats.';
-    mostraAvis(error.message, 'error');
+    mostraAvis(textDeLError(error), 'error');
   }
 }
 
 // ------------------------------------------------------------
-// La fitxa d'un acte publicat que dura: un avís si no surt al web, els
-// mateixos camps que a la cua i els dos botons. `actual` és l'acte tal com
-// és ara a events.json; es posa al dia després de cada desada.
+// La fitxa d'un acte publicat que dura: un avís si no surt al web o si
+// s'acaba aviat, «Desa els canvis», «Despublica» i, si és recurrent,
+// «+3 mesos». `actual` és l'acte tal com és ara a events.json; es posa al dia
+// després de cada desada.
 // ------------------------------------------------------------
 function creaFitxaPublicat(esdeveniment) {
   var actual = esdeveniment;
-  var fitxa = document.createElement('article');
-  fitxa.className = 'fitxa';
-  fitxa.appendChild(creaCartell(esdeveniment));
-
-  var cos = document.createElement('div');
-  cos.className = 'cos';
-
+  var avisos = [];
   var problema = errorDeDates(esdeveniment);
   if (problema !== '') {
-    cos.appendChild(creaAvisDeFitxa('Ara mateix: ' + problema));
+    avisos.push('Ara mateix: ' + problema);
   }
   var final = avisDeFinal(esdeveniment, avuiLocal());
   if (final !== '') {
-    cos.appendChild(creaAvisDeFitxa(final));
+    avisos.push(final);
   }
 
-  cos.appendChild(creaGraella(esdeveniment));
-
-  var accions = document.createElement('div');
-  accions.className = 'accions';
-
-  var botoDesa = document.createElement('button');
-  botoDesa.type = 'button';
-  botoDesa.className = 'boto boto-publica';
-  botoDesa.textContent = 'Desa els canvis';
-  botoDesa.disabled = !potEscriure();
-  botoDesa.addEventListener('click', async function () {
+  async function enDesar(fitxa) {
     var desat = await desaPublicat(fitxa, actual);
     if (desat !== null) {
       actual = desat;
     }
-  });
-  accions.appendChild(botoDesa);
-
-  var botoDespublica = document.createElement('button');
-  botoDespublica.type = 'button';
-  botoDespublica.className = 'boto boto-rebutja';
-  botoDespublica.textContent = 'Despublica';
-  botoDespublica.disabled = !potEscriure();
-  botoDespublica.addEventListener('click', function () {
-    despublica(fitxa, actual);
-  });
-  accions.appendChild(botoDespublica);
-
-  if (typeof esdeveniment.periodicitat === 'string' && esdeveniment.periodicitat.trim() !== '') {
-    accions.appendChild(creaBotoAllarga(fitxa));
+  }
+  var botons = [
+    { text: 'Desa els canvis', classe: 'boto-publica', enClicar: enDesar },
+    { text: 'Despublica', classe: 'boto-rebutja', enClicar: function (fitxa) { return despublica(fitxa, actual); } }
+  ];
+  if (textDelValor(esdeveniment.periodicitat).trim() !== '') {
+    botons.push(botoAllarga());
   }
 
-  var avisFitxa = document.createElement('span');
-  avisFitxa.className = 'avis';
-  avisFitxa.hidden = true;
-  avisFitxa.setAttribute('data-avis-fitxa', '');
-  accions.appendChild(avisFitxa);
-
-  cos.appendChild(accions);
-  fitxa.appendChild(cos);
-
-  fitxa.addEventListener('input', function () {
-    marcaEditada(fitxa);
+  return creaFitxaDActe(esdeveniment, {
+    editable: potEscriure(),
+    avisos: avisos,
+    botons: botons,
+    ambId: false,
+    ambDestaca: false
   });
-  fitxa.addEventListener('change', function () {
-    marcaEditada(fitxa);
-  });
-  return fitxa;
 }
 
 // ------------------------------------------------------------
 // Desa a events.json la versió corregida d'un acte publicat, al mateix
-// lloc. Abans comprova les dates (errorDeDates) i que el cartell, si ha
+// lloc. Abans passa per errorPerPublicar(), i mira que el cartell, si ha
 // canviat, sigui del Cloudinary de l'agenda: aquí no es copia res, i mai no
 // es publica el cartell d'un tercer (D-07). Torna l'acte desat, o null.
 // ------------------------------------------------------------
@@ -1462,7 +1004,7 @@ async function desaPublicat(fitxa, original) {
   // Corregir un acte no li ha de fer perdre les marques de la tria (D-23).
   var corregit = ambMarquesDeTria(recullFitxa(fitxa, original),
     original.origen === 'entitat', original.destacat === 'si');
-  var problema = errorDeDates(corregit);
+  var problema = errorPerPublicar(corregit, avuiLocal());
   if (problema !== '') {
     avisaFitxa(fitxa, problema, 'error', false);
     return null;
@@ -1479,7 +1021,7 @@ async function desaPublicat(fitxa, original) {
       return substitueixPublicat(events, original, corregit);
     }, 'Corregeix ' + corregit.titol);
   } catch (error) {
-    avisaFitxa(fitxa, 'No s’ha desat: ' + error.message, 'error', false);
+    avisaFitxa(fitxa, 'No s’ha desat: ' + textDeLError(error), 'error', false);
     return null;
   }
 
@@ -1509,7 +1051,7 @@ async function despublica(fitxa, original) {
       return treuPublicat(events, original);
     }, 'Despublica ' + original.titol);
   } catch (error) {
-    avisaFitxa(fitxa, 'No s’ha despublicat: ' + error.message, 'error', false);
+    avisaFitxa(fitxa, 'No s’ha despublicat: ' + textDeLError(error), 'error', false);
     return;
   }
 
@@ -1530,13 +1072,20 @@ async function carregaTria() {
   var missatge = document.getElementById('missatge-tria');
   document.getElementById('llista-tria').innerHTML = '';
   missatge.textContent = 'Carregant els actes…';
+  var torn = ++CARREGUES.tria;
 
   try {
     var fitxer = await llegeixFitxer(FITXER_EVENTS);
+    if (torn !== CARREGUES.tria) {
+      return;
+    }
     pintaTria(fitxer.dades);
   } catch (error) {
+    if (torn !== CARREGUES.tria) {
+      return;
+    }
     missatge.textContent = 'No he pogut carregar els actes.';
-    mostraAvis(error.message, 'error');
+    mostraAvis(textDeLError(error), 'error');
   }
 }
 
@@ -1593,17 +1142,14 @@ function creaFilaTria(acte, surtAvui) {
   var etiqueta = creaCasellaDestaca(acte.destacat === 'si');
   cos.appendChild(etiqueta);
 
-  var avisFila = document.createElement('span');
-  avisFila.className = 'avis';
-  avisFila.hidden = true;
-  avisFila.setAttribute('data-avis-fitxa', '');
-  cos.appendChild(avisFila);
+  cos.appendChild(creaLlocDelMissatge());
 
   etiqueta.addEventListener('change', function () {
     desaDestacat(fila, acte, estaDestacada(fila));
   });
 
   fila.appendChild(cos);
+  bloquejaAccions(fila, !potEscriure());
   return fila;
 }
 
@@ -1636,7 +1182,9 @@ async function desaDestacat(fila, acte, destacat) {
   } catch (error) {
     casella.checked = !destacat;
     casella.disabled = false;
-    avisaFitxa(fila, 'No s’ha desat: ' + error.message, 'error', false);
+    avisaFitxa(fila, 'No s’ha desat: ' + textDeLError(error), 'error', false);
+    // També a dalt: si la pestanya s'ha tornat a pintar, la fila ja no es veu.
+    mostraAvis(missatge + ': NO s’ha desat. ' + textDeLError(error), 'error');
   }
 }
 

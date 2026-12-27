@@ -132,7 +132,9 @@ function etiquetesASaltDeLinia(html) {
 // «ab»; els espais de més els recull normalitzaEspais().
 // ------------------------------------------------------------
 function treuEtiquetesHtml(html) {
-  return html.replace(/<[^>]*>/g, ' ');
+  // El `<` de dins dels claudàtors hi és a posta: sense, milers de `<` seguits
+  // costen segons, i «entrada < 5 €» es menjaria el text fins al `>` següent.
+  return html.replace(/<[^<>]*>/g, ' ');
 }
 
 // ------------------------------------------------------------

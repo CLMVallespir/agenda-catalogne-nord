@@ -137,7 +137,7 @@ div id="llista-llarga-durada"
   article.fila-recurrent
     div.mini-cartell
       button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
+        img src="https://res.cloudinary.com/demo/image/upload/c_lfill,h_300,w_300/sample.jpg" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
     details
       summary
         h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
@@ -328,7 +328,7 @@ div id="llista-llarga-durada"
   article.fila-recurrent
     div.mini-cartell
       button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
+        img src="https://res.cloudinary.com/demo/image/upload/c_lfill,h_300,w_300/sample.jpg" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
     details
       summary
         h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"
@@ -722,7 +722,7 @@ div id="llista-llarga-durada"
   article.fila-recurrent
     div.mini-cartell
       button.obre-cartell type="button" aria-label="Veure el cartell sencer · Voir l’affiche en grand"
-        img src="https://picsum.photos/seed/vallespir/400/400" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
+        img src="https://res.cloudinary.com/demo/image/upload/c_lfill,h_300,w_300/sample.jpg" alt="Cartell: Exposició: «Memòria del Vallespir»" loading="lazy"
     details
       summary
         h3.titol-esdeveniment text="Exposició: «Memòria del Vallespir»"

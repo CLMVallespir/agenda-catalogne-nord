@@ -105,6 +105,7 @@
         "senseVeredicte": 13
       },
       "titolsFora": [],
+      "titolsDeclinats": [],
       "tokens": null
     },
     "avisos": {
@@ -646,6 +647,7 @@
         "senseVeredicte": 9
       },
       "titolsFora": [],
+      "titolsDeclinats": [],
       "tokens": null
     },
     "avisos": {
