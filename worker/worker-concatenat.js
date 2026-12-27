@@ -7106,7 +7106,7 @@ var CAPCALERA_SECRET = 'X-Typebot-Secret';
 // hores candidates, i el Worker mira quina hora és a París i se'n
 // torna a dormir si no són les 15. L'expressió es configura al tauler
 // (Settings -> Trigger Events -> Cron Triggers) i és una de sola:
-// "*/10 13,14 * * 2".
+// "*/10 13,14 * * TUE".
 var HORA_DIGEST_PARIS = 15;
 
 // Cada despertada envia com a molt aquests correus, i la següent
@@ -7133,7 +7133,9 @@ var BREVO_LLINDAR_AVIS = 280;
 // --- Brevo: els tres punts de l'API que fa servir el digest ---
 var BREVO_ENVIA_URL = 'https://api.brevo.com/v3/smtp/email';
 var BREVO_CONTACTES_URL = 'https://api.brevo.com/v3/contacts/lists/';
-var BREVO_HISTORIAL_URL = 'https://api.brevo.com/v3/smtp/emails';
+// El registre es llegeix per «events»: GET /v3/smtp/emails no deixa
+// demanar tots els correus d'un dia, vol una adreça o una plantilla.
+var BREVO_HISTORIAL_URL = 'https://api.brevo.com/v3/smtp/statistics/events';
 var BREVO_PER_PAGINA = 500;
 
 // Una pausa curta entre correus, per no atabalar l'API de Brevo.
@@ -7149,6 +7151,9 @@ var DIGEST_REMITENT_EMAIL = 'agenda@clm.cat';
 var DIGEST_REMITENT_NOM = 'Agenda cultural de la Catalunya Nord';
 var DIGEST_ADRECA_BAIXA = 'contacte@clm.cat';
 var AGENDA_URL = 'https://agenda.clm.cat';
+
+// Com comença l'assumpte de tots els digests.
+var ASSUMPTE_DIGEST = 'Agenda cultural — ';
 
 // --- Les cinc comarques i el que Brevo en necessita ---
 // Una sola taula explícita, sense cap truc de transliteració: el nom
@@ -9589,36 +9594,33 @@ function actesDeLaComarca(esdeveniments, comarca) {
 // "etiqueta|adreça": per comarca I per persona, no només per dia.
 // Això és tot el sistema d'idempotència del digest — no hi ha cap
 // altre lloc on es desi estat. LLANÇA si el registre no es pot
-// llegir, i és a posta: qui la crida no ha d'enviar res.
+// llegir, o si hi surt un digest sense l'etiqueta, i és a posta: qui
+// la crida no ha d'enviar res.
 // ------------------------------------------------------------
 async function adrecesJaEnviadesAvui(apiKey, avui) {
-  var prefix = 'digest-' + avui + '-';
   var jaEnviats = new Set();
   var desplacament = 0;
 
   while (true) {
     var pagina = await paginaHistorialBrevo(apiKey, avui, desplacament);
-    var correus = pagina.transactionalEmails;
+    var enviaments = pagina.events;
 
-    if (!Array.isArray(correus) || correus.length === 0) {
+    if (!Array.isArray(enviaments) || enviaments.length === 0) {
       break; // cap enviament més
     }
 
-    for (var i = 0; i < correus.length; i++) {
-      var correu = correus[i];
-      var etiquetes = correu.tags;
-      if (!Array.isArray(etiquetes)) {
-        continue; // un correu sense etiquetes no és cap digest nostre
-      }
-      for (var j = 0; j < etiquetes.length; j++) {
-        if (etiquetes[j].indexOf(prefix) === 0) {
-          jaEnviats.add(etiquetes[j] + '|' + correu.email);
-        }
+    for (var i = 0; i < enviaments.length; i++) {
+      var enviament = enviaments[i];
+      var etiqueta = etiquetaDeDigest(enviament);
+      if (etiqueta !== '') {
+        jaEnviats.add(clauDEnviament(etiqueta, enviament.email));
+      } else if (campText(enviament, 'subject').indexOf(ASSUMPTE_DIGEST) !== -1) {
+        throw new Error('Brevo (registre d\'enviaments) porta un digest sense etiqueta: no puc saber qui ja el té.');
       }
     }
 
     // Una pàgina més curta que el màxim vol dir que ja no n'hi ha més.
-    if (correus.length < BREVO_PER_PAGINA) {
+    if (enviaments.length < BREVO_PER_PAGINA) {
       break;
     }
     desplacament = desplacament + BREVO_PER_PAGINA;
@@ -9628,14 +9630,36 @@ async function adrecesJaEnviadesAvui(apiKey, avui) {
 }
 
 // ------------------------------------------------------------
-// UNA pàgina del registre d'enviaments d'avui. Un 204 vol dir «cap
-// enviament» i Brevo el respon amb el cos buit: es tracta com una
+// L'etiqueta de digest d'un enviament del registre, o "" si no en
+// porta cap. Es busca dins del text perquè Brevo pot tornar l'etiqueta
+// sola o dins d'una llista escrita com a text: ["digest-…"].
+// ------------------------------------------------------------
+function etiquetaDeDigest(enviament) {
+  var trobada = /digest-[a-z0-9-]+/.exec(String(enviament.tag || ''));
+  if (trobada === null) {
+    return '';
+  }
+  return trobada[0];
+}
+
+// ------------------------------------------------------------
+// La clau d'un enviament: etiqueta i adreça, aquesta en minúscules
+// perquè el registre i la llista no discrepin per una majúscula.
+// ------------------------------------------------------------
+function clauDEnviament(etiqueta, adreca) {
+  return etiqueta + '|' + String(adreca).toLowerCase();
+}
+
+// ------------------------------------------------------------
+// UNA pàgina del registre d'enviaments d'avui: només els «requests»,
+// un per correu que Brevo ha acceptat. Un 204 o un cos buit és una
 // pàgina buida i prou. Llança en qualsevol altre error. Torna
-// l'objecte de la resposta, que porta .transactionalEmails.
+// l'objecte de la resposta, que porta .events.
 // ------------------------------------------------------------
 async function paginaHistorialBrevo(apiKey, avui, desplacament) {
   var url = BREVO_HISTORIAL_URL +
-    '?startDate=' + avui +
+    '?event=requests' +
+    '&startDate=' + avui +
     '&endDate=' + avui +
     '&limit=' + BREVO_PER_PAGINA +
     '&offset=' + desplacament;
@@ -9649,7 +9673,7 @@ async function paginaHistorialBrevo(apiKey, avui, desplacament) {
   });
 
   if (resposta.status === 204) {
-    return { transactionalEmails: [] };
+    return { events: [] };
   }
   if (!resposta.ok) {
     var detall = await resposta.text();
@@ -9658,7 +9682,7 @@ async function paginaHistorialBrevo(apiKey, avui, desplacament) {
 
   var text = await resposta.text();
   if (text.trim() === '') {
-    return { transactionalEmails: [] };
+    return { events: [] };
   }
   return JSON.parse(text);
 }
@@ -9685,7 +9709,7 @@ async function enviaDigestComarca(fila, actes, actesPermanents, env, apiKey, jaE
 
     // La guarda: aquesta persona ja té el digest d'avui d'aquesta
     // comarca. Se salta sense gastar cap subpetició.
-    if (jaEnviats.has(etiqueta + '|' + adreca)) {
+    if (jaEnviats.has(clauDEnviament(etiqueta, adreca))) {
       saltats = saltats + 1;
       continue;
     }
@@ -9838,9 +9862,11 @@ async function enviaCorreuTransaccional(apiKey, adreca, assumpte, html, etiqueta
 // ------------------------------------------------------------
 // El digest de PROVA. Munta el digest de debò a partir d'events.json
 // però l'envia NOMÉS a l'adreça d'arxiu —la del propietari— i amb
-// una etiqueta de prova, de manera que no consulta ni embruta la
-// guarda del digest real. Serveix per provar la Fase 3b qualsevol
-// dia i a qualsevol hora, sense esperar el dimarts a les tres.
+// una etiqueta de prova, que no embruta la guarda del digest real.
+// Abans llegeix el registre de Brevo com el digest de debò: si no es
+// pot llegir, la prova falla. `provaAlRegistre` diu si hi surt una
+// prova anterior d'avui, o sigui si la guarda reconeix els enviaments.
+// Serveix per provar la Fase 3b qualsevol dia i a qualsevol hora.
 // El cos pot dur { "comarca": "Vallespir" }; si no en duu cap, envia
 // una mostra de cada comarca que tingui actes. Torna la Response.
 // ------------------------------------------------------------
@@ -9883,6 +9909,15 @@ async function respostaDigestDeProva(request, env) {
   var setmana = llistes.setmana;
   var permanents = llistes.permanents;
 
+  var etiquetaDeProva = 'digest-prova-' + avui;
+  var jaEnviats = null;
+  try {
+    jaEnviats = await adrecesJaEnviadesAvui(apiKey, avui);
+  } catch (error) {
+    console.log('respostaDigestDeProva(): ' + error.message);
+    return respostaJson(500, { ok: false, error: error.message });
+  }
+
   var enviats = 0;
   var comarques = [];
 
@@ -9902,7 +9937,7 @@ async function respostaDigestDeProva(request, env) {
     var html = construeixHtmlDigest(fila.comarca, actes, setmanaText, actesPermanents);
 
     try {
-      await enviaCorreuTransaccional(apiKey, adreca, assumpte, html, 'digest-prova-' + avui);
+      await enviaCorreuTransaccional(apiKey, adreca, assumpte, html, etiquetaDeProva);
       enviats = enviats + 1;
       comarques.push(fila.comarca);
     } catch (error) {
@@ -9917,7 +9952,8 @@ async function respostaDigestDeProva(request, env) {
     actes: setmana.length,
     permanents: permanents.length,
     enviats: enviats,
-    comarques: comarques
+    comarques: comarques,
+    provaAlRegistre: jaEnviats.has(clauDEnviament(etiquetaDeProva, adreca))
   });
 }
 
@@ -9960,7 +9996,7 @@ var DIES_FRANCES = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi
 // «Agenda cultural — [Comarca] — setmana del [data]». Torna la línia.
 // ------------------------------------------------------------
 function construeixAssumpte(comarca, setmanaText) {
-  return 'Agenda cultural — ' + comarca + ' — setmana del ' + setmanaText;
+  return ASSUMPTE_DIGEST + comarca + ' — setmana del ' + setmanaText;
 }
 
 // ------------------------------------------------------------

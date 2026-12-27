@@ -25,7 +25,7 @@ no hi ha cap manera d'escriure això en una expressió cron.
 
 La solució, en dos temps:
 
-- L'expressió `*/10 13,14 * * 2` desperta el Worker **cada deu minuts durant les
+- L'expressió `*/10 13,14 * * TUE` desperta el Worker **cada deu minuts durant les
   dues hores candidates dels dimarts** — dotze despertades.
 - El gestor `scheduled()` mira **quina hora és a París** (`horaDeParis`) i se'n
   torna a dormir immediatament si no són les 15. Només sis despertades passen el
@@ -41,7 +41,7 @@ ha lloc on apuntar «ja enviat».
 
 No en cal cap. **El registre d'enviaments del mateix Brevo és l'apunt.** Cada
 correu surt etiquetat `digest-AAAA-MM-DD-comarca`, i abans d'enviar res el
-Worker es llegeix els enviaments d'avui (`GET /v3/smtp/emails`) i en fa un
+Worker es llegeix els enviaments d'avui (`GET /v3/smtp/statistics/events`) i en fa un
 conjunt de parelles «etiqueta + adreça». La guarda és **per persona i
 comarca**, no per dia: si l'execució mor a mig camí, la despertada següent
 continua per on era, sense repetir ningú, i no hi ha cap estat nou a mantenir.
@@ -149,8 +149,11 @@ Worker → **Settings** → **Trigger Events** → **Cron Triggers** → **Add C
 Trigger**:
 
 ```
-*/10 13,14 * * 2
+*/10 13,14 * * TUE
 ```
+
+El dia va amb lletres, `TUE`: per a Cloudflare l'1 és diumenge, i un `2` faria
+sortir el digest els dilluns.
 
 Un de sol. No en posis dos (un per a cada hora UTC): compten per separat contra
 el límit de **5 activadors cron per compte** del pla gratuït, i aquesta expressió
@@ -167,7 +170,8 @@ Esperar dimarts a les tres de la tarda per saber si una cosa funciona no és
 manera de treballar. Per això el Worker té una **porta de prova**: el mateix
 endpoint del formulari, el mateix secret, amb `?digest=prova` a l'URL. Envia el
 digest de debò **només a l'adreça d'`ADRECA_ARXIU`** —la teva— i amb una etiqueta
-de prova que no toca ni consulta la guarda del digest real.
+de prova que no embruta la guarda del digest real. Abans llegeix el registre de
+Brevo com el digest de debò: si no es pot llegir, respon un error i no envia res.
 
 Des del PowerShell:
 
@@ -182,8 +186,11 @@ aquesta setmana. La resposta et diu la finestra de dates, quants actes hi ha
 entrat i quants correus han sortit:
 
 ```json
-{ "ok": true, "finestra": "2026-09-01 … 2026-09-08", "actes": 4, "enviats": 1, "comarques": ["Vallespir"] }
+{ "ok": true, "finestra": "2026-09-01 … 2026-09-08", "actes": 4, "enviats": 1, "comarques": ["Vallespir"], "provaAlRegistre": false }
 ```
+
+Torna-la a fer al cap d'uns minuts: `provaAlRegistre` ha de dir `true`. Vol dir
+que la guarda reconeix al registre el que ja s'ha enviat.
 
 ### La llista de comprovació
 

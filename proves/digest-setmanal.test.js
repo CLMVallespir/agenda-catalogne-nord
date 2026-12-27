@@ -80,8 +80,9 @@ function simulaServeis(t, serveis) {
 
     if (adreca.hostname === 'api.github.com') {
       tipus = 'events';
-    } else if (adreca.pathname === '/v3/smtp/emails') {
+    } else if (adreca.pathname === '/v3/smtp/statistics/events') {
       tipus = 'registre';
+      assert.equal(adreca.searchParams.get('event'), 'requests');
     } else if (adreca.pathname.indexOf('/v3/contacts/lists/') === 0) {
       tipus = 'llista';
       detall = LLISTES[adreca.pathname.split('/')[4]];
@@ -106,13 +107,13 @@ function simulaServeis(t, serveis) {
       var apuntats = pagina(estat.registre, adreca);
       // Com el Brevo de debò: sense res a dir, un 204 amb el cos buit.
       return apuntats.length === 0 ? new Response(null, { status: 204 }) :
-        ajuda.respostaJson(200, { transactionalEmails: apuntats });
+        ajuda.respostaJson(200, { events: apuntats });
     }
     if (tipus === 'llista') {
       return ajuda.respostaJson(200, { contacts: pagina(serveis.contactes[detall] || [], adreca) });
     }
     estat.enviats.push({ cos: cos, capcaleres: init.headers });
-    estat.registre.push({ email: detall, tags: cos.tags });
+    estat.registre.push({ email: detall, event: 'requests', subject: cos.subject, tag: cos.tags[0] });
     return ajuda.respostaJson(201, { messageId: 'x' });
   });
 
@@ -227,9 +228,9 @@ test('guarda: 45 persones són 40 i 5 en dues despertades, i la tercera no envia
 test('guarda: el registre es llegeix sencer, també la segona pàgina', async function (t) {
   var registre = [];
   for (var i = 0; i < 500; i++) {
-    registre.push({ email: 'altre' + i + '@example.org', tags: ['una-altra-cosa'] });
+    registre.push({ email: 'altre' + i + '@example.org', tag: 'una-altra-cosa' });
   }
-  registre.push({ email: 'persona1@example.org', tags: ['digest-' + DIMARTS + '-vallespir'] });
+  registre.push({ email: 'persona1@example.org', tag: 'digest-' + DIMARTS + '-vallespir' });
 
   var estat = simulaServeis(t, { actes: [acte({})], contactes: { Vallespir: persones(2) }, registre: registre });
   await desperta();
@@ -240,10 +241,40 @@ test('guarda: el digest de la setmana passada no compta', async function (t) {
   var estat = simulaServeis(t, {
     actes: [acte({})],
     contactes: { Vallespir: persones(1) },
-    registre: [{ email: 'persona1@example.org', tags: ['digest-2027-01-05-vallespir'] }]
+    registre: [{ email: 'persona1@example.org', tag: 'digest-2027-01-05-vallespir' }]
   });
   await desperta();
   assert.equal(estat.enviats.length, 1);
+});
+
+test('guarda: l’etiqueta val sola o dins d’una llista, i l’adreça amb majúscules o sense', async function (t) {
+  var estat = simulaServeis(t, {
+    actes: [acte({})],
+    contactes: { Vallespir: persones(3) },
+    registre: [
+      { email: 'Persona1@example.org', tag: 'digest-' + DIMARTS + '-vallespir' },
+      { email: 'persona2@example.org', tag: '["digest-' + DIMARTS + '-vallespir"]' }
+    ]
+  });
+  await desperta();
+  assert.deepEqual(adreces(estat), ['persona3@example.org']);
+});
+
+test('guarda: un digest sense etiqueta al registre ho atura tot; un altre correu, no', async function (t) {
+  var casos = [
+    { subject: 'Agenda cultural — Vallespir — setmana del 12 de gener de 2027', enviats: 0 },
+    { subject: 'Confirma la subscripció', enviats: 1 }
+  ];
+  for (var i = 0; i < casos.length; i++) {
+    var estat = simulaServeis(t, {
+      actes: [acte({})],
+      contactes: { Vallespir: persones(1) },
+      registre: [{ email: 'altre@example.org', subject: casos[i].subject }]
+    });
+    await desperta();
+    assert.equal(estat.enviats.length, casos[i].enviats, casos[i].subject);
+    t.mock.restoreAll();
+  }
 });
 
 test('guarda: si no es pot llegir el registre o events.json, no s’envia res', async function (t) {
@@ -404,6 +435,23 @@ test('prova: va només a l’arxiu, amb una etiqueta que no toca la guarda', asy
   assert.match(estat.enviats[0].cos.subject, /^\[PROVA\] /);
   assert.deepEqual(estat.enviats[0].cos.tags, ['digest-prova-' + DIMARTS]);
   assert.equal(estat.crides.indexOf('llista'), -1);
+  t.mock.timers.reset();
+});
+
+test('prova: la segona troba la primera al registre; si no es pot llegir, un 500 i cap correu', async function (t) {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(HORA_BONA) });
+  var trencat = false;
+  var estat = simulaServeis(t, {
+    actes: [acte({})],
+    contactes: {},
+    falla: function (tipus) { return trencat && tipus === 'registre' ? 400 : null; }
+  });
+
+  assert.equal((await (await demanaProva('secret-de-prova')).json()).provaAlRegistre, false);
+  assert.equal((await (await demanaProva('secret-de-prova')).json()).provaAlRegistre, true);
+  trencat = true;
+  assert.equal((await demanaProva('secret-de-prova')).status, 500);
+  assert.equal(estat.enviats.length, 2);
   t.mock.timers.reset();
 });
 
