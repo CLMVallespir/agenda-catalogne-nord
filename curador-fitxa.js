@@ -55,6 +55,8 @@ var ICONA_SENSE_CARTELL = '<svg viewBox="0 0 24 24" focusable="false"><rect x="4
 //   ambId         si ensenya l'identificador que tindrà en publicar
 //   ambDestaca    si porta la casella «Destaca a la tria de la setmana»
 //   peuCartell    què se'n diu, del cartell (creaCartell()); null si res
+//   permis        { marcat, peu } si porta la casella del permís del cartell
+//                 (D-34), o null. `peu(marcat)` torna el peu que hi toca
 //
 // Cada canvi que hi fa el curador la marca com a editada. Torna l'<article>.
 // ------------------------------------------------------------
@@ -92,6 +94,9 @@ function creaFitxaDActe(acte, opcions) {
   }
   if (opcions.ambDestaca) {
     accions.appendChild(creaCasellaDestaca(false));
+  }
+  if (opcions.permis) {
+    accions.appendChild(creaCasellaPermis(fitxa, acte, opcions.permis));
   }
   accions.appendChild(creaLlocDelMissatge());
   cos.appendChild(accions);
@@ -381,17 +386,38 @@ function textDelValor(valor) {
 // porta data-camp a posta: no és cap camp de l'acte, és la marca `destacat`.
 // ------------------------------------------------------------
 function creaCasellaDestaca(marcada) {
+  return creaCasella('data-destaca', 'Destaca a la tria de la setmana (cal cartell)', marcada);
+}
+
+// ------------------------------------------------------------
+// La casella del permís del cartell (D-34). En tocar-la, el cartell de la fitxa
+// diu de seguida si sortirà al web. `permis` és el de creaFitxaDActe().
+// ------------------------------------------------------------
+function creaCasellaPermis(fitxa, acte, permis) {
+  var etiqueta = creaCasella('data-permis',
+    'Tenim el sí per escrit de qui l’organitza: el cartell pot sortir', permis.marcat);
+  var casella = etiqueta.querySelector('[data-permis]');
+  casella.addEventListener('change', function () {
+    fitxa.querySelector('.cartell').replaceWith(creaCartell(acte, permis.peu(casella.checked)));
+  });
+  return etiqueta;
+}
+
+// ------------------------------------------------------------
+// Una casella amb la seva etiqueta. `marca` és l'atribut que la identifica.
+// ------------------------------------------------------------
+function creaCasella(marca, descripcio, marcada) {
   var etiqueta = document.createElement('label');
   etiqueta.className = 'casella-destaca';
 
   var casella = document.createElement('input');
   casella.type = 'checkbox';
   casella.checked = marcada;
-  casella.setAttribute('data-destaca', '');
+  casella.setAttribute(marca, '');
   etiqueta.appendChild(casella);
 
   var text = document.createElement('span');
-  text.textContent = 'Destaca a la tria de la setmana (cal cartell)';
+  text.textContent = descripcio;
   etiqueta.appendChild(text);
   return etiqueta;
 }
@@ -439,6 +465,18 @@ function recullFitxa(fitxa, original) {
 function estaDestacada(fitxa) {
   var casella = fitxa.querySelector('[data-destaca]');
   return casella !== null && casella.checked === true;
+}
+
+// ------------------------------------------------------------
+// Diu si tenim el permís del cartell (D-34): el que marca la casella, o el que
+// ja se sabia (`abans`) si la fitxa no en porta.
+// ------------------------------------------------------------
+function tePermis(fitxa, abans) {
+  var casella = fitxa.querySelector('[data-permis]');
+  if (casella === null) {
+    return abans;
+  }
+  return casella.checked === true;
 }
 
 // ------------------------------------------------------------
@@ -549,8 +587,10 @@ function bloquejaAccions(fitxa, bloquejada) {
     camps[j].disabled = bloquejada;
   }
 
-  var casella = fitxa.querySelector('[data-destaca]');
-  if (casella !== null) {
-    casella.disabled = bloquejada;
-  }
+  ['[data-destaca]', '[data-permis]'].forEach(function (selector) {
+    var casella = fitxa.querySelector(selector);
+    if (casella !== null) {
+      casella.disabled = bloquejada;
+    }
+  });
 }

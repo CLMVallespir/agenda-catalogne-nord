@@ -742,8 +742,10 @@ function esRecurrentSenseDates(fila) {
 // ------------------------------------------------------------
 // LES MARQUES DE LA TRIA DE LA SETMANA (D-23)
 //
-// Dues marques opcionals d'events.json que només llegeix seleccio.js:
-//   origen: 'entitat'   l'acte no ve de l'ADT66; l'ha fet arribar algú
+// Dues marques opcionals d'events.json. Les llegeix seleccio.js; `origen`, també
+// credits-cartells.js:
+//   origen: 'entitat'   l'acte l'ha fet arribar algú, o ve de l'ADT66 i qui
+//                       l'organitza ens ha dit que el cartell pot sortir (D-34)
 //   destacat: 'si'      el curador el vol a la tria de la setmana
 // Quan no toca, la marca no hi és. No van mai a pendents.json
 // (creaFilaPublicada() no les copia) ni les omple cap model.

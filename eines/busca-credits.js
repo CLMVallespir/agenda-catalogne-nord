@@ -91,7 +91,8 @@ function actesPerMirar(events, pendents) {
 // ------------------------------------------------------------
 // Reparteix els actes amb cartell en { entitats, adt66 }: noms de cartell de les
 // entitats, i { cartell, codis } dels de l'ADT66. Els que no se sap d'on venen
-// no són enlloc.
+// no són enlloc, i els de l'ADT66 amb el sí de qui organitza (`origen`, D-34)
+// tampoc: ja surten sense el fitxer, i si el permís es retira s'amaguen de seguida.
 // ------------------------------------------------------------
 function reparteixCartells(actes, pendents) {
   var perId = codisPerId(pendents);
@@ -103,10 +104,11 @@ function reparteixCartells(actes, pendents) {
     }
     var cartell = nomDeCartell(acte.imatge_url);
     var codis = perId[acte.id];
-    if (acte.origen === 'entitat' || (codis !== undefined && codis.length === 0)) {
-      reparteix.entitats.push(cartell);
-    } else if (codis !== undefined) {
+    var esDeLADT66 = codis !== undefined && codis.length > 0;
+    if (esDeLADT66 && acte.origen !== 'entitat') {
       reparteix.adt66.push({ cartell: cartell, codis: codis });
+    } else if (!esDeLADT66 && (codis !== undefined || acte.origen === 'entitat')) {
+      reparteix.entitats.push(cartell);
     }
   });
   return reparteix;

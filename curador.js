@@ -176,6 +176,33 @@ function peuDelCartell(acte) {
 }
 
 // ------------------------------------------------------------
+// La casella del permís d'una fitxa (D-34), o null si no canviaria res: l'acte
+// no té cartell, o el cartell ja surt sense el permís, o és dels retirats.
+// ------------------------------------------------------------
+function permisDelCartell(acte, marcat) {
+  function ambPermis(tenimElSi) {
+    return ambMarquesDeTria(acte, tenimElSi, false);
+  }
+  if (surtElCartell(ambPermis(true)) === surtElCartell(ambPermis(false))) {
+    return null;
+  }
+  return {
+    marcat: marcat,
+    peu: function (tenimElSi) { return peuDelCartell(ambPermis(tenimElSi)); }
+  };
+}
+
+// ------------------------------------------------------------
+// Un permís nou ha de dir de qui és. Torna l'error, o '' si no n'hi ha cap.
+// ------------------------------------------------------------
+function errorDePermis(acte, jaTeniemPermis) {
+  if (acte.origen === 'entitat' && !jaTeniemPermis && acte.associacio === '') {
+    return 'Escriu a «Associació» qui ens ha dit que sí.';
+  }
+  return '';
+}
+
+// ------------------------------------------------------------
 // La fitxa d'una fila de la cua: «Publica», «Rebutja» i, en una recurrent sense
 // dates, «+3 mesos». Si la fila ve d'una entitat i l'acte ja sembla publicat, un
 // botó per a cada acte que s'hi assembla (D-32). Un acte que dura no surt mai a
@@ -211,7 +238,8 @@ function creaFitxa(esdeveniment) {
     botons: botons,
     ambId: true,
     ambDestaca: !esActeQueDura(esdeveniment),
-    peuCartell: peuDelCartell(ambMarquesDeTria(esdeveniment, esDUnaEntitat, false))
+    peuCartell: peuDelCartell(ambMarquesDeTria(esdeveniment, esDUnaEntitat, false)),
+    permis: esDUnaEntitat ? null : permisDelCartell(esdeveniment, false)
   });
 }
 
@@ -291,10 +319,11 @@ async function publica(fitxa, original) {
   }
 
   // Els camps de la fitxa, més les dues marques de la tria (D-23).
+  var esDUnaEntitat = veDUnaEntitat(original);
   var editat = ambMarquesDeTria(recullFitxa(fitxa, original),
-    veDUnaEntitat(original), estaDestacada(fitxa));
+    tePermis(fitxa, esDUnaEntitat), estaDestacada(fitxa));
 
-  var problema = errorPerPublicar(editat, avuiLocal());
+  var problema = errorPerPublicar(editat, avuiLocal()) || errorDePermis(editat, esDUnaEntitat);
   if (problema !== '') {
     avisaFitxa(fitxa, 'No s’ha publicat. ' + problema, 'error', false);
     return;
@@ -1129,7 +1158,8 @@ function creaFitxaPublicat(esdeveniment) {
     botons: botons,
     ambId: false,
     ambDestaca: false,
-    peuCartell: peuDelCartell(esdeveniment)
+    peuCartell: peuDelCartell(esdeveniment),
+    permis: permisDelCartell(esdeveniment, esdeveniment.origen === 'entitat')
   });
 }
 
@@ -1145,9 +1175,10 @@ async function desaPublicat(fitxa, original) {
   }
 
   // Corregir un acte no li ha de fer perdre les marques de la tria (D-23).
+  var jaTeniemPermis = original.origen === 'entitat';
   var corregit = ambMarquesDeTria(recullFitxa(fitxa, original),
-    original.origen === 'entitat', original.destacat === 'si');
-  var problema = errorPerPublicar(corregit, avuiLocal());
+    tePermis(fitxa, jaTeniemPermis), original.destacat === 'si');
+  var problema = errorPerPublicar(corregit, avuiLocal()) || errorDePermis(corregit, jaTeniemPermis);
   if (problema !== '') {
     avisaFitxa(fitxa, problema, 'error', false);
     return null;
