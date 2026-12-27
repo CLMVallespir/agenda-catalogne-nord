@@ -23,7 +23,7 @@ const imatge = (r) => {
     altres: Object.keys(a).filter((k) => !['credits', 'isCoveredBy', 'title'].includes(k)).map((k) => k + '=' + JSON.stringify(a[k])).join(';') };
 };
 (async () => {
-  const filtre = 'isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee=66';
+  const filtre = 'isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee=66 AND takesPlaceAt.endDate[gte]=' + AVUI;
   const primer = await pagina(1, filtre);
   console.log('META', JSON.stringify({ ...primer.meta, next: undefined }));
   let tot = primer.objects;
@@ -43,8 +43,9 @@ const imatge = (r) => {
   const flux = await adt.sincronitzaADT66('');
   console.log('FLUX', flux.ofertes.length);
   for (const o of flux.ofertes) {
-    const d = adt.extreuDates(o);
-    if (!d.data_inici) continue;
+    const dates = adt.datesDeLoferta(o).filter((x) => x >= AVUI).sort();
+    if (!dates.length) continue;
+    const d = { data_inici: dates[0], data_fi: dates[dates.length - 1] };
     console.log('TS ' + JSON.stringify({ i: o.SyndicObjectID, t: o.SyndicObjectName, m: o.Commune, a: d.data_inici, b: d.data_fi, y: o.RechercheTYPE, f: !!o.LISTINGPHOTO, w: (o.CHAMPSYSTEME || '').replace(/<[^>]+>/g, '').replace(/.*par /, '') }));
   }
 })().catch((e) => { console.log('ERROR', e.message); process.exit(1); });
