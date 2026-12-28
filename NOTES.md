@@ -546,38 +546,6 @@ protocol de coordinació.
   - Val per a les files noves. Les ja publicades es corregeixen a mà, a «Activitats
     recurrents».
 
-- **D-35 · 28 de desembre.** Amb dates triades, el web no fa passar per actes d'aquell
-  dia els que només duren. El diumenge 27 deia «54 actes»: n'hi havia 12, i 42 cursos i
-  exposicions, amb 33 classes d'Òmnium que no fan sessió ni diumenge ni per vacances.
-  - **Es compten a part** («12 actes + 42 que duren») i la franja baixa sota la llista,
-    amb una nota. Sense dates, es queda a dalt (D-15). No se sap quins dies obre cada
-    cosa: `periodicitat` és text lliure (§3) i cap regla no l'endevina.
-  - **Un acte ja començat** surt sota «Avui», i un d'avui amb l'hora passada ho diu. No
-    s'amaga: no se sap quan acaba.
-  - **Un filtre de l'adreça que no s'entén s'avisa**; abans sortia tot sense dir res. Un
-    interval al revés ho diu i no ensenya res.
-  - **Cerca per paraules** (`passaCerca()`): el començament de cada paraula, sense
-    accents, i el poble en les dues llengües. És el paràmetre `cerca` de l'adreça.
-  - **Enllaç a un acte**: `?acte=<clau>` obre la mateixa pàgina amb l'acte desplegat, i cap
-    pàgina per acte. La clau és de `clauDActe()`: l'`id` tot sol no és únic. Si el curador
-    canvia el títol o el poble, l'enllaç vell avisa que l'acte ja no hi és.
-  - **El títol ja no és un enllaç**: se n'anava a un altre web sense dir-ho. «Més
-    informació» diu a quin web porta i s'obre a part. «Hi ha un error?» obre un correu.
-  - Els noms del mapa van damunt dels cercles, i un enllaç per a qui va amb teclat salta als
-    actes. Són peces noves dins l'excepció de D-14, i cap color nou.
-- **D-36 · 28 de desembre.** De l'ADT66 s'aprofita el contacte. 148 dels 199 actes puntuals
-  publicats no tenien enllaç ni telèfon, i 36 demanaven reserva sense dir com.
-  - `contacteDeLOferta()` (`eines/mapeja-adt66.js`) només torna el que és d'una entitat.
-    Una persona, res; una taquilla, ningú, o una entitat amb un nom al costat, només un
-    telèfon fix. Si dubta, buit: un número privat publicat no es pot desfer.
-  - `afegeixContactes()` el posa al final de les dues descripcions, **darrere de la
-    traducció**: el model no el veu ni el pot canviar. Cap camp nou.
-  - **Un concert continua sent Música** encara que l'ADT66 hi digui «Pour enfant»: 7 dels 25
-    actes infantils eren concerts i festes per a tothom.
-  - **Un lloc de dues línies va en una, amb coma**: el camp del curador se'n menjava el salt
-    i sortia «Palais des CongrèsPlace…». Els avisos de D-17 no miren la puntuació del lloc.
-  - Val per a les files noves. Les ja publicades es corregeixen a mà, al curador.
-
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
   res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.
@@ -621,6 +589,37 @@ s'indica):
 - El Cinema d'Elna s'exclou només per l'adreça, 13 boulevard Voltaire (6
   d'octubre): una exclusió silenciosa és pitjor que una fila de més.
 - Haiku i prou, amb pensament (23 d'octubre) — §5.5.
+- **D-35 · 28 de desembre.** Amb dates triades, el web no fa passar per actes d'aquell
+  dia els que només duren. El diumenge 27 deia «54 actes»: n'hi havia 12, i 42 cursos i
+  exposicions, amb 33 classes d'Òmnium que no fan sessió ni diumenge ni per vacances.
+  - **Es compten a part** («12 actes + 42 que duren») i la franja baixa sota la llista,
+    amb una nota. Sense dates, es queda a dalt (D-15). No se sap quins dies obre cada
+    cosa: `periodicitat` és text lliure (§3) i cap regla no l'endevina.
+  - **Un acte ja començat** surt sota «Avui», i un d'avui amb l'hora passada ho diu. No
+    s'amaga: no se sap quan acaba.
+  - **Un filtre de l'adreça que no s'entén s'avisa**; abans sortia tot sense dir res. Un
+    interval al revés ho diu i no ensenya res.
+  - **Cerca per paraules** (`passaCerca()`): el començament de cada paraula, sense
+    accents, i el poble en les dues llengües. És el paràmetre `cerca` de l'adreça.
+  - **Enllaç a un acte**: `?acte=<clau>` obre la mateixa pàgina amb l'acte desplegat, i cap
+    pàgina per acte. La clau és de `clauDActe()`: l'`id` tot sol no és únic. Si el curador
+    canvia el títol o el poble, l'enllaç vell avisa que l'acte ja no hi és.
+  - **El títol ja no és un enllaç**: se n'anava a un altre web sense dir-ho. «Més
+    informació» diu a quin web porta i s'obre a part. «Hi ha un error?» obre un correu.
+  - Els noms del mapa van damunt dels cercles, i un enllaç per a qui va amb teclat salta als
+    actes. Són peces noves dins l'excepció de D-14, i cap color nou.
+- **D-36 · 28 de desembre.** De l'ADT66 s'aprofita el contacte. 148 dels 199 actes puntuals
+  publicats no tenien enllaç ni telèfon, i 36 demanaven reserva sense dir com.
+  - `contacteDeLOferta()` (`eines/mapeja-adt66.js`) només torna el que és d'una entitat.
+    Una persona, res; una taquilla, ningú, o una entitat amb un nom al costat, només un
+    telèfon fix. Si dubta, buit: un número privat publicat no es pot desfer.
+  - `afegeixContactes()` el posa al final de les dues descripcions, **darrere de la
+    traducció**: el model no el veu ni el pot canviar. Cap camp nou.
+  - **Un concert continua sent Música** encara que l'ADT66 hi digui «Pour enfant»: 7 dels 25
+    actes infantils eren concerts i festes per a tothom.
+  - **Un lloc de dues línies va en una, amb coma**: el camp del curador se'n menjava el salt
+    i sortia «Palais des CongrèsPlace…». Els avisos de D-17 no miren la puntuació del lloc.
+  - Val per a les files noves. Les ja publicades es corregeixen a mà, al curador.
 
 ---
 
