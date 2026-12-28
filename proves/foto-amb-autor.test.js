@@ -33,17 +33,19 @@ function creditAmb(fitxer, anotacio) {
 }
 
 
-test('reparteixCartells: entitat, ADT66, i el que no se sap no és enlloc', function () {
+test('reparteixCartells: entitat, ADT66, i el que no se sap o ja té permís no és enlloc', function () {
   var actes = [
     { id: 'marcat', origen: 'entitat', imatge_url: ADRECA + 'a.webp' },
     { id: 'sense-tag', imatge_url: ADRECA + 'b.webp' },
     { id: 'amb-tag', imatge_url: ADRECA + 'c.webp' },
+    { id: 'amb-permis', origen: 'entitat', imatge_url: ADRECA + 'e.webp' },
     { id: 'sense-fila', imatge_url: ADRECA + 'd.webp' },
     { id: 'sense-cartell', imatge_url: '' }
   ];
   var pendents = [
     { id: 'sense-tag', nota_curador: 'Arriba per correu.' },
     { id: 'amb-tag', nota_curador: '[ADT66 id: FMALAR066V50000A] nota' },
+    { id: 'amb-permis', nota_curador: '[ADT66 id: FMALAR066V50000B] nota' },
     { id: 'sense-cartell', nota_curador: '' }
   ];
   assert.deepEqual(busca.reparteixCartells(actes, pendents), {

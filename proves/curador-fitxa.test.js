@@ -312,6 +312,99 @@ test('completar: una fila de l’ADT66 no ho ofereix mai', async function () {
 });
 
 
+// --- El sí de qui organitza (D-34) --------------------------------------------
+
+var CARTELL_AMAGAT = 'https://res.cloudinary.com/clm-agenda/image/upload/v1/sardanes_abc123.webp';
+
+// Marca o desmarca la casella del permís, com fa el navegador.
+function marcaPermis(fitxa, marcada) {
+  var casella = fitxa.querySelector('[data-permis]');
+  casella.checked = marcada;
+  casella.escoltes.change();
+  fitxa.escoltes.change();
+}
+
+// La pestanya dels publicats amb un acte, trobat per la cerca.
+async function obrePublicat(acte) {
+  var p = await obre([], [acte]);
+  p.pag.element('seccio-publicats').hidden = false;
+  p.pag.element('camp-cerca').value = acte.titol;
+  p.pag.element('camp-cerca').escoltes.change();
+  await espera();
+  p.fitxa = fitxes(p.pag, 'llista-publicats')[0];
+  return p;
+}
+
+test('permís: només s’ofereix si canvia que el cartell surti o no', async function () {
+  var p = await obre([
+    filaADT66(),
+    filaADT66({ titol: 'Sense cartell', imatge_url: '' }),
+    pagina.filaPendent({ titol: 'D’una entitat', imatge_url: CARTELL_ENTITAT })
+  ]);
+  var caselles = fitxes(p.pag).map(function (fitxa) {
+    return fitxa.querySelectorAll('[data-permis]').length;
+  });
+  assert.deepEqual(caselles, [1, 0, 0]);
+});
+
+test('permís: en marcar-la a la cua, la fitxa diu que el cartell surt, i es publica copiat', async function () {
+  var p = await obre([filaADT66({ associacio: 'Foment de Prova' })]);
+  p.diposit.cartells = {};
+  p.diposit.cartells[FOTO_ADT66.split('?')[0]] = CARTELL_AMAGAT;
+  var fitxa = fitxes(p.pag)[0];
+  marcaPermis(fitxa, true);
+  assert.equal(peu(fitxa), 'Surt al web: és de l’entitat');
+  assert.equal(fitxa.querySelectorAll('.cartell').length, 1);
+
+  fitxa.querySelector('.boto-publica').clica();
+  await espera();
+  var publicat = p.diposit.dades('events.json')[0];
+  assert.equal(publicat.origen, 'entitat');
+  assert.equal(publicat.imatge_url, CARTELL_AMAGAT);
+});
+
+test('permís: un acte ja publicat ensenya el cartell, i el deixa d’ensenyar si es retira', async function () {
+  var acte = Object.assign(publicatDeLADT66(), { imatge_url: CARTELL_AMAGAT, associacio: 'Foment de Prova' });
+  var p = await obrePublicat(acte);
+  assert.equal(peu(p.fitxa), 'No surt al web: no se’n sap l’autor');
+  assert.equal(p.fitxa.querySelector('[data-permis]').checked, false);
+
+  marcaPermis(p.fitxa, true);
+  p.fitxa.querySelector('.boto-publica').clica();
+  await espera();
+  assert.equal(p.diposit.dades('events.json')[0].origen, 'entitat');
+  assert.equal(p.diposit.dades('events.json')[0].imatge_url, CARTELL_AMAGAT);
+
+  marcaPermis(p.fitxa, false);
+  p.fitxa.querySelector('.boto-publica').clica();
+  await espera();
+  assert.equal('origen' in p.diposit.dades('events.json')[0], false);
+  assert.equal(peu(p.fitxa), 'No surt al web: no se’n sap l’autor');
+});
+
+test('permís: sense dir de qui és, no es publica ni es desa', async function () {
+  var p = await obrePublicat(Object.assign(publicatDeLADT66(), { imatge_url: CARTELL_AMAGAT }));
+  marcaPermis(p.fitxa, true);
+  p.fitxa.querySelector('.boto-publica').clica();
+  await espera();
+  assert.deepEqual(p.diposit.commits, []);
+  assert.equal(textDeLAvis(p.fitxa), 'Escriu a «Associació» qui ens ha dit que sí.');
+
+  var cua = await obre([filaADT66({ associacio: '' })]);
+  var fitxa = fitxes(cua.pag)[0];
+  marcaPermis(fitxa, true);
+  fitxa.querySelector('.boto-publica').clica();
+  await espera();
+  assert.deepEqual(cua.diposit.commits, []);
+  assert.match(textDeLAvis(fitxa), /qui ens ha dit que sí/);
+});
+
+test('permís: sense testimoni, la casella també neix bloquejada', async function () {
+  var p = await obre([filaADT66()], [], true);
+  assert.equal(fitxes(p.pag)[0].querySelector('[data-permis]').disabled, true);
+});
+
+
 // --- La cerca dels publicats --------------------------------------------------
 
 test('publicats: la cerca troba un acte d’un sol dia, i es pot despublicar', async function () {

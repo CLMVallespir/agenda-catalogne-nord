@@ -167,8 +167,13 @@ Object.defineProperty(ElementFals.prototype, 'innerHTML', {
 });
 
 ElementFals.prototype.appendChild = function (fill) {
+  fill.pare = this;
   this.fills.push(fill);
   return fill;
+};
+ElementFals.prototype.replaceWith = function (altre) {
+  altre.pare = this.pare;
+  this.pare.fills.splice(this.pare.fills.indexOf(this), 1, altre);
 };
 ElementFals.prototype.setAttribute = function (nom, valor) {
   this.atributs[nom] = valor;
@@ -251,6 +256,7 @@ function creaFitxaFalsa(camps) {
 
   fitxa.avis = avis;
   fitxa.destaca = null;
+  fitxa.permis = null;
   fitxa.botons = botons;
   fitxa.entrades = entrades;
 
@@ -280,6 +286,10 @@ function creaFitxaFalsa(camps) {
     // La casella de destacar: null si la prova no en posa cap a `destaca`.
     if (selector === '[data-destaca]') {
       return fitxa.destaca;
+    }
+    // La del permís del cartell, igual.
+    if (selector === '[data-permis]') {
+      return fitxa.permis;
     }
     if (selector === '.accions') {
       return accions;

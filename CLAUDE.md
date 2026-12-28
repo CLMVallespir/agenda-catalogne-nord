@@ -178,8 +178,9 @@ descriu la fila i no surt mai de la cua.
     l'únic dels divuit que **no** arriba a `events.json` (vegeu més avall)
 
 **Dues marques opcionals, només a `events.json`** (D-23): `origen: "entitat"`
-(l'acte no ve de l'ADT66; es dedueix en publicar, de l'absència del tag a
-`nota_curador`) i `destacat: "si"` (el curador el vol a «La tria de la setmana»).
+(l'acte no ve de l'ADT66, i es dedueix en publicar, de l'absència del tag a
+`nota_curador`; o qui l'organitza ha dit que sí al cartell, i ho marca el curador,
+D-34) i `destacat: "si"` (el curador el vol a «La tria de la setmana»).
 Les escriu només `curador.html` (`ambMarquesDeTria()`) i les llegeix
 `seleccio.js`; `origen`, també els crèdits dels cartells (D-30). No són camps de l'esquema: quan no toquen **no hi són**, no van mai
 a `pendents.json`, i ni el model ni el Worker ni l'Action no les coneixen.

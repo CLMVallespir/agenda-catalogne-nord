@@ -546,6 +546,21 @@ protocol de coordinació.
   - Val per a les files noves. Les ja publicades es corregeixen a mà, a «Activitats
     recurrents».
 
+- **D-34 · 27 de desembre.** Quan qui organitza un acte diu que sí per escrit, el
+  cartell que ja teníem de l'ADT66 pot sortir. Fins ara només hi havia la via de
+  D-32: que l'entitat enviés el cartell. Dels 153 cartells amagats d'actes per
+  venir, 84 diuen qui organitza.
+  - **Curador**: una casella a la fitxa, a la cua i als publicats. Posa
+    `origen: "entitat"` a l'acte i el peu del cartell ho diu de seguida. Només hi és
+    si canvia que el cartell surti o no: mai en una foto que ja surt amb crèdit, ni
+    en un cartell dels retirats.
+  - **El permís té nom**: sense «Associació», ni es publica ni es desa. La prova és el
+    correu de l'entitat, que es guarda; aquí no hi ha cap llista de qui ha dit que sí.
+  - **Es retira desmarcant-la.** Per això `busca-credits.js` ja no posa aquests
+    cartells al fitxer: hi haurien quedat fins a la passada següent.
+  - **El que no fa**: un acte publicat sense cartell (D-31) no en recupera cap. Cal que
+    l'entitat l'enviï, i «Completa…».
+
 - **D-17 · 7 de desembre.** L'Action avisa quan l'ADT66 diu una altra cosa
   d'un acte que dura i ja és publicat, o quan l'ha retirat, i **no aplica
   res**: el curador aplica el canvi a la pestanya de D-16 i rebutja l'avís.
