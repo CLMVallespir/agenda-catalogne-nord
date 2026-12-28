@@ -43,7 +43,8 @@
 //   COMMUNTHEME       -> `categoria` TAMBÉ, i és l'únic camp que en toca un
 //                        que ja havia decidit un altre: «Pour enfant» o
 //                        «Conte» la posen a Activitat infantil per damunt de
-//                        `RechercheTYPE`. Vegeu categoriaPerTemaInfantil().
+//                        `RechercheTYPE`, tret de la Música. Vegeu
+//                        categoriaPerTemaInfantil().
 //                        El valor cru continua anant també a
 //                        metadadades.descartats.tema.
 //   DETAILDESCRIPTIF  -> `descripcio_fr`, net d'HTML i de l'etiqueta francesa.
@@ -77,8 +78,10 @@
 //                        `DETAILDESCRIPTIF`, que hi és a totes les ofertes.
 //   LISTINGACCROCHE   -> metadadades.descartats.resum_llistat. Ídem.
 //   DETAILPROGRAMME   -> metadadades.descartats.programa.
-//   DETAILTELEPHONE   -> metadadades.descartats.telefon.
-//   DETAILCOURRIEL    -> metadadades.descartats.correu.
+//   DETAILTELEPHONE   -> metadadades.descartats.telefon. No va a la fila: el
+//   DETAILCOURRIEL    -> metadadades.descartats.correu.   que es pot publicar
+//                        el dona contacteDeLOferta(), i la passada l'afegeix a
+//                        les descripcions quan ja són traduïdes (D-36).
 //   DETAILFETEPAYANTE -> metadadades.descartats.de_pagament. Producció no té
 //                        camp de preu i el §8 de CLAUDE.md no en demana cap.
 //   DETAILPHOTO       -> metadadades.descartats.foto_detall. Segona foto.
@@ -336,6 +339,9 @@ var TEMES_INFANTILS = ['pour enfant', 'conte'];
 // (§4 de CLAUDE.md): la regla no n'afegeix cap valor nou a l'enum.
 var CATEGORIA_INFANTIL = 'Activitat infantil';
 
+// L'única categoria que el tema infantil no desplaça.
+var CATEGORIA_MUSICA = 'Música';
+
 // El separador de valors de `COMMUNTHEME`. És el mateix caràcter que a
 // `RechercheTYPE`, però són dos camps i dos vocabularis: dues constants.
 var SEPARADOR_TEMES = ',';
@@ -395,6 +401,9 @@ var TRACTAMENT_PERSONAL = /^(madame|monsieur|mademoiselle|mme|mlle|m\.|mr)(\s|$)
 // PROJ'AIDE 66 - CHANTAL DIDELOT», «… DE MON VILLAGE / KEVIN BALESTRIERI»,
 // «NATHALIE MOYA, DIRECTRICE DE LA CRÈCHE». Es queda el tros del davant.
 var TALL_DE_PERSONA = /\s+[-–\/]\s+|,\s*|\s+(madame|monsieur|mme|m\.)\s+/i;
+
+// Un contacte que és un taulell i no cap persona: sencer, i res més.
+var TAULELL = /^(billetterie|accueil|reservations?|renseignements?|office de tourisme|office du tourisme|secretariat)$/;
 
 // Les paraules que, dins d'un nom passat de majúscules a minúscules, es
 // queden en minúscula si no són la primera.
@@ -803,11 +812,20 @@ function esExposicioOberta(categoria, dates) {
 // de sobra. No s'hi afegeix mai ni el poble ni el codi postal.
 // ------------------------------------------------------------
 function llocDeProduccio(oferta) {
-  var lloc = textDeCamp(oferta.COMMUNLIEU);
+  var lloc = enUnaLinia(textDeCamp(oferta.COMMUNLIEU));
   if (lloc !== '') {
     return lloc;
   }
-  return textDeCamp(oferta.DETAILADRESSE);
+  return enUnaLinia(textDeCamp(oferta.DETAILADRESSE));
+}
+
+// ------------------------------------------------------------
+// Un text de més d'una línia («Palais des Congrès», «Place Armand Lanoux»),
+// en una de sola i separat per comes. Amb el salt, el camp del curador
+// n'enganxava les paraules.
+// ------------------------------------------------------------
+function enUnaLinia(text) {
+  return text.replace(/[\s,]*\n[\s,]*/g, ', ');
 }
 
 // ------------------------------------------------------------
@@ -1009,12 +1027,14 @@ function categoriaDunTros(tros) {
 }
 
 // ------------------------------------------------------------
-// El públic manda sobre la forma: si `COMMUNTHEME` diu «Pour enfant» o
+// El públic mana sobre la forma, tret de la música: si `COMMUNTHEME` diu «Pour enfant» o
 // «Conte», la categoria passa a Activitat infantil, tant se val què hagués
 // donat `RechercheTYPE`.
 //
-// UNA sola condició i cap excepció: la regla no mira quina categoria hi
-// havia abans. Si hi havia Taller, Música o Teatre, hi passa per damunt
+// UNA sola excepció, la Música (D-36): l'ADT66 posa «Pour enfant» a concerts i
+// balls oberts a tothom, i qui busca música no els trobava. Es queda Música, i
+// la nota diu que la font el dona per a criatures. Si hi havia Taller o Teatre,
+// hi passa per damunt
 // igual. És a posta —una regla amb precedències condicionals no es pot
 // llegir d'un cop— i és REVERSIBLE: quan desplaça una categoria que deia
 // alguna cosa, ho escriu a la nota amb el valor desplaçat, i el curador el
@@ -1034,6 +1054,11 @@ function categoriaPerTemaInfantil(categoria, campTema, avisos) {
   // Ja hi era: no s'ha desplaçat res i no hi ha res a dir.
   if (categoria === CATEGORIA_INFANTIL) {
     return CATEGORIA_INFANTIL;
+  }
+
+  if (categoria === CATEGORIA_MUSICA) {
+    avisos.push('L\'ADT66 el dona per a criatures; s\'ha deixat a Música.');
+    return CATEGORIA_MUSICA;
   }
 
   if (categoria !== '') {
@@ -1348,6 +1373,58 @@ function organitzadorDeContacte(camp) {
 }
 
 // ------------------------------------------------------------
+// El contacte que es pot publicar d'una oferta: un telèfon, si no un correu, o
+// "". El flux barreja entitats i particulars, i un número privat no pot sortir
+// mai al web. Per això depèn de qui diu `DETAILCONTACT` que s'ha de trucar:
+//   - una entitat i prou            -> el telèfon que hi hagi, o el correu
+//   - una entitat i una persona, una taquilla, o ningú -> només un telèfon fix
+//   - qualsevol altra cosa (una persona, un nom que no coneixem) -> res
+// ------------------------------------------------------------
+function contacteDeLOferta(ofertaWCF) {
+  var oferta = ofertaWCF || {};
+  var qui = primeraLinia(textDeCamp(oferta.DETAILCONTACT)).replace(/^contacter\s*:?\s*/i, '').trim();
+  var telefon = primerTelefon(textDeCamp(oferta.DETAILTELEPHONE));
+  var entitat = organitzadorDeContacte(oferta.DETAILCONTACT) !== '';
+
+  if (entitat && !TALL_DE_PERSONA.test(qui.replace(TRACTAMENT_GENERIC, ''))) {
+    return telefon || primerCorreu(textDeCamp(oferta.DETAILCOURRIEL));
+  }
+  if ((entitat || qui === '' || TAULELL.test(normalitzaText(qui))) && !esMobil(telefon)) {
+    return telefon;
+  }
+  return '';
+}
+
+// ------------------------------------------------------------
+// El primer telèfon francès d'un text, escrit de dues en dues xifres, o "".
+// ------------------------------------------------------------
+function primerTelefon(text) {
+  var trobat = text.match(/(?:\+33\s?(?:\(0\)\s?)?|\b0)([1-9](?:[\s.-]?\d{2}){4})(?!\d)/);
+  if (trobat === null) {
+    return '';
+  }
+  return ('0' + trobat[1].replace(/\D/g, '')).match(/\d{2}/g).join(' ');
+}
+
+// ------------------------------------------------------------
+// Diu si un telèfon ja escrit per primerTelefon() és d'un mòbil.
+// ------------------------------------------------------------
+function esMobil(telefon) {
+  return /^0[67]/.test(telefon);
+}
+
+// ------------------------------------------------------------
+// La primera adreça de correu d'un text, o "".
+// ------------------------------------------------------------
+function primerCorreu(text) {
+  var trobat = text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/);
+  if (trobat === null) {
+    return '';
+  }
+  return trobat[0].toLowerCase();
+}
+
+// ------------------------------------------------------------
 // La primera línia no buida d'un text. Hi ha contactes que l'ADT66 repeteix
 // dues vegades seguides.
 // ------------------------------------------------------------
@@ -1574,6 +1651,7 @@ function nomDeLestructura(estructura) {
 module.exports = {
   mapejaOfertaADT66: mapejaOfertaADT66,
   organitzadorDeContacte: organitzadorDeContacte,
+  contacteDeLOferta: contacteDeLOferta,
   AVIS_TOT_EL_DIA: AVIS_TOT_EL_DIA
 };
 
@@ -2177,7 +2255,33 @@ function casosDeProva() {
       }
     },
     {
-      nom: 'Tema «Conte»: sobreescriu Teatre igual, sense excepcions',
+      nom: 'Tema «Pour enfant» en un concert: es queda Música, i ho diu a la nota',
+      entrada: {
+        SyndicObjectID: 'FMALAR066INF9',
+        SyndicObjectName: 'CONCERT JO LA LOOSE',
+        TRI: '10/05/2026', Commune: 'PRADES',
+        RechercheTYPE: 'Concert',
+        COMMUNTHEME: '<strong><br />Th&egrave;me :</strong> Pour enfant'
+      },
+      espera: { categoria: 'Música' },
+      comprova: function (fila, problemes) {
+        if (fila.nota_curador.indexOf('per a criatures') === -1) {
+          problemes.push('la nota no diu que la font el dona per a criatures');
+        }
+      }
+    },
+    {
+      nom: 'Lloc de dues línies: en una de sola, amb coma',
+      entrada: {
+        SyndicObjectID: 'FMALAR066LLOC9',
+        SyndicObjectName: 'CONCERT',
+        TRI: '10/05/2026', Commune: 'PRADES',
+        COMMUNLIEU: '<strong>Lieu :</strong> Palais des Congr&egrave;s<br />Place Armand Lanoux'
+      },
+      espera: { lloc: 'Palais des Congrès, Place Armand Lanoux' }
+    },
+    {
+      nom: 'Tema «Conte»: sobreescriu Teatre igual',
       entrada: {
         SyndicObjectID: 'FMALAR066INF2',
         SyndicObjectName: 'CONTES AU JARDIN',
