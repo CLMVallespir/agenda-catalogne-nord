@@ -185,7 +185,78 @@ function passaFiltreDates(e, des, fins) {
     return false; // comença després del final de l'interval
   }
 
-  return true;
+  return teSessioEntre(e, dataMesTardana(inici, dataDes), dataMesPrimerenca(fi, dataFins));
+}
+
+// Els dies de la setmana com surten a `periodicitat`, en l'ordre de getDay().
+var DIES_DE_PERIODICITAT = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'];
+
+// Les vacances escolars de Perpinyà (zona C), del primer dia sense classe al
+// darrer. Calendari oficial 2026-2027. CAL AFEGIR-HI EL CURS SEGÜENT CADA ESTIU:
+// sense, les classes tornen a sortir els dies de vacances, i res més.
+var VACANCES_ESCOLARS = [
+  ['2026-10-17', '2026-11-01'],
+  ['2026-12-19', '2027-01-03'],
+  ['2027-02-06', '2027-02-21'],
+  ['2027-04-03', '2027-04-18'],
+  ['2027-05-06', '2027-05-09'],
+  ['2027-07-03', '2027-08-31']
+];
+
+// Les dues maneres com una descripció diu que per vacances no es fa.
+var NO_PER_VACANCES = /fora de les vacances escolars|no hi ha \S+ durant les vacances escolars/i;
+
+// Diu si un acte es fa algun dia entre dues dates (les dues hi compten). Només
+// ho nega quan `periodicitat` diu quins dies es fa, i cap no hi cau o tots són
+// de vacances. Si no ho sap, diu que sí: val més un curs de més que un de menys.
+function teSessioEntre(e, primer, darrer) {
+  var dies = diesDePeriodicitat(e.periodicitat);
+  if (dies.length === 0) {
+    return true;
+  }
+  var tancaPerVacances = NO_PER_VACANCES.test(e.descripcio_ca || '');
+  for (var dia = primer; dia <= darrer; dia = sumaDies(dia, 1)) {
+    if (dies.indexOf(dia.getDay()) !== -1 && !(tancaPerVacances && esVacancesEscolars(textDeData(dia)))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Els dies de la setmana (0 = diumenge) que diu una periodicitat, o cap si no
+// se'n pot estar segur: «cada setmana», «de dilluns a divendres», «cada dia
+// tret del dimarts».
+function diesDePeriodicitat(text) {
+  var net = String(text || '').toLowerCase();
+  if (/(\bde|\bdel) \S+ (a|al|fins) |\b(fins|excepte|tret|menys|llevat|cap de setmana|cada dia|tots els dies)\b/.test(net)) {
+    return [];
+  }
+  return [0, 1, 2, 3, 4, 5, 6].filter(function (dia) {
+    return net.indexOf(DIES_DE_PERIODICITAT[dia]) !== -1;
+  });
+}
+
+// Diu si un dia (AAAA-MM-DD) és de vacances escolars.
+function esVacancesEscolars(dia) {
+  return VACANCES_ESCOLARS.some(function (vacances) {
+    return dia >= vacances[0] && dia <= vacances[1];
+  });
+}
+
+// La més tardana de dues dates; la segona pot ser null (sense límit).
+function dataMesTardana(data, altra) {
+  if (altra !== null && altra > data) {
+    return altra;
+  }
+  return data;
+}
+
+// La més primerenca de dues dates; la segona pot ser null (sense límit).
+function dataMesPrimerenca(data, altra) {
+  if (altra !== null && altra < data) {
+    return altra;
+  }
+  return data;
 }
 
 // Diu si l'interval acaba abans de començar.
@@ -782,6 +853,8 @@ if (typeof module !== 'undefined' && module.exports) {
     esLlargaDurada: esLlargaDurada,
     esdevenimentsFiltrats: esdevenimentsFiltrats,
     passaFiltreDates: passaFiltreDates,
+    diesDePeriodicitat: diesDePeriodicitat,
+    esVacancesEscolars: esVacancesEscolars,
     normalitzaPoble: normalitzaPoble,
     codiDePoble: codiDePoble,
     mateixPoble: mateixPoble,

@@ -579,9 +579,14 @@ protocol de coordinació.
 - **D-35 · 28 de desembre.** Amb dates triades, el web no fa passar per actes d'aquell
   dia els que només duren. El diumenge 27 deia «54 actes»: n'hi havia 12, i 42 cursos i
   exposicions, amb 33 classes d'Òmnium que no fan sessió ni diumenge ni per vacances.
-  - **Es compten a part** («12 actes + 42 que duren») i la franja baixa sota la llista,
-    amb una nota. Sense dates, es queda a dalt (D-15). No se sap quins dies obre cada
-    cosa: `periodicitat` és text lliure (§3) i cap regla no l'endevina.
+  - **Es compten a part** («12 actes + 9 que duren») i la franja baixa sota la llista,
+    amb una nota. Sense dates, es queda a dalt (D-15).
+  - **Una classe no surt els dies que no es fa** (`teSessioEntre()`): si `periodicitat` diu
+    els dies de la setmana, i cap no cau dins de l'interval, o tots són de vacances i la
+    descripció diu que llavors no n'hi ha. No genera dates (§3). Si el text no és clar
+    («cada setmana», «de dilluns a divendres»), l'acte surt. D'una exposició no se sap
+    quins dies tanca. **Cada estiu cal afegir el curs nou a `VACANCES_ESCOLARS`**
+    (`agenda-logica.js`): sense, les classes tornen a sortir per vacances.
   - **Un acte ja començat** surt sota «Avui», i un d'avui amb l'hora passada ho diu. No
     s'amaga: no se sap quan acaba.
   - **Un filtre de l'adreça que no s'entén s'avisa**; abans sortia tot sense dir res. Un

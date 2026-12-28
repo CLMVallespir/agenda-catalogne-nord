@@ -65,7 +65,7 @@ test('el mòdul exporta exactament les funcions i constants que la pàgina veu c
       assert.equal(String(p.ctx[nom]), String(logica[nom]), nom);
     }
   });
-  assert.equal(Object.keys(logica).length, 59);
+  assert.equal(Object.keys(logica).length, 61);
 });
 
 
@@ -433,6 +433,32 @@ test('interval invertit: tampoc no hi passa el que dura mesos', function () {
   assert.equal(logica.esIntervalInvertit('2026-06-20', '2026-06-10'), true);
   assert.equal(logica.esIntervalInvertit('2026-06-10', '2026-06-10'), false);
   assert.equal(logica.esIntervalInvertit('2026-06-20', ''), false);
+});
+
+test('dates: una classe que diu els seus dies només surt si n’hi ha un dins de l’interval', function () {
+  var classe = acte({ data_inici: '2026-09-21', data_fi: '2027-06-30', periodicitat: 'dilluns, 18-19.30 h; dimecres, 9 h',
+    descripcio_ca: 'De setembre a juny fora de les vacances escolars.' });
+  function surt(des, fins) {
+    return logica.passaFiltreDates(classe, des, fins);
+  }
+  assert.equal(surt('2027-01-10', '2027-01-10'), false, 'diumenge');
+  assert.equal(surt('2027-01-11', '2027-01-11'), true, 'dilluns');
+  assert.equal(surt('2027-01-09', '2027-01-11'), true, 'cap de setmana llarg');
+  assert.equal(surt('2026-12-28', '2026-12-30'), false, 'dilluns i dimecres, però per vacances');
+  assert.equal(surt('2027-01-04', '2027-01-04'), true, 'el dilluns de tornada');
+  assert.equal(surt('2027-06-30', ''), true, 'el darrer dia');
+  assert.equal(surt('', ''), true);
+  classe.descripcio_ca = 'Tot l’any.';
+  assert.equal(surt('2026-12-28', '2026-12-28'), true, 'sense dir res de vacances, surt');
+});
+
+test('diesDePeriodicitat: si no n’està segur, no diu cap dia', function () {
+  assert.deepEqual(logica.diesDePeriodicitat('dilluns (nivell 2) i dimecres (nivell 1), 18-19.30 h'), [1, 3]);
+  assert.deepEqual(logica.diesDePeriodicitat('cada dissabte al matí'), [6]);
+  assert.deepEqual(logica.diesDePeriodicitat('els diumenges'), [0]);
+  ['', 'cada setmana', 'setmanal', 'de dilluns a divendres', 'cada dia tret del dimarts'].forEach(function (text) {
+    assert.deepEqual(logica.diesDePeriodicitat(text), [], text);
+  });
 });
 
 test('diaALaLlista: un acte ja començat va al primer dia, i no en compta un de passat', function () {

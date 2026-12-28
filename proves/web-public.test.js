@@ -1135,7 +1135,7 @@ test('icones: la categoria de l’adreça o del selector queda marcada a la fila
 // --- Dates, adreça i accions d'un acte (D-35) --------------------------------
 
 test('dates: els que duren es compten a part, i la franja va a sota amb la nota', async function () {
-  var dades = [acte({ titol: 'Puntual' }), acte({ titol: 'Curs', data_inici: '2026-05-01', data_fi: '2026-07-01', periodicitat: 'cada dilluns' })];
+  var dades = [acte({ titol: 'Puntual' }), acte({ titol: 'Curs', data_inici: '2026-05-01', data_fi: '2026-07-01', periodicitat: 'cada dimecres' })];
   var p = await paginaAmb(dades);
   assert.equal(p.element('franja-llarga-durada').pare, p.element('franja-a-dalt'));
   assert.equal(p.element('nota-franja').hidden, true);
