@@ -1285,11 +1285,11 @@
     "periodicitat": "dimarts, 19-21 h; divendres, 20-22 h (no el primer del mes)"
   },
   {
-    "id": "2027-01-01-exposicio-lexil-des",
+    "id": "2026-01-31-exposicio-lexil-des",
     "titol": "Exposició «L'exil des républicains espagnols» al Château Royal",
-    "data_inici": "2027-01-01",
-    "data_fi": "2027-01-01",
-    "hora": "05:00",
+    "data_inici": "2026-01-31",
+    "data_fi": "2027-10-31",
+    "hora": "10:00",
     "lloc": "Quai de l'Amirauté",
     "municipi": "Cotlliure",
     "comarca": "Rosselló",
