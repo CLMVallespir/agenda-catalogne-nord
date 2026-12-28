@@ -210,6 +210,9 @@ var esData = caducitat.esData;
 // torna la traducció de Claude hi passa igual que el que arriba del flux.
 var segura = require('./fila-segura.js');
 
+// Llegeix el tag que lliga cada fila amb la seva oferta (afegeixContactes()).
+var identificador = require('./adt66-identificador.js');
+
 // Com es llegeixen i com es desen els dos fitxers, i què es reintenta (D-25).
 var fitxersGitHub = require('../fitxers-github.js');
 var llegeixFitxerGitHub = fitxersGitHub.llegeixFitxerGitHub;
@@ -602,6 +605,9 @@ async function sincronitzaProgramada(opcions) {
   //        els tres casos —pressupost exhaurit, quota exhaurida i crida
   //        fallida— separats.
   var traduit = await tradueixLot(limitat.files, config);
+  // 7 ter. El telèfon o el correu de qui ho organitza, quan es pot publicar.
+  //        Darrere de la traducció a posta: el model no l'ha de tocar.
+  afegeixContactes(traduit.files, mapejades);
   var noves = traduit.files.concat(avisat.files);
 
   // 8. La poda i l'escriptura, que són una sola operació sobre el fitxer.
@@ -1118,6 +1124,55 @@ function aplicaTraduccio(fila, sortida, informe) {
 }
 
 // ------------------------------------------------------------
+// Afegeix a les dues descripcions de cada fila el contacte de la seva oferta
+// (contacteDeLOferta(), eines/mapeja-adt66.js). La fila troba l'oferta pel tag;
+// una de fusionada en porta més d'un, i val el primer que doni contacte. Si el
+// text ja el diu, no es repeteix.
+// ------------------------------------------------------------
+function afegeixContactes(files, mapejades) {
+  var contactes = new Map();
+  mapejades.forEach(function (mapejada) {
+    var tag = identificador.extreuIdentificador(mapejada.fila.nota_curador);
+    if (tag !== null) {
+      contactes.set(tag, mapeig.contacteDeLOferta(mapejada.oferta));
+    }
+  });
+
+  files.forEach(function (fila) {
+    var contacte = identificador.extreuIdentificadors(fila.nota_curador).map(function (tag) {
+      return contactes.get(tag) || '';
+    }).find(function (trobat) {
+      return trobat !== '';
+    });
+    if (contacte === undefined || jaDiuElContacte(fila, contacte)) {
+      return;
+    }
+    fila.descripcio_ca = segura.campSegur('descripcio_ca', ambPuntFinal(fila.descripcio_ca) + ' Informació: ' + contacte + '.');
+    fila.descripcio_fr = segura.campSegur('descripcio_fr', ambPuntFinal(fila.descripcio_fr) + ' Renseignements : ' + contacte + '.');
+  });
+}
+
+// ------------------------------------------------------------
+// El text acabat amb un signe de puntuació: si no en té cap, hi posa un punt.
+// ------------------------------------------------------------
+function ambPuntFinal(text) {
+  var net = text.trim();
+  if (/[.!?…:»)]$/.test(net)) {
+    return net;
+  }
+  return net + '.';
+}
+
+// ------------------------------------------------------------
+// Diu si la descripció ja porta aquest telèfon o aquest correu, encara que hi
+// sigui escrit amb punts o sense espais.
+// ------------------------------------------------------------
+function jaDiuElContacte(fila, contacte) {
+  var text = (fila.descripcio_ca + ' ' + fila.descripcio_fr).toLowerCase().replace(/[\s.-]/g, '');
+  return text.indexOf(contacte.replace(/[\s.-]/g, '')) !== -1;
+}
+
+// ------------------------------------------------------------
 // Les paraules de la descripció de font d'una fila encara sense traduir, que és
 // a `descripcio_fr` o a `descripcio_ca` segons la llengua.
 // ------------------------------------------------------------
@@ -1508,6 +1563,7 @@ module.exports = {
   dedupDinsDelLot: dedupDinsDelLot,
   aplicaLimit: aplicaLimit,
   tradueixLot: tradueixLot,
+  afegeixContactes: afegeixContactes,
   podaCaducades: podaCaducades
 };
 

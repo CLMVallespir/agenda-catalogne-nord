@@ -188,11 +188,30 @@ function campsCanviats(acte, delFlux) {
   var canvis = {};
   for (var i = 0; i < camps.length; i++) {
     var nou = textNet(delFlux[camps[i]]);
-    if (nou !== '' && nou !== textNet(acte[camps[i]])) {
+    if (nou !== '' && !diuElMateix(camps[i], nou, acte[camps[i]])) {
       canvis[camps[i]] = nou;
     }
   }
   return canvis;
+}
+
+// ------------------------------------------------------------
+// Diu si dos valors d'un camp són el mateix. Al lloc no hi compten els espais
+// ni la puntuació: «Palau\nPlaça», «PalauPlaça» i «Palau, Plaça» són el mateix
+// local, escrit abans i després que llocDeProduccio() hi posés comes (D-36).
+// ------------------------------------------------------------
+function diuElMateix(camp, a, b) {
+  if (camp === 'lloc') {
+    return nomesLletres(a) === nomesLletres(b);
+  }
+  return textNet(a) === textNet(b);
+}
+
+// ------------------------------------------------------------
+// El text sense espais ni puntuació, i en minúscules.
+// ------------------------------------------------------------
+function nomesLletres(valor) {
+  return textNet(valor).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 }
 
 // ------------------------------------------------------------
@@ -213,7 +232,7 @@ function jaAvisat(cua, tag, marca, canvis) {
 
     var igual = true;
     for (var j = 0; j < noms.length; j++) {
-      if (textNet(cua[i][noms[j]]) !== canvis[noms[j]]) {
+      if (!diuElMateix(noms[j], canvis[noms[j]], cua[i][noms[j]])) {
         igual = false;
       }
     }

@@ -163,7 +163,7 @@ test('filtre de dates: un interval impossible (Del > al) no deixa passar res', a
   assert.deepEqual(titolsDeTotaLaLlista(p), []);
   assert.equal(p.element('missatge-estat').hidden, false);
   assert.equal(p.element('missatge-estat').textContent,
-    'Cap acte no coincideix amb els filtres · Aucun événement ne correspond aux filtres');
+    'La segona data és anterior a la primera · La seconde date précède la première');
 });
 
 
@@ -843,14 +843,17 @@ test('franja: d’entrada, en files compactes, les tres que s’acaben abans, i 
   assert.equal(meta[0].textContent, 'Fins a l’1 de juliol · Jusqu’au 1er juillet');
 });
 
-test('franja: el botó hi posa la resta, hi porta el focus i desapareix', async function () {
+test('franja: el botó hi posa la resta, hi porta el focus, i la torna a plegar', async function () {
   var p = await paginaAmb(cincExposicions());
   p.element('boto-mes-franja').dispara('click');
   assert.deepEqual(pagina.titolsPintats(p, 'llista-llarga-durada'),
     ['Fins al 1', 'Fins al 2', 'Fins al 3', 'Fins al 4', 'Fins al 5']);
-  assert.equal(p.element('boto-mes-franja').hidden, true);
+  assert.equal(p.element('boto-mes-franja').textContent, 'Mostra’n menys · En voir moins');
   var targetes = pagina.cerca(p, 'llista-llarga-durada', 'article', 'fila-recurrent');
   assert.equal(targetes[3].enfocat, 1);
+  p.element('boto-mes-franja').dispara('click');
+  assert.equal(pagina.titolsPintats(p, 'llista-llarga-durada').length, 3);
+  assert.equal(p.element('boto-mes-franja').textContent, 'Veure-les totes (5) · Les voir toutes (5)');
 });
 
 test('franja: amb tres o menys no hi ha botó, i un filtre la torna a plegar', async function () {
@@ -1126,6 +1129,104 @@ test('icones: la categoria de l’adreça o del selector queda marcada a la fila
   pagina.triaCategoria(p, 'Teatre');
   assert.equal(botoIcona(p, 'Música').atributs['aria-pressed'], 'false');
   assert.equal(botoIcona(p, 'Teatre').atributs['aria-pressed'], 'true');
+});
+
+
+// --- Dates, adreça i accions d'un acte (D-35) --------------------------------
+
+test('dates: els que duren es compten a part, i la franja va a sota amb la nota', async function () {
+  var dades = [acte({ titol: 'Puntual' }), acte({ titol: 'Curs', data_inici: '2026-05-01', data_fi: '2026-07-01', periodicitat: 'cada dimecres' })];
+  var p = await paginaAmb(dades);
+  assert.equal(p.element('franja-llarga-durada').pare, p.element('franja-a-dalt'));
+  assert.equal(p.element('nota-franja').hidden, true);
+  pagina.triaDates(p, '2026-06-10', '2026-06-10');
+  assert.equal(p.element('recompte').textContent, '1 acte + 1 que dura · 1 événement + 1 de longue durée');
+  assert.equal(p.element('boto-mostra-actes').textContent, 'Mostra 1 acte + 1 que dura · Voir 1 événement + 1 de longue durée');
+  assert.equal(p.element('franja-llarga-durada').pare, p.element('franja-a-baix'));
+  assert.equal(p.element('nota-franja').hidden, false);
+  pagina.triaDates(p, '', '');
+  assert.equal(p.element('franja-llarga-durada').pare, p.element('franja-a-dalt'));
+});
+
+test('llista: un acte de dos dies començat ahir surt a «Avui», no sota la data d’ahir', async function () {
+  var p = await paginaAmb([acte({ titol: 'Dos dies', data_inici: '2026-05-31', data_fi: '2026-06-01' })]);
+  assert.equal(p.element('d-2026-05-31'), null);
+  assert.deepEqual(pagina.titolsPintats(p, 'd-2026-06-01'), ['Dos dies']);
+});
+
+test('llista: un acte d’avui que ja ha començat ho diu (la pàgina és a les 10 h)', async function () {
+  var p = await paginaAmb([
+    acte({ titol: 'Matí', data_inici: '2026-06-01', data_fi: '2026-06-01', hora: '09:00' }),
+    acte({ titol: 'Tarda', data_inici: '2026-06-01', data_fi: '2026-06-01', hora: '18:00' })
+  ]);
+  var metes = pagina.cerca(p, 'llista-esdeveniments', 'p', 'meta').map(function (m) { return m.textContent; });
+  assert.deepEqual(metes, ['09:00 h (ja ha començat · déjà commencé)', '18:00 h']);
+});
+
+test('adreça: un poble mal escrit s’avisa, i l’avís marxa en tocar un filtre', async function () {
+  var p = await paginaAmbCerca('?municipi=Perpinyaa');
+  var avis = p.element('avis-adreca');
+  assert.equal(avis.hidden, false);
+  assert.match(avis.textContent, /«Perpinyaa»/);
+  pagina.triaComarca(p, 'Vallespir');
+  assert.equal(avis.hidden, true);
+});
+
+test('cerca: filtra, va a l’adreça i el xip la treu', async function () {
+  var p = await paginaAmb([acte({ titol: 'Sardanes' }), acte({ titol: 'Teatre' })]);
+  p.element('camp-cerca').value = 'sardana';
+  p.element('camp-cerca').dispara('input');
+  assert.deepEqual(titolsDeTotaLaLlista(p), []);
+  p.element('camp-cerca').value = 'sardan';
+  p.element('camp-cerca').dispara('input');
+  assert.deepEqual(titolsDeTotaLaLlista(p), ['Sardanes']);
+  assert.equal(p.cercaActual(), '?cerca=sardan');
+  pagina.cerca(p, 'filtres-actius', 'button', 'xip-actiu')[0].dispara('click');
+  assert.equal(p.element('camp-cerca').value, '');
+  assert.equal(p.cercaActual(), '');
+});
+
+test('adreça d’un acte: l’obre encara que sigui darrere del tall; si no hi és, ho diu', async function () {
+  var lluny = acte({ titol: 'Lluny', data_inici: '2026-08-10', data_fi: '2026-08-10' });
+  var dades = [acte(), lluny].concat(cincExposicions());
+  var clau = (await paginaAmb([])).ctx.clauDActe(lluny);
+  var p = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: dades, cerca: '?acte=' + clau });
+  var cos = pagina.cerca(p, 'd-2026-08-10', 'div', 'cos-esdeveniment')[0];
+  assert.equal(cos.classList.contains('obert'), true);
+  assert.equal(cos.desplacat, 1);
+  assert.equal(p.element('avis-adreca').hidden, true);
+
+  var clauExpo = p.ctx.clauDActe(cincExposicions()[0]);
+  var q = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: dades, cerca: '?acte=' + clauExpo });
+  var oberta = pagina.cerca(q, 'llista-llarga-durada', 'article', 'fila-recurrent').filter(function (fila) {
+    return fila.plec.open;
+  });
+  assert.equal(oberta.length, 1);
+  assert.equal(oberta[0].acte.titol, cincExposicions()[0].titol);
+
+  var r = await pagina.carregaWebPublic({ avui: '2026-06-01', dades: dades, cerca: '?acte=no-hi-es' });
+  assert.equal(r.element('avis-adreca').hidden, false);
+  pagina.triaComarca(r, 'Vallespir');
+  assert.equal(r.cercaActual(), '?comarca=Vallespir', 'filtrar treu l’acte de l’adreça');
+});
+
+test('accions: compartir copia l’enllaç de l’acte, i «Hi ha un error?» obre un correu', async function () {
+  var copiat = [];
+  var p = await pagina.carregaWebPublic({
+    avui: '2026-06-01', dades: [acte({ titol: 'Aplec & ball', font_url: 'https://www.exemple.cat/a' })],
+    navegador: { clipboard: { writeText: async function (text) { copiat.push(text); } } }
+  });
+  var botons = pagina.cerca(p, 'llista-esdeveniments', 'button', 'boto-accio');
+  botons[0].dispara('click');
+  await new Promise(function (resolt) { setImmediate(resolt); });
+  assert.match(copiat[0], /^https:\/\/agenda\.exemple\/\?acte=2026-06-10-acte-/);
+  assert.equal(botons[0].textContent, 'Enllaç copiat · Lien copié');
+  botons[1].dispara('click');
+  assert.match(p.ctx.window.location.href, /^mailto:info@clm\.cat\?subject=Error.*Aplec%20%26%20ball/);
+
+  var font = pagina.cerca(p, 'llista-esdeveniments', 'a', 'enllac-font')[0];
+  assert.equal(font.target, '_blank');
+  assert.equal(font.textContent, 'Més informació · Plus d’informations (exemple.cat ↗)');
 });
 
 

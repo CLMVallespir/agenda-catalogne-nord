@@ -381,8 +381,9 @@ function creaCartellSeleccio(e) {
 // Es busca l'acte mateix i no el seu títol: el 25 de desembre hi havia dues
 // «Rifa de Nadal» el mateix dia, i s'obrien totes dues.
 function desplegaActeDeLaLlista(e) {
-  revelaFinsAlDia(e.data_inici); // app.js: el dia pot ser darrere del tall (D-15)
-  var seccio = document.getElementById('d-' + e.data_inici);
+  var dia = diaALaLlista(e, primerDia); // un acte ja començat és a la secció d'avui
+  revelaFinsAlDia(dia); // app.js: el dia pot ser darrere del tall (D-15)
+  var seccio = document.getElementById('d-' + dia);
   if (seccio === null) {
     return;
   }

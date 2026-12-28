@@ -77,6 +77,8 @@ fitxer, i `git show <commit>^:<ruta>` el torna a ensenyar.*
   i desa els dos fitxers (D-25), un correu que falla deixa rastre (D-26) i les
   crides a Claude de l'Action surten d'un sol mòdul (D-27). La resta de la
   revisió, a ENC-029 a ENC-032; el que s'ha deixat estar, al final del §6.
+- **28 de desembre.** Una revisió externa del web, feta com a visitant. El que
+  s'aguantava contra el codi i les dades és a D-35 (el web) i D-36 (l'ADT66).
 
 ---
 
@@ -574,6 +576,43 @@ protocol de coordinació.
   repeteix l'acte no ha d'entrar. Una anul·lació d'un acte sencer no es caça:
   el curador la llegeix a l'arxiu.
 
+- **D-35 · 28 de desembre.** Amb dates triades, el web no fa passar per actes d'aquell
+  dia els que només duren. El diumenge 27 deia «54 actes»: n'hi havia 12, i 42 cursos i
+  exposicions, amb 33 classes d'Òmnium que no fan sessió ni diumenge ni per vacances.
+  - **Es compten a part** («12 actes + 9 que duren») i la franja baixa sota la llista,
+    amb una nota. Sense dates, es queda a dalt (D-15).
+  - **Una classe no surt els dies que no es fa** (`teSessioEntre()`): si `periodicitat` diu
+    els dies de la setmana, i cap no cau dins de l'interval, o tots són de vacances i la
+    descripció diu que llavors no n'hi ha. No genera dates (§3). Si el text no és clar
+    («cada setmana», «de dilluns a divendres»), l'acte surt. D'una exposició no se sap
+    quins dies tanca. **Cada estiu cal afegir el curs nou a `VACANCES_ESCOLARS`**
+    (`agenda-logica.js`): sense, les classes tornen a sortir per vacances.
+  - **Un acte ja començat** surt sota «Avui», i un d'avui amb l'hora passada ho diu. No
+    s'amaga: no se sap quan acaba.
+  - **Un filtre de l'adreça que no s'entén s'avisa**; abans sortia tot sense dir res. Un
+    interval al revés ho diu i no ensenya res.
+  - **Cerca per paraules** (`passaCerca()`): el començament de cada paraula, sense
+    accents, i el poble en les dues llengües. És el paràmetre `cerca` de l'adreça.
+  - **Enllaç a un acte**: `?acte=<clau>` obre la mateixa pàgina amb l'acte desplegat, i cap
+    pàgina per acte. La clau és de `clauDActe()`: l'`id` tot sol no és únic. Si el curador
+    canvia el títol o el poble, l'enllaç vell avisa que l'acte ja no hi és.
+  - **El títol ja no és un enllaç**: se n'anava a un altre web sense dir-ho. «Més
+    informació» diu a quin web porta i s'obre a part. «Hi ha un error?» obre un correu.
+  - Els noms del mapa van damunt dels cercles, i un enllaç per a qui va amb teclat salta als
+    actes. Són peces noves dins l'excepció de D-14, i cap color nou.
+- **D-36 · 28 de desembre.** De l'ADT66 s'aprofita el contacte. 148 dels 199 actes puntuals
+  publicats no tenien enllaç ni telèfon, i 36 demanaven reserva sense dir com.
+  - `contacteDeLOferta()` (`eines/mapeja-adt66.js`) només torna el que és d'una entitat.
+    Una persona, res; una taquilla, ningú, o una entitat amb un nom al costat, només un
+    telèfon fix. Si dubta, buit: un número privat publicat no es pot desfer.
+  - `afegeixContactes()` el posa al final de les dues descripcions, **darrere de la
+    traducció**: el model no el veu ni el pot canviar. Cap camp nou.
+  - **Un concert continua sent Música** encara que l'ADT66 hi digui «Pour enfant»: 7 dels 25
+    actes infantils eren concerts i festes per a tothom.
+  - **Un lloc de dues línies va en una, amb coma**: el camp del curador se'n menjava el salt
+    i sortia «Palais des CongrèsPlace…». Els avisos de D-17 no miren la puntuació del lloc.
+  - Val per a les files noves. Les ja publicades es corregeixen a mà, al curador.
+
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
 
@@ -692,7 +731,7 @@ i el 4 de setembre de 2026 sobre el flux sencer (1 463–1 543 ofertes).
   Afecta el 14,9 % del flux.
 - **Categories.** `RechercheTYPE` diu la forma de l'acte; el públic és a
   `COMMUNTHEME` («Pour enfant», «Conte» → `Activitat infantil`, i la categoria
-  desplaçada queda escrita a la nota). Vuit valors de `RechercheTYPE` van sempre
+  desplaçada queda escrita a la nota; la Música no es desplaça, D-36). Vuit valors de `RechercheTYPE` van sempre
   a revisió manual (Salon, Portes ouvertes, Rassemblement/réunion, Repas
   spectacle, Pot d'accueil, Action citoyenne, Arts de la rue, Concours), i
   `Concentració` no es pot omplir mai des d'aquesta font. Hi ha valors amb una
@@ -1358,7 +1397,7 @@ xifra o el fet que s'hi diu)
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-033 (el 016 es va fondre amb el 015).
+següent és l'ENC-034 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1394,6 +1433,7 @@ següent és l'ENC-033 (el 016 es va fondre amb el 015).
 | 030 | 2026-12-26 | El curador: una sola fitxa (candidat 3) | `curador-fitxa.js`, amb el DOM idèntic a l'anterior; `errorPerPublicar()` per publicar i per corregir; canviar el testimoni no perd edicions; dues càrregues alhora no dupliquen fitxes; `proves/curador-fitxa.test.js` pitja els botons de debò |
 | 031 | 2026-12-26 | El web: una sola porta per als filtres (candidat 4) | `canviaFiltres()`, amb el DOM idèntic; el botó enrere torna a posar els filtres; un canvi de filtre treu el salt de dia de l'adreça; `img-src` a la CSP d'`index.html` |
 | 032 | 2026-12-26 | Fora els fitxers que res no fa servir (candidat 8) | `eines/proves-7bis.js`, `eines/deteccio-retirades.js` i `_local/prova-local.html`; tres proves noves amb el flux congelat; l'enum, de dotze còpies a deu |
+| 033 | 2026-12-28 | El que va trobar una revisió externa (D-35, D-36) | dates i filtres que no enganyen, cerca, enllaç a cada acte i avís d'error; de l'ADT66, el contacte, els concerts a Música i els llocs en una línia |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

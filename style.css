@@ -457,6 +457,50 @@ body {
 .boto-esborra-tot:focus-visible,
 .boto-comarca:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* La cerca per paraules (D-35). Setze píxels: amb menys, l'iPhone fa zoom. */
+.filtre-cerca { flex: 1 1 9rem; width: 100%; }
+@media (min-width: 48rem) {
+  /* Al costat de les dates: així la barra enganxada no creix d'una línia. */
+  .filtres > .filtres-interior .filtre-cerca { order: 1; }
+}
+.camp-cerca {
+  width: 100%;
+  font-family: var(--tipo-ui);
+  font-size: 1rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--vora);
+  border-radius: 999px;
+  background: var(--fons);
+  color: var(--tinta);
+}
+.camp-cerca::placeholder { color: var(--tinta-suau); font-size: 0.85rem; opacity: 1; }
+.camp-cerca:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* L'enllaç que salta als actes: només es veu quan té el focus del teclat. */
+.salta-als-actes {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0 0 10px 10px;
+  background: var(--tinta);
+  color: var(--fons);
+  font-weight: 600;
+}
+.salta-als-actes:focus { top: 0; }
+#llista-esdeveniments:focus { outline: none; }
+
+/* Un filtre de l'adreça que no s'ha entès, o un acte que ja no hi és. */
+.avis-adreca {
+  margin: 0.6rem 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--tinta);
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+.avis-adreca[hidden] { display: none; }
+
 main { padding-top: 1rem; padding-bottom: 2rem; min-height: 50vh; }
 
 /* Un salt a un dia (#d-AAAA-MM-DD) no queda tapat per la barra enganxada:
@@ -587,7 +631,8 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 .fila-recurrent summary:hover .titol-esdeveniment { text-decoration: underline; }
 .fila-recurrent .meta-compacta { margin: 0.05rem 0 0; font-size: 0.74rem; }
 .fila-recurrent .detalls { display: block; margin: 0 0 0.6rem; }
-.font-recurrent { display: inline-block; margin-bottom: 0.6rem; font-size: 0.8rem; color: var(--tinta); }
+.nota-franja { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--tinta-suau); }
+.nota-franja .text-fr { display: block; }
 .boto-mes-franja { margin-top: 0.75rem; }
 
 /* --------------------------------------------------------------------
@@ -632,11 +677,16 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
   fill: var(--tinta);
   text-anchor: middle;
   pointer-events: none;
+  /* Una vora del color del fons, perquè es llegeixi damunt dels cercles. */
+  stroke: var(--fons);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
   transition: fill 0.15s ease;
 }
 .mapa-zona:hover .mapa-nom-comarca,
-.mapa-comarca:focus-visible .mapa-nom-comarca,
-.mapa-comarca.triada .mapa-nom-comarca { fill: var(--fons); }
+.mapa-comarca:focus-visible ~ .mapa-nom-comarca,
+.mapa-comarca.triada ~ .mapa-nom-comarca { fill: var(--fons); stroke: var(--tinta); }
 
 /* Cada poble és un botó: en passar-hi per sobre el cercle creix una mica i
    surt el globus amb el nom. */
@@ -786,7 +836,6 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
   line-height: 1.25;
   color: var(--tinta);
 }
-.titol-esdeveniment a { color: inherit; text-decoration: underline; }
 
 /* Comarca: etiqueta de text discreta (ja no és una píndola clicable). */
 .comarca {
@@ -811,6 +860,30 @@ html { scroll-padding-top: var(--sticky-top, 0px); }
 .descripcio-ca { font-family: var(--tipo-ui); margin: 0 0 0.3rem; font-size: 0.92rem; }
 .descripcio-fr { font-family: var(--tipo-serif); margin: 0 0 0.3rem; color: var(--tinta-suau); font-style: italic; font-size: 0.95rem; }
 .associacio { font-family: var(--tipo-ui); font-size: 0.8rem; color: var(--tinta-suau); margin: 0.2rem 0 0; }
+
+/* On s'atura la pàgina en obrir l'enllaç d'un acte: sota la barra enganxada. */
+.cos-esdeveniment,
+.fila-recurrent { scroll-margin-top: calc(var(--sticky-top, 13rem) + 1rem); }
+
+/* L'enllaç al web de qui organitza i les accions d'un acte. */
+.enllac-font { display: inline-block; margin-top: 0.4rem; font-size: 0.8rem; color: var(--tinta); overflow-wrap: anywhere; }
+.web-font { color: var(--tinta-suau); }
+.accions-acte { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.4rem 0 0; }
+.boto-accio {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  font-family: var(--tipo-ui);
+  font-size: 0.78rem;
+  color: var(--tinta-suau);
+  text-align: left;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.boto-accio:hover { color: var(--tinta); }
+.boto-accio:focus-visible,
+.enllac-font:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .boto-mes {
   margin-top: 0.45rem;

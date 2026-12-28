@@ -108,7 +108,7 @@ function pobleDelCodi(codi) {
 function comptaPerPoble(esdeveniments, estat, indexPobles) {
   var altres = {
     comarca: estat.comarca, municipi: '', categoria: estat.categoria,
-    des: estat.des, fins: estat.fins
+    des: estat.des, fins: estat.fins, cerca: estat.cerca
   };
   var perCodi = {};
   var senseLloc = 0;
@@ -202,6 +202,7 @@ function svgDelMapa(recompte, estat, indexPobles) {
         parts.push(svgDePoble(poble, poble.codi === codiTriat));
       }
     });
+    parts.push(svgDelNom(comarca)); // l'últim, perquè cap cercle no el tapi
     parts.push('</g>');
   });
   recompte.pobles.forEach(function (poble) {
@@ -222,19 +223,25 @@ function comarcaDelPoble(codi) {
   return poble[1];
 }
 
-// Una comarca: el contorn i el nom dins d'un grup que fa de botó.
+// Una comarca: el contorn, dins d'un grup que fa de botó.
 function svgDeComarca(comarca, triada) {
   var classe = 'mapa-comarca';
   if (triada) {
     classe = classe + ' triada';
   }
-  var punt = MAPA_ETIQUETES[comarca];
   var nom = escapaPerSvg(comarca);
   return '<g class="' + classe + '" data-comarca="' + nom + '" role="button" tabindex="0"' +
     ' aria-pressed="' + triada + '" aria-label="' + nom + '">' +
     '<path d="' + MAPA_COMARQUES[comarca] + '"></path>' +
-    '<text class="mapa-nom-comarca" x="' + punt[0] + '" y="' + punt[1] + '">' + nom + '</text>' +
     '</g>';
+}
+
+// El nom d'una comarca, damunt dels cercles. No es toca (style.css) i els
+// lectors de pantalla ja el tenen al botó de la comarca.
+function svgDelNom(comarca) {
+  var punt = MAPA_ETIQUETES[comarca];
+  return '<text class="mapa-nom-comarca" aria-hidden="true" x="' + punt[0] + '" y="' + punt[1] + '">' +
+    escapaPerSvg(comarca) + '</text>';
 }
 
 // Un poble: el cercle (i la xifra, si hi cap) dins d'un grup que fa de botó.

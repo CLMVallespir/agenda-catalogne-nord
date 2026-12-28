@@ -37,9 +37,9 @@ var PAGINA = path.join(ARREL, 'index.html');
 
 // Els contenidors que la pàgina omple, en l'ordre en què se serialitzen.
 var IDS_PINTATS = [
-  'filtre-comarques', 'filtre-icones-categoria', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
-  'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'missatge-estat', 'boto-esborra-filtres',
-  'llista-esdeveniments', 'boto-mes-actes', 'franja-llarga-durada', 'llista-llarga-durada',
+  'camp-cerca', 'filtre-comarques', 'filtre-icones-categoria', 'selector-categoria', 'dreceres-dates', 'boto-esborra-dates',
+  'recompte-barra', 'boto-obre-filtres', 'filtres-actius', 'recompte', 'avis-adreca', 'missatge-estat', 'boto-esborra-filtres',
+  'llista-esdeveniments', 'boto-mes-actes', 'franja-a-dalt', 'nota-franja', 'llista-llarga-durada', 'boto-mes-franja', 'franja-a-baix',
   'boto-mostra-actes', 'seleccio-setmana', 'llista-seleccio',
   'mapa', 'mapa-nombre-pobles', 'mapa-sense-lloc'
 ];
@@ -85,6 +85,7 @@ function ElementFals(etiqueta) {
   this.src = '';
   this.alt = '';
   this.href = '';
+  this.target = '';
   this.loading = '';
   this.enfocat = 0;
   this.offsetHeight = 0;
@@ -478,7 +479,7 @@ async function carregaWebPublic(opcions) {
 
   var adreces = [];
   var window = {
-    location: { pathname: '/', search: opcions.cerca || '', hash: opcions.marca || '' },
+    location: { origin: 'https://agenda.exemple', pathname: '/', search: opcions.cerca || '', hash: opcions.marca || '' },
     history: {
       replaceState: function (estat, titol, adreca) {
         adreces.push(adreca);
@@ -523,6 +524,10 @@ async function carregaWebPublic(opcions) {
     Date: rellotge,
     URL: URL,
     URLSearchParams: URLSearchParams,
+    // La pausa de la cerca, sense esperar-la.
+    setTimeout: function (funcio) { funcio(); },
+    clearTimeout: function () {},
+    navigator: opcions.navegador || {},
     console: {
       log: function () {},
       error: function () {
@@ -634,7 +639,7 @@ function serialitzaElement(element, sagnat) {
     cap += '.' + element.classes.join('.');
   }
   var propietats = [];
-  ['id', 'type', 'lang', 'src', 'alt', 'href', 'loading', 'value'].forEach(function (nom) {
+  ['id', 'type', 'lang', 'src', 'alt', 'href', 'target', 'loading', 'value'].forEach(function (nom) {
     if (element[nom] !== '') {
       propietats.push(nom + '=' + JSON.stringify(element[nom]));
     }

@@ -305,7 +305,8 @@ function creaCamp(nomCamp, etiqueta, valor, ample) {
 
   var entrada = document.createElement('input');
   entrada.type = 'text';
-  entrada.value = textDelValor(valor);
+  // Un camp d'una línia es menja els salts i enganxa les paraules: hi va una coma.
+  entrada.value = textDelValor(valor).replace(/[\s,]*\n[\s,]*/g, ', ');
   entrada.setAttribute('data-camp', nomCamp);
   etiquetaEl.appendChild(entrada);
 
