@@ -228,6 +228,11 @@ function creaFitxa(esdeveniment) {
   if (semblants.length > 0) {
     avisos.push('Potser ja és publicat. Si ho és, no el publiquis: completa’l amb aquesta fitxa.');
   }
+  repetitsProbables(PUBLICATS.concat(CUA), esdeveniment).forEach(function (altre) {
+    if (semblants.indexOf(altre) === -1) {
+      avisos.push('Potser és un duplicat de «' + altre.titol + '»: mateix dia, hora i poble.');
+    }
+  });
   semblants.forEach(function (publicat) {
     botons.push(botoCompleta(esdeveniment, publicat));
   });

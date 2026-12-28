@@ -608,6 +608,26 @@ function publicatsSemblants(events, fila) {
 }
 
 // ------------------------------------------------------------
+// Els actes, publicats o a la cua, que segurament són el mateix que el d'aquesta
+// fila: el mateix dia, poble i hora, i una paraula llarga del títol en comú
+// (D-37). L'ADT66 porta a vegades el mateix acte dues vegades amb dos codis i dos
+// títols, i cap identificador no ho veu. Només és per avisar.
+// ------------------------------------------------------------
+function repetitsProbables(altres, fila) {
+  if (textPla(fila.municipi) === '' || !fila.hora || !esData(fila.data_inici)) {
+    return [];
+  }
+  return altres.filter(function (altre) {
+    return altre !== fila &&
+      altre.data_inici === fila.data_inici &&
+      altre.hora === fila.hora &&
+      !altre.periodicitat &&
+      textPla(altre.municipi) === textPla(fila.municipi) &&
+      paraulesEnComu(altre.titol, fila.titol) >= 1;
+  });
+}
+
+// ------------------------------------------------------------
 // Diu si dos actes tenen algun dia en comú. Sense data d'inici, no.
 // ------------------------------------------------------------
 function esToquen(a, b) {
@@ -797,6 +817,7 @@ if (typeof module !== 'undefined' && module.exports) {
     treuDeLaCua: treuDeLaCua,
     trobaIndex: trobaIndex,
     idJaPublicat: idJaPublicat,
+    repetitsProbables: repetitsProbables,
     afegeixAPublicats: afegeixAPublicats,
     creaFilaPublicada: creaFilaPublicada,
     substitueixPerPublicada: substitueixPerPublicada,

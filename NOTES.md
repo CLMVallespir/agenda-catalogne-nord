@@ -628,6 +628,30 @@ protocol de coordinació.
     i sortia «Palais des CongrèsPlace…». Els avisos de D-17 no miren la puntuació del lloc.
   - Val per a les files noves. Les ja publicades es corregeixen a mà, al curador.
 
+- **D-37 · 28 de desembre.** Segona volta de la revisió externa. El que s'ha comprovat:
+  - **La tria de la setmana porta a l'acte**, no al dia, i l'enllaç és el de l'acte (`?acte=…`).
+  - **Unes dates que ja han passat ho diuen** i no ensenyen res: només hi sortia el que dura.
+  - **Buscar un poble és el poble**: «Perpignan» trobava cinc actes més que el mapa, perquè
+    una descripció l'anomenava. Al títol i a l'organitzador encara hi compta.
+  - **El curador avisa d'un duplicat probable** (`repetitsProbables()`): el mateix dia, hora i
+    poble, i una paraula del títol. L'ADT66 porta actes amb dos codis i dos títols (les
+    sardanes de Cap d'Any a Ceret, publicades dues vegades). Avisa i prou: no aparta res.
+  - **Que no es fa**: treure el mapa o el tema fosc (no demanen manteniment), i pàgines per
+    acte (D-35).
+
+- **D-38 · 28 de desembre.** De l'ADT66 es llegeix el període, no només el primer dia.
+  «Du 01/01/2027 au 30/04/2027» porta el primer dia a `TRI` i el darrer només a
+  `COMMUNDATE`, i el codi només mirava `TRI`: el que durava es publicava com un sol dia,
+  i el que ja havia començat es descartava per passat. El 28 de desembre faltaven a la
+  cua una seixantena d'ofertes en curs, 37 d'elles exposicions.
+  - Un període de **fins a un mes** (`ABAST_MAXIM_DIES`) va del primer dia al darrer.
+  - Una **exposició**, el temps que duri; si l'oferta en porta una línia per temporada,
+    l'interval i l'hora són els d'ara (`tramActual()`).
+  - **La resta de períodes llargs, no**: «du 01/01 au 31/12» és com s'hi escriu un mercat
+    setmanal. En surt el primer dia, i la nota diu el període sencer.
+  - Una sèrie tota passada, sense cap període obert, porta el seu darrer dia, i el
+    filtre la descarta.
+
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
 
@@ -738,7 +762,8 @@ i el 4 de setembre de 2026 sobre el flux sencer (1 463–1 543 ofertes).
   cobreix un 14 % com a màxim. `…/Objects('{ID}')?$format=json` del WCF dona
   200 o 404: serveix de sonda, no d'enllaç. Decisió tancada: `font_url` =
   `DETAILSITEWEB` o `""`.
-- **Dates.** `TRI` porta totes les dates d'una oferta, n'hi ha amb 470. Un acte
+- **Dates.** `TRI` porta totes les dates d'una oferta, n'hi ha amb 470, però d'un
+  període només el primer dia: el darrer és a `COMMUNDATE` (D-38). Un acte
   és continu si les dates van seguides (un dia de buit tolerat) **i** l'abast
   no passa d'un mes; si no, és periòdic i es publica la propera ocurrència (una
   exposició, l'interval sencer: D-33). Els
@@ -1412,7 +1437,7 @@ xifra o el fet que s'hi diu)
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-034 (el 016 es va fondre amb el 015).
+següent és l'ENC-035 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1449,6 +1474,7 @@ següent és l'ENC-034 (el 016 es va fondre amb el 015).
 | 031 | 2026-12-26 | El web: una sola porta per als filtres (candidat 4) | `canviaFiltres()`, amb el DOM idèntic; el botó enrere torna a posar els filtres; un canvi de filtre treu el salt de dia de l'adreça; `img-src` a la CSP d'`index.html` |
 | 032 | 2026-12-26 | Fora els fitxers que res no fa servir (candidat 8) | `eines/proves-7bis.js`, `eines/deteccio-retirades.js` i `_local/prova-local.html`; tres proves noves amb el flux congelat; l'enum, de dotze còpies a deu |
 | 033 | 2026-12-28 | El que va trobar una revisió externa (D-35, D-36) | dates i filtres que no enganyen, cerca, enllaç a cada acte i avís d'error; de l'ADT66, el contacte, els concerts a Música i els llocs en una línia |
+| 034 | 2026-12-28 | Segona volta de la revisió externa (D-37) | la tria porta a l'acte, dates passades, cerca per poble, avís de duplicats al curador; i els períodes de l'ADT66 (D-38) |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22

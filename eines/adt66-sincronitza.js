@@ -71,6 +71,10 @@ var LLINDAR_BUIT_DIES = 1;
 // qualsevol xifra entre 28 i 222 dona el mateix resultat. Un mes és rodó.
 var ABAST_MAXIM_DIES = 31;
 
+// El període més llarg que es desplega d'una exposició: deu anys. N'hi ha de
+// permanents que diuen fins al 2028; més enllà és una data mal escrita.
+var ABAST_MAXIM_EXPOSICIO = 3660;
+
 
 // --- La funció -------------------------------------------------------------
 
@@ -214,19 +218,35 @@ function resultat(estat, ofertes, marca, disperses) {
 // El camp que les porta és `TRI`: totes les dates en què es fa l'acte, en
 // DD/MM/AAAA, separades per espais. N'hi ha a les 1 543 ofertes del flux.
 // L'hora, quan n'hi ha, és dins de `COMMUNDATE`, que és HTML.
+//
+// `TRI` ENGANYA QUAN L'OFERTA DIU UN PERÍODE (D-38). D'un «Du 05/01/2027 au
+// 29/01/2027» només en porta el primer dia, i el darrer és a `COMMUNDATE`.
 
 // ------------------------------------------------------------
 // Totes les dates de l'oferta en AAAA-MM-DD, ordenades i sense repeticions.
 // Una llista buida vol dir que l'oferta no en porta cap de llegible.
+//
+// Un període de fins a un mes hi va dia per dia. D'un de més llarg només se'n sap
+// el primer dia: «Du 01/01 au 31/12» és com l'ADT66 escriu un mercat setmanal.
+// Qui sap que és una exposició crida datesDObertura().
 // ------------------------------------------------------------
 function datesDeLoferta(oferta) {
-  var tri = String(oferta.TRI || '').trim();
-  if (tri === '') {
-    return [];
-  }
+  return datesAmbPeriodes(oferta, ABAST_MAXIM_DIES);
+}
 
+// ------------------------------------------------------------
+// Les dates d'una exposició: tots els períodes, durin el que durin, dia per dia.
+// ------------------------------------------------------------
+function datesDObertura(oferta) {
+  return datesAmbPeriodes(oferta, ABAST_MAXIM_EXPOSICIO);
+}
+
+// ------------------------------------------------------------
+// Les dates de `TRI`, més els dies de cada període que no passi de `abastMaxim`.
+// ------------------------------------------------------------
+function datesAmbPeriodes(oferta, abastMaxim) {
   var trobades = {};
-  var trossos = tri.split(/\s+/);
+  var trossos = String(oferta.TRI || '').trim().split(/\s+/);
 
   for (var i = 0; i < trossos.length; i++) {
     var iso = aIso(trossos[i]);
@@ -235,7 +255,87 @@ function datesDeLoferta(oferta) {
     }
   }
 
+  var periodes = periodesDeLoferta(oferta);
+  for (var j = 0; j < periodes.length; j++) {
+    var dies = diesEntre(periodes[j].inici, periodes[j].final) + 1;
+    if (dies <= abastMaxim) {
+      for (var k = 0; k < dies; k++) {
+        trobades[diaMes(periodes[j].inici, k)] = true;
+      }
+    }
+  }
+
   return Object.keys(trobades).sort();
+}
+
+// ------------------------------------------------------------
+// Els períodes que diu l'oferta («Du 05/01/2027 au 29/01/2027»), com a
+// [{ inici, final }] en AAAA-MM-DD. Un de mal escrit o girat no hi surt.
+// ------------------------------------------------------------
+function periodesDeLoferta(oferta) {
+  var periodes = [];
+  var linies = liniesDeDates(oferta);
+  for (var i = 0; i < linies.length; i++) {
+    var trobat = linies[i].match(/Du (\d{2}\/\d{2}\/\d{4}) au (\d{2}\/\d{2}\/\d{4})/);
+    if (trobat !== null) {
+      var inici = aIso(trobat[1]);
+      var final = aIso(trobat[2]);
+      if (diesEntre(inici, final) > 0) {
+        periodes.push({ inici: inici, final: final });
+      }
+    }
+  }
+  return periodes;
+}
+
+// ------------------------------------------------------------
+// Diu si algun període de l'oferta encara no s'ha acabat.
+// ------------------------------------------------------------
+function tePeriodeObert(oferta) {
+  var avui = dataDavuiAParis();
+  return periodesDeLoferta(oferta).some(function (periode) {
+    return periode.final >= avui;
+  });
+}
+
+// ------------------------------------------------------------
+// Les línies de COMMUNDATE, una per dia o per període, amb la «à» i els espais
+// com a lletres. La resta d'HTML s'hi queda: no fa nosa a qui les llegeix.
+// ------------------------------------------------------------
+function liniesDeDates(oferta) {
+  var text = String((oferta && oferta.COMMUNDATE) || '');
+  return text.replace(/&agrave;/g, 'à').replace(/&nbsp;/g, ' ').split(/<br\s*\/?>/);
+}
+
+// ------------------------------------------------------------
+// El dia que ve `quants` dies després de `data`, en AAAA-MM-DD.
+// ------------------------------------------------------------
+function diaMes(data, quants) {
+  var dia = new Date(data + 'T00:00:00Z');
+  dia.setUTCDate(dia.getUTCDate() + quants);
+  return dia.toISOString().slice(0, 10);
+}
+
+// ------------------------------------------------------------
+// El tros de la sèrie que toca ara: des de la propera data, endavant i endarrere
+// mentre no hi hagi un forat de més de `foratMaxim` dies. Una exposició que ja es
+// va fer l'any passat no comença l'any passat. Null si totes són passades.
+// ------------------------------------------------------------
+function tramActual(dates, foratMaxim) {
+  var ara = dates.indexOf(properaOcurrencia(dates, dataDavuiAParis()));
+  if (ara === -1) {
+    return null;
+  }
+
+  var primer = ara;
+  while (primer > 0 && diesEntre(dates[primer - 1], dates[primer]) <= foratMaxim) {
+    primer = primer - 1;
+  }
+  var darrer = ara;
+  while (darrer < dates.length - 1 && diesEntre(dates[darrer], dates[darrer + 1]) <= foratMaxim) {
+    darrer = darrer + 1;
+  }
+  return { inici: dates[primer], final: dates[darrer], quantes: darrer - primer + 1 };
 }
 
 // ------------------------------------------------------------
@@ -266,9 +366,12 @@ var HORA_PER_DEFECTE = '05:00';
 // la té per lletra de paraula). Torna cadena buida si no en diu cap: l'esquema
 // vol una cadena buida, mai una hora suposada. L'esquema no té camp d'hora de
 // fi, així que l'hora de fi d'un «De HH:MM à HH:MM» simplement s'ignora.
+//
+// Amb `dia`, és l'hora d'aquell dia: un museu obre a les 10:30 a l'estiu i a les
+// 11:00 a l'hivern, i les dues línies són a la mateixa oferta.
 // ------------------------------------------------------------
-function horaDeLoferta(oferta) {
-  var franja = franjaDeLoferta(oferta);
+function horaDeLoferta(oferta, dia) {
+  var franja = franjaDeLoferta(oferta, dia);
   if (esTotElDia(franja.inici, franja.final) || franja.inici === HORA_PER_DEFECTE) {
     return '';
   }
@@ -277,15 +380,35 @@ function horaDeLoferta(oferta) {
 
 // ------------------------------------------------------------
 // La franja { inici, final } de COMMUNDATE: la primera hora, i la de fi si el
-// text és «De HH:MM à HH:MM». Cadenes buides quan no hi ha hora.
+// text és «De HH:MM à HH:MM». Cadenes buides quan no hi ha hora. Amb `dia`, només
+// es miren les línies d'aquell dia; si no n'hi ha cap, totes.
 // ------------------------------------------------------------
-function franjaDeLoferta(oferta) {
-  var text = String((oferta && oferta.COMMUNDATE) || '').replace(/&agrave;/g, 'à');
+function franjaDeLoferta(oferta, dia) {
+  var linies = liniesDeDates(oferta);
+  var delDia = linies.filter(function (linia) {
+    return esLiniaDelDia(linia, dia);
+  });
+  if (delDia.length > 0) {
+    linies = delDia;
+  }
+  var text = linies.join(' ');
   var trobada = text.match(/(?:\bDe|à) (\d{2}:\d{2})(?!\d)(?: à (\d{2}:\d{2})(?!\d))?/);
   if (trobada === null) {
     return { inici: '', final: '' };
   }
   return { inici: trobada[1], final: trobada[2] || '' };
+}
+
+// ------------------------------------------------------------
+// Diu si una línia de COMMUNDATE parla de `dia` (AAAA-MM-DD): és el seu dia, o cau
+// dins del seu període.
+// ------------------------------------------------------------
+function esLiniaDelDia(linia, dia) {
+  var dates = (linia.match(/\d{2}\/\d{2}\/\d{4}/g) || []).map(aIso);
+  if (!dia || dates.length === 0) {
+    return false;
+  }
+  return dates[0] <= dia && dia <= dates[dates.length - 1];
 }
 
 // ------------------------------------------------------------
@@ -419,7 +542,7 @@ function comptaDisperses(ofertes) {
 
 
 // --- El que surt d'aquest fitxer -------------------------------------------
-// La funció pública, i les tres peces de dates. Aquestes tres surten a fora
+// La funció pública, i les peces de dates. Aquestes surten a fora
 // perquè eines/mapeja-adt66.js les ha de fer servir tal com són: la regla del
 // §3 bis de NOTES.md, «El flux de l'ADT66» —què és un acte continu i què un
 // de periòdic— no pot viure copiada a dos fitxers, o el dia que es toqui el
@@ -429,6 +552,10 @@ function comptaDisperses(ofertes) {
 module.exports = {
   sincronitzaADT66: sincronitzaADT66,
   datesDeLoferta: datesDeLoferta,
+  datesDObertura: datesDObertura,
+  periodesDeLoferta: periodesDeLoferta,
+  tramActual: tramActual,
+  tePeriodeObert: tePeriodeObert,
   horaDeLoferta: horaDeLoferta,
   franjaDeLoferta: franjaDeLoferta,
   esTotElDia: esTotElDia,

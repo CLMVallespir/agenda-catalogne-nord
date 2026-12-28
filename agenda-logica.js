@@ -130,22 +130,31 @@ function esdevenimentsFiltrats(llista, filtres, indexPobles) {
 
 // Diu si un acte conté tot el que s'ha escrit a la cerca: cada paraula ha de
 // sortir, sencera o començada, al títol, al poble, al lloc, a l'organitzador o
-// a les descripcions, sense mirar accents ni majúscules. El nom d'un poble en
-// qualsevol llengua («Perpignan») troba també els seus actes.
+// a les descripcions, sense mirar accents ni majúscules. El nom d'un poble val en
+// qualsevol llengua («Perpignan», «concert Perpignan»). Si només s'ha escrit un
+// poble, surten els seus actes i els que el porten al títol o a l'organitzador,
+// però no els que només l'anomenen a la descripció (D-37).
 function passaCerca(e, cerca, indexPobles) {
   var paraules = paraulesDe(cerca);
   if (paraules.length === 0) {
     return true; // només espais o signes: no hi ha res a buscar
   }
-  if (codiDePoble(cerca, indexPobles) !== '' && mateixPoble(e.municipi, cerca, indexPobles)) {
-    return true;
+  var camps = [e.titol, e.municipi, e.lloc, e.associacio, e.descripcio_ca, e.descripcio_fr];
+  if (codiDePoble(cerca, indexPobles) !== '') {
+    if (mateixPoble(e.municipi, cerca, indexPobles)) {
+      return true;
+    }
+    camps = [e.titol, e.associacio];
   }
-  var text = ' ' + paraulesDe([
-    e.titol, e.municipi, e.lloc, e.associacio, e.descripcio_ca, e.descripcio_fr
-  ].join(' ')).join(' ');
+  var text = ' ' + paraulesDe(camps.join(' ')).join(' ');
   return paraules.every(function (paraula) {
-    return text.indexOf(' ' + paraula) !== -1;
+    return text.indexOf(' ' + paraula) !== -1 || esDelPoble(e, paraula, indexPobles);
   });
+}
+
+// Diu si una paraula de la cerca és el nom del poble de l'acte, en qualsevol llengua.
+function esDelPoble(e, paraula, indexPobles) {
+  return codiDePoble(paraula, indexPobles) !== '' && mateixPoble(e.municipi, paraula, indexPobles);
 }
 
 // Les paraules d'un text en minúscules i sense accents: «L’Òmnium» → ['l', 'omnium'].

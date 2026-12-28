@@ -256,6 +256,14 @@ function publicatDeLADT66() {
   return acte;
 }
 
+test('cua: una fila de l’ADT66 que repeteix un acte publicat ho avisa, i no té cap botó «Completa»', async function () {
+  var fila = pagina.filaPendent({ titol: 'Ball amb l’orquestra del Foment', hora: '21:00', nota_curador: '[ADT66 id: FMAPROVA9]' });
+  var p = await obre([fila], [Object.assign(publicatDeLADT66(), { hora: '21:00' })]);
+  var fitxa = fitxes(p.pag)[0];
+  assert.match(fitxa.querySelectorAll('.nota-curador')[1].textContent, /Potser és un duplicat de «Ball de l’orquestra»/);
+  assert.equal(fitxa.querySelector('.boto-completa'), null);
+});
+
 test('completar: l’acte publicat agafa el cartell i les dades, i la fila se’n va de la cua', async function () {
   var fila = pagina.filaPendent({ id: '', titol: 'Gran ball del Foment', hora: '22:00', imatge_url: CARTELL_ENTITAT });
   var p = await obre([fila], [publicatDeLADT66()]);

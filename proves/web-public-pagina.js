@@ -230,6 +230,7 @@ ElementFals.prototype.scrollIntoView = function () {
 ElementFals.prototype.dispara = function (tipus, esdeveniment) {
   var element = this;
   var dades = esdeveniment || {};
+  dades.preventDefault = dades.preventDefault || function () {};
   if (!dades.target) {
     dades.target = element;
   }

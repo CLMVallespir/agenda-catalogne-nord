@@ -1148,6 +1148,13 @@ test('dates: els que duren es compten a part, i la franja va a sota amb la nota'
   assert.equal(p.element('franja-llarga-durada').pare, p.element('franja-a-dalt'));
 });
 
+test('dates: un interval que ja ha passat ho diu, i no ensenya el que dura', async function () {
+  var p = await paginaAmbCerca('?des=2026-05-20&fins=2026-05-31');
+  assert.equal(p.element('missatge-estat').textContent, 'Aquestes dates ja han passat · Ces dates sont déjà passées');
+  assert.deepEqual(titolsDeTotaLaLlista(p), []);
+  assert.equal(p.element('recompte').textContent, '0 actes · 0 événement');
+});
+
 test('llista: un acte de dos dies començat ahir surt a «Avui», no sota la data d’ahir', async function () {
   var p = await paginaAmb([acte({ titol: 'Dos dies', data_inici: '2026-05-31', data_fi: '2026-06-01' })]);
   assert.equal(p.element('d-2026-05-31'), null);
