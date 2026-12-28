@@ -1620,7 +1620,6 @@ module.exports = {
   sincronitzaProgramada: sincronitzaProgramada,
   llegeixCriteriEditorial: llegeixCriteriEditorial,
   construeixMissatge: construeixMissatge,
-  demanaTraduccioClaude: demanaTraduccioClaude,
   notaDeVeredicte: notaDeVeredicte,
   RUTA_CRITERI_EDITORIAL: RUTA_CRITERI_EDITORIAL,
   dedupDinsDelLot: dedupDinsDelLot,
