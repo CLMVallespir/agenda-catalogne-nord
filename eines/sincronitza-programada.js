@@ -11,17 +11,19 @@
 //                                                ->  filtraCandidats()
 //                                                ->  aplicaLimit()
 //                                                ->  tradueixLot()
+//                                                ->  llegeixCartells()  (D-41)
 //
 //   Les que vénen d'un altre fitxer són sincronitzaADT66(), mapejaOfertaADT66(),
 //   classificaContraFitxers(), filtraCandidats() i el criteri editorial
 //   automàtic, aplicaCriteriAutomatic() (eines/exclusions-editorials.js: R4 i la
 //   llista d'exclusions, en un sol veredicte per lot).
-//   tradueixLot() viu aquí perquè és l'única crida a un model de tot el camí.
+//   tradueixLot() viu aquí perquè és la crida a un model que decideix què s'encua.
 //   Vegeu-hi el perquè.
 //
 //   - CRIDA CLAUDE, i NOMÉS Claude. Una crida per fila, al pas 7 bis, per
 //     escriure el títol i les dues descripcions en català abans d'encuar-les
-//     (§7 de CLAUDE.md).
+//     (§7 de CLAUDE.md), i una altra per llegir el cartell de la fila que en
+//     porta (eines/llegeix-cartell.js, D-41).
 //     Vegeu el §«La traducció a la ingestió» d'aquí sota. RES DE CLOUDINARY:
 //     el cartell definitiu el continua fent el curador.
 //   - NOMÉS ESCRIU A `pendents.json`. `events.json` es llegeix per a la capa 2
@@ -224,6 +226,9 @@ var claude = require('./crides-claude.js');
 // El que el text ja diu, al camp que li toca (D-40).
 var completa = require('./completa-del-text.js');
 
+// El que diu el cartell i la fitxa no (D-41).
+var cartells = require('./llegeix-cartell.js');
+
 var fs = require('fs');
 var path = require('path');
 
@@ -369,8 +374,8 @@ var PAUSA_ENTRE_CRIDES_MS = 4500;
 // mig traduir no escriu RES i s'ha de tornar a pagar. Passat aquest temps no es
 // comença cap fila més, s'escriu el que hi ha i la resta torna la setmana
 // següent, igual que amb el pressupost exhaurit. Els 25 minuts que queden són
-// per a l'última fila, els reintents de GitHub i el pas dels webs de les
-// entitats. Si es canvia, s'ha de mirar el `timeout-minutes` del `.yml`.
+// per a l'última fila, la lectura dels cartells (8 minuts com a molt), els
+// reintents de GitHub i el pas dels webs de les entitats (10). Si es canvia, s'ha de mirar el `timeout-minutes` del `.yml`.
 var TEMPS_MAXIM_PAS_TRADUCCIO_MS = 65 * 60 * 1000;
 
 // Fins on s'ensenya el motiu d'una crida fallida al registre del run. Els
@@ -520,6 +525,8 @@ var PROMPT_TRADUCCIO = [
 //   cridaClaude  la crida injectada, per provar el pas 7 bis sencer sense clau
 //                i sense xarxa. Se la crida amb (fila) i ha de tornar una
 //                promesa de { titol, descripcio_ca, descripcio_fr }
+//   cridaCartell la lectura d'un cartell injectada, igual que l'anterior. Amb
+//                `cridaClaude` injectada i aquesta no, no es llegeix cap cartell
 //
 // Torna l'informe sencer, que és el que s'ensenya al registre del run:
 //
@@ -540,6 +547,7 @@ var PROMPT_TRADUCCIO = [
 //                entra», el límit diu «aquest acte hi entrarà a la propera
 //                passada»
 //   traducio     l'informe del pas 7 bis (vegeu tradueixLot())
+//   cartells     l'informe de la lectura dels cartells (llegeixCartells())
 //   avisos       { possibles, frenat }: els avisos de publicats trobats (D-17)
 //                i si el fre ha saltat. Si no ha saltat, són també a `noves`
 //   noves        les files que s'escriuen (o s'escriurien, en sec). No és el
@@ -614,13 +622,19 @@ async function sincronitzaProgramada(opcions) {
   //    que tornaran a entrar a la propera passada.
   var limitat = aplicaLimit(candidates, config.limit);
 
-  // 7 bis. La traducció, i és l'ÚNICA crida a un model de tot el camí. Va aquí
+  // 7 bis. La traducció, la primera crida a un model de tot el camí. Va aquí
   //        i no més amunt: la capa 2 de la deduplicació compara títols i el lot
   //        hi ha d'arribar en francès, que és el que declara FONT_ADT66. El
   //        §«La traducció a la ingestió» de dalt del fitxer hi té el perquè i
   //        els tres casos —pressupost exhaurit, quota exhaurida i crida
   //        fallida— separats.
   var traduit = await tradueixLot(limitat.files, config);
+  // 7 bis 2. El cartell de cada fila traduïda, que omple buits i avisa de
+  //        desacords (D-41). Si falla, la fila entra igual.
+  var llegit = await cartells.llegeixCartells(traduit.files, {
+    crida: config.cridaCartell,
+    pausaMs: config.pausaMsDonada
+  });
   // 7 ter. El telèfon o el correu de qui ho organitza, quan es pot publicar.
   //        Darrere de la traducció a posta: el model no l'ha de tocar.
   afegeixEntradaGratuita(traduit.files, mapejades);
@@ -652,6 +666,7 @@ async function sincronitzaProgramada(opcions) {
     limit: config.limit,
     retalladesPerLimit: limitat.retallades,
     traducio: traduit.informe,
+    cartells: llegit,
     avisos: { possibles: avisat.possibles, frenat: avisat.frenat },
     noves: noves,
     podadesRebutjades: podat.rebutjades,
@@ -1487,6 +1502,9 @@ function configuracio(opcions) {
     tempsMs: esNombre(donades.tempsMs) ? donades.tempsMs : TEMPS_MAXIM_PAS_TRADUCCIO_MS,
     minimOfertes: esNombre(donades.minimOfertes) ? donades.minimOfertes : MINIM_OFERTES_FLUX,
     cridaClaude: traduccio.crida,
+    cridaCartell: traduccio.cridaCartell,
+    // Només la que han donat les opcions: el pas dels cartells té la seva.
+    pausaMsDonada: donades.pausaMs,
     motiuSenseTraduccio: traduccio.motiu,
     tokens: traduccio.tokens
   };
@@ -1494,7 +1512,8 @@ function configuracio(opcions) {
 
 // ------------------------------------------------------------
 // Decideix amb què es tradueix aquesta passada, o amb res. Torna
-// { crida, motiu, tokens }: `crida` a null vol dir que el pas 7 bis no es fa, i
+// { crida, cridaCartell, motiu, tokens }: `cridaCartell` llegeix un cartell (o
+// és null, i no se'n llegeix cap); `crida` a null vol dir que el pas 7 bis no es fa, i
 // `motiu` diu per què, per poder-ho escriure al registre del run. `tokens` és el
 // comptador que omplen les crides de debò, o null si no n'hi haurà cap.
 //
@@ -1515,11 +1534,16 @@ function configuracio(opcions) {
 // ------------------------------------------------------------
 function decideixCrida(donades, enSec) {
   if (typeof donades.cridaClaude === 'function') {
-    return { crida: donades.cridaClaude, motiu: '', tokens: null };
+    return {
+      crida: donades.cridaClaude,
+      cridaCartell: donades.cridaCartell || null,
+      motiu: '',
+      tokens: null
+    };
   }
 
   if (enSec && donades.ambClaude !== true) {
-    return { crida: null, motiu: 'en sec: no es crida Claude', tokens: null };
+    return { crida: null, cridaCartell: null, motiu: 'en sec: no es crida Claude', tokens: null };
   }
 
   var clau = donades.clauClaude || '';
@@ -1527,6 +1551,7 @@ function decideixCrida(donades, enSec) {
   if (clau === '') {
     return {
       crida: null,
+      cridaCartell: null,
       motiu: 'ATENCIÓ: falta el secret ANTHROPIC_API_KEY. No s\'encua res.',
       tokens: null
     };
@@ -1542,6 +1567,7 @@ function decideixCrida(donades, enSec) {
   // rep una funció, no un secret.
   return {
     crida: function (fila) { return demanaTraduccioClaude(fila, clau, criteri, tokens); },
+    cridaCartell: function (fila) { return cartells.demanaCartellClaude(fila, clau, tokens); },
     motiu: '',
     tokens: tokens
   };
@@ -2390,6 +2416,8 @@ function informe(resultat, enSec) {
   console.log('');
   informeDeTraduccio(resultat.traducio);
   console.log('');
+  informeDeCartells(resultat.cartells);
+  console.log('');
   informeDAvisos(resultat.avisos);
   console.log('');
   console.log('  files noves a la cua         ' + resultat.noves.length);
@@ -2499,6 +2527,29 @@ function informeDeTraduccio(traducio) {
     console.log('    tokens: ' + claude.descriuTokens(traducio.tokens));
   }
   informeDeVeredictes(traducio);
+}
+
+// ------------------------------------------------------------
+// El bloc de la lectura dels cartells (D-41): només recomptes, mai el que hi ha
+// escrit en un cartell.
+// ------------------------------------------------------------
+function informeDeCartells(llegit) {
+  console.log('  lectura dels cartells (D-41):');
+  if (!llegit.feta) {
+    console.log('    NO S\'HA FET');
+    return;
+  }
+  console.log('    files amb imatge           ' + llegit.ambImatge);
+  console.log('    llegides                   ' + llegit.llegits +
+    '   (no són cap cartell: ' + llegit.noSonCartell + ')');
+  console.log('    no s\'han pogut llegir      ' + llegit.fallades + '   (s\'encuen igual)');
+  Object.keys(llegit.motius).forEach(function (motiu) {
+    console.log('      x' + llegit.motius[motiu] + '  ' + motiu);
+  });
+  console.log('    sense llegir, per temps, pressupost o quota ' + llegit.senseLlegir);
+  console.log('    buits omplerts: organitzador ' + llegit.completats.associacio +
+    ' · lloc ' + llegit.completats.lloc + ' · hora ' + llegit.completats.hora);
+  console.log('    avisos de desacord         ' + llegit.avisos);
 }
 
 // ------------------------------------------------------------

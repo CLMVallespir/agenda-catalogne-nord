@@ -23,8 +23,9 @@ var segura = require('./fila-segura.js');
 
 // --- Constants --------------------------------------------------------------
 
-// Un nom més curt que això surt a qualsevol text per casualitat.
-var MINIM_LLETRES_NOM = 4;
+// Un nom més curt que això surt a qualsevol text per casualitat. De tres n'hi ha
+// de bons: «JOP», el club de rugbi de Prada.
+var MINIM_LLETRES_NOM = 3;
 
 // Un lloc que comença així és una adreça, i no diu com es diu el local.
 var COMENCA_COM_UNA_ADRECA =
@@ -65,34 +66,50 @@ function completaDelText(fila, camps, text) {
 // Escriu l'organitzador si no n'hi havia cap i el text el diu.
 // ------------------------------------------------------------
 function posaOrganitzador(fila, nom, text) {
-  if (fila.associacio !== '' || !esAlText(nom, text)) {
+  return esAlText(nom, text) && posaNomDOrganitzador(fila, nom, AVIS_ORGANITZADOR);
+}
+
+// ------------------------------------------------------------
+// Escriu el nom del local si el text el diu.
+// ------------------------------------------------------------
+function posaLloc(fila, nom, text) {
+  return esAlText(nom, text) && posaNomDeLloc(fila, nom, AVIS_LLOC);
+}
+
+// ------------------------------------------------------------
+// Escriu un organitzador on no n'hi havia cap, amb l'avís al curador. La fa
+// servir també la lectura del cartell (llegeix-cartell.js). Diu si l'ha escrit.
+// ------------------------------------------------------------
+function posaNomDOrganitzador(fila, nom, avis) {
+  if (fila.associacio !== '') {
     return false;
   }
   fila.associacio = segura.campSegur('associacio', nom.trim());
-  avisa(fila, AVIS_ORGANITZADOR);
+  avisa(fila, avis);
   return true;
 }
 
 // ------------------------------------------------------------
 // Escriu el nom del local si no hi havia cap lloc, o el posa davant de
-// l'adreça si només hi havia l'adreça. El poble sol no és cap lloc.
+// l'adreça si només hi havia l'adreça. El poble sol no és cap lloc. També la fa
+// servir llegeix-cartell.js. Diu si l'ha escrit.
 // ------------------------------------------------------------
-function posaLloc(fila, nom, text) {
-  if (!esAlText(nom, text) || normalitza(nom) === normalitza(fila.municipi)) {
+function posaNomDeLloc(fila, nom, avis) {
+  if (normalitza(nom) === normalitza(fila.municipi)) {
     return false;
   }
 
   var lloc = '';
   if (fila.lloc === '') {
     lloc = nom.trim();
-  } else if (esNomesAdreca(fila.lloc) && !conte(fila.lloc, nom)) {
+  } else if (esNomesAdreca(fila.lloc) && !esNomesAdreca(nom) && !conte(fila.lloc, nom)) {
     lloc = nom.trim() + ', ' + fila.lloc;
   } else {
     return false;
   }
 
   fila.lloc = segura.campSegur('lloc', lloc);
-  avisa(fila, AVIS_LLOC);
+  avisa(fila, avis);
   return true;
 }
 
@@ -163,6 +180,12 @@ function normalitza(text) {
 
 module.exports = {
   completaDelText: completaDelText,
+  posaNomDOrganitzador: posaNomDOrganitzador,
+  posaNomDeLloc: posaNomDeLloc,
+  avisa: avisa,
+  conte: conte,
+  normalitza: normalitza,
   esNomesAdreca: esNomesAdreca,
+  AVIS_ORGANITZADOR: AVIS_ORGANITZADOR,
   TEATRE_PER_DEFECTE: TEATRE_PER_DEFECTE
 };

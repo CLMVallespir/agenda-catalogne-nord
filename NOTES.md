@@ -671,8 +671,31 @@ protocol de coordinació.
     el model se'ls ha inventat i no s'escriuen. Mai el nom d'una persona.
   - **La nota ho diu** a cada camp omplert, i el registre de la passada en porta el compte.
   - **El text també s'equivoca**: a Mosset diu que hi convida la comuna, i el cartell diu
-    Mosset Amic Sempre. Llegir els cartells és el pas següent, si la prova surt bé.
+    Mosset Amic Sempre. Per això hi ha D-41.
+  - **Provat amb el model de debò** el 28 de desembre, amb 55 ofertes: 30 organitzadors, 28 de
+    bons, un a mitges i un d'equivocat (la federació en comptes de la companyia); 13 llocs i 10
+    categories, tots versemblants. El «Teatre» per defecte no hi va sortir cap vegada.
   - Val per a les files noves.
+- **D-41 · 28 de desembre.** Claude llegeix el cartell de cada fila traduïda
+  (`eines/llegeix-cartell.js`). Fins ara el model només sabia si hi havia imatge.
+  - **Omple el que falta**: l'organitzador, el lloc (o el nom del local davant d'una adreça
+    sola) i l'hora, aquesta només d'un cartell d'aquell sol dia.
+  - **La data no es toca mai**: una altra data, un dia de la setmana que no hi lliga (un
+    cartell d'un altre any) o el final de les inscripcions van a `nota_curador`.
+  - **Llegir no és publicar**: què s'ensenya ho continua dient D-30.
+  - **Cap telèfon, correu ni nom de persona**, i al registre del run, que és públic, només
+    recomptes.
+  - **Provat amb 153 imatges publicades** que una persona ja havia mirat, amb el prompt que hi
+    ha al codi. Reconeix 80 dels 86 cartells. Hauria omplert 50 organitzadors: 45 de bons, 3
+    d'equivocats (un logotip o un poble mal llegit) i 2 de discutibles. Els 39 noms de lloc són
+    al cartell; un no diu res («maison de village»). Hauria deixat 4 avisos, tots fundats: un
+    cartell vell, un dia de diferència i dos finals d'inscripció. Un avís cada vegada que el
+    cartell i la fila no diuen el mateix dia n'hauria deixat 14, gairebé tots de sèries.
+  - **El que la prova no diu**: es va fer amb les còpies de 800 px de Cloudinary, i la passada
+    baixa l'original de l'ADT66. Mireu el recompte de «no s'han pogut llegir» la primera vegada.
+  - **El cost**: 153 lectures, uns 0,06 $. Té la seva tanda (200 crides, 8 minuts); el cartell
+    que no s'arriba a llegir no atura la fila.
+  - Val per a les files noves de l'ADT66.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):

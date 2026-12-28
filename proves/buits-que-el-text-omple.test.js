@@ -50,6 +50,11 @@ test('un tros de paraula no és el nom', function () {
   assert.equal(omple({}, { organitzador: 'Asso' }).associacio, '');
 });
 
+test('un nom de tres lletres hi val, si és una paraula sencera', function () {
+  assert.equal(omple({}, { organitzador: 'JOP' }, 'Rifle du JOP rugby').associacio, 'JOP');
+  assert.equal(omple({}, { organitzador: 'JOP' }, 'Rifle des JOPS').associacio, '');
+});
+
 test('l\'organitzador que ja hi era no es toca', function () {
   assert.equal(omple({ associacio: 'Comú' }, { organitzador: 'Val Llech' }).associacio, 'Comú');
 });

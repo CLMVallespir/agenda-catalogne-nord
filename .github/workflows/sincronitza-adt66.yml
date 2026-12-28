@@ -19,6 +19,7 @@
 #     magatzem DIFERENT dels Secrets de Cloudflare on viu la del Worker. Si el
 #     secret no hi és, no s'encua res (només entren files traduïdes, D-10) i
 #     el run surt en VERMELL; igual si cap fila no s'ha pogut traduir.
+#     També llegeix el cartell de cada fila traduïda (D-41).
 #     RES DE CLOUDINARY: aquest camí continua sense pujar cap cartell.
 #   - CAP `git commit` NI `git push`. El curador pot estar publicant al mateix
 #     moment i un push del runner li trepitjaria el fitxer sencer. El token que
@@ -73,7 +74,8 @@ jobs:
     # El gruix del temps és la traducció: una passada plena, de 300 crides, ha de
     # durar entre 37 i 52 minuts (calculat; fins al 26/12/2026, entre 59 i 74). Als 90 GitHub mata el run, i un run mort no escriu
     # res. Per això la traducció plega sola als 65 (TEMPS_MAXIM_PAS_TRADUCCIO_MS
-    # a eines/sincronitza-programada.js) i escriu el que té. Si es canvia una de
+    # a eines/sincronitza-programada.js), la lectura dels cartells, 8 minuts
+    # després (D-41), i escriu el que té. Si es canvia una de
     # les dues xifres, s'ha de mirar l'altra.
     timeout-minutes: 90
 

@@ -379,7 +379,8 @@ publicitària.
 
 - **Claude (Anthropic)** — **Una constant de model per camí, que no es mouen
   juntes**: al Worker, `CLAUDE_MODEL` = `claude-haiku-5-5`; a l'Action,
-  `CLAUDE_MODEL_TRADUCCIO` = `claude-haiku-5-5` (ADT66) i `CLAUDE_MODEL_FONTS` =
+  `CLAUDE_MODEL_TRADUCCIO` = `claude-haiku-5-5` (ADT66), `CLAUDE_MODEL_CARTELLS` =
+  `claude-haiku-5-5` (els cartells de l'ADT66, D-41) i `CLAUDE_MODEL_FONTS` =
   `claude-haiku-5-5` (webs de les entitats, D-20). A l'Action, la petició, el
   ritme i el pressupost són a `eines/crides-claude.js` (D-27); el Worker té la seva
   crida a part. Tots amb
@@ -459,7 +460,7 @@ escriu `credits-cartells.json`, que es pot refer, D-30.)
 |---|---|---|
 | Unitat de treball | un esdeveniment, en directe | un lot sencer, periòdicament |
 | Què el dispara | un correu, un POST del Typebot, el cron del digest | el botó «Run workflow» (el cron setmanal hi és escrit però comentat) |
-| Feines | tres portes: `email()`, `fetch()`, `scheduled()` | dues, en dos passos del mateix workflow: l'ADT66, i els canals RSS dels webs de les entitats (D-20) |
+| Feines | tres portes: `email()`, `fetch()`, `scheduled()` | dues, en dos passos del mateix workflow: l'ADT66 (amb la lectura dels cartells, 200 crides i 8 minuts com a molt), i els canals RSS dels webs de les entitats (D-20) |
 | Crida models? | **sí** — Claude i Cloudinary | **sí, Claude i prou**. ADT66: fins a dos intents per fila (`INTENTS_PER_FILA`), i cada intent gasta pressupost, per traduir-la al català abans d'encuar-la (pas 7 bis); la que no es tradueix no s'encua (D-10). La mateixa crida llegeix `docs/CRITERI-EDITORIAL.md` sencer i torna un veredicte (entra, dubte, fora) i la regla, que el sistema escriu com a frase fixa a `nota_curador` i que no aparta cap fila (D-22). Entitats: una crida d'extracció per article nou, amb el prompt mestre i les imatges per URL, com a molt 20 (`PRESSUPOST_CRIDES_FONTS`). Cloudinary, mai |
 | Escriu | `pendents.json` | `pendents.json`, i res més (els dos passos) |
 | Es desplega | enganxant `worker/worker-concatenat.js` al tauler de Cloudflare | fent commit del `.yml`; no hi ha res a desplegar |
@@ -525,7 +526,9 @@ avisos en una passada és soroll, no se n'encua cap i el run surt en vermell.
 cap crida (títol i 9 paraules de descripció com a mínim, `MIN_PARAULES_DESCRIPCIO`) i
 `tradueixLot()` després (només files amb títol, `descripcio_ca` i `descripcio_fr` del model).
 La mateixa crida omple l'organitzador, el lloc i la categoria que l'ADT66 deixa buits, si el text
-els diu (`completaDelText()`, `eines/completa-del-text.js`, D-40).
+els diu (`completaDelText()`, `eines/completa-del-text.js`, D-40). Una segona crida llegeix el
+cartell de cada fila traduïda (`llegeixCartells()`, `eines/llegeix-cartell.js`, D-41): omple
+l'organitzador, el lloc i l'hora buits i avisa si la data no lliga, sense tocar-la mai.
 Després, `afegeixEntradaGratuita()` hi escriu «Entrada gratuïta» quan l'ADT66 ho marca (D-39) i
 `afegeixContactes()` posa al final de les descripcions el telèfon o el correu de
 l'entitat, mai el d'una persona (`contacteDeLOferta()`, D-36).
