@@ -524,7 +524,8 @@ avisos en una passada és soroll, no se n'encua cap i el run surt en vermell.
 **Què entra a la cua des de l'ADT66 (D-10):** dues portes, `filtraCandidats()` abans de gastar
 cap crida (títol i 9 paraules de descripció com a mínim, `MIN_PARAULES_DESCRIPCIO`) i
 `tradueixLot()` després (només files amb títol, `descripcio_ca` i `descripcio_fr` del model).
-Després, `afegeixContactes()` posa al final de les descripcions el telèfon o el correu de
+Després, `afegeixEntradaGratuita()` hi escriu «Entrada gratuïta» quan l'ADT66 ho marca (D-39) i
+`afegeixContactes()` posa al final de les descripcions el telèfon o el correu de
 l'entitat, mai el d'una persona (`contacteDeLOferta()`, D-36).
 Detall i per què l'Action no trenca el §3: `NOTES.md` §2.
 

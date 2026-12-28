@@ -82,8 +82,9 @@
 //   DETAILCOURRIEL    -> metadadades.descartats.correu.   que es pot publicar
 //                        el dona contacteDeLOferta(), i la passada l'afegeix a
 //                        les descripcions quan ja són traduïdes (D-36).
-//   DETAILFETEPAYANTE -> metadadades.descartats.de_pagament. Producció no té
-//                        camp de preu i el §8 de CLAUDE.md no en demana cap.
+//   DETAILFETEPAYANTE -> metadadades.descartats.de_pagament. No hi ha camp
+//                        de preu; esEntradaGratuita() en llegeix el «oui», i la
+//                        passada l'escriu a les descripcions (D-39).
 //   DETAILPHOTO       -> metadadades.descartats.foto_detall. Segona foto.
 //   DETAILPHOTO_DIAPO -> metadadades.descartats.foto_detall_diapo.
 //   LISTINGPHOTO_DIAPO-> metadadades.descartats.foto_llistat_diapo.
@@ -1395,6 +1396,22 @@ function organitzadorDeContacte(camp) {
   return text;
 }
 
+// Si la descripció ja parla de diners o de gratuïtat, mana ella: hi ha ofertes
+// marcades «gratuites» que hi diuen «Tarif : 4 €».
+var PARLA_DE_PREU = /€|\beuros?\b|\btarifs?\b|gratui|entr[ée]e libre|acc[èe]s libre/i;
+
+// ------------------------------------------------------------
+// Diu si es pot escriure «Entrada gratuïta» d'una oferta (D-39): l'ADT66 la marca
+// amb «Entrée gratuite : oui» i la descripció no en diu res.
+// ------------------------------------------------------------
+function esEntradaGratuita(ofertaWCF) {
+  var oferta = ofertaWCF || {};
+  if (!/\boui$/i.test(textDeCamp(oferta.DETAILFETEPAYANTE).trim())) {
+    return false;
+  }
+  return !PARLA_DE_PREU.test(textDeCamp(oferta.DETAILDESCRIPTIF));
+}
+
 // ------------------------------------------------------------
 // El contacte que es pot publicar d'una oferta: un telèfon, si no un correu, o
 // "". El flux barreja entitats i particulars, i un número privat no pot sortir
@@ -1675,6 +1692,7 @@ module.exports = {
   mapejaOfertaADT66: mapejaOfertaADT66,
   organitzadorDeContacte: organitzadorDeContacte,
   contacteDeLOferta: contacteDeLOferta,
+  esEntradaGratuita: esEntradaGratuita,
   AVIS_TOT_EL_DIA: AVIS_TOT_EL_DIA
 };
 

@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// PROVES: EL CONTACTE DE LES OFERTES DE L'ADT66 (D-36)
+// PROVES: EL CONTACTE I L'ENTRADA GRATUÏTA DE LES OFERTES DE L'ADT66 (D-36, D-39)
 //
 // Quin telèfon o correu es pot publicar, i com arriba a les descripcions. El
 // que més importa és el que NO surt: el número d'un particular.
@@ -76,6 +76,41 @@ test('el contacte va al final de les dues descripcions, i no es repeteix', funct
   var r = parella('Un concert.', '');
   passada.afegeixContactes([r.fila], r.mapejades);
   assert.equal(r.fila.descripcio_ca, 'Un concert.');
+});
+
+test('entrada gratuïta: només si l’ADT66 ho diu i la descripció no parla de preus', function () {
+  function gratuita(marca, descripcio) {
+    return mapeig.esEntradaGratuita({
+      DETAILFETEPAYANTE: marca === null ? null :
+        '<strong><br />Entr&eacute;e gratuite :</strong> ' + marca + '<span id="x"></span>',
+      DETAILDESCRIPTIF: descripcio
+    });
+  }
+  assert.equal(gratuita('oui', 'Un concert à la chapelle.'), true);
+  assert.equal(gratuita('non', 'Un concert à la chapelle.'), false);
+  assert.equal(gratuita(null, 'Un concert à la chapelle.'), false);
+  assert.equal(gratuita('oui', 'Tarif : 4€, gratuit pour les résidents.'), false);
+  assert.equal(gratuita('oui', 'Entrée libre.'), false);
+  assert.equal(mapeig.esEntradaGratuita(null), false);
+});
+
+test('entrada gratuïta: a les dues descripcions, i d’una fusionada només si ho diuen totes', function () {
+  function mapejada(tag, marca) {
+    return { fila: { nota_curador: '[ADT66 id: ' + tag + ']' },
+      oferta: { DETAILFETEPAYANTE: 'Entrée gratuite : ' + marca, DETAILDESCRIPTIF: 'Un concert' } };
+  }
+  function fila(nota, categoria) {
+    return { nota_curador: nota, categoria: categoria || 'Música', descripcio_ca: 'Un concert', descripcio_fr: 'Un concert' };
+  }
+  var mapejades = [mapejada('FMAPROVA1', 'oui'), mapejada('FMAPROVA2', 'non'), mapejada('FMAPROVA3', 'oui')];
+  var files = [fila('[ADT66 id: FMAPROVA1] [ADT66 id: FMAPROVA3]'), fila('[ADT66 id: FMAPROVA1] [ADT66 id: FMAPROVA2]'), fila(''),
+    fila('[ADT66 id: FMAPROVA1]', 'Mercat')];
+  passada.afegeixEntradaGratuita(files, mapejades);
+  assert.equal(files[0].descripcio_ca, 'Un concert. Entrada gratuïta.');
+  assert.equal(files[0].descripcio_fr, 'Un concert. Entrée gratuite.');
+  assert.equal(files[1].descripcio_ca, 'Un concert');
+  assert.equal(files[2].descripcio_ca, 'Un concert');
+  assert.equal(files[3].descripcio_ca, 'Un concert');
 });
 
 test('un lloc que només canvia de comes no és cap actualització de l’ADT66', function () {

@@ -607,6 +607,7 @@ async function sincronitzaProgramada(opcions) {
   var traduit = await tradueixLot(limitat.files, config);
   // 7 ter. El telèfon o el correu de qui ho organitza, quan es pot publicar.
   //        Darrere de la traducció a posta: el model no l'ha de tocar.
+  afegeixEntradaGratuita(traduit.files, mapejades);
   afegeixContactes(traduit.files, mapejades);
   var noves = traduit.files.concat(avisat.files);
 
@@ -1124,6 +1125,35 @@ function aplicaTraduccio(fila, sortida, informe) {
 }
 
 // ------------------------------------------------------------
+// Afegeix «Entrada gratuïta.» a les dues descripcions de cada fila que ho és
+// (esEntradaGratuita(), eines/mapeja-adt66.js). D'una de fusionada ho han de dir
+// totes les ofertes: si una diu que no, no s'escriu res. Tampoc on enganyaria o no
+// diria res: a un mercat, a una rifla (el cartró es paga) o a una donació de sang.
+// ------------------------------------------------------------
+var CATEGORIES_SENSE_ENTRADA = ['Mercat', 'Vida associativa'];
+
+function afegeixEntradaGratuita(files, mapejades) {
+  var gratuites = new Map();
+  mapejades.forEach(function (mapejada) {
+    var tag = identificador.extreuIdentificador(mapejada.fila.nota_curador);
+    if (tag !== null) {
+      gratuites.set(tag, mapeig.esEntradaGratuita(mapejada.oferta));
+    }
+  });
+
+  files.forEach(function (fila) {
+    var tags = identificador.extreuIdentificadors(fila.nota_curador);
+    var totes = tags.length > 0 && tags.every(function (tag) {
+      return gratuites.get(tag) === true;
+    });
+    if (totes && CATEGORIES_SENSE_ENTRADA.indexOf(fila.categoria) === -1) {
+      fila.descripcio_ca = segura.campSegur('descripcio_ca', ambPuntFinal(fila.descripcio_ca) + ' Entrada gratuïta.');
+      fila.descripcio_fr = segura.campSegur('descripcio_fr', ambPuntFinal(fila.descripcio_fr) + ' Entrée gratuite.');
+    }
+  });
+}
+
+// ------------------------------------------------------------
 // Afegeix a les dues descripcions de cada fila el contacte de la seva oferta
 // (contacteDeLOferta(), eines/mapeja-adt66.js). La fila troba l'oferta pel tag;
 // una de fusionada en porta més d'un, i val el primer que doni contacte. Si el
@@ -1563,6 +1593,7 @@ module.exports = {
   dedupDinsDelLot: dedupDinsDelLot,
   aplicaLimit: aplicaLimit,
   tradueixLot: tradueixLot,
+  afegeixEntradaGratuita: afegeixEntradaGratuita,
   afegeixContactes: afegeixContactes,
   podaCaducades: podaCaducades
 };
