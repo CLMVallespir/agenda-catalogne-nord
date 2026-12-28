@@ -104,7 +104,7 @@ function esLlargaDurada(e) {
 // ----------------------------------------------------------------- filtres
 
 // Torna els esdeveniments de la llista que passen els filtres donats
-// ({ comarca, municipi, categoria, des, fins }; '' vol dir «sense filtre»).
+// ({ comarca, municipi, categoria, des, fins, cerca }; '' vol dir «sense filtre»).
 // `indexPobles` (de mapa.js) diu quins noms són el mateix poble; sense
 // índex, el municipi es compara pel nom normalitzat.
 function esdevenimentsFiltrats(llista, filtres, indexPobles) {
@@ -121,7 +121,38 @@ function esdevenimentsFiltrats(llista, filtres, indexPobles) {
     if (!passaFiltreDates(e, filtres.des, filtres.fins)) {
       return false;
     }
+    if (filtres.cerca && !passaCerca(e, filtres.cerca, indexPobles)) {
+      return false;
+    }
     return true;
+  });
+}
+
+// Diu si un acte conté tot el que s'ha escrit a la cerca: cada paraula ha de
+// sortir, sencera o començada, al títol, al poble, al lloc, a l'organitzador o
+// a les descripcions, sense mirar accents ni majúscules. El nom d'un poble en
+// qualsevol llengua («Perpignan») troba també els seus actes.
+function passaCerca(e, cerca, indexPobles) {
+  var paraules = paraulesDe(cerca);
+  if (paraules.length === 0) {
+    return true; // només espais o signes: no hi ha res a buscar
+  }
+  if (codiDePoble(cerca, indexPobles) !== '' && mateixPoble(e.municipi, cerca, indexPobles)) {
+    return true;
+  }
+  var text = ' ' + paraulesDe([
+    e.titol, e.municipi, e.lloc, e.associacio, e.descripcio_ca, e.descripcio_fr
+  ].join(' ')).join(' ');
+  return paraules.every(function (paraula) {
+    return text.indexOf(' ' + paraula) !== -1;
+  });
+}
+
+// Les paraules d'un text en minúscules i sense accents: «L’Òmnium» → ['l', 'omnium'].
+function paraulesDe(text) {
+  var net = String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return net.split(/[^a-z0-9]+/).filter(function (paraula) {
+    return paraula !== '';
   });
 }
 
@@ -129,9 +160,12 @@ function esdevenimentsFiltrats(llista, filtres, indexPobles) {
 // Es mostra si el seu període [data_inici, data_fi] TOCA l'interval
 // [des, fins]: així una exposició llarga surt també
 // quan l'interval només n'agafa un tros. Un camp buit no limita.
-// Si l'interval és impossible (Del > al), no hi passa res: llista buida
-// i el missatge «Cap esdeveniment no coincideix…» ja ho explica.
+// Si l'interval és impossible (Del > al), no hi passa res, tampoc el que dura
+// mesos, i la pàgina diu per què (pintaTot).
 function passaFiltreDates(e, des, fins) {
+  if (esIntervalInvertit(des, fins)) {
+    return false;
+  }
   var inici = analitzaData(e.data_inici);
   if (inici === null) {
     return false; // sense data d'inici no es pot situar (mai no arriba aquí: preparaEsdeveniments ja els treu)
@@ -152,6 +186,13 @@ function passaFiltreDates(e, des, fins) {
   }
 
   return true;
+}
+
+// Diu si l'interval acaba abans de començar.
+function esIntervalInvertit(des, fins) {
+  var dataDes = analitzaData(des);
+  var dataFins = analitzaData(fins);
+  return dataDes !== null && dataFins !== null && dataFins < dataDes;
 }
 
 // ------------------------------------------------------------------ pobles
@@ -196,15 +237,18 @@ function mateixPoble(nomA, nomB, indexPobles) {
 
 // ------------------------------------------------------ filtres a l'adreça
 
-// Els cinc paràmetres de filtre de l'adreça, en l'ordre en què s'escriuen.
-var PARAMETRES_FILTRE = ['comarca', 'municipi', 'categoria', 'des', 'fins'];
+// Els sis paràmetres de filtre de l'adreça, en l'ordre en què s'escriuen.
+var PARAMETRES_FILTRE = ['comarca', 'municipi', 'categoria', 'des', 'fins', 'cerca'];
 
 // Un nom de municipi més llarg que això a l'adreça no és cap poble.
 var MAX_LLARGADA_MUNICIPI = 80;
 
-// L'estat sense cap filtre: '' a cadascun dels cinc.
+// El que es pot escriure a la cerca, com a molt (també és el maxlength del camp).
+var MAX_LLARGADA_CERCA = 80;
+
+// L'estat sense cap filtre: '' a cadascun dels sis.
 function filtresBuits() {
-  return { comarca: '', municipi: '', categoria: '', des: '', fins: '' };
+  return { comarca: '', municipi: '', categoria: '', des: '', fins: '', cerca: '' };
 }
 
 // Diu si un text és una data real 'AAAA-MM-DD' (rebutja 2026-13-99, que
@@ -225,9 +269,9 @@ function esDataDeFiltre(text) {
 }
 
 // Llegeix els filtres de la cadena de cerca ('?comarca=Vallespir&…') i torna
-// { comarca, municipi, categoria, des, fins }. Un valor que no és a la llista
-// permesa, un poble que l'índex de mapa.js no coneix, o una data que no és
-// real, s'ignora i queda '': mai un error.
+// { comarca, municipi, categoria, des, fins, cerca }. Un valor que no és a la
+// llista permesa, un poble que l'índex de mapa.js no coneix, o una data que no
+// és real, s'ignora i queda '': mai un error. filtresNoEntesos() diu quins són.
 // Les llistes arriben com a argument perquè viuen a app.js (verifica-enum.js).
 function llegeixFiltresDeLURL(cadena, comarques, categories, indexPobles) {
   var params = new URLSearchParams(cadena);
@@ -253,7 +297,27 @@ function llegeixFiltresDeLURL(cadena, comarques, categories, indexPobles) {
   if (esDataDeFiltre(fins)) {
     filtres.fins = fins;
   }
+  var cerca = params.get('cerca');
+  if (cerca !== null) {
+    filtres.cerca = cerca.slice(0, MAX_LLARGADA_CERCA);
+  }
   return filtres;
+}
+
+// Els valors de l'adreça que no s'han pogut fer servir, tal com hi venien:
+// '?municipi=Perpinyaa' → ['Perpinyaa']. `filtres` és el que n'ha llegit
+// llegeixFiltresDeLURL(). La pàgina ho avisa: callar-ho faria creure que la
+// llista sencera és el resultat.
+function filtresNoEntesos(cadena, filtres) {
+  var params = new URLSearchParams(cadena);
+  var dolents = [];
+  PARAMETRES_FILTRE.forEach(function (nom) {
+    var valor = params.get(nom);
+    if (valor !== null && valor.trim() !== '' && filtres[nom] === '') {
+      dolents.push(valor.trim().slice(0, MAX_LLARGADA_MUNICIPI));
+    }
+  });
+  return dolents;
 }
 
 // Torna la cadena de cerca nova per a uns filtres: conserva els altres
@@ -274,6 +338,31 @@ function escriuFiltresALURL(estat, cadenaActual) {
     return '';
   }
   return '?' + text;
+}
+
+// ------------------------------------------------------ l'adreça d'un acte
+
+// La clau d'un acte a l'adreça (?acte=…): l'`id` i una marca curta feta del
+// títol i el poble, perquè l'`id` sol no és únic (33 classes de català el
+// comparteixen). Si el curador canvia el títol, el poble o la data, l'enllaç
+// vell ja no hi porta.
+function clauDActe(e) {
+  var text = e.titol + '|' + e.municipi;
+  var suma = 5381;
+  for (var i = 0; i < text.length; i++) {
+    suma = (suma * 33 + text.charCodeAt(i)) % 4294967296;
+  }
+  return e.id + '-' + suma.toString(36);
+}
+
+// L'acte de la llista que porta aquesta clau, o null.
+function acteDeLaClau(llista, clau) {
+  for (var i = 0; i < llista.length; i++) {
+    if (clauDActe(llista[i]) === clau) {
+      return llista[i];
+    }
+  }
+  return null;
 }
 
 // --------------------------------------------------------------- etiquetes
@@ -379,6 +468,9 @@ function diaIMesFr(data) {
 function textIntervalDates(des, fins) {
   var dataDes = analitzaData(des);
   var dataFins = analitzaData(fins);
+  if (dataDes !== null && des === fins) {
+    return { ca: diaIMesCa(dataDes), fr: diaIMesFr(dataDes) };
+  }
   if (dataDes !== null && dataFins !== null) {
     return {
       ca: diaIMesCa(dataDes) + ' – ' + diaIMesCa(dataFins),
@@ -430,6 +522,24 @@ function textRecompte(nombre, total, ambFiltres) {
   };
 }
 
+// Text del recompte quan hi ha dates triades, { ca, fr }: «12 actes + 42 que
+// duren». Es compten a part perquè un curs o una exposició que dura mesos toca
+// l'interval, però pot ser que aquell dia no es faci.
+function textRecompteAmbDates(puntuals, llargs) {
+  var text = {
+    ca: puntuals + ' ' + nomActes(puntuals, 'ca'),
+    fr: puntuals + ' ' + nomActes(puntuals, 'fr')
+  };
+  if (llargs === 0) {
+    return text;
+  }
+  var verb = ' que duren';
+  if (llargs === 1) {
+    verb = ' que dura';
+  }
+  return { ca: text.ca + ' + ' + llargs + verb, fr: text.fr + ' + ' + llargs + ' de longue durée' };
+}
+
 // «acte»/«actes» en català, «événement»/«événements» en francès.
 function nomActes(nombre, llengua) {
   var forma = new Intl.PluralRules(llengua).select(nombre);
@@ -445,13 +555,13 @@ function nomActes(nombre, llengua) {
   return 'actes';
 }
 
-// Diu si hi ha algun filtre actiu a l'estat ({ comarca, municipi, categoria, des, fins }).
+// Diu si hi ha algun filtre actiu a l'estat ({ comarca, municipi, categoria, des, fins, cerca }).
 function hiHaFiltres(estat) {
   return nombreFiltresActius(estat) > 0;
 }
 
 // Quants filtres hi ha actius, per al botó del mòbil «Filtres (N)»: comarca,
-// poble, categoria i l'interval de dates (que compta per un).
+// poble, categoria, cerca i l'interval de dates (que compta per un).
 function nombreFiltresActius(estat) {
   var nombre = 0;
   if (estat.comarca !== '') {
@@ -464,6 +574,9 @@ function nombreFiltresActius(estat) {
     nombre = nombre + 1;
   }
   if (estat.des !== '' || estat.fins !== '') {
+    nombre = nombre + 1;
+  }
+  if (estat.cerca) {
     nombre = nombre + 1;
   }
   return nombre;
@@ -534,7 +647,7 @@ function esDreceraActiva(nom, estat, avui) {
 function comptaPerFaceta(esdeveniments, estat, faceta, indexPobles) {
   var altres = {
     comarca: estat.comarca, municipi: estat.municipi, categoria: estat.categoria,
-    des: estat.des, fins: estat.fins
+    des: estat.des, fins: estat.fins, cerca: estat.cerca
   };
   altres[faceta] = '';
   var recomptes = { '': 0 };
@@ -572,33 +685,58 @@ function esPotTallarLaLlista(estat) {
   return estat.des === '' && estat.fins === '';
 }
 
+// El dia de la llista on va un acte puntual: el dia que comença o, si ja havia
+// començat, `primerDia` (avui, o el primer dia de l'interval triat). Sense
+// això, la llista d'un diumenge s'obria amb la capçalera del dissabte.
+function diaALaLlista(e, primerDia) {
+  if (e.data_inici < primerDia) {
+    return primerDia;
+  }
+  return e.data_inici;
+}
+
+// El primer dia que pot sortir a la llista: avui, o l'inici de l'interval si és
+// més tard.
+function primerDiaDeLaLlista(estat, avuiText) {
+  if (estat.des > avuiText) {
+    return estat.des;
+  }
+  return avuiText;
+}
+
+// Diu si un acte d'avui ja ha començat, segons la seva hora. No diu si s'ha
+// acabat: aquesta dada no la tenim, i per això l'acte no s'amaga.
+function jaHaComencat(e, ara) {
+  if (e.data_inici !== textDeData(ara) || !/^\d{2}:\d{2}$/.test(e.hora)) {
+    return false;
+  }
+  var parts = e.hora.split(':');
+  return Number(parts[0]) * 60 + Number(parts[1]) <= ara.getHours() * 60 + ara.getMinutes();
+}
+
 // Torna el darrer dia ('AAAA-MM-DD') del bloc següent de la llista: els dies
 // després de `desDe` ('' = des del principi) que caben en DIES_PER_BLOC dies
-// comptats des del primer (o des d'avui, si el primer ja ha passat) i en
+// comptats des del primer (vegeu diaALaLlista) i en
 // MAX_ACTES_PER_BLOC actes. El primer dia hi va sempre, encara que en porti
 // més. Si no queda cap dia, torna `desDe`. `llista` ve ordenada per data.
-function darrerDiaDelBloc(llista, desDe, avuiText) {
+function darrerDiaDelBloc(llista, desDe, primerDia) {
   var restants = llista.filter(function (e) {
-    return e.data_inici > desDe;
+    return diaALaLlista(e, primerDia) > desDe;
   });
   if (restants.length === 0) {
     return desDe;
   }
 
-  var inici = restants[0].data_inici;
-  if (inici < avuiText) {
-    inici = avuiText; // un acte començat abans d'avui no avança la finestra
-  }
-  var finsA = textDeData(sumaDies(analitzaData(inici), DIES_PER_BLOC - 1));
+  var darrer = diaALaLlista(restants[0], primerDia);
+  var finsA = textDeData(sumaDies(analitzaData(darrer), DIES_PER_BLOC - 1));
 
-  var darrer = restants[0].data_inici;
   var total = 0;
   for (var i = 0; i < restants.length; i++) {
-    var dia = restants[i].data_inici;
+    var dia = diaALaLlista(restants[i], primerDia);
     if (dia !== darrer && dia > finsA) {
       break;
     }
-    if (dia !== darrer && total + actesDelDia(restants, dia) > MAX_ACTES_PER_BLOC) {
+    if (dia !== darrer && total + actesDelDia(restants, dia, primerDia) > MAX_ACTES_PER_BLOC) {
       break;
     }
     darrer = dia;
@@ -607,17 +745,17 @@ function darrerDiaDelBloc(llista, desDe, avuiText) {
   return darrer;
 }
 
-// Quants actes de la llista comencen aquest dia.
-function actesDelDia(llista, dia) {
+// Quants actes de la llista van a aquest dia.
+function actesDelDia(llista, dia, primerDia) {
   return llista.filter(function (e) {
-    return e.data_inici === dia;
+    return diaALaLlista(e, primerDia) === dia;
   }).length;
 }
 
 // Quants actes de la llista queden amagats després del dia del tall.
-function nombreDespresDelTall(llista, diaTall) {
+function nombreDespresDelTall(llista, diaTall, primerDia) {
   return llista.filter(function (e) {
-    return e.data_inici > diaTall;
+    return diaALaLlista(e, primerDia) > diaTall;
   }).length;
 }
 
@@ -680,6 +818,17 @@ if (typeof module !== 'undefined' && module.exports) {
     darrerDiaDelBloc: darrerDiaDelBloc,
     actesDelDia: actesDelDia,
     nombreDespresDelTall: nombreDespresDelTall,
+    diaALaLlista: diaALaLlista,
+    primerDiaDeLaLlista: primerDiaDeLaLlista,
+    jaHaComencat: jaHaComencat,
+    passaCerca: passaCerca,
+    paraulesDe: paraulesDe,
+    esIntervalInvertit: esIntervalInvertit,
+    MAX_LLARGADA_CERCA: MAX_LLARGADA_CERCA,
+    filtresNoEntesos: filtresNoEntesos,
+    textRecompteAmbDates: textRecompteAmbDates,
+    clauDActe: clauDActe,
+    acteDeLaClau: acteDeLaClau,
     textBotoMesActes: textBotoMesActes
   };
 }

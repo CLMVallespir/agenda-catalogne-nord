@@ -293,10 +293,10 @@ var ALIES_MANUALS = {
 // On va el nom de cada comarca, dins del dibuix. Rosselló i Vallespir s'han
 // mogut a mà cap a un racó sense pobles, perquè els cercles no el tapin.
 var MAPA_ETIQUETES = {
-  'Rosselló': [474, 54],
-  'Conflent': [262, 192],
-  'Vallespir': [345, 305],
-  'Capcir': [150, 172],
+  'Rosselló': [420, 99],
+  'Conflent': [247, 174],
+  'Vallespir': [330, 270],
+  'Capcir': [150, 163],
   'Cerdanya': [79, 245]
 };
 

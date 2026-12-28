@@ -4,7 +4,7 @@
 // i pinta la llista cronològica agrupada per dia. Vanilla JS, sense dependències.
 //
 // Els filtres viuen a l'adreça (ENC-009): ?comarca=Vallespir&categoria=Música
-// &des=2026-12-12&fins=2026-12-13. Es llegeixen un sol cop en carregar i
+// &des=2026-12-12&fins=2026-12-13&cerca=sardanes. Es llegeixen un sol cop en carregar i
 // s'hi escriuen a cada canvi, perquè una vista filtrada es pugui compartir.
 //
 // La lògica que no toca el DOM (dates, durades, ordre, filtres, etiquetes de
@@ -93,6 +93,16 @@ var diaDeLaCarrega = '';
 var actesDeLaLlista = [];
 var diaDelTall = '';
 
+// El primer dia que pot sortir a la llista d'ara: els actes que ja havien
+// començat hi van (diaALaLlista, agenda-logica.js).
+var primerDia = '';
+
+// El que l'adreça deia i no s'ha pogut fer servir (avisaDeLAdreca).
+var valorsNoEntesos = [];
+
+// L'adreça de contacte, a trossos perquè no la llegeixin els robots de brossa.
+var CONTACTE = ['info', 'clm.cat'];
+
 // ------------------------------------------------------------------ dades
 
 // Tria el fitxer de dades segons l'URL (mode de prova o producció).
@@ -123,6 +133,7 @@ function carregaEsdeveniments() {
       pintaTot();
       if (esLaPrimera) {
         saltaAlDia(diaDeLaMarca(window.location.hash));
+        obreActeDeLAdreca();
       }
     })
     .catch(function (error) {
@@ -188,13 +199,38 @@ function carregaFiltresDeLURL() {
     return cat.ca;
   });
   estatFiltres = llegeixFiltresDeLURL(window.location.search, COMARQUES, nomsCategories, INDEX_POBLES);
+  valorsNoEntesos = filtresNoEntesos(window.location.search, estatFiltres);
+}
+
+// Diu quins valors de l'adreça no s'han entès. Sense cap, amaga l'avís.
+function avisaDeLAdreca() {
+  if (valorsNoEntesos.length === 0) {
+    document.getElementById('avis-adreca').hidden = true;
+    return;
+  }
+  var valors = valorsNoEntesos.map(function (valor) {
+    return '«' + valor + '»';
+  }).join(', ');
+  mostraAvisDeLAdreca('No hem entès ' + valors + ' i no ho hem filtrat.',
+    'Nous n’avons pas compris ' + valors + ' : ce filtre n’est pas appliqué.');
+}
+
+// Escriu l'avís de l'adreça, en les dues llengües.
+function mostraAvisDeLAdreca(textCa, textFr) {
+  var avis = document.getElementById('avis-adreca');
+  avis.textContent = '';
+  afegeixTextBilingue(avis, textCa, textFr);
+  avis.hidden = false;
 }
 
 // Escriu els filtres a l'adreça sense afegir cap pas a l'historial del
 // navegador (replaceState, mai pushState: el botó enrere surt de la pàgina).
-// Una marca de dia (#d-…) hi cau: era un salt dins de la llista d'abans.
+// Una marca de dia (#d-…) i un acte (?acte=…) hi cauen: eren un salt dins de
+// la llista d'abans.
 function desaFiltresALURL() {
-  var cerca = escriuFiltresALURL(estatFiltres, window.location.search);
+  var params = new URLSearchParams(window.location.search);
+  params.delete('acte');
+  var cerca = escriuFiltresALURL(estatFiltres, params.toString());
   var marca = window.location.hash;
   if (diaDeLaMarca(marca) !== '') {
     marca = '';
@@ -219,6 +255,7 @@ function enTornarEnrere() {
 // desa a l'adreça, torna a pintar i, si calia, torna als resultats.
 function canviaFiltres(canvis) {
   Object.assign(estatFiltres, canvis);
+  valorsNoEntesos = [];
   sincronitzaControls();
   desaFiltresALURL();
   pintaTot();
@@ -255,14 +292,15 @@ function alterna(actual, tocat) {
 function sincronitzaControls() {
   marcaBotoActiu();
   document.getElementById('selector-categoria').value = estatFiltres.categoria;
-  escriuCampDeData('data-des', estatFiltres.des);
-  escriuCampDeData('data-fins', estatFiltres.fins);
+  escriuCamp('camp-cerca', estatFiltres.cerca);
+  escriuCamp('data-des', estatFiltres.des);
+  escriuCamp('data-fins', estatFiltres.fins);
   actualitzaBotoEsborraDates();
 }
 
-// Escriu un camp de data només si diu una altra cosa: una data a mig teclejar
-// val '', i tornar-hi a escriure '' n'esborraria el que ja s'hi ha posat.
-function escriuCampDeData(id, valor) {
+// Escriu un camp de text o de data només si diu una altra cosa: una data a mig
+// teclejar val '', i tornar-hi a escriure '' n'esborraria el que ja s'hi ha posat.
+function escriuCamp(id, valor) {
   var camp = document.getElementById(id);
   if (camp.value !== valor) {
     camp.value = valor;
@@ -388,6 +426,24 @@ function construeixFiltreDates() {
   });
 
   document.getElementById('boto-esborra-dates').addEventListener('click', treuLesDates);
+}
+
+// El temps sense teclejar, en mil·lisegons, abans de buscar.
+var PAUSA_CERCA_MS = 250;
+
+// Prepara el camp de cerca. Espera que es deixi d'escriure: cada canvi de
+// filtre torna a pintar la pàgina i escriu l'adreça, i el navegador limita
+// quantes vegades seguides es pot fer.
+function configuraCerca() {
+  var camp = document.getElementById('camp-cerca');
+  var espera = null;
+  camp.value = estatFiltres.cerca;
+  camp.addEventListener('input', function () {
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      canviaFiltres({ cerca: camp.value });
+    }, PAUSA_CERCA_MS);
+  });
 }
 
 // Construeix la fila d'icones de categoria de pantalla ampla (ENC-018): un
@@ -571,6 +627,11 @@ function pintaFiltresActius() {
       canviaFiltres({ categoria: '' });
     }));
   }
+  if (estatFiltres.cerca !== '') {
+    bloc.appendChild(creaXipActiu('«' + estatFiltres.cerca + '»', '', function () {
+      canviaFiltres({ cerca: '' });
+    }));
+  }
   if (estatFiltres.des !== '' || estatFiltres.fins !== '') {
     var interval = textIntervalDeLEstat();
     bloc.appendChild(creaXipActiu(interval.ca, interval.fr, treuLesDates));
@@ -649,6 +710,8 @@ function pintaTot() {
   buidaFranjaLlarga();
   document.getElementById('boto-esborra-filtres').hidden = true;
   actualitzaBarra();
+  avisaDeLAdreca();
+  situaFranja();
   pintaSeleccio(esdeveniments, estatFiltres); // seleccio.js (ENC-013)
   pintaMapa(esdeveniments, estatFiltres, INDEX_POBLES); // mapa.js (D-18)
 
@@ -664,33 +727,64 @@ function pintaTot() {
     return;
   }
 
+  // Reparteix en dues bandes: llarga durada o recurrent va a la franja, la
+  // resta a la llista per dies.
   var filtrats = esdevenimentsFiltrats(esdeveniments, estatFiltres, INDEX_POBLES);
-  pintaRecompte(filtrats.length);
+  var curts = [];
+  var llargs = [];
+  filtrats.forEach(function (e) {
+    if (vaALaFranja(e)) {
+      llargs.push(e);
+    } else {
+      curts.push(e);
+    }
+  });
+  pintaRecompte(curts.length, llargs.length);
+
   if (filtrats.length === 0) {
-    mostraMissatge('Cap acte no coincideix amb els filtres · Aucun événement ne correspond aux filtres');
+    mostraMissatge(textSenseResultats());
     document.getElementById('boto-esborra-filtres').hidden = false;
     return;
   }
 
   amagaMissatge();
 
-  // Reparteix en dues bandes: llarga durada o recurrent hi va, la resta a
-  // la llista per dies.
-  var curts = [];
-  var llargs = [];
-  filtrats.forEach(function (e) {
-    if (esLlargaDurada(e) || e.periodicitat) {
-      llargs.push(e);
-    } else {
-      curts.push(e);
-    }
-  });
-
   actesDeLaLlista = curts;
+  primerDia = primerDiaDeLaLlista(estatFiltres, textDeData(avuiAMitjanit()));
   diaDelTall = diaDelPrimerTall(curts);
   pintaLlistaPerDies(actesFinsAlTall(curts, '', diaDelTall), llista, 0);
   pintaBotoMesActes();
   pintaFranjaLlarga(llargs);
+}
+
+// Diu si un acte va a la franja (dura més de cinc dies, o es repeteix) i no a
+// la llista per dies.
+function vaALaFranja(e) {
+  return esLlargaDurada(e) || Boolean(e.periodicitat);
+}
+
+// Per què no surt res: les dates són al revés, o cap acte no coincideix.
+function textSenseResultats() {
+  if (esIntervalInvertit(estatFiltres.des, estatFiltres.fins)) {
+    return 'La segona data és anterior a la primera · La seconde date précède la première';
+  }
+  return 'Cap acte no coincideix amb els filtres · Aucun événement ne correspond aux filtres';
+}
+
+// Diu si el visitant ha triat alguna data.
+function hiHaDates() {
+  return estatFiltres.des !== '' || estatFiltres.fins !== '';
+}
+
+// Posa la franja davant de la llista o, amb dates triades, a sota (D-35): un
+// curs o una exposició toquen l'interval, però el que es fa aquell dia va primer.
+function situaFranja() {
+  var lloc = 'franja-a-dalt';
+  if (hiHaDates()) {
+    lloc = 'franja-a-baix';
+  }
+  document.getElementById(lloc).appendChild(document.getElementById('franja-llarga-durada'));
+  document.getElementById('nota-franja').hidden = !hiHaDates();
 }
 
 // ------------------------------------------------- tall de la llista (D-15)
@@ -702,11 +796,11 @@ function diaDelPrimerTall(curts) {
   if (curts.length === 0) {
     return '';
   }
-  var darrer = curts[curts.length - 1].data_inici;
+  var darrer = diaALaLlista(curts[curts.length - 1], primerDia);
   if (!esPotTallarLaLlista(estatFiltres)) {
     return darrer;
   }
-  var tall = darrerDiaDelBloc(curts, '', textDeData(avuiAMitjanit()));
+  var tall = darrerDiaDelBloc(curts, '', primerDia);
   var diaDeLAdreca = diaDeLaMarca(window.location.hash);
   if (diaDeLAdreca > tall) {
     tall = diaDeLAdreca;
@@ -726,10 +820,11 @@ function diaDeLaMarca(marca) {
   return trobat[1];
 }
 
-// Els actes de la llista que comencen després de `desDe` i fins a `finsA`.
+// Els actes de la llista que van a un dia després de `desDe` i fins a `finsA`.
 function actesFinsAlTall(curts, desDe, finsA) {
   return curts.filter(function (e) {
-    return e.data_inici > desDe && e.data_inici <= finsA;
+    var dia = diaALaLlista(e, primerDia);
+    return dia > desDe && dia <= finsA;
   });
 }
 
@@ -737,7 +832,7 @@ function actesFinsAlTall(curts, desDe, finsA) {
 // amagats, i l'amaga si no.
 function pintaBotoMesActes() {
   var boto = document.getElementById('boto-mes-actes');
-  var amagats = nombreDespresDelTall(actesDeLaLlista, diaDelTall);
+  var amagats = nombreDespresDelTall(actesDeLaLlista, diaDelTall, primerDia);
   boto.textContent = '';
   if (amagats === 0) {
     boto.hidden = true;
@@ -771,14 +866,14 @@ function mostraFinsAlDia(nouTall) {
   if (nous.length === 0) {
     return null;
   }
-  return document.getElementById('d-' + nous[0].data_inici);
+  return document.getElementById('d-' + diaALaLlista(nous[0], primerDia));
 }
 
 // «Mostra més actes»: afegeix el bloc següent i hi porta el focus, a la
 // capçalera del primer dia nou, perquè el teclat i el lector de pantalla
 // continuïn on comença el que és nou.
 function mostraBlocSeguent() {
-  var nouTall = darrerDiaDelBloc(actesDeLaLlista, diaDelTall, textDeData(avuiAMitjanit()));
+  var nouTall = darrerDiaDelBloc(actesDeLaLlista, diaDelTall, primerDia);
   var seccio = mostraFinsAlDia(nouTall);
   if (seccio === null) {
     return;
@@ -792,7 +887,7 @@ function mostraBlocSeguent() {
 // i l'escolta dels salts a un dia.
 function configuraBotoMesActes() {
   document.getElementById('boto-mes-actes').addEventListener('click', mostraBlocSeguent);
-  document.getElementById('boto-mes-franja').addEventListener('click', desplegaFranja);
+  document.getElementById('boto-mes-franja').addEventListener('click', alternaFranja);
   window.addEventListener('hashchange', enCanviarLaMarca);
 }
 
@@ -803,7 +898,7 @@ function revelaFinsAlDia(dia) {
     return;
   }
   var tall = dia;
-  var darrer = actesDeLaLlista[actesDeLaLlista.length - 1].data_inici;
+  var darrer = diaALaLlista(actesDeLaLlista[actesDeLaLlista.length - 1], primerDia);
   if (tall > darrer) {
     tall = darrer;
   }
@@ -834,11 +929,56 @@ function saltaAlDia(dia) {
   }
 }
 
-// Pinta el recompte viu: quants actes surten (llista + franja) i de quants.
+// L'enllaç d'un acte (?acte=…, clauDActe): porta la pàgina a l'acte i
+// l'obre. Si ja no hi és, ho diu.
+function obreActeDeLAdreca() {
+  var clau = new URLSearchParams(window.location.search).get('acte');
+  if (clau === null) {
+    return;
+  }
+  var e = acteDeLaClau(esdeveniments, clau);
+  if (e === null) {
+    mostraAvisDeLAdreca('L’acte d’aquest enllaç ja no és a l’agenda, o ha canviat.',
+      'L’événement de ce lien n’est plus dans l’agenda, ou il a changé.');
+    return;
+  }
+  if (vaALaFranja(e)) {
+    obreFilaDeLaFranja(e);
+    return;
+  }
+  desplegaActeDeLaLlista(e); // seleccio.js
+  document.querySelectorAll('.cos-esdeveniment').forEach(function (cos) {
+    if (cos.acte === e) {
+      cos.scrollIntoView();
+    }
+  });
+}
+
+// Obre la fila de la franja d'aquest acte i hi porta la pàgina.
+function obreFilaDeLaFranja(e) {
+  if (franjaOrdenada.indexOf(e) >= MAX_FRANJA_PLEGADA) {
+    desplegaFranja();
+  }
+  document.querySelectorAll('.fila-recurrent').forEach(function (fila) {
+    if (fila.acte === e) {
+      fila.plec.open = true;
+      fila.scrollIntoView();
+    }
+  });
+}
+
+// Pinta el recompte viu: quants actes surten i de quants; amb dates triades,
+// els que duren es compten a part (textRecompteAmbDates).
 // N'hi ha dos, el de sobre la llista i el de la fila del mòbil: el CSS en
 // mostra un de sol segons l'amplada. També posa al dia «Mostra N actes».
-function pintaRecompte(nombre) {
+function pintaRecompte(puntuals, llargs) {
+  var nombre = puntuals + llargs;
   var text = textRecompte(nombre, esdeveniments.length, hiHaFiltres(estatFiltres));
+  var mostra = textBotoMostra(nombre);
+  if (hiHaDates()) {
+    text = textRecompteAmbDates(puntuals, llargs);
+    mostra = { ca: 'Mostra ' + text.ca, fr: 'Voir ' + text.fr };
+  }
   ['recompte', 'recompte-barra'].forEach(function (id) {
     var recompte = document.getElementById(id);
     recompte.textContent = '';
@@ -857,7 +997,6 @@ function pintaRecompte(nombre) {
     recompte.hidden = false;
   });
 
-  var mostra = textBotoMostra(nombre);
   var boto = document.getElementById('boto-mostra-actes');
   boto.textContent = '';
   afegeixTextBilingue(boto, mostra.ca, mostra.fr);
@@ -925,7 +1064,7 @@ function pintaLlistaPerDies(llistaEsdeveniments, contenidor, primerIndex) {
   var seccio = null;
   var comptador = primerIndex;
   llistaEsdeveniments.forEach(function (e) {
-    var dia = e.data_inici;
+    var dia = diaALaLlista(e, primerDia);
     if (dia !== diaAnterior) {
       seccio = creaSeccioDia(dia, avui);
       contenidor.appendChild(seccio);
@@ -1026,18 +1165,10 @@ function creaFilaRecurrent(e) {
   }
   plec.appendChild(resum);
 
-  var detalls = creaDetalls(e);
-  if (detalls !== null) {
-    plec.appendChild(detalls);
-  }
-  if (esUrlSegura(e.font_url)) {
-    var font = document.createElement('a');
-    font.className = 'font-recurrent';
-    font.href = e.font_url;
-    afegeixTextBilingue(font, 'Més informació', 'Plus d’informations');
-    plec.appendChild(font);
-  }
+  plec.appendChild(creaDetalls(e));
   article.appendChild(plec);
+  article.acte = e; // per trobar-la des de l'adreça (obreFilaDeLaFranja)
+  article.plec = plec;
   return article;
 }
 
@@ -1085,36 +1216,54 @@ function creaMetaCompacta(e) {
 }
 
 // Si la franja té més targetes de les que surten plegada, el botó
-// «Veure-les totes (N)» les afegeix i desapareix.
+// «Veure-les totes (N)» les afegeix; desplegada, el mateix botó la plega.
 function pintaBotoMesFranja(ordenats) {
   var boto = document.getElementById('boto-mes-franja');
-  var amagats = ordenats.length - MAX_FRANJA_PLEGADA;
   boto.textContent = '';
-  if (amagats <= 0) {
+  if (ordenats.length <= MAX_FRANJA_PLEGADA) {
     boto.hidden = true;
     return;
   }
   afegeixTextBilingue(boto, 'Veure-les totes (' + ordenats.length + ')',
     'Les voir toutes (' + ordenats.length + ')');
+  boto.setAttribute('aria-expanded', 'false');
   boto.hidden = false;
 }
 
-// Afegeix a la franja les targetes que hi faltaven, amaga el botó i porta
-// el focus a la primera targeta nova.
+// El botó de la franja: la desplega o la torna a plegar.
+function alternaFranja() {
+  var boto = document.getElementById('boto-mes-franja');
+  if (boto.getAttribute('aria-expanded') === 'true') {
+    plegaFranja();
+    return;
+  }
+  desplegaFranja().focus();
+}
+
+// Afegeix a la franja les targetes que hi faltaven. Torna la primera de nova.
 function desplegaFranja() {
-  var ordenats = franjaOrdenada;
   var llista = document.getElementById('llista-llarga-durada');
   var primera = null;
-  ordenats.slice(MAX_FRANJA_PLEGADA).forEach(function (e) {
+  franjaOrdenada.slice(MAX_FRANJA_PLEGADA).forEach(function (e) {
     var targeta = creaFilaRecurrent(e);
     llista.appendChild(targeta);
     if (primera === null) {
       primera = targeta;
     }
   });
-  document.getElementById('boto-mes-franja').hidden = true;
   primera.setAttribute('tabindex', '-1');
-  primera.focus();
+  var boto = document.getElementById('boto-mes-franja');
+  boto.textContent = '';
+  afegeixTextBilingue(boto, 'Mostra’n menys', 'En voir moins');
+  boto.setAttribute('aria-expanded', 'true');
+  return primera;
+}
+
+// Deixa la franja amb les primeres targetes, i torna al seu començament.
+function plegaFranja() {
+  document.getElementById('llista-llarga-durada').textContent = '';
+  pintaFranjaLlarga(franjaOrdenada);
+  document.getElementById('franja-llarga-durada').scrollIntoView();
 }
 
 // Crea la capçalera d'un dia: "23 Juny, Dimarts · 23 Juin, Mardi", amb
@@ -1225,7 +1374,8 @@ function iconaCategoria(categoria) {
 
 // Crea el cos visible: títol, (data per a lectors de pantalla), comarca,
 // meta i el botó "Veure més".
-// El títol només és enllaç si font_url és http(s) (url-segura.js).
+// El títol no és mai un enllaç: el de la font és dins dels detalls, amb el nom
+// del web on porta (creaEnllacFont).
 function creaCos(e, ambDataCompleta) {
   var cos = document.createElement('div');
   cos.className = 'cos-esdeveniment';
@@ -1233,14 +1383,7 @@ function creaCos(e, ambDataCompleta) {
 
   var titol = document.createElement('h3');
   titol.className = 'titol-esdeveniment';
-  if (esUrlSegura(e.font_url)) {
-    var enllac = document.createElement('a');
-    enllac.href = e.font_url;
-    enllac.textContent = e.titol;
-    titol.appendChild(enllac);
-  } else {
-    titol.textContent = e.titol;
-  }
+  titol.textContent = e.titol;
   cos.appendChild(titol);
 
   if (ambDataCompleta === true) {
@@ -1262,20 +1405,15 @@ function creaCos(e, ambDataCompleta) {
     cos.appendChild(creaCredit(e));
   }
 
-  var detalls = creaDetalls(e);
-  if (detalls) {
-    cos.appendChild(detalls);
-    cos.appendChild(creaBotoMes(cos));
-  }
+  cos.appendChild(creaDetalls(e));
+  cos.appendChild(creaBotoMes(cos));
 
   return cos;
 }
 
-// Crea el bloc amagat amb les descripcions i l'associació; null si no n'hi ha.
+// Crea el bloc amagat amb les descripcions, l'associació, l'enllaç de la font
+// i les dues accions (compartir l'acte, avisar d'un error).
 function creaDetalls(e) {
-  if (!e.descripcio_ca && !e.descripcio_fr && !e.associacio) {
-    return null;
-  }
   var detalls = document.createElement('div');
   detalls.className = 'detalls';
 
@@ -1298,8 +1436,95 @@ function creaDetalls(e) {
     assoc.textContent = 'Organitza · Organise : ' + e.associacio;
     detalls.appendChild(assoc);
   }
+  if (esUrlSegura(e.font_url)) {
+    detalls.appendChild(creaEnllacFont(e));
+  }
+  detalls.appendChild(creaAccions(e));
 
   return detalls;
+}
+
+// L'enllaç al web de qui organitza: s'obre en una pestanya nova, perquè en
+// tornar l'acte continuï obert, i diu a quin web porta.
+function creaEnllacFont(e) {
+  var font = document.createElement('a');
+  font.className = 'enllac-font';
+  font.href = e.font_url;
+  font.target = '_blank';
+  font.rel = 'noopener';
+  afegeixTextBilingue(font, 'Més informació', 'Plus d’informations');
+  var web = document.createElement('span');
+  web.className = 'web-font';
+  web.textContent = ' (' + new URL(e.font_url).hostname.replace(/^www\./, '') + ' ↗)';
+  font.appendChild(web);
+  return font;
+}
+
+// Els dos botons del peu dels detalls: compartir l'acte i avisar d'un error.
+function creaAccions(e) {
+  var accions = document.createElement('p');
+  accions.className = 'accions-acte';
+
+  var comparteix = creaBotoAccio('Comparteix', 'Partager');
+  comparteix.addEventListener('click', function () {
+    comparteixActe(e, comparteix);
+  });
+  accions.appendChild(comparteix);
+
+  var error = creaBotoAccio('Hi ha un error?', 'Une erreur ?');
+  error.addEventListener('click', function () {
+    avisaDUnError(e, error);
+  });
+  accions.appendChild(error);
+  return accions;
+}
+
+// Un botó petit amb el text en les dues llengües.
+function creaBotoAccio(textCa, textFr) {
+  var boto = document.createElement('button');
+  boto.type = 'button';
+  boto.className = 'boto-accio';
+  afegeixTextBilingue(boto, textCa, textFr);
+  return boto;
+}
+
+// Canvia el text d'un botó d'acció.
+function posaTextAlBoto(boto, textCa, textFr) {
+  boto.textContent = '';
+  afegeixTextBilingue(boto, textCa, textFr);
+}
+
+// L'adreça que porta directament a un acte.
+function adrecaDActe(e) {
+  return window.location.origin + window.location.pathname + '?acte=' + encodeURIComponent(clauDActe(e));
+}
+
+// Obre el menú de compartir del telèfon o, si no n'hi ha, copia l'enllaç.
+async function comparteixActe(e, boto) {
+  var adreca = adrecaDActe(e);
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: e.titol, url: adreca });
+    } catch (error) { /* el visitant ha tancat el menú: no ha passat res */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(adreca);
+    posaTextAlBoto(boto, 'Enllaç copiat', 'Lien copié');
+  } catch (error) {
+    boto.textContent = adreca; // sense permís per copiar: l'enllaç, a la vista
+  }
+}
+
+// Obre un correu a punt per avisar d'un error, amb l'acte ja escrit. L'adreça
+// es munta ara, i també es posa a la vista: potser no hi ha programa de correu.
+function avisaDUnError(e, boto) {
+  var adreca = CONTACTE.join('@');
+  var assumpte = 'Error a l’agenda: ' + e.titol + ' (' + e.data_inici + ')';
+  var cos = adrecaDActe(e) + '\n\nQuè cal corregir? · Que faut-il corriger ?\n';
+  boto.textContent = adreca;
+  window.location.href = 'mailto:' + adreca + '?subject=' + encodeURIComponent(assumpte) +
+    '&body=' + encodeURIComponent(cos);
 }
 
 // Crea el botó que desplega o plega els detalls del cos indicat.
@@ -1328,6 +1553,12 @@ function creaMeta(e) {
     hora.className = 'quan';
     hora.textContent = e.hora + ' h';
     meta.appendChild(hora);
+  }
+  if (jaHaComencat(e, new Date())) {
+    var comencat = document.createElement('span');
+    comencat.className = 'ja-comencat';
+    comencat.textContent = ' (ja ha començat · déjà commencé)';
+    meta.appendChild(comencat);
   }
 
   var lloc = textLloc(e);
@@ -1535,6 +1766,7 @@ configuraVisor();
 carregaFiltresDeLURL();
 configuraMapa(triaPoble, triaComarcaDelMapa, estatFiltres.municipi !== '');
 construeixFiltres();
+configuraCerca();
 construeixIconesCategoria();
 construeixDreceres();
 construeixFiltreDates();

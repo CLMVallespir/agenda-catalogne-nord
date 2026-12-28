@@ -34,6 +34,11 @@
 </head>
 <body>
 
+  <!-- Per a qui navega amb el teclat: sense això calen més de cent tabuladors
+       per arribar al primer acte (el mapa sol en són setanta). Només es veu
+       quan té el focus. -->
+  <a class="salta-als-actes" href="#llista-esdeveniments">Salta als actes <span class="text-fr" lang="fr">· Aller aux événements</span></a>
+
   <!-- Capçalera de portada («faixa»): el logotip, centrat i gran, fa
        d'imatge de capçalera. La pàgina legal manté la capçalera compacta. -->
   <header class="capcalera capcalera-portada">
@@ -100,6 +105,11 @@
     </div>
     <!-- Els controls: en mòbil es mouen dins del full (el mateix node, cap còpia). -->
     <div class="contingut filtres-interior" id="controls-filtres">
+      <div class="filtre-cerca">
+        <label for="camp-cerca" class="visualment-amagat">Cerca un acte o un poble / Chercher un événement ou une commune</label>
+        <input type="search" id="camp-cerca" class="camp-cerca" maxlength="80" autocomplete="off"
+               placeholder="Cerca un acte o un poble · Chercher">
+      </div>
       <div class="filtre-comarques" id="filtre-comarques" role="group" aria-label="Filtra per comarca / Filtrer par région">
         <!-- Els botons de comarca es generen a app.js -->
       </div>
@@ -139,6 +149,8 @@
     <div id="filtres-actius" class="filtres-actius" role="group" aria-label="Filtres actius / Filtres actifs" hidden></div>
     <!-- Recompte viu: quants actes surten amb els filtres d'ara (app.js, pintaRecompte). -->
     <p id="recompte" class="recompte" aria-live="polite" hidden></p>
+    <!-- Un filtre de l'adreça que no s'ha entès, o un acte que ja no hi és. -->
+    <p id="avis-adreca" class="avis-adreca" role="status" hidden></p>
     <p id="missatge-estat" class="missatge-estat" hidden></p>
     <button type="button" id="boto-esborra-filtres" class="boto-esborra-dates" hidden>Esborra els filtres · Effacer les filtres</button>
     <!-- El mapa (D-18): un cercle per poble, amb els filtres d'ara; tocar-ne
@@ -173,6 +185,7 @@
          data passada. Va al davant de la llista, en files compactes amb una
          miniatura i plegada a tres (app.js, MAX_FRANJA_PLEGADA): es veu
          d'entrada, però ocupa menys que la tria de la setmana. -->
+    <div id="franja-a-dalt">
     <section id="franja-llarga-durada" class="franja-llarga"
              aria-labelledby="titol-llarga-durada" hidden>
       <div class="franja-capcalera">
@@ -181,18 +194,27 @@
           <span class="dia-fr" lang="fr">· Expos et activités récurrentes</span>
         </h2>
       </div>
+      <!-- Només amb dates triades (app.js, pintaFranjaLlarga). -->
+      <p id="nota-franja" class="nota-franja" hidden>
+        <span class="text-ca">Potser no es fan cada dia: mireu-ne els dies abans d’anar-hi.</span>
+        <span class="text-fr" lang="fr">Pas forcément tous les jours : vérifiez avant de vous déplacer.</span>
+      </p>
       <div id="llista-llarga-durada">
         <!-- Les targetes es generen a app.js -->
       </div>
       <button type="button" id="boto-mes-franja" class="boto-mes boto-mes-franja" hidden></button>
     </section>
-    <div id="llista-esdeveniments">
+    </div>
+    <div id="llista-esdeveniments" tabindex="-1">
       <!-- Els esdeveniments es generen a app.js -->
     </div>
     <!-- La llista surt tallada a una setmana d'actes, o menys si n'hi ha molts
          (D-15); aquest botó n'afegeix el bloc següent (app.js, mostraBlocSeguent).
          Amb un interval de dates triat no es talla res i el botó no surt. -->
     <button type="button" id="boto-mes-actes" class="boto-mes-actes" hidden></button>
+    <!-- Amb dates triades, la franja baixa aquí: qui tria un dia vol veure
+         primer el que es fa aquell dia (app.js, situaFranja). -->
+    <div id="franja-a-baix"></div>
 
   </main>
 

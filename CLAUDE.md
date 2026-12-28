@@ -523,6 +523,8 @@ avisos en una passada és soroll, no se n'encua cap i el run surt en vermell.
 **Què entra a la cua des de l'ADT66 (D-10):** dues portes, `filtraCandidats()` abans de gastar
 cap crida (títol i 9 paraules de descripció com a mínim, `MIN_PARAULES_DESCRIPCIO`) i
 `tradueixLot()` després (només files amb títol, `descripcio_ca` i `descripcio_fr` del model).
+Després, `afegeixContactes()` posa al final de les descripcions el telèfon o el correu de
+l'entitat, mai el d'una persona (`contacteDeLOferta()`, D-36).
 Detall i per què l'Action no trenca el §3: `NOTES.md` §2.
 
 **Què entra a la cua des dels webs de les entitats (D-20):** `FONTS_ENTITATS` a
@@ -562,7 +564,7 @@ Tot el que és al repositori (web públic, curador, Worker, prompts, `docs/`) é
 `ls` és la llista; no ho refacis. Regles que no es dedueixen del `ls`:
 
 - **No toquis el disseny** del web públic (blanc-i-negre, dos temes). Excepció acotada: les
-  peces que llisten D-14, D-15, D-18 (el mapa) i D-19 (les icones de categoria) (`NOTES.md` §2),
+  peces que llisten D-14, D-15, D-18 (el mapa), D-19 (les icones de categoria) i D-35 (`NOTES.md` §2),
   i cap altra.
 - **Les quatre pàgines `.html` de l'arrel porten una CSP en `<meta>`** (`script-src 'self'` més Cloudflare
   Web Analytics, D-11): **cap codi en línia** ni cap atribut `on…=`; el codi va a un `.js`. La del
@@ -572,7 +574,8 @@ Tot el que és al repositori (web públic, curador, Worker, prompts, `docs/`) é
   i per corregir; `curador.js` hi posa els botons i els avisos. Abans d'escriure, totes dues passen
   per `errorPerPublicar()` (`curador-cua.js`).
 - **Un filtre del web públic només es canvia amb `canviaFiltres()`** (`app.js`): estat, controls, adreça i
-  pintat, sempre junts. La CSP d'`index.html` només deixa imatges pròpies i de Cloudinary (D-07).
+  pintat, sempre junts. `?acte=<clau>` obre un sol acte (`clauDActe()`, D-35). Amb dates triades, el
+  que dura es compta a part i va sota la llista. La CSP d'`index.html` només deixa imatges pròpies i de Cloudinary (D-07).
 - **`url-segura.js`** és la regla única de quines adreces poden anar a un enllaç (`http:` o `https:`);
   el Worker en porta una còpia literal.
 - **`img/_disseny/` comença amb `_` a posta:** Pages no publica aquestes carpetes, i els `.dc.html`
