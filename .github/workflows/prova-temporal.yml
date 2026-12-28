@@ -1,0 +1,28 @@
+# One-off test, removed from the branch right after it runs. Writes nothing.
+name: Prova temporal
+on:
+  push:
+    branches: ["claude/project-thread-ygs2ya"]
+    paths: [".github/workflows/prova-temporal.yml"]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["cartells.js prova-temporal/imatges.json", "textos.js"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "20"
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          export CLAU_PUBLICA="$(cat prova-temporal/pub.pem)"
+          node prova-temporal/${{ matrix.part }}
