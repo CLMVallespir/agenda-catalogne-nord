@@ -510,6 +510,20 @@ test('passaCerca: sense accents, per començament de paraula, totes les paraules
   assert.equal(logica.passaCerca(e, 'sardanes Ceret'), false);
 });
 
+test('passaCerca: el nom d’un poble tot sol és aquell poble, en qualsevol llengua', function () {
+  var index = require('../mapa.js').INDEX_POBLES;
+  function troba(canvis, cerca) {
+    return logica.passaCerca(acte(canvis), cerca, index);
+  }
+  ['Perpignan', 'perpinya'].forEach(function (cerca) {
+    assert.equal(troba({ municipi: 'Perpinyà' }, cerca), true);
+    assert.equal(troba({ municipi: 'Cotlliure', descripcio_fr: 'Près de Perpignan', descripcio_ca: 'Prop de Perpinyà' }, cerca), false);
+  });
+  assert.equal(troba({ municipi: 'Cotlliure', titol: 'De Perpinyà al mar' }, 'perpinya'), true, 'al títol es veu');
+  assert.equal(troba({ municipi: 'Perpinyà', titol: 'Concert de jazz' }, 'concert Perpignan'), true);
+  assert.equal(troba({ municipi: 'Ceret', titol: 'Concert de jazz' }, 'concert Perpignan'), false);
+});
+
 test('clauDActe: dos actes amb el mateix id tenen claus diferents, i cadascuna torna el seu', function () {
   var a = acte({ id: '2026-09-21-classes-de-catala', titol: 'Classes de català a Illa', municipi: 'Illa' });
   var b = acte({ id: '2026-09-21-classes-de-catala', titol: 'Classes de català a Elna', municipi: 'Elna' });

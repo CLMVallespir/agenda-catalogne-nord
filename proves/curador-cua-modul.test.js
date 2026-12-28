@@ -48,9 +48,29 @@ test('el mòdul exporta exactament el que la pàgina veu com a globals', async f
     'completaAmbLEntitat', 'creaFilaPublicada', 'darrerDiaDeLActe', 'datesAllargades', 'diesFinsAlFinal', 'errorDeDates',
     'errorPerPublicar', 'esActeQueDura', 'esCaducada', 'esData', 'esDelNostreCloudinary', 'esRecurrentSenseDates',
     'filesPendents', 'idJaPublicat', 'marcaRebutjadaALaCua', 'missatgeDeLot',
-    'podaEventsPassats', 'publicatsPerCorregir', 'publicatsSemblants', 'substitueixPerPublicada', 'substitueixPublicat', 'sumaMesos', 'treuDeLaCua',
+    'podaEventsPassats', 'publicatsPerCorregir', 'publicatsSemblants', 'repetitsProbables', 'substitueixPerPublicada', 'substitueixPublicat', 'sumaMesos', 'treuDeLaCua',
     'treuPublicat', 'trobaIndex', 'variantsDeCartell', 'veDUnaEntitat'
   ]);
+});
+
+test('repetitsProbables: mateix dia, hora i poble, i una paraula del títol', function () {
+  function acte(canvis) {
+    return filaEvent(Object.assign({ titol: 'Sardanes de Cap d\'Any', municipi: 'Ceret', data_inici: '2027-01-01',
+      data_fi: '2027-01-01', hora: '11:00', periodicitat: '' }, canvis));
+  }
+  function quants(canvis) {
+    return cua.repetitsProbables([acte(canvis)], acte({ titol: 'Sardanes amb la Cobla Principal' })).length;
+  }
+  assert.equal(quants({}), 1);
+  assert.equal(quants({ municipi: 'CERET' }), 1);
+  assert.equal(quants({ hora: '12:00' }), 0);
+  assert.equal(quants({ municipi: 'Prada' }), 0);
+  assert.equal(quants({ data_inici: '2027-01-02' }), 0);
+  assert.equal(quants({ titol: 'Mercat' }), 0);
+  assert.equal(quants({ periodicitat: 'dilluns' }), 0);
+  var fila = acte({});
+  assert.deepEqual(cua.repetitsProbables([fila], fila), [], 'no és un duplicat d’ella mateixa');
+  assert.deepEqual(cua.repetitsProbables([acte({ hora: '' })], acte({ hora: '' })), [], 'sense hora no se sap');
 });
 
 test('publicatsPerCorregir: sense cerca, els que duren; amb cerca, qualsevol acte, sense mirar accents', function () {

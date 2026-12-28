@@ -730,6 +730,9 @@ function pintaTot() {
   // Reparteix en dues bandes: llarga durada o recurrent va a la franja, la
   // resta a la llista per dies.
   var filtrats = esdevenimentsFiltrats(esdeveniments, estatFiltres, INDEX_POBLES);
+  if (sonDatesPassades()) {
+    filtrats = [];
+  }
   var curts = [];
   var llargs = [];
   filtrats.forEach(function (e) {
@@ -768,7 +771,16 @@ function textSenseResultats() {
   if (esIntervalInvertit(estatFiltres.des, estatFiltres.fins)) {
     return 'La segona data és anterior a la primera · La seconde date précède la première';
   }
+  if (sonDatesPassades()) {
+    return 'Aquestes dates ja han passat · Ces dates sont déjà passées';
+  }
   return 'Cap acte no coincideix amb els filtres · Aucun événement ne correspond aux filtres';
+}
+
+// Diu si les dates triades s'acaben abans d'avui. L'agenda no guarda els actes
+// passats: el que dura encara hi sortiria, i semblaria tot el que hi havia (D-37).
+function sonDatesPassades() {
+  return estatFiltres.fins !== '' && estatFiltres.fins < textDeData(avuiAMitjanit());
 }
 
 // Diu si el visitant ha triat alguna data.
@@ -947,11 +959,6 @@ function obreActeDeLAdreca() {
     return;
   }
   desplegaActeDeLaLlista(e); // seleccio.js
-  document.querySelectorAll('.cos-esdeveniment').forEach(function (cos) {
-    if (cos.acte === e) {
-      cos.scrollIntoView();
-    }
-  });
 }
 
 // Obre la fila de la franja d'aquest acte i hi porta la pàgina.

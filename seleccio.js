@@ -313,12 +313,12 @@ function ordenaPerData(triats) {
 }
 
 // Crea la targeta compacta d'un acte triat: cartell, data, títol, municipi.
-// És un enllaç al dia de la llista (#d-AAAA-MM-DD); en tocar-lo, desplega
-// els detalls de l'acte a la llista.
+// És l'enllaç de l'acte (?acte=…, D-37); en tocar-lo, sense tornar a carregar la
+// pàgina, desplega l'acte a la llista i hi porta.
 function creaTargetaSeleccio(e) {
   var enllac = document.createElement('a');
   enllac.className = 'targeta-seleccio';
-  enllac.href = '#d-' + e.data_inici;
+  enllac.href = '?acte=' + encodeURIComponent(clauDActe(e)); // agenda-logica.js
 
   enllac.appendChild(creaCartellSeleccio(e));
   if (e.credit_cartell) {
@@ -352,7 +352,11 @@ function creaTargetaSeleccio(e) {
     enllac.appendChild(municipi);
   }
 
-  enllac.addEventListener('click', function () {
+  enllac.addEventListener('click', function (clic) {
+    if (clic.ctrlKey || clic.metaKey || clic.shiftKey) {
+      return; // vol una pestanya nova: l'enllaç ja hi porta
+    }
+    clic.preventDefault();
     desplegaActeDeLaLlista(e);
   });
   return enllac;
@@ -377,7 +381,8 @@ function creaCartellSeleccio(e) {
 }
 
 // Busca la targeta de l'acte dins la secció del seu dia i, si és plegada,
-// en desplega els detalls (el mateix botó «Veure més» que l'usuari pitjaria).
+// en desplega els detalls (el mateix botó «Veure més» que l'usuari pitjaria) i hi
+// porta la pàgina.
 // Es busca l'acte mateix i no el seu títol: el 25 de desembre hi havia dues
 // «Rifa de Nadal» el mateix dia, i s'obrien totes dues.
 function desplegaActeDeLaLlista(e) {
@@ -396,6 +401,7 @@ function desplegaActeDeLaLlista(e) {
     if (boto !== null && !cos.classList.contains('obert')) {
       boto.click();
     }
+    cos.scrollIntoView();
   });
 }
 

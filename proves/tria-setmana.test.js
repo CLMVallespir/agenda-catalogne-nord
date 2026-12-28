@@ -277,7 +277,9 @@ test('pintat: es mostra sense filtres, amb una targeta per acte triat', async fu
   var targetes = pagina.cerca(p, 'llista-seleccio', 'a', 'targeta-seleccio');
   // la tria surt per preferència, però es pinta en ordre de calendari
   assert.deepEqual(titols(tria(ACTES_PAGINA)), ['Patrimoni al Rosselló', 'Ball al Vallespir', 'Música al Conflent']);
-  assert.deepEqual(targetes.map(function (t) { return t.href; }), ['#d-2026-06-02', '#d-2026-06-03', '#d-2026-06-04']);
+  assert.deepEqual(targetes.map(function (t) { return t.href; }), [ACTES_PAGINA[0], ACTES_PAGINA[2], ACTES_PAGINA[1]].map(function (e) {
+    return '?acte=' + encodeURIComponent(p.ctx.clauDActe(e));
+  }));
   assert.equal(targetes[2].textContent, '4 Juny, Dijous4 Juin, JeudiPatrimoni al RossellóElna');
 });
 
@@ -299,6 +301,7 @@ test('pintat: tocar una targeta desplega l’acte a la llista', async function (
   })[0];
   var cos = seccio.querySelectorAll('.cos-esdeveniment')[0];
   assert.equal(cos.classList.contains('obert'), true);
+  assert.equal(cos.desplacat, 1, 'porta a l’acte, no al dia');
   targeta.dispara('click');
   assert.equal(cos.classList.contains('obert'), true, 'un segon toc no el plega');
 });
