@@ -651,6 +651,12 @@ protocol de coordinació.
     setmanal. En surt el primer dia, i la nota diu el període sencer.
   - Una sèrie tota passada, sense cap període obert, porta el seu darrer dia, i el
     filtre la descarta.
+- **D-39 · 28 de desembre.** De l'ADT66 s'escriu «Entrada gratuïta» al final de les dues
+  descripcions (`afegeixEntradaGratuita()`), sense cap camp nou: D-14 no es toca. Només si
+  l'oferta ho marca i la descripció no parla de preus, perquè hi ha ofertes marcades
+  gratuïtes que hi diuen «Tarif : 4 €» (`esEntradaGratuita()`). Tampoc als mercats ni a la vida
+  associativa: a una rifla el cartró es paga. D'un «non» no se'n diu res: no sabem quant costa. No es fa «a 20 minuts de»: el mapa només dona la distància en línia
+  recta, que a muntanya enganya.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
@@ -777,7 +783,7 @@ i el 4 de setembre de 2026 sobre el flux sencer (1 463–1 543 ofertes).
   `Concentració` no es pot omplir mai des d'aquesta font. Hi ha valors amb una
   coma a dins (`Projection, cinéma`): avui les dues meitats van al mateix
   calaix.
-- **`DETAILFETEPAYANTE`** és un booleà d'entrada gratuïta, no un preu. El flux
+- **`DETAILFETEPAYANTE`** és un booleà d'entrada gratuïta (D-39), no un preu. El flux
   no porta cap import; els que hi ha són dins la descripció.
 - **Etiquetes de formulari.** Set etiquetes franceses encapçalen els camps
   («Descriptif de la manifestation :», «Lieu :»…). `netejaTextFont()` treu
@@ -1437,7 +1443,7 @@ xifra o el fet que s'hi diu)
 ## 7. Registre d'encàrrecs
 
 ENC (Claude Chat → Claude Code) i el seu INF, segons `docs/COORDINACIO.md`. El
-següent és l'ENC-035 (el 016 es va fondre amb el 015).
+següent és l'ENC-036 (el 016 es va fondre amb el 015).
 
 | ENC | Data | Tema | Resultat |
 |---|---|---|---|
@@ -1475,6 +1481,7 @@ següent és l'ENC-035 (el 016 es va fondre amb el 015).
 | 032 | 2026-12-26 | Fora els fitxers que res no fa servir (candidat 8) | `eines/proves-7bis.js`, `eines/deteccio-retirades.js` i `_local/prova-local.html`; tres proves noves amb el flux congelat; l'enum, de dotze còpies a deu |
 | 033 | 2026-12-28 | El que va trobar una revisió externa (D-35, D-36) | dates i filtres que no enganyen, cerca, enllaç a cada acte i avís d'error; de l'ADT66, el contacte, els concerts a Música i els llocs en una línia |
 | 034 | 2026-12-28 | Segona volta de la revisió externa (D-37) | la tria porta a l'acte, dates passades, cerca per poble, avís de duplicats al curador; i els períodes de l'ADT66 (D-38) |
+| 035 | 2026-12-28 | «Entrada gratuïta» de l'ADT66 (D-39) | a les descripcions, si l'oferta ho marca i el text no parla de preus |
 
 ARQ-04 es va tancar sense fer-se (D-04); ARQ-06 era la canonada de recerca
 (D-01); ARQ-08, la cua del curador a `curador-cua.js`, es va fer el 22
