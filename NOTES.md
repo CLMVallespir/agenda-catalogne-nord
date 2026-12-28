@@ -576,19 +576,6 @@ protocol de coordinació.
   repeteix l'acte no ha d'entrar. Una anul·lació d'un acte sencer no es caça:
   el curador la llegeix a l'arxiu.
 
-Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
-s'indica):
-
-- `nota_curador` no arriba mai a `events.json` (29 d'agost) — §5.2.
-- Rebutjar marca, no suprimeix: la memòria de rebuig (3 de setembre) — §5.4.
-- Publicar marca la fila com a `publicat` (1 d'octubre) — §5.2.
-- El llindar de la capa 2 és 0,75 i no el 0,55 del dedup (3 de setembre) —
-  §5.4.
-- El Worker només es desplega a mà (29 d'agost) — §5.1.
-- Tota la Fenolleda va a Rosselló (31 d'agost) — `docs/CRITERI-EDITORIAL.md`.
-- El Cinema d'Elna s'exclou només per l'adreça, 13 boulevard Voltaire (6
-  d'octubre): una exclusió silenciosa és pitjor que una fila de més.
-- Haiku i prou, amb pensament (23 d'octubre) — §5.5.
 - **D-35 · 28 de desembre.** Amb dates triades, el web no fa passar per actes d'aquell
   dia els que només duren. El diumenge 27 deia «54 actes»: n'hi havia 12, i 42 cursos i
   exposicions, amb 33 classes d'Òmnium que no fan sessió ni diumenge ni per vacances.
@@ -620,6 +607,20 @@ s'indica):
   - **Un lloc de dues línies va en una, amb coma**: el camp del curador se'n menjava el salt
     i sortia «Palais des CongrèsPlace…». Els avisos de D-17 no miren la puntuació del lloc.
   - Val per a les files noves. Les ja publicades es corregeixen a mà, al curador.
+
+Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
+s'indica):
+
+- `nota_curador` no arriba mai a `events.json` (29 d'agost) — §5.2.
+- Rebutjar marca, no suprimeix: la memòria de rebuig (3 de setembre) — §5.4.
+- Publicar marca la fila com a `publicat` (1 d'octubre) — §5.2.
+- El llindar de la capa 2 és 0,75 i no el 0,55 del dedup (3 de setembre) —
+  §5.4.
+- El Worker només es desplega a mà (29 d'agost) — §5.1.
+- Tota la Fenolleda va a Rosselló (31 d'agost) — `docs/CRITERI-EDITORIAL.md`.
+- El Cinema d'Elna s'exclou només per l'adreça, 13 boulevard Voltaire (6
+  d'octubre): una exclusió silenciosa és pitjor que una fila de més.
+- Haiku i prou, amb pensament (23 d'octubre) — §5.5.
 
 ---
 
