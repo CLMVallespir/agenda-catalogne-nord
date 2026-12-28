@@ -104,9 +104,29 @@
         "fora": 0,
         "senseVeredicte": 16
       },
+      "completats": {
+        "associacio": 0,
+        "lloc": 0,
+        "categoria": 0
+      },
       "titolsFora": [],
       "titolsDeclinats": [],
       "tokens": null
+    },
+    "cartells": {
+      "feta": false,
+      "ambImatge": 0,
+      "llegits": 0,
+      "noSonCartell": 0,
+      "fallades": 0,
+      "senseLlegir": 0,
+      "motius": {},
+      "completats": {
+        "associacio": 0,
+        "lloc": 0,
+        "hora": 0
+      },
+      "avisos": 0
     },
     "avisos": {
       "possibles": [
@@ -706,9 +726,29 @@
         "fora": 0,
         "senseVeredicte": 9
       },
+      "completats": {
+        "associacio": 0,
+        "lloc": 0,
+        "categoria": 0
+      },
       "titolsFora": [],
       "titolsDeclinats": [],
       "tokens": null
+    },
+    "cartells": {
+      "feta": false,
+      "ambImatge": 0,
+      "llegits": 0,
+      "noSonCartell": 0,
+      "fallades": 0,
+      "senseLlegir": 0,
+      "motius": {},
+      "completats": {
+        "associacio": 0,
+        "lloc": 0,
+        "hora": 0
+      },
+      "avisos": 0
     },
     "avisos": {
       "possibles": [

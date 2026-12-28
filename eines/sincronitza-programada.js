@@ -11,17 +11,19 @@
 //                                                ->  filtraCandidats()
 //                                                ->  aplicaLimit()
 //                                                ->  tradueixLot()
+//                                                ->  llegeixCartells()  (D-41)
 //
 //   Les que vénen d'un altre fitxer són sincronitzaADT66(), mapejaOfertaADT66(),
 //   classificaContraFitxers(), filtraCandidats() i el criteri editorial
 //   automàtic, aplicaCriteriAutomatic() (eines/exclusions-editorials.js: R4 i la
 //   llista d'exclusions, en un sol veredicte per lot).
-//   tradueixLot() viu aquí perquè és l'única crida a un model de tot el camí.
+//   tradueixLot() viu aquí perquè és la crida a un model que decideix què s'encua.
 //   Vegeu-hi el perquè.
 //
 //   - CRIDA CLAUDE, i NOMÉS Claude. Una crida per fila, al pas 7 bis, per
 //     escriure el títol i les dues descripcions en català abans d'encuar-les
-//     (§7 de CLAUDE.md).
+//     (§7 de CLAUDE.md), i una altra per llegir el cartell de la fila que en
+//     porta (eines/llegeix-cartell.js, D-41).
 //     Vegeu el §«La traducció a la ingestió» d'aquí sota. RES DE CLOUDINARY:
 //     el cartell definitiu el continua fent el curador.
 //   - NOMÉS ESCRIU A `pendents.json`. `events.json` es llegeix per a la capa 2
@@ -221,6 +223,12 @@ var canviaFitxerGitHub = fitxersGitHub.canviaFitxerGitHub;
 // La crida a Claude, el ritme de les crides i quan cal plegar (D-27).
 var claude = require('./crides-claude.js');
 
+// El que el text ja diu, al camp que li toca (D-40).
+var completa = require('./completa-del-text.js');
+
+// El que diu el cartell i la fitxa no (D-41).
+var cartells = require('./llegeix-cartell.js');
+
 var fs = require('fs');
 var path = require('path');
 
@@ -305,8 +313,9 @@ var CLAUDE_MODEL_TRADUCCIO = 'claude-haiku-5-5';
 var VEREDICTES = ['entra', 'dubte', 'fora'];
 var REGLES_DEL_VEREDICTE = ['R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'exclusio', 'cap'];
 
-// L'objecte que ha de tornar el model: les tres claus de la traducció i les
-// dues del veredicte (D-22), totes cadenes, cap més. L'API el fa complir
+// L'objecte que ha de tornar el model: les tres claus de la traducció, les
+// dues del veredicte (D-22) i les tres que omplen buits (D-40), totes cadenes,
+// cap més. L'API el fa complir
 // (`output_config.format`). Si el prompt canvia de claus, aquest esquema
 // canvia amb ell.
 var ESQUEMA_TRADUCCIO = {
@@ -316,9 +325,13 @@ var ESQUEMA_TRADUCCIO = {
     descripcio_ca: { type: 'string' },
     descripcio_fr: { type: 'string' },
     veredicte: { type: 'string', enum: VEREDICTES },
-    regla: { type: 'string', enum: REGLES_DEL_VEREDICTE }
+    regla: { type: 'string', enum: REGLES_DEL_VEREDICTE },
+    organitzador: { type: 'string' },
+    lloc: { type: 'string' },
+    categoria: { type: 'string', enum: segura.CATEGORIA_VALUES.concat(['']) }
   },
-  required: ['titol', 'descripcio_ca', 'descripcio_fr', 'veredicte', 'regla'],
+  required: ['titol', 'descripcio_ca', 'descripcio_fr', 'veredicte', 'regla',
+    'organitzador', 'lloc', 'categoria'],
   additionalProperties: false
 };
 
@@ -361,8 +374,8 @@ var PAUSA_ENTRE_CRIDES_MS = 4500;
 // mig traduir no escriu RES i s'ha de tornar a pagar. Passat aquest temps no es
 // comença cap fila més, s'escriu el que hi ha i la resta torna la setmana
 // següent, igual que amb el pressupost exhaurit. Els 25 minuts que queden són
-// per a l'última fila, els reintents de GitHub i el pas dels webs de les
-// entitats. Si es canvia, s'ha de mirar el `timeout-minutes` del `.yml`.
+// per a l'última fila, la lectura dels cartells (8 minuts com a molt), els
+// reintents de GitHub i el pas dels webs de les entitats (10). Si es canvia, s'ha de mirar el `timeout-minutes` del `.yml`.
 var TEMPS_MAXIM_PAS_TRADUCCIO_MS = 65 * 60 * 1000;
 
 // Fins on s'ensenya el motiu d'una crida fallida al registre del run. Els
@@ -386,8 +399,10 @@ var AVIS_TRADUIT =
 // L'ORDRE DELS BLOCS ÉS UNA DECISIÓ, no l'ordre en què es van escriure. Els
 // que hi són, i per què són on són:
 //
-//   - NOMÉS TRES CLAUS. Dates, hores, lloc, categoria i organitzador no li
-//     passen ni pel davant: ja els ha decidit el mapeig.
+//   - LA TRADUCCIÓ SÓN TRES CLAUS. Dates i hores ja les ha decidit el mapeig.
+//     El lloc, la categoria i l'organitzador tenen bloc propi, al final (D-40):
+//     el model diu què n'hi ha al text, i completa-del-text.js decideix si
+//     s'escriu.
 //   - EL TO VA CURT I VA AVIAT, just després del bloc de llengua. El model
 //     anterior no en necessitava cap; el 3.1 hi torna sol («Vine a conèixer…»,
 //     «descobreix…»), i és un vici que es corregeix amb dues línies i dos
@@ -425,9 +440,9 @@ var PROMPT_TRADUCCIO = [
   '',
   'FORMAT DE RESPOSTA — REGLES ABSOLUTES',
   '1. Respon NOMÉS amb un objecte JSON vàlid. Cap text abans ni després. Cap explicació. Cap bloc de codi markdown.',
-  '2. L\'objecte conté exactament aquestes 5 claus, totes presents sempre, en aquest ordre: titol, descripcio_ca, descripcio_fr, veredicte, regla.',
+  '2. L\'objecte conté exactament aquestes 8 claus, totes presents sempre, en aquest ordre: titol, descripcio_ca, descripcio_fr, veredicte, regla, organitzador, lloc, categoria.',
   '3. Tots els valors són cadenes de text. Cap altra clau, mai.',
-  '4. No et demano cap altre camp. La data, l\'hora, el lloc, la categoria i l\'organitzador ja són decidits: no els toquis ni els esmentis. El MUNICIPI i la COMARCA te\'ls dono només com a context, i el bloc «EL MUNICIPI ÉS CONTEXT, NO MATÈRIA» diu exactament per a què serveixen i per a què no. La CATEGORIA, el LLOC, l\'ORGANITZADOR i IMATGE (si la fitxa porta imatge) són context només per al veredicte: no els posis a la traducció.',
+  '4. No et demano cap altre camp. La data i l\'hora ja són decidides: no les toquis ni les esmentis. El MUNICIPI i la COMARCA te\'ls dono només com a context, i el bloc «EL MUNICIPI ÉS CONTEXT, NO MATÈRIA» diu exactament per a què serveixen i per a què no. La CATEGORIA, el LLOC, l\'ORGANITZADOR i IMATGE (si la fitxa porta imatge) són context per al veredicte i per a les tres últimes claus: no els posis a la traducció.',
   '',
   'ELS TRES CAMPS',
   '- titol: el títol de l\'acte en català, en caixa normal —majúscula inicial i prou, mai tot en majúscules. Sense preus, sense hores, sense dates i sense el nom del poble. Amb els noms propis, fes el que digui la regla de sota: n\'hi ha molts, als títols d\'aquest flux.',
@@ -473,8 +488,14 @@ var PROMPT_TRADUCCIO = [
   '- TRIA «entra» O «fora» SEMPRE QUE PUGUIS. Un «dubte» no ajuda el curador. El veredicte no aparta cap fila: un «fora» equivocat el veurà igualment una persona.',
   '- El veredicte no canvia res de la traducció: titol, descripcio_ca i descripcio_fr s\'escriuen igual sigui quin sigui.',
   '',
+  'ORGANITZADOR, LLOC I CATEGORIA',
+  'Aquestes tres claus surten del que diuen TÍTOL i TEXT, encara que la fitxa ja porti un valor. Una cadena buida és una bona resposta: no dedueixis res.',
+  '- organitzador: l\'entitat que el text diu que organitza o proposa l\'acte: una associació, un club, un comitè, un ajuntament, un museu, una mediateca. Copia\'n només el nom, lletra per lletra com surt al text, sense traduir-lo. No és l\'organitzador qui hi actua, qui hi col·labora, qui el patrocina ni l\'ajuntament que hi convida a un aperitiu. MAI el nom d\'una persona. Si el text no ho diu, cadena buida.',
+  '- lloc: el nom del local o de l\'espai on es fa («salle des fêtes», «boulodrome», «médiathèque»), copiat lletra per lletra del text. Mai el poble sol, ni una adreça, ni el lloc de repli si plou. Si el text no ho diu, cadena buida.',
+  '- categoria: la que diu QUÈ s\'hi fa, una d\'aquestes, escrita exactament així: ' + segura.CATEGORIA_VALUES.join(' · ') + '. Un concert és Música encara que sigui en un teatre o de Cap d\'Any; les sardanes i els balls són Dansa i ball; una rifla, una donació de sang o un sopar d\'una entitat, Vida associativa. Si no n\'hi ha cap que hi vagi bé, cadena buida.',
+  '',
   'EXEMPLE DE RESPOSTA (només per il·lustrar el format; no copiïs aquestes dades)',
-  '{"titol":"Festa de la carbassa","descripcio_ca":"El comitè de festes organitza una diada al voltant de la carbassa a la plaça del poble. Hi haurà parades de productors, tallers de cuina i jocs per a la mainada. L\'activitat s\'adreça a tothom.","descripcio_fr":"Le comité des fêtes organise une journée autour de la courge sur la place du village. Il y aura des stands de producteurs, des ateliers de cuisine et des jeux pour les enfants. L\'activité s\'adresse à tous.","veredicte":"entra","regla":"R6"}',
+  '{"titol":"Festa de la carbassa","descripcio_ca":"El comitè de festes organitza una diada al voltant de la carbassa a la plaça del poble. Hi haurà parades de productors, tallers de cuina i jocs per a la mainada. L\'activitat s\'adreça a tothom.","descripcio_fr":"Le comité des fêtes organise une journée autour de la courge sur la place du village. Il y aura des stands de producteurs, des ateliers de cuisine et des jeux pour les enfants. L\'activité s\'adresse à tous.","veredicte":"entra","regla":"R6","organitzador":"Comité des fêtes","lloc":"","categoria":"Patrimoni i tradicions"}',
   '',
   'FITXA:',
 ].join('\n');
@@ -504,6 +525,8 @@ var PROMPT_TRADUCCIO = [
 //   cridaClaude  la crida injectada, per provar el pas 7 bis sencer sense clau
 //                i sense xarxa. Se la crida amb (fila) i ha de tornar una
 //                promesa de { titol, descripcio_ca, descripcio_fr }
+//   cridaCartell la lectura d'un cartell injectada, igual que l'anterior. Amb
+//                `cridaClaude` injectada i aquesta no, no es llegeix cap cartell
 //
 // Torna l'informe sencer, que és el que s'ensenya al registre del run:
 //
@@ -524,6 +547,7 @@ var PROMPT_TRADUCCIO = [
 //                entra», el límit diu «aquest acte hi entrarà a la propera
 //                passada»
 //   traducio     l'informe del pas 7 bis (vegeu tradueixLot())
+//   cartells     l'informe de la lectura dels cartells (llegeixCartells())
 //   avisos       { possibles, frenat }: els avisos de publicats trobats (D-17)
 //                i si el fre ha saltat. Si no ha saltat, són també a `noves`
 //   noves        les files que s'escriuen (o s'escriurien, en sec). No és el
@@ -598,13 +622,19 @@ async function sincronitzaProgramada(opcions) {
   //    que tornaran a entrar a la propera passada.
   var limitat = aplicaLimit(candidates, config.limit);
 
-  // 7 bis. La traducció, i és l'ÚNICA crida a un model de tot el camí. Va aquí
+  // 7 bis. La traducció, la primera crida a un model de tot el camí. Va aquí
   //        i no més amunt: la capa 2 de la deduplicació compara títols i el lot
   //        hi ha d'arribar en francès, que és el que declara FONT_ADT66. El
   //        §«La traducció a la ingestió» de dalt del fitxer hi té el perquè i
   //        els tres casos —pressupost exhaurit, quota exhaurida i crida
   //        fallida— separats.
   var traduit = await tradueixLot(limitat.files, config);
+  // 7 bis 2. El cartell de cada fila traduïda, que omple buits i avisa de
+  //        desacords (D-41). Si falla, la fila entra igual.
+  var llegit = await cartells.llegeixCartells(traduit.files, {
+    crida: config.cridaCartell,
+    pausaMs: config.pausaMsDonada
+  });
   // 7 ter. El telèfon o el correu de qui ho organitza, quan es pot publicar.
   //        Darrere de la traducció a posta: el model no l'ha de tocar.
   afegeixEntradaGratuita(traduit.files, mapejades);
@@ -636,6 +666,7 @@ async function sincronitzaProgramada(opcions) {
     limit: config.limit,
     retalladesPerLimit: limitat.retallades,
     traducio: traduit.informe,
+    cartells: llegit,
     avisos: { possibles: avisat.possibles, frenat: avisat.frenat },
     noves: noves,
     podadesRebutjades: podat.rebutjades,
@@ -929,6 +960,8 @@ function comparaPerDataInici(a, b) {
 //   veredictes   { entra, dubte, fora, senseVeredicte }: el veredicte del
 //                model de les files traduïdes (D-22). Només compta, no
 //                n'aparta cap
+//   completats   { associacio, lloc, categoria }: quants buits ha omplert el
+//                text de l'ADT66 (D-40, completa-del-text.js)
 //   titolsDeclinats  el títol i les paraules de cada declinada, per jutjar si
 //                MIN_PARAULES_DESCRIPCIO és al seu lloc
 //   titolsFora   els títols de les traduïdes que el model diu «fora»
@@ -962,6 +995,7 @@ async function tradueixLot(files, config) {
     motiuDeQuota: '',
     limitDeQuota: '',
     veredictes: { entra: 0, dubte: 0, fora: 0, senseVeredicte: 0 },
+    completats: { associacio: 0, lloc: 0, categoria: 0 },
     titolsFora: [],
     titolsDeclinats: [],
     tokens: config.tokens || null
@@ -1115,13 +1149,26 @@ function aplicaTraduccio(fila, sortida, informe) {
     return false;
   }
 
+  // El text de l'ADT66, abans de posar-hi la traducció al damunt.
+  var textDeLaFont = fila.titol + '\n' + fila.descripcio_ca + '\n' + fila.descripcio_fr;
+
   fila.titol = titol;
   fila.descripcio_ca = descCa;
   fila.descripcio_fr = descFr;
   informe.traduides++;
   posaAvisDeTraduccio(fila, AVIS_TRADUIT);
+  comptaCompletats(informe, completa.completaDelText(fila, camps, textDeLaFont));
   comptaVeredicte(fila, camps, informe);
   return true;
+}
+
+// ------------------------------------------------------------
+// Suma a l'informe els buits que el text ha omplert en una fila (D-40).
+// ------------------------------------------------------------
+function comptaCompletats(informe, escrits) {
+  escrits.forEach(function (camp) {
+    informe.completats[camp]++;
+  });
 }
 
 // ------------------------------------------------------------
@@ -1455,6 +1502,9 @@ function configuracio(opcions) {
     tempsMs: esNombre(donades.tempsMs) ? donades.tempsMs : TEMPS_MAXIM_PAS_TRADUCCIO_MS,
     minimOfertes: esNombre(donades.minimOfertes) ? donades.minimOfertes : MINIM_OFERTES_FLUX,
     cridaClaude: traduccio.crida,
+    cridaCartell: traduccio.cridaCartell,
+    // Només la que han donat les opcions: el pas dels cartells té la seva.
+    pausaMsDonada: donades.pausaMs,
     motiuSenseTraduccio: traduccio.motiu,
     tokens: traduccio.tokens
   };
@@ -1462,7 +1512,8 @@ function configuracio(opcions) {
 
 // ------------------------------------------------------------
 // Decideix amb què es tradueix aquesta passada, o amb res. Torna
-// { crida, motiu, tokens }: `crida` a null vol dir que el pas 7 bis no es fa, i
+// { crida, cridaCartell, motiu, tokens }: `cridaCartell` llegeix un cartell (o
+// és null, i no se'n llegeix cap); `crida` a null vol dir que el pas 7 bis no es fa, i
 // `motiu` diu per què, per poder-ho escriure al registre del run. `tokens` és el
 // comptador que omplen les crides de debò, o null si no n'hi haurà cap.
 //
@@ -1483,11 +1534,16 @@ function configuracio(opcions) {
 // ------------------------------------------------------------
 function decideixCrida(donades, enSec) {
   if (typeof donades.cridaClaude === 'function') {
-    return { crida: donades.cridaClaude, motiu: '', tokens: null };
+    return {
+      crida: donades.cridaClaude,
+      cridaCartell: donades.cridaCartell || null,
+      motiu: '',
+      tokens: null
+    };
   }
 
   if (enSec && donades.ambClaude !== true) {
-    return { crida: null, motiu: 'en sec: no es crida Claude', tokens: null };
+    return { crida: null, cridaCartell: null, motiu: 'en sec: no es crida Claude', tokens: null };
   }
 
   var clau = donades.clauClaude || '';
@@ -1495,6 +1551,7 @@ function decideixCrida(donades, enSec) {
   if (clau === '') {
     return {
       crida: null,
+      cridaCartell: null,
       motiu: 'ATENCIÓ: falta el secret ANTHROPIC_API_KEY. No s\'encua res.',
       tokens: null
     };
@@ -1510,6 +1567,7 @@ function decideixCrida(donades, enSec) {
   // rep una funció, no un secret.
   return {
     crida: function (fila) { return demanaTraduccioClaude(fila, clau, criteri, tokens); },
+    cridaCartell: function (fila) { return cartells.demanaCartellClaude(fila, clau, tokens); },
     motiu: '',
     tokens: tokens
   };
@@ -2358,6 +2416,8 @@ function informe(resultat, enSec) {
   console.log('');
   informeDeTraduccio(resultat.traducio);
   console.log('');
+  informeDeCartells(resultat.cartells);
+  console.log('');
   informeDAvisos(resultat.avisos);
   console.log('');
   console.log('  files noves a la cua         ' + resultat.noves.length);
@@ -2470,6 +2530,29 @@ function informeDeTraduccio(traducio) {
 }
 
 // ------------------------------------------------------------
+// El bloc de la lectura dels cartells (D-41): només recomptes, mai el que hi ha
+// escrit en un cartell.
+// ------------------------------------------------------------
+function informeDeCartells(llegit) {
+  console.log('  lectura dels cartells (D-41):');
+  if (!llegit.feta) {
+    console.log('    NO S\'HA FET');
+    return;
+  }
+  console.log('    files amb imatge           ' + llegit.ambImatge);
+  console.log('    llegides                   ' + llegit.llegits +
+    '   (no són cap cartell: ' + llegit.noSonCartell + ')');
+  console.log('    no s\'han pogut llegir      ' + llegit.fallades + '   (s\'encuen igual)');
+  Object.keys(llegit.motius).forEach(function (motiu) {
+    console.log('      x' + llegit.motius[motiu] + '  ' + motiu);
+  });
+  console.log('    sense llegir, per temps, pressupost o quota ' + llegit.senseLlegir);
+  console.log('    buits omplerts: organitzador ' + llegit.completats.associacio +
+    ' · lloc ' + llegit.completats.lloc + ' · hora ' + llegit.completats.hora);
+  console.log('    avisos de desacord         ' + llegit.avisos);
+}
+
+// ------------------------------------------------------------
 // Les línies del veredicte del model al registre del run (D-22): els quatre
 // recomptes, i els títols que el model diu «fora», que han entrat igualment a
 // la cua i que el curador decideix.
@@ -2483,6 +2566,8 @@ function informeDeVeredictes(traducio) {
 
   console.log('    veredicte del model: entra ' + v.entra + ' · dubte ' + v.dubte +
     ' · fora ' + v.fora + ' · sense veredicte ' + v.senseVeredicte);
+  console.log('    buits omplerts amb el text de l\'ADT66: organitzador ' + traducio.completats.associacio +
+    ' · lloc ' + traducio.completats.lloc + ' · categoria ' + traducio.completats.categoria);
   for (var i = 0; i < traducio.titolsFora.length; i++) {
     console.log('      fora (encuada igualment): ' + traducio.titolsFora[i]);
   }
