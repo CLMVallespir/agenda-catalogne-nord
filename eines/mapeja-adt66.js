@@ -490,7 +490,7 @@ function mapejaOfertaADT66(ofertaWCF) {
   // si és per a criatures com si no.
   fila.categoria = categoriaPerTemaInfantil(fila.categoria, oferta.COMMUNTHEME, avisos);
 
-  avisaDeTotElDia(oferta, avisos);
+  avisaDeTotElDia(oferta, quan.diaObert, avisos);
 
   fila.nota_curador = notaCurador(oferta, avisos);
 
@@ -589,8 +589,8 @@ var FORAT_MAXIM_EXPOSICIO = 7;
 // ------------------------------------------------------------
 // Afegeix l'avís de «tot el dia» quan la franja de l'oferta ho és.
 // ------------------------------------------------------------
-function avisaDeTotElDia(oferta, avisos) {
-  var franja = sincronitza.franjaDeLoferta(oferta);
+function avisaDeTotElDia(oferta, dia, avisos) {
+  var franja = sincronitza.franjaDeLoferta(oferta, dia);
   if (sincronitza.esTotElDia(franja.inici, franja.final)) {
     avisos.push(AVIS_TOT_EL_DIA);
   } else if (franja.inici === sincronitza.HORA_PER_DEFECTE) {
@@ -753,10 +753,14 @@ function titolDeProduccio(oferta) {
 //
 // UNA EXPOSICIÓ NO ÉS CAP ACTE PERIÒDIC (D-33). Que tanqui els dilluns no la fa
 // de dies solts: dura fins al darrer dia. Se'n publica l'interval sencer, i el
-// curador rep l'avís de mirar quins dies tanca.
+// curador rep l'avís de mirar quins dies tanca. Si l'oferta en porta diverses
+// èpoques, l'interval és el d'ara (tramActual(), D-38).
 // ------------------------------------------------------------
 function datesDeProduccio(oferta, categoria, avisos) {
   var dates = sincronitza.datesDeLoferta(oferta);
+  if (categoria === 'Exposició') {
+    dates = sincronitza.datesDObertura(oferta);
+  }
 
   if (dates.length === 0) {
     avisos.push('L\'oferta de l\'ADT66 no porta cap data llegible al camp TRI.');
@@ -765,43 +769,62 @@ function datesDeProduccio(oferta, categoria, avisos) {
 
   var classificacio = sincronitza.classificaDates(dates);
 
-  if (classificacio.tipus === 'dispers' && classificacio.dataInici !== '' && esExposicioOberta(categoria, dates)) {
-    classificacio = { tipus: 'exposicio', dataInici: dates[0], dataFi: dates[dates.length - 1] };
-    avisos.push('Exposició: l\'ADT66 en diu ' + dates.length + ' dies oberts dins d\'aquest interval. Mireu quins dies tanca.');
+  var diaObert = classificacio.dataInici;
+  var quantes = dates.length;
+
+  var tram = null;
+  if (classificacio.tipus === 'dispers' && categoria === 'Exposició') {
+    tram = sincronitza.tramActual(dates, FORAT_MAXIM_EXPOSICIO);
+  }
+  if (tram !== null && tram.inici !== tram.final) {
+    classificacio = { tipus: 'exposicio', dataInici: tram.inici, dataFi: tram.final };
+    quantes = tram.quantes;
+    avisos.push('Exposició: l\'ADT66 en diu ' + quantes + ' dies oberts dins d\'aquest interval. Mireu quins dies tanca.');
   }
 
   if (classificacio.tipus === 'dispers' && classificacio.dataInici !== '') {
     avisos.push('L\'acte es fa ' + dates.length + ' dies escampats: només se\'n publica la propera ocurrència, i els altres dies no hi surten.');
   }
 
+  if (classificacio.tipus !== 'exposicio') {
+    avisaDePeriodeLlarg(oferta, classificacio, avisos);
+  }
+
   if (classificacio.tipus === 'dispers' && classificacio.dataInici === '') {
+    // Amb el darrer dia, i no amb la data buida, filtraCandidats() veu que ja ha
+    // passat. Si encara hi ha un període obert (un joc de cartes de tot l'any) la
+    // data queda buida, i la fila arriba al curador: en dubte, s'encua.
     avisos.push('Totes les ' + dates.length + ' dates de l\'acte són passades.');
+    if (!sincronitza.tePeriodeObert(oferta)) {
+      var darrerDia = dates[dates.length - 1];
+      classificacio = { tipus: 'dispers', dataInici: darrerDia, dataFi: darrerDia };
+    }
   }
 
   return {
     data_inici: classificacio.dataInici,
     data_fi: classificacio.dataFi,
-    hora: sincronitza.horaDeLoferta(oferta),
+    hora: sincronitza.horaDeLoferta(oferta, diaObert),
+    diaObert: diaObert,
     tipus: classificacio.tipus,
-    quantes: dates.length
+    quantes: quantes
   };
 }
 
 // ------------------------------------------------------------
-// Diu si les dates són les d'una exposició que està oberta i tanca alguns dies:
-// cap forat de més d'una setmana. Una que només obre un diumenge al mes en té de
-// més llargs, i es continua publicant dia per dia.
+// Un període de més d'un mes que no és cap exposició pot ser un mercat de cada
+// setmana o una fira de Nadal, i el flux no ho diu. En surt el primer dia, i el
+// curador rep el període sencer per decidir-ho.
 // ------------------------------------------------------------
-function esExposicioOberta(categoria, dates) {
-  if (categoria !== 'Exposició') {
-    return false;
-  }
-  for (var i = 1; i < dates.length; i++) {
-    if (sincronitza.diesEntre(dates[i - 1], dates[i]) > FORAT_MAXIM_EXPOSICIO) {
-      return false;
+function avisaDePeriodeLlarg(oferta, classificacio, avisos) {
+  var periodes = sincronitza.periodesDeLoferta(oferta);
+  for (var i = 0; i < periodes.length; i++) {
+    if (periodes[i].inici === classificacio.dataInici && periodes[i].final > classificacio.dataFi) {
+      avisos.push('L\'ADT66 diu del ' + periodes[i].inici + ' al ' + periodes[i].final +
+        ', i aquí només hi ha el primer dia. Si es fa cada dia, poseu-hi la data de fi; si no, la periodicitat.');
+      return;
     }
   }
-  return true;
 }
 
 // ------------------------------------------------------------
@@ -1836,7 +1859,60 @@ function casosDeProva() {
       }
     },
     {
-      nom: 'Dates disperses totes passades: no hi ha data, ni id',
+      nom: 'Exposició amb un període per temporada: l\'interval és el d\'ara, amb l\'hora d\'ara (D-38)',
+      entrada: {
+        SyndicObjectID: 'FMALAR066EXPO0003',
+        SyndicObjectName: 'EXPOSITION AU MUSEE',
+        // L'any passat; després, d'aquí a -40 dies, a -1, i d'avui a 90.
+        TRI: '01/03/2025 ' + dataRelativa(-40) + ' ' + dataRelativa(0),
+        COMMUNDATE: '<strong>Du 01/03/2025 au 30/04/2025 - De 09:30 &agrave; 19:00</strong><br />' +
+          '<strong>Du ' + dataRelativa(-40) + ' au ' + dataRelativa(-1) + ' - De 10:30 &agrave; 19:00</strong><br />' +
+          '<strong>Du ' + dataRelativa(0) + ' au ' + dataRelativa(90) + ' - De 11:00 &agrave; 17:30</strong>',
+        Commune: 'PERPIGNAN',
+        RechercheTYPE: 'Exposition'
+      },
+      espera: { categoria: 'Exposició', hora: '11:00' },
+      esperaDates: { tipus: 'exposicio', quantes: 131 },
+      comprova: function (fila, problemes) {
+        var dies = (Date.parse(fila.data_fi) - Date.parse(fila.data_inici)) / 86400000;
+        if (dies !== 130) {
+          problemes.push('l\'exposició havia de durar 130 dies i en dura ' + dies);
+        }
+      }
+    },
+    {
+      nom: 'Un període curt que no és cap exposició va del primer dia al darrer (D-38)',
+      entrada: {
+        SyndicObjectID: 'FMALAR066FIRA0001',
+        SyndicObjectName: 'SALON DU LIVRE',
+        TRI: '23/01/2027',
+        COMMUNDATE: '<strong>Du 23/01/2027 au 24/01/2027 &agrave;&nbsp;10:00</strong>',
+        Commune: 'THUIR',
+        RechercheTYPE: 'Marche'
+      },
+      espera: { data_inici: '2027-01-23', data_fi: '2027-01-24', hora: '10:00' },
+      esperaDates: { tipus: 'contigu', quantes: 2 }
+    },
+    {
+      nom: 'Un mercat «de l\'1 de gener al 31 de desembre» no dura tot l\'any: el primer dia i un avís (D-38)',
+      entrada: {
+        SyndicObjectID: 'FMALAR066MARCHE02',
+        SyndicObjectName: 'MARCHE TRADITIONNEL',
+        TRI: '01/01/2027',
+        COMMUNDATE: '<strong>Du 01/01/2027 au 31/12/2027 - De 17:00 &agrave; 19:00</strong>',
+        Commune: 'TAURINYA',
+        RechercheTYPE: 'Marche'
+      },
+      espera: { data_inici: '2027-01-01', data_fi: '2027-01-01', hora: '17:00' },
+      esperaDates: { tipus: 'contigu', quantes: 1 },
+      comprova: function (fila, problemes) {
+        if (fila.nota_curador.indexOf('del 2027-01-01 al 2027-12-31') === -1) {
+          problemes.push('la nota no diu el període sencer');
+        }
+      }
+    },
+    {
+      nom: 'Dates disperses totes passades: el darrer dia, i el filtre la descarta',
       entrada: {
         SyndicObjectID: 'FMALAR066PATRIMO1',
         SyndicObjectName: 'LE PATRIMOINE D\'ARGELES-SUR-MER',
@@ -1845,9 +1921,8 @@ function casosDeProva() {
         RechercheTYPE: 'Visite guidee'
       },
       espera: {
-        id: '',
-        data_inici: '',
-        data_fi: '',
+        data_inici: '2025-03-27',
+        data_fi: '2025-03-27',
         municipi: 'Argelers',
         categoria: 'Patrimoni i tradicions'
       },
@@ -1855,9 +1930,6 @@ function casosDeProva() {
       comprova: function (fila, problemes) {
         if (fila.nota_curador.indexOf('són passades') === -1) {
           problemes.push('la nota no diu que totes les dates són passades');
-        }
-        if (fila.nota_curador.indexOf('l\'id queda buit') === -1) {
-          problemes.push('la nota no diu que la fila no es pot identificar');
         }
       }
     },
