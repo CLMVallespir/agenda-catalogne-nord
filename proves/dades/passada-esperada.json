@@ -104,6 +104,11 @@
         "fora": 0,
         "senseVeredicte": 16
       },
+      "completats": {
+        "associacio": 0,
+        "lloc": 0,
+        "categoria": 0
+      },
       "titolsFora": [],
       "titolsDeclinats": [],
       "tokens": null
@@ -705,6 +710,11 @@
         "dubte": 0,
         "fora": 0,
         "senseVeredicte": 9
+      },
+      "completats": {
+        "associacio": 0,
+        "lloc": 0,
+        "categoria": 0
       },
       "titolsFora": [],
       "titolsDeclinats": [],

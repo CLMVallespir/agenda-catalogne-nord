@@ -657,6 +657,22 @@ protocol de coordinació.
   gratuïtes que hi diuen «Tarif : 4 €» (`esEntradaGratuita()`). Tampoc als mercats ni a la vida
   associativa: a una rifla el cartró es paga. D'un «non» no se'n diu res: no sabem quant costa. No es fa «a 20 minuts de»: el mapa només dona la distància en línia
   recta, que a muntanya enganya.
+- **D-40 · 28 de desembre.** El que el text de l'ADT66 ja diu va al camp que li toca. Dels
+  181 actes publicats sense organitzador, 36 el deien a la descripció («l'associació Val
+  Llech organitza…»): el model llegia el text i ho llençava, perquè només se li demanava la
+  traducció. Els cartells en diuen 75, i 14 són els mateixos: el text és la font barata, i el
+  cartell la que en porta més.
+  - **La mateixa crida** torna tres claus més: `organitzador`, `lloc` i `categoria`. Cap crida
+    nova.
+  - **Només s'omple el que falta** (`completaDelText()`, `eines/completa-del-text.js`): el que
+    diu l'ADT66 no es canvia. Dues excepcions: a una adreça sola s'hi posa el nom del local al
+    davant, i el «Teatre» que es posa per defecte a un «Spectacle» es pot corregir.
+  - **L'organitzador i el lloc han de ser al text francès, lletra per lletra.** Si no hi són,
+    el model se'ls ha inventat i no s'escriuen. Mai el nom d'una persona.
+  - **La nota ho diu** a cada camp omplert, i el registre de la passada en porta el compte.
+  - **El text també s'equivoca**: a Mosset diu que hi convida la comuna, i el cartell diu
+    Mosset Amic Sempre. Llegir els cartells és el pas següent, si la prova surt bé.
+  - Val per a les files noves.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):
