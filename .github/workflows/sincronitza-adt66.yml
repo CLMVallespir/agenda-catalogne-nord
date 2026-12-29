@@ -75,7 +75,7 @@ jobs:
     # durar entre 37 i 52 minuts (calculat; fins al 26/12/2026, entre 59 i 74). Als 90 GitHub mata el run, i un run mort no escriu
     # res. Per això la traducció plega sola als 65 (TEMPS_MAXIM_PAS_TRADUCCIO_MS
     # a eines/sincronitza-programada.js), la lectura dels cartells, 8 minuts
-    # després (D-41), i escriu el que té. Si es canvia una de
+    # després (D-41), i els textos curts, 2 més (D-42), i escriu el que té. Si es canvia una de
     # les dues xifres, s'ha de mirar l'altra.
     timeout-minutes: 90
 

@@ -12,6 +12,7 @@
 //                                                ->  aplicaLimit()
 //                                                ->  tradueixLot()
 //                                                ->  llegeixCartells()  (D-41)
+//                                                ->  recuperaTextosCurts()  (D-42)
 //
 //   Les que vénen d'un altre fitxer són sincronitzaADT66(), mapejaOfertaADT66(),
 //   classificaContraFitxers(), filtraCandidats() i el criteri editorial
@@ -229,6 +230,9 @@ var completa = require('./completa-del-text.js');
 // El que diu el cartell i la fitxa no (D-41).
 var cartells = require('./llegeix-cartell.js');
 
+// Els actes de text massa curt que han d'entrar igualment (D-42).
+var textosCurts = require('./textos-curts.js');
+
 var fs = require('fs');
 var path = require('path');
 
@@ -374,8 +378,9 @@ var PAUSA_ENTRE_CRIDES_MS = 4500;
 // mig traduir no escriu RES i s'ha de tornar a pagar. Passat aquest temps no es
 // comença cap fila més, s'escriu el que hi ha i la resta torna la setmana
 // següent, igual que amb el pressupost exhaurit. Els 25 minuts que queden són
-// per a l'última fila, la lectura dels cartells (8 minuts com a molt), els
-// reintents de GitHub i el pas dels webs de les entitats (10). Si es canvia, s'ha de mirar el `timeout-minutes` del `.yml`.
+// per a l'última fila, la lectura dels cartells (8 minuts com a molt), les
+// frases dels textos curts (2), els reintents de GitHub i el pas dels webs de les
+// entitats (10). Si es canvia, s'ha de mirar el `timeout-minutes` del `.yml`.
 var TEMPS_MAXIM_PAS_TRADUCCIO_MS = 65 * 60 * 1000;
 
 // Fins on s'ensenya el motiu d'una crida fallida al registre del run. Els
@@ -527,6 +532,7 @@ var PROMPT_TRADUCCIO = [
 //                promesa de { titol, descripcio_ca, descripcio_fr }
 //   cridaCartell la lectura d'un cartell injectada, igual que l'anterior. Amb
 //                `cridaClaude` injectada i aquesta no, no es llegeix cap cartell
+//   cridaFrase   la frase d'un acte de text curt, injectada igual (D-42)
 //
 // Torna l'informe sencer, que és el que s'ensenya al registre del run:
 //
@@ -548,6 +554,7 @@ var PROMPT_TRADUCCIO = [
 //                passada»
 //   traducio     l'informe del pas 7 bis (vegeu tradueixLot())
 //   cartells     l'informe de la lectura dels cartells (llegeixCartells())
+//   curtes       l'informe dels textos curts (recuperaTextosCurts())
 //   avisos       { possibles, frenat }: els avisos de publicats trobats (D-17)
 //                i si el fre ha saltat. Si no ha saltat, són també a `noves`
 //   noves        les files que s'escriuen (o s'escriurien, en sec). No és el
@@ -631,15 +638,25 @@ async function sincronitzaProgramada(opcions) {
   var traduit = await tradueixLot(limitat.files, config);
   // 7 bis 2. El cartell de cada fila traduïda, que omple buits i avisa de
   //        desacords (D-41). Si falla, la fila entra igual.
-  var llegit = await cartells.llegeixCartells(traduit.files, {
+  //        Les de text curt hi van al darrere: el cartell pot dir que són d'una
+  //        associació.
+  var filesCurtes = traduit.curtes.map(function (curta) { return curta.fila; });
+  var llegit = await cartells.llegeixCartells(traduit.files.concat(filesCurtes), {
     crida: config.cridaCartell,
     pausaMs: config.pausaMsDonada
   });
+  // 7 bis 3. Les de text massa curt que són en català, d'una tradició o d'una
+  //        associació entren amb una frase. Les altres es perden, com sempre.
+  var recuperat = await textosCurts.recuperaTextosCurts(traduit.curtes, {
+    crida: config.cridaFrase,
+    pausaMs: config.pausaMsDonada
+  });
+  var encuades = traduit.files.concat(recuperat.files);
   // 7 ter. El telèfon o el correu de qui ho organitza, quan es pot publicar.
   //        Darrere de la traducció a posta: el model no l'ha de tocar.
-  afegeixEntradaGratuita(traduit.files, mapejades);
-  afegeixContactes(traduit.files, mapejades);
-  var noves = traduit.files.concat(avisat.files);
+  afegeixEntradaGratuita(encuades, mapejades);
+  afegeixContactes(encuades, mapejades);
+  var noves = encuades.concat(avisat.files);
 
   // 8. La poda i l'escriptura, que són una sola operació sobre el fitxer.
   var podat = podaCaducades(cua.dades, config.avui);
@@ -667,6 +684,7 @@ async function sincronitzaProgramada(opcions) {
     retalladesPerLimit: limitat.retallades,
     traducio: traduit.informe,
     cartells: llegit,
+    curtes: recuperat.informe,
     avisos: { possibles: avisat.possibles, frenat: avisat.frenat },
     noves: noves,
     podadesRebutjades: podat.rebutjades,
@@ -1005,7 +1023,7 @@ async function tradueixLot(files, config) {
   // és el que ha de passar; sense clau és una configuració incompleta, i
   // principal() posa el run en vermell (traduccioEnVerd()).
   if (config.cridaClaude === null) {
-    return { files: [], informe: informe };
+    return { files: [], curtes: [], informe: informe };
   }
 
   // Còpia abans d'ordenar: la llista que arriba l'ha construïda el filtre previ
@@ -1014,6 +1032,7 @@ async function tradueixLot(files, config) {
   ordenades.sort(comparaPerDataInici);
 
   var escrites = [];
+  var curtes = [];
   var tanda = claude.obreTanda({
     pressupost: config.pressupost,
     pausaMs: config.pausaMs,
@@ -1046,7 +1065,7 @@ async function tradueixLot(files, config) {
       continue;
     }
 
-    if (aplicaTraduccio(ordenades[i], sortida, informe)) {
+    if (aplicaTraduccio(ordenades[i], sortida, informe, curtes)) {
       escrites.push(ordenades[i]);
     }
   }
@@ -1057,7 +1076,7 @@ async function tradueixLot(files, config) {
     informe.limitDeQuota = claude.descriuLimitDeQuota(tanda.motiuDeQuota());
   }
   informe.motiusDeFallada = motiusOrdenats(informe.motiusDeFallada);
-  return { files: escrites, informe: informe };
+  return { files: escrites, curtes: curtes, informe: informe };
 }
 
 // ------------------------------------------------------------
@@ -1130,7 +1149,7 @@ async function tradueixUnaFila(fila, config, tanda) {
 // l'ha construïda mapejaOfertaADT66() per a aquesta passada i no és de ningú
 // més.
 // ------------------------------------------------------------
-function aplicaTraduccio(fila, sortida, informe) {
+function aplicaTraduccio(fila, sortida, informe, curtes) {
   if (!sortida.ok) {
     informe.fallades++;
     comptaMotiuDeFallada(informe, sortida.motiu);
@@ -1142,15 +1161,18 @@ function aplicaTraduccio(fila, sortida, informe) {
   var descCa = cadenaDeModel(camps.descripcio_ca, 'descripcio_ca');
   var descFr = cadenaDeModel(camps.descripcio_fr, 'descripcio_fr');
 
+  // El text de l'ADT66, abans de posar-hi la traducció al damunt.
+  var textDeLaFont = fila.titol + '\n' + fila.descripcio_ca + '\n' + fila.descripcio_fr;
+
   // El model ha fet cas de la regla de no inventar, o ha deixat el títol buit.
+  // La fila queda a `curtes`, amb els buits que el text omple, per si compta (D-42).
   if (titol === '' || descCa === '' || descFr === '') {
     informe.senseMateria++;
     informe.titolsDeclinats.push(fila.titol + ' (' + paraulesDeLaFila(fila) + ' paraules)');
+    completa.completaDelText(fila, camps, textDeLaFont);
+    curtes.push({ fila: fila, titol: titol, text: textDeLaFont });
     return false;
   }
-
-  // El text de l'ADT66, abans de posar-hi la traducció al damunt.
-  var textDeLaFont = fila.titol + '\n' + fila.descripcio_ca + '\n' + fila.descripcio_fr;
 
   fila.titol = titol;
   fila.descripcio_ca = descCa;
@@ -1503,6 +1525,7 @@ function configuracio(opcions) {
     minimOfertes: esNombre(donades.minimOfertes) ? donades.minimOfertes : MINIM_OFERTES_FLUX,
     cridaClaude: traduccio.crida,
     cridaCartell: traduccio.cridaCartell,
+    cridaFrase: traduccio.cridaFrase,
     // Només la que han donat les opcions: el pas dels cartells té la seva.
     pausaMsDonada: donades.pausaMs,
     motiuSenseTraduccio: traduccio.motiu,
@@ -1512,8 +1535,8 @@ function configuracio(opcions) {
 
 // ------------------------------------------------------------
 // Decideix amb què es tradueix aquesta passada, o amb res. Torna
-// { crida, cridaCartell, motiu, tokens }: `cridaCartell` llegeix un cartell (o
-// és null, i no se'n llegeix cap); `crida` a null vol dir que el pas 7 bis no es fa, i
+// { crida, cridaCartell, cridaFrase, motiu, tokens }: `cridaCartell` llegeix un
+// cartell i `cridaFrase` descriu un acte de text curt (o són null, i no es fa); `crida` a null vol dir que el pas 7 bis no es fa, i
 // `motiu` diu per què, per poder-ho escriure al registre del run. `tokens` és el
 // comptador que omplen les crides de debò, o null si no n'hi haurà cap.
 //
@@ -1537,13 +1560,14 @@ function decideixCrida(donades, enSec) {
     return {
       crida: donades.cridaClaude,
       cridaCartell: donades.cridaCartell || null,
+      cridaFrase: donades.cridaFrase || null,
       motiu: '',
       tokens: null
     };
   }
 
   if (enSec && donades.ambClaude !== true) {
-    return { crida: null, cridaCartell: null, motiu: 'en sec: no es crida Claude', tokens: null };
+    return { crida: null, cridaCartell: null, cridaFrase: null, motiu: 'en sec: no es crida Claude', tokens: null };
   }
 
   var clau = donades.clauClaude || '';
@@ -1552,6 +1576,7 @@ function decideixCrida(donades, enSec) {
     return {
       crida: null,
       cridaCartell: null,
+      cridaFrase: null,
       motiu: 'ATENCIÓ: falta el secret ANTHROPIC_API_KEY. No s\'encua res.',
       tokens: null
     };
@@ -1568,6 +1593,7 @@ function decideixCrida(donades, enSec) {
   return {
     crida: function (fila) { return demanaTraduccioClaude(fila, clau, criteri, tokens); },
     cridaCartell: function (fila) { return cartells.demanaCartellClaude(fila, clau, tokens); },
+    cridaFrase: function (curta) { return textosCurts.demanaFraseClaude(curta, clau, tokens); },
     motiu: '',
     tokens: tokens
   };
@@ -2418,6 +2444,8 @@ function informe(resultat, enSec) {
   console.log('');
   informeDeCartells(resultat.cartells);
   console.log('');
+  informeDeCurtes(resultat.curtes);
+  console.log('');
   informeDAvisos(resultat.avisos);
   console.log('');
   console.log('  files noves a la cua         ' + resultat.noves.length);
@@ -2497,7 +2525,7 @@ function informeDeTraduccio(traducio) {
   console.log('    traduïdes                  ' + traducio.traduides +
     '   (les úniques que s\'encuen)');
   console.log('    declinades pel model       ' + traducio.senseMateria +
-    '   (ha respost que no hi ha prou matèria: no s\'encuen)');
+    '   (no hi ha prou matèria: només s\'encuen les de D-42)');
   for (var d = 0; d < traducio.titolsDeclinats.length; d++) {
     console.log('      - ' + traducio.titolsDeclinats[d]);
   }
@@ -2550,6 +2578,23 @@ function informeDeCartells(llegit) {
   console.log('    buits omplerts: organitzador ' + llegit.completats.associacio +
     ' · lloc ' + llegit.completats.lloc + ' · hora ' + llegit.completats.hora);
   console.log('    avisos de desacord         ' + llegit.avisos);
+}
+
+// ------------------------------------------------------------
+// El bloc dels textos massa curts (D-42): quants compten i quins han entrat.
+// ------------------------------------------------------------
+function informeDeCurtes(curtes) {
+  console.log('  textos massa curts (D-42):');
+  if (!curtes.feta) {
+    console.log('    NO S\'HA FET');
+    return;
+  }
+  console.log('    declinades pel model       ' + curtes.declinades);
+  console.log('    en català, d\'una tradició o d\'una associació ' + curtes.triades);
+  console.log('    encuades amb una frase     ' + curtes.entrades);
+  curtes.titols.forEach(function (titol) { console.log('      - ' + titol); });
+  console.log('    sense frase                ' + curtes.senseFrase + '   (tornaran a la propera passada)');
+  console.log('    crides que han petat       ' + curtes.fallades + '   (tornaran a la propera passada)');
 }
 
 // ------------------------------------------------------------
