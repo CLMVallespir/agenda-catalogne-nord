@@ -62,8 +62,8 @@ test('davant d\'una adreça hi va el nom, però no una altra adreça', function 
   assert.equal(aplica({ lloc: '19 Rue des Angles' }, { lloc: '8 rue Arago' }).lloc, '19 Rue des Angles');
 });
 
-test('el nom d\'un poble sol no és cap organitzador', function () {
-  ['Canet en Roussillon', 'Finestret', 'Collioure'].forEach(function (nom) {
+test('el nom d\'un poble sol, o la Villette, no és cap organitzador', function () {
+  ['Canet en Roussillon', 'Finestret', 'Collioure', 'la Villette'].forEach(function (nom) {
     assert.equal(aplica({}, { organitzador: nom }).associacio, '', nom);
   });
 });

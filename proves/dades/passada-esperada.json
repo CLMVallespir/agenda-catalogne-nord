@@ -128,6 +128,15 @@
       },
       "avisos": 0
     },
+    "curtes": {
+      "feta": false,
+      "declinades": 0,
+      "triades": 0,
+      "entrades": 0,
+      "senseFrase": 0,
+      "fallades": 0,
+      "titols": []
+    },
     "avisos": {
       "possibles": [
         {
@@ -749,6 +758,15 @@
         "hora": 0
       },
       "avisos": 0
+    },
+    "curtes": {
+      "feta": false,
+      "declinades": 0,
+      "triades": 0,
+      "entrades": 0,
+      "senseFrase": 0,
+      "fallades": 0,
+      "titols": []
     },
     "avisos": {
       "possibles": [

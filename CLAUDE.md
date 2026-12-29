@@ -380,7 +380,8 @@ publicitària.
 - **Claude (Anthropic)** — **Una constant de model per camí, que no es mouen
   juntes**: al Worker, `CLAUDE_MODEL` = `claude-haiku-5-5`; a l'Action,
   `CLAUDE_MODEL_TRADUCCIO` = `claude-haiku-5-5` (ADT66), `CLAUDE_MODEL_CARTELLS` =
-  `claude-haiku-5-5` (els cartells de l'ADT66, D-41) i `CLAUDE_MODEL_FONTS` =
+  `claude-haiku-5-5` (els cartells de l'ADT66, D-41), `CLAUDE_MODEL_FRASES` = `claude-haiku-5-5` (D-42) i
+  `CLAUDE_MODEL_FONTS` =
   `claude-haiku-5-5` (webs de les entitats, D-20). A l'Action, la petició, el
   ritme i el pressupost són a `eines/crides-claude.js` (D-27); el Worker té la seva
   crida a part. Tots amb
@@ -528,7 +529,10 @@ cap crida (títol i 9 paraules de descripció com a mínim, `MIN_PARAULES_DESCRI
 La mateixa crida omple l'organitzador, el lloc i la categoria que l'ADT66 deixa buits, si el text
 els diu (`completaDelText()`, `eines/completa-del-text.js`, D-40). Una segona crida llegeix el
 cartell de cada fila traduïda (`llegeixCartells()`, `eines/llegeix-cartell.js`, D-41): omple
-l'organitzador, el lloc i l'hora buits i avisa si la data no lliga, sense tocar-la mai.
+l'organitzador, el lloc i l'hora buits i avisa si la data no lliga, sense tocar-la mai. **Una
+excepció a D-10 (D-42):** la fila que el model declina per falta de text entra igualment, amb una
+frase, si és en català, d'una tradició o d'una associació (`recuperaTextosCurts()`,
+`eines/textos-curts.js`; 60 crides i 2 minuts com a molt).
 Després, `afegeixEntradaGratuita()` hi escriu «Entrada gratuïta» quan l'ADT66 ho marca (D-39) i
 `afegeixContactes()` posa al final de les descripcions el telèfon o el correu de
 l'entitat, mai el d'una persona (`contacteDeLOferta()`, D-36).

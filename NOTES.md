@@ -696,6 +696,22 @@ protocol de coordinació.
   - **El cost**: 153 lectures, uns 0,06 $. Té la seva tanda (200 crides, 8 minuts); el cartell
     que no s'arriba a llegir no atura la fila.
   - Val per a les files noves de l'ADT66.
+  - **La primera passada de debò**, el 29 de desembre: 80 de 83 originals llegits (tres passaven
+    de 3,5 MB). De 85 files sense organitzador se n'han omplert 42, 28 amb el text i 14 amb el
+    cartell. «La Villette», que surt a totes les Micro-Folies, ja no s'agafa.
+- **D-42 · 29 de desembre.** Un text massa curt ja no fa perdre els actes que més compten. El
+  propietari ho ha triat entre tres opcions: tots, només aquests, o cap.
+  - **El forat**: aquell dia el model va declinar 47 de les 133 noves, i almenys 34 ja les havia
+    declinat dos dies abans. Entre elles, una obra de teatre en català. D-10 les deixava fora i
+    només es veien al registre.
+  - **N'entren tres menes** (`motiuPerEntrar()`, `eines/textos-curts.js`): en català, d'una
+    tradició o d'una associació. Ho decideixen tres llistes de paraules sobre el text i
+    l'organitzador, també el que diu el cartell. Només pel títol, 8 de les 47.
+  - **Una frase i prou**, en català i en francès, amb el que ja se sap de l'acte. La nota diu al
+    curador que el text era curt i per què ha entrat.
+  - **La resta es continua perdent** (mercats, vots de l'alcalde, cinema). Les ofertes de menys de
+    9 paraules (`MIN_PARAULES_DESCRIPCIO`) tampoc no hi arriben: no passen el filtre previ.
+  - **No provat amb el model de debò**: el prompt de la frase s'ha de mirar a la primera passada.
 
 Decisions anteriors al registre, igual de tancades (el perquè és a la lliçó que
 s'indica):

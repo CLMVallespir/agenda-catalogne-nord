@@ -47,6 +47,10 @@ var AVIS_ORGANITZADOR = 'Organitzador tret del cartell: comproveu-lo.';
 var AVIS_LLOC = 'Nom del lloc tret del cartell: comproveu-lo.';
 var AVIS_HORA = 'Hora treta del cartell: comproveu-la.';
 
+// Un logotip que surt a molts cartells i no organitza res: la Villette posa el nom
+// a totes les Micro-Folies.
+var NO_ORGANITZEN = ['la villette'];
+
 // Els dies de la setmana en l'ordre de Date.getUTCDay(), en català i francès. Una
 // abreviatura («VEN.») no hi és a posta: no es compara.
 var DIES = [
@@ -234,7 +238,8 @@ function avisosDelCartell(fila, lectura, dates) {
 // ------------------------------------------------------------
 function organitzadorDelCartell(fila, lectura) {
   var nom = nomDelCartell(lectura.organitzador);
-  if (completa.normalitza(nom) === completa.normalitza(fila.municipi) || esUnPoble(nom)) {
+  if (completa.normalitza(nom) === completa.normalitza(fila.municipi) || esUnPoble(nom) ||
+      NO_ORGANITZEN.indexOf(completa.normalitza(nom)) !== -1) {
     return '';
   }
   return nom;
